@@ -1798,5 +1798,185 @@
     "confuse": [
       "P.109"
     ]
+  },
+  {
+    "code": "P.108b",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "CẤM XE Ô TÔ ĐẦU KÉO KÉO RƠ-MOÓC / SƠ-MI RƠ-MOÓC (LOẠI LỚN)",
+    "en": "NO HEAVY TRACTOR-TRAILERS",
+    "syn": [
+      "Heavy tractor-trailers banned",
+      "No multi-axle trailers",
+      "Long articulated lorries prohibited"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_CIRCLE",
+    "glyph": "p2_heavy_trailer",
+    "param": "",
+    "stem": "What vehicles are prohibited by this traffic sign?",
+    "opts": [
+      "Heavy tractor-trailers pulling long trailers are banned.",
+      "Small sedans cannot drive on this expressway.",
+      "Motorbikes must pull over to the left.",
+      "Tourist coaches are allowed to park here."
+    ],
+    "ans": "A",
+    "trap": "Heavy tractor-trailer = Xe ô tô đầu kéo kéo rơ-moóc hạng nặng.",
+    "confuse": [
+      "P.108",
+      "P.108a"
+    ]
+  },
+  {
+    "code": "P.124e",
+    "group": "P",
+    "sub": "direction",
+    "vi": "CẤM XE Ô TÔ RẼ TRÁI VÀ QUAY ĐẦU XE",
+    "en": "NO LEFT TURN AND NO U-TURN FOR CARS",
+    "syn": [
+      "Cars mustn't turn left or U-turn",
+      "Left turn & U-turn banned for cars",
+      "No car left-or-U-turn"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "p2_car_no_lu",
+    "param": "",
+    "stem": "What does this sign tell car drivers?",
+    "opts": [
+      "Cars must turn left immediately at this corner.",
+      "Cars are forbidden to turn left or make a U-turn here.",
+      "Motorbikes cannot turn left or make a U-turn.",
+      "Only cars may make a U-turn at this junction."
+    ],
+    "ans": "B",
+    "trap": "Cấm riêng xe Ô TÔ rẽ trái và quay đầu xe (xe máy vẫn được phép).",
+    "confuse": [
+      "P.124c",
+      "P.124f"
+    ]
+  },
+  {
+    "code": "P.124f",
+    "group": "P",
+    "sub": "direction",
+    "vi": "CẤM XE Ô TÔ RẼ PHẢI VÀ QUAY ĐẦU XE",
+    "en": "NO RIGHT TURN AND NO U-TURN FOR CARS",
+    "syn": [
+      "Cars mustn't turn right or U-turn",
+      "Right turn & U-turn banned for cars",
+      "No car right-or-U-turn"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "p2_car_no_ru",
+    "param": "",
+    "stem": "What does this sign prohibit?",
+    "opts": [
+      "Motorbikes are not allowed to turn right here.",
+      "All vehicles must turn right before the bridge.",
+      "Cars are not permitted to turn right or make a U-turn here.",
+      "Parking on the right is permitted for cars."
+    ],
+    "ans": "C",
+    "trap": "Cấm riêng xe Ô TÔ rẽ phải và quay đầu xe.",
+    "confuse": [
+      "P.124d",
+      "P.124e"
+    ]
+  },
+  {
+    "code": "P.127e",
+    "group": "P",
+    "sub": "limit",
+    "vi": "BIỂN GHÉP CẤM PHƯƠNG TIỆN THEO TỪNG LÀN ĐƯỜNG",
+    "en": "LANE-SPECIFIC VEHICLE PROHIBITION GANTRY",
+    "syn": [
+      "Vehicle ban per lane",
+      "Restricted vehicle lanes",
+      "No trucks in left lane"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_LANE_SPD",
+    "glyph": "p2_lane_ban",
+    "param": "",
+    "stem": "What does this overhead gantry sign regulate?",
+    "opts": [
+      "All lanes are open to heavy trucks.",
+      "Drivers must stop on the left lane only.",
+      "Bicycles are required to use the middle lane.",
+      "Specific vehicle types (such as trucks) are prohibited from entering designated lanes."
+    ],
+    "ans": "D",
+    "trap": "Biển ghép cấm loại xe cụ thể đi vào từng làn đường riêng biệt.",
+    "confuse": [
+      "P.127b",
+      "P.127c"
+    ]
+  },
+  {
+    "code": "P.131d",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "CẤM ĐỖ XE TRONG KHU VỰC (BIỂN KHU VỰC ZONE)",
+    "en": "NO PARKING ZONE (APPLIES THROUGHOUT ZONE)",
+    "syn": [
+      "No-parking zone",
+      "Parking banned in entire zone",
+      "Restricted parking area"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_ZONE_BOX",
+    "glyph": "p2_zone_nopark",
+    "param": "ZONE",
+    "stem": "What does a 'No Parking' sign inside a white 'ZONE' rectangle mean?",
+    "opts": [
+      "Parking is prohibited throughout the entire area until an 'End of Zone' sign.",
+      "Parking is banned only within 5 meters of the post.",
+      "Free parking is offered across this whole neighborhood.",
+      "Only taxis may park inside this zone."
+    ],
+    "ans": "A",
+    "trap": "Biển có khung vuông ghi ZONE = Hiệu lực cấm đỗ kéo dài toàn khu vực đến khi gặp biển Hết khu vực.",
+    "confuse": [
+      "P.131a",
+      "P.130"
+    ]
+  },
+  {
+    "code": "P.127z",
+    "group": "P",
+    "sub": "limit",
+    "vi": "KHU VỰC HẠN CHẾ TỐC ĐỘ TỐI ĐA (VD: 30 ZONE)",
+    "en": "MAXIMUM SPEED LIMIT ZONE (E.G., 30 KM/H ZONE)",
+    "syn": [
+      "30 km/h speed zone",
+      "Slow residential speed zone",
+      "Do not exceed 30 in zone"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_ZONE_BOX",
+    "glyph": "p2_zone_30",
+    "param": "30",
+    "stem": "What does this '30 ZONE' sign require drivers to do?",
+    "opts": [
+      "Drive faster than 30 km/h inside the residential area.",
+      "Do not exceed 30 km/h throughout the entire marked zone.",
+      "Stop every 30 meters to check for pedestrians.",
+      "Park for a maximum of 30 minutes."
+    ],
+    "ans": "B",
+    "trap": "Speed Zone 30 = Khu vực giới hạn tốc độ tối đa 30 km/h (thường ở khu dân cư, quanh trường học).",
+    "confuse": [
+      "P.127",
+      "P.131d"
+    ]
   }
 ]

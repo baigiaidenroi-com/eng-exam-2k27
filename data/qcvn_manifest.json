@@ -1,12 +1,12 @@
 {
   "standard": "QCVN 41:2024/BGTVT",
-  "version": "3.2.0",
+  "version": "4.0.0",
   "groups": [
     {
       "id": "P",
       "name_vi": "Nhóm 1: Biển báo Cấm & Hết cấm",
       "name_en": "Prohibitory & End of Prohibition Signs",
-      "code_range": "P.101–P.140, DP.133–DP.135 (Full 60)",
+      "code_range": "P.101–P.140, DP.133–DP.135 (66 biển)",
       "ready": true,
       "file": "data/qcvn_p.json",
       "color": "#dc2626",
@@ -37,7 +37,7 @@
       "id": "W",
       "name_vi": "Nhóm 2: Biển Nguy hiểm & Cảnh báo",
       "name_en": "Warning & Danger Signs",
-      "code_range": "W.201–W.247 (Full 68)",
+      "code_range": "W.201–W.247 (84 biển)",
       "ready": true,
       "file": "data/qcvn_w.json",
       "color": "#d97706",
@@ -64,7 +64,7 @@
       "id": "R",
       "name_vi": "Nhóm 3: Biển Hiệu lệnh (Bắt buộc)",
       "name_en": "Mandatory & Regulatory Signs",
-      "code_range": "R.122, R.301–R.421 (Full 42)",
+      "code_range": "R.122, R.301–R.421 (55 biển)",
       "ready": true,
       "file": "data/qcvn_r.json",
       "color": "#1d4ed8",
@@ -91,7 +91,7 @@
       "id": "I",
       "name_vi": "Nhóm 4: Biển Chỉ dẫn & Cao tốc",
       "name_en": "Informational & Expressway Signs",
-      "code_range": "I.401–I.449, IE.452–IE.465 (Full 44)",
+      "code_range": "I.401–I.449, IE.452–IE.465 (61 biển)",
       "ready": true,
       "file": "data/qcvn_i.json",
       "color": "#0284c7",
@@ -114,7 +114,7 @@
       "id": "S",
       "name_vi": "Nhóm 5: Biển phụ & Thuyết minh",
       "name_en": "Supplementary Panels",
-      "code_range": "S.501–S.510 (Full 14)",
+      "code_range": "S.501–S.510 (19 biển)",
       "ready": true,
       "file": "data/qcvn_s.json",
       "color": "#475569",
@@ -135,9 +135,9 @@
     },
     {
       "id": "PUB",
-      "name_vi": "Nhóm 6: Biển Công cộng & Trường học (FULL 200)",
+      "name_vi": "Nhóm 6: Công cộng, Trường học & An toàn",
       "name_en": "Public, School & Safety Signs",
-      "code_range": "PUB.001–PUB.200 (10 tiểu nhóm × 20 biển)",
+      "code_range": "PUB.001–PUB.200 (200 biển)",
       "ready": true,
       "file": "data/qcvn_pub_1.json",
       "color": "#0f766e",
@@ -371,6 +371,26 @@
       "a": "PUB.193",
       "b": "PUB.194",
       "note": "PUB.193 (Do not disturb) là KHÔNG LÀM PHIỀN; PUB.194 (Please make up room) là nhờ nhân viên DỌN PHÒNG."
+    },
+    {
+      "a": "I.408",
+      "b": "I.408a",
+      "note": "I.408 (chữ P đơn thuần) là nơi đỗ xe bình thường; I.408a (chữ P có hình ô tô gác 2 bánh lên vỉa hè) là ĐƯỢC ĐỖ MỘT PHẦN TRÊN HÈ PHỐ."
+    },
+    {
+      "a": "S.503e",
+      "b": "S.503f",
+      "note": "S.503e (mũi tên dọc chỉ LÊN ↑) là hiệu lực BẮT ĐẦU/TIẾP TỤC sau biển; S.503f (mũi tên dọc chỉ XUỐNG ↓) là hiệu lực KẾT THÚC ngay tại biển."
+    },
+    {
+      "a": "W.243a",
+      "b": "W.243c",
+      "note": "Biển đếm lùi đường sắt không rào chắn: W.243a (3 vạch đỏ) = 150m; W.243b (2 vạch) = 100m; W.243c (1 vạch đỏ) = 50m."
+    },
+    {
+      "a": "P.124c",
+      "b": "P.124e",
+      "note": "P.124c cấm TẤT CẢ các xe rẽ trái & quay đầu; P.124e (có thêm hình ô tô) chỉ cấm XE Ô TÔ rẽ trái & quay đầu (xe máy vẫn được phép)."
     }
   ],
   "formulas_file": "data/qcvn_formulas.json"

@@ -2004,5 +2004,477 @@
       "W.246a",
       "R.302b"
     ]
+  },
+  {
+    "code": "W.207b",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH PHẢI)",
+    "en": "MINOR SIDE ROAD JOINS FROM THE RIGHT",
+    "syn": [
+      "Priority over right side road",
+      "Side road on right (minor)",
+      "Right minor junction ahead"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_minor_right",
+    "param": "",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "Vehicles from the right side road have full priority.",
+      "You must turn right at the next minor road.",
+      "You are on the priority road; a minor side road joins from the right.",
+      "Turning right is prohibited ahead."
+    ],
+    "ans": "C",
+    "trap": "Nét dọc DÀY + nét nhánh phải MẢNH = Giao nhau với đường KHÔNG ưu tiên bên phải (xe mình được ưu tiên).",
+    "confuse": [
+      "W.207a",
+      "W.207c"
+    ]
+  },
+  {
+    "code": "W.207c",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH TRÁI)",
+    "en": "MINOR SIDE ROAD JOINS FROM THE LEFT",
+    "syn": [
+      "Priority over left side road",
+      "Side road on left (minor)",
+      "Left minor junction ahead"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_minor_left",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "You must yield to all vehicles coming from the left.",
+      "The road narrows sharply on the left.",
+      "Left turns are strictly banned ahead.",
+      "You are on the priority road intersecting a minor road from the left."
+    ],
+    "ans": "D",
+    "trap": "Nét dọc DÀY + nét nhánh trái MẢNH = Giao nhau với đường KHÔNG ưu tiên bên trái.",
+    "confuse": [
+      "W.207a",
+      "W.207b"
+    ]
+  },
+  {
+    "code": "W.207d",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (SO LE PHẢI – TRÁI)",
+    "en": "STAGGERED MINOR JUNCTIONS AHEAD (RIGHT THEN LEFT)",
+    "syn": [
+      "Staggered side roads",
+      "Minor junctions right then left",
+      "Priority over staggered roads"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_stag_rl",
+    "param": "",
+    "stem": "What road layout is ahead according to this sign?",
+    "opts": [
+      "Staggered minor side roads ahead, first on the right and then on the left.",
+      "A sharp winding mountain road with no junctions.",
+      "A four-way roundabout with traffic lights.",
+      "Two highway exits leading to an airport."
+    ],
+    "ans": "A",
+    "trap": "Staggered junctions = Các đường nhánh không ưu tiên giao so le nhau (phải trước, trái sau).",
+    "confuse": [
+      "W.207e",
+      "W.207a"
+    ]
+  },
+  {
+    "code": "W.207e",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (SO LE TRÁI – PHẢI)",
+    "en": "STAGGERED MINOR JUNCTIONS AHEAD (LEFT THEN RIGHT)",
+    "syn": [
+      "Staggered side roads",
+      "Minor junctions left then right",
+      "Priority over staggered roads"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_stag_lr",
+    "param": "",
+    "stem": "What does this warning sign show?",
+    "opts": [
+      "A dead-end street turning sharply left.",
+      "Staggered minor roads intersecting your priority road, first left then right.",
+      "Bicycles crossing from left to right.",
+      "Roadworks blocking both sides alternately."
+    ],
+    "ans": "B",
+    "trap": "Đường nhánh không ưu tiên giao so le (trái trước, phải sau).",
+    "confuse": [
+      "W.207d"
+    ]
+  },
+  {
+    "code": "W.207f",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH XIÊN PHẢI)",
+    "en": "MINOR ROAD JOINS DIAGONALLY FROM THE RIGHT",
+    "syn": [
+      "Diagonal side road right",
+      "Merging traffic from right",
+      "Oblique right junction"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_merge_right",
+    "param": "",
+    "stem": "What should drivers watch out for ahead?",
+    "opts": [
+      "A mandatory exit ramp to the right.",
+      "Two lanes splitting into two highways.",
+      "Traffic joining diagonally from a minor road on the right.",
+      "A steep upward hill on the right."
+    ],
+    "ans": "C",
+    "trap": "Nhánh MẢNH xiên từ bên phải nhập vào = Giao nhau với đường không ưu tiên nhập làn bên phải.",
+    "confuse": [
+      "W.207g"
+    ]
+  },
+  {
+    "code": "W.207g",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH XIÊN TRÁI)",
+    "en": "MINOR ROAD JOINS DIAGONALLY FROM THE LEFT",
+    "syn": [
+      "Diagonal side road left",
+      "Merging traffic from left",
+      "Oblique left junction"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_merge_left",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "Drivers must keep left around an island.",
+      "Left turns are prohibited at the bridge.",
+      "A steep cliff is located on the left.",
+      "A minor road merges diagonally from the left ahead."
+    ],
+    "ans": "D",
+    "trap": "Nhánh MẢNH xiên từ bên trái nhập vào = Giao nhau với đường không ưu tiên nhập làn bên trái.",
+    "confuse": [
+      "W.207f"
+    ]
+  },
+  {
+    "code": "W.207h",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH XIÊN GÓC TÙ BÊN PHẢI)",
+    "en": "SHARP-ANGLE MINOR ROAD ON THE RIGHT",
+    "syn": [
+      "Angled minor road right",
+      "Priority over angled right lane",
+      "Watch for right-side entry"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_angle_right",
+    "param": "",
+    "stem": "What does this sign warn drivers on the main road about?",
+    "opts": [
+      "A minor road branches off at a sharp forward angle on the right.",
+      "You must make a sharp U-turn to the right.",
+      "The road ends in a dead end ahead.",
+      "Pedestrians are crossing diagonally."
+    ],
+    "ans": "A",
+    "trap": "Đường nhánh không ưu tiên góc nhọn hướng lên bên phải.",
+    "confuse": [
+      "W.207i"
+    ]
+  },
+  {
+    "code": "W.207i",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (NHÁNH XIÊN GÓC TÙ BÊN TRÁI)",
+    "en": "SHARP-ANGLE MINOR ROAD ON THE LEFT",
+    "syn": [
+      "Angled minor road left",
+      "Priority over angled left lane",
+      "Watch for left-side entry"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_angle_left",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Only buses can turn left ahead.",
+      "A minor road branches off at an acute angle to the left ahead.",
+      "You must yield to all cars from the left.",
+      "A two-way bridge begins ahead."
+    ],
+    "ans": "B",
+    "trap": "Đường nhánh không ưu tiên góc nhọn hướng lên bên trái.",
+    "confuse": [
+      "W.207h"
+    ]
+  },
+  {
+    "code": "W.207k",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (ĐƯỜNG CONG RẼ PHẢI)",
+    "en": "PRIORITY ROAD CURVES RIGHT WITH MINOR JUNCTION",
+    "syn": [
+      "Curved priority road",
+      "Minor road at curve",
+      "Watch side traffic on bend"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_curve_junc_r",
+    "param": "",
+    "stem": "What does this triangle sign warn about?",
+    "opts": [
+      "The road ahead is completely straight.",
+      "Turning right is prohibited at this curve.",
+      "The main road bends right while a minor road intersects from the left.",
+      "A roundabout is located 100m ahead."
+    ],
+    "ans": "C",
+    "trap": "Giao nhau giữa đường chính cong sang phải với đường phụ bên trái.",
+    "confuse": [
+      "W.207l"
+    ]
+  },
+  {
+    "code": "W.207l",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (ĐƯỜNG CONG RẼ TRÁI)",
+    "en": "PRIORITY ROAD CURVES LEFT WITH MINOR JUNCTION",
+    "syn": [
+      "Curved priority road left",
+      "Minor road at left bend",
+      "Watch side traffic on curve"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_curve_junc_l",
+    "param": "",
+    "stem": "What road situation is ahead?",
+    "opts": [
+      "No vehicles may turn left ahead.",
+      "A steep downward slope begins.",
+      "Two expressways end at a toll gate.",
+      "The main road curves left while a minor road joins from the right."
+    ],
+    "ans": "D",
+    "trap": "Giao nhau giữa đường chính cong sang trái với đường phụ bên phải.",
+    "confuse": [
+      "W.207k"
+    ]
+  },
+  {
+    "code": "W.215c",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "KÈ, VỰC SÂU BÊN ĐƯỜNG PHÍA BÊN TRÁI",
+    "en": "DEEP DROP-OFF / EMBANKMENT ON THE LEFT",
+    "syn": [
+      "Steep drop on left",
+      "Deep ditch on left",
+      "River bank danger left"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_cliff_left",
+    "param": "",
+    "stem": "What hazard does this warning sign show?",
+    "opts": [
+      "There is a steep drop-off or deep river bank directly on the left side.",
+      "Drivers must park close to the left edge.",
+      "Falling rocks are coming from the right cliff.",
+      "A ferry terminal is open on the left."
+    ],
+    "ans": "A",
+    "trap": "Kè, vực sâu sát lề đường phía bên TRÁI (đối xứng với W.215b bên phải).",
+    "confuse": [
+      "W.215b",
+      "W.215a"
+    ]
+  },
+  {
+    "code": "W.216b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "ĐƯỜNG NGẦM CÓ NGUY CƠ LŨ QUÉT",
+    "en": "FORD WITH FLASH-FLOOD DANGER",
+    "syn": [
+      "Flash flood warning",
+      "Flooded dip — Danger",
+      "Do not cross in heavy rain"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w2_flash_flood",
+    "param": "",
+    "stem": "What serious danger does this warning sign alert drivers to?",
+    "opts": [
+      "A free car wash across the river.",
+      "A low water crossing prone to sudden flash floods; do not cross in storms.",
+      "A public swimming area for families.",
+      "Fresh water pipes are being installed."
+    ],
+    "ans": "B",
+    "trap": "Đường ngầm có nguy cơ LŨ QUÉT đột ngột khi mưa lớn (rất hay có trong 600 câu Bộ Công An).",
+    "confuse": [
+      "W.216a"
+    ]
+  },
+  {
+    "code": "W.223b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "VÁCH NÚI NGUY HIỂM (PHÍA BÊN PHẢI)",
+    "en": "DANGEROUS OVERHANGING CLIFF ON THE RIGHT",
+    "syn": [
+      "Cliff wall on right",
+      "Mountain wall close right",
+      "Watch right clearance"
+    ],
+    "freq": 1,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_cliff_wall_r",
+    "param": "",
+    "stem": "What hazard is on the right side of the road ahead?",
+    "opts": [
+      "A wide parking bay for heavy trucks.",
+      "A deep river valley on the right.",
+      "A steep overhanging rock cliff very close to the right edge.",
+      "A pedestrian sidewalk under trees."
+    ],
+    "ans": "C",
+    "trap": "Vách núi dựng sát mép đường bên PHẢI (đối xứng W.223a bên trái).",
+    "confuse": [
+      "W.223a"
+    ]
+  },
+  {
+    "code": "W.243b",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "BÁO HIỆU ĐƯỜNG SẮT GIAO KHÔNG VUÔNG GÓC (2 VẠCH / 100M)",
+    "en": "RAILWAY CROSSING COUNTDOWN MARKER (100M — 2 BARS)",
+    "syn": [
+      "Level crossing 100m ahead",
+      "2 bars = 100 meters",
+      "Train crossing approaching"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_COUNTDOWN",
+    "glyph": "w2_rail_bars2",
+    "param": "2",
+    "stem": "What distance to the railway crossing do TWO red diagonal bars represent?",
+    "opts": [
+      "50 meters ahead.",
+      "150 meters ahead.",
+      "200 meters ahead.",
+      "Approximately 100 meters ahead (2 bars = 100m)."
+    ],
+    "ans": "D",
+    "trap": "Quy tắc nhớ cực dễ trong 600 câu: 3 vạch = 150m, 2 vạch = 100m, 1 vạch = 50m.",
+    "confuse": [
+      "W.243a",
+      "W.243c"
+    ]
+  },
+  {
+    "code": "W.243c",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "BÁO HIỆU ĐƯỜNG SẮT GIAO KHÔNG VUÔNG GÓC (1 VẠCH / 50M)",
+    "en": "RAILWAY CROSSING COUNTDOWN MARKER (50M — 1 BAR)",
+    "syn": [
+      "Level crossing 50m ahead",
+      "1 bar = 50 meters",
+      "Prepare to stop immediately"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_COUNTDOWN",
+    "glyph": "w2_rail_bars1",
+    "param": "1",
+    "stem": "What does ONE red diagonal bar on this vertical roadside marker mean?",
+    "opts": [
+      "The railway crossing is very close — approximately 50 meters ahead.",
+      "Only one train passes per week.",
+      "One lane is closed for 1 kilometer.",
+      "You have passed the railway crossing."
+    ],
+    "ans": "A",
+    "trap": "1 vạch đỏ chéo = Chỉ còn cách đường sắt 50m (chuẩn bị dừng hẳn nếu có tàu).",
+    "confuse": [
+      "W.243a",
+      "W.243b"
+    ]
+  },
+  {
+    "code": "W.246c",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "CHÚ Ý CHƯỚNG NGẠI VẬT — VÒNG TRÁNH SANG BÊN PHẢI",
+    "en": "OBSTACLE AHEAD — PASS ON THE RIGHT",
+    "syn": [
+      "Keep right around obstacle",
+      "Avoid hazard via right",
+      "Steer right ahead"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w2_obs_right",
+    "param": "",
+    "stem": "How should drivers pass the obstacle shown on this sign?",
+    "opts": [
+      "Drive straight into the obstacle.",
+      "Steer carefully around the obstacle to the right.",
+      "Pass strictly on the left side.",
+      "Stop and reverse back down the street."
+    ],
+    "ans": "B",
+    "trap": "Tam giác vàng mũi tên né phải = Cảnh báo vòng tránh chướng ngại vật sang bên phải.",
+    "confuse": [
+      "W.246a",
+      "W.246b",
+      "R.302a"
+    ]
   }
 ]

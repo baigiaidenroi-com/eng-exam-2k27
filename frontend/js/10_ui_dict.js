@@ -3,7 +3,7 @@
  */
 
 const UiDict = (function () {
-  const flt = { q: '', grade: 'ALL', unit: 'ALL', state: 'ALL', valid: 'ALL', page: 1, view: 'list' };
+  const flt = { q: '', grade: 'ALL', unit: 'ALL', state: 'ALL', valid: 'ALL', page: 1, view: 'list', mode: 'oxford' };
   let qaIdx = 0;
 
   function parseBody(entry) {
@@ -88,9 +88,26 @@ const UiDict = (function () {
       </div>`;
   }
 
+  function renderModeBar(myTotal) {
+    return `
+      <div class="toolbar" style="margin-bottom:10px">
+        <button type="button" class="btn ${flt.mode === 'weekly' ? 'btn-primary' : ''}" data-act="dict_switch_mode" data-val="weekly">&#x1F4C5; Lộ Trình Tuần HK2 (1 Tờ A4 = 2 Mặt)</button>
+        <button type="button" class="btn ${flt.mode === 'oxford' ? 'btn-primary' : ''}" data-act="dict_switch_mode" data-val="oxford">&#x1F4DA; Thư viện Từ điển Oxford (120 từ/khối)</button>
+        <button type="button" class="btn ${flt.mode === 'mine' ? 'btn-primary' : ''}" data-act="dict_switch_mode" data-val="mine">&#x1F4C2; Kho Sưu tầm &amp; Tự sinh AI (${myTotal})</button>
+      </div>`;
+  }
+
   function render(main, appState) {
     const data = appState.data;
     if (appState.qaMode === 'dict') { renderQaStage(main, data); return; }
+    if (flt.mode === 'weekly' && window.UiWeeklyPlan) {
+      main.innerHTML = renderModeBar(data.dictQuestions.length) + UiWeeklyPlan.renderHtml();
+      return;
+    }
+    if (flt.mode === 'oxford' && window.UiDictLib) {
+      main.innerHTML = renderModeBar(data.dictQuestions.length) + UiDictLib.renderHtml();
+      return;
+    }
     const eMap = PerfCache.getEntryMap(data);
     const vMap = PerfCache.getDictValidationMap(data);
     const byGrade = { '6': 0, '7': 0, '8': 0, '9': 0 };
@@ -105,7 +122,7 @@ const UiDict = (function () {
     if (flt.page > totalPages) flt.page = totalPages;
     const slice = list.slice((flt.page - 1) * APP_CONFIG.PAGE_SIZE, flt.page * APP_CONFIG.PAGE_SIZE);
 
-    main.innerHTML = `
+    main.innerHTML = renderModeBar(total) + `
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Tong muc Tu dien</div><div class="kpi-val">${data.dictQuestions.length}</div><div class="kpi-sub">${data.dictQuestions.length * 2} cau dien 2-3 tu</div></div>
         <div class="kpi-card"><div class="kpi-label">Phan bo Lop 6/7/8/9</div><div class="kpi-val">${byGrade['6']}/${byGrade['7']}/${byGrade['8']}/${byGrade['9']}</div><div class="kpi-sub">Global Success 6-9</div></div>
@@ -211,6 +228,7 @@ const UiDict = (function () {
       dict_flt_valid: (el) => { flt.valid = el.value; flt.page = 1; AppShell.renderCurrentRoute(); }
     },
     act: {
+      dict_switch_mode: (el) => { flt.mode = el.getAttribute('data-val') || 'oxford'; AppShell.renderCurrentRoute(); },
       dict_view_mode: (el) => { flt.view = el.getAttribute('data-val') || 'list'; AppShell.renderCurrentRoute(); },
       dict_quick_verify: (el) => quickVerify(el.getAttribute('data-id')),
       dict_delete: (el) => removeQuestion(el.getAttribute('data-id')),
@@ -225,7 +243,7 @@ const UiDict = (function () {
 
   return {
     parseBody, renderDictBox,
-    setFilter: (patch) => { Object.assign(flt, { page: 1 }, patch || {}); },
+    setFilter: (patch) => { Object.assign(flt, { page: 1, mode: 'mine' }, patch || {}); },
     handleKey: (ev) => {
       if (AppShell.state.qaMode !== 'dict' || AppShell.state.modalOpen) return;
       const drafts = AppShell.state.data.dictQuestions.filter((q) => q.Verify_State !== 'VERIFIED');

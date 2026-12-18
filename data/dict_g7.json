@@ -1,0 +1,5548 @@
+[
+  {
+    "id": "D7-001",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 1,
+    "word": "hobby",
+    "syl": "hob·by",
+    "pos": "noun",
+    "bre": "/ˈhɒbi/",
+    "name": "/ˈhɑːbi/",
+    "vi": "sở thích",
+    "senses": [
+      {
+        "def": "an activity that you do for pleasure when you are not working",
+        "ex": [
+          {
+            "t": "a **creative hobby** like painting",
+            "spk": 0
+          },
+          {
+            "t": "**take up a hobby** in the summer",
+            "spk": 0
+          },
+          {
+            "t": "my **favourite hobby** is gardening",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Making tiny paper dollhouses is Lan's ___ at weekends.",
+        "a": "favourite hobby",
+        "n": "Cụm danh từ trực tiếp: favourite hobby (sở thích yêu thích)."
+      },
+      {
+        "s": "Photography is a ___ that helps teenagers notice everyday beauty.",
+        "a": "creative hobby",
+        "n": "Cụm danh từ: creative hobby (sở thích sáng tạo)."
+      }
+    ]
+  },
+  {
+    "id": "D7-002",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 1,
+    "word": "gardening",
+    "syl": "gar·den·ing",
+    "pos": "noun",
+    "bre": "/ˈɡɑːdnɪŋ/",
+    "name": "/ˈɡɑːrdnɪŋ/",
+    "vi": "làm vườn",
+    "senses": [
+      {
+        "def": "the activity of working in a garden, especially for pleasure",
+        "ex": [
+          {
+            "t": "**do gardening** on Sunday mornings",
+            "spk": 0
+          },
+          {
+            "t": "use **gardening tools** carefully",
+            "spk": 0
+          },
+          {
+            "t": "enjoy **organic gardening** at home",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "My grandmother loves to ___ and grow fresh herbs on our rooftop.",
+        "a": "do gardening",
+        "n": "Cụm động từ: do gardening (làm vườn)."
+      },
+      {
+        "s": "Dad keeps all his spades, gloves, and ___ in a small wooden box.",
+        "a": "gardening tools",
+        "n": "Cụm danh từ: gardening tools (dụng cụ làm vườn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-003",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 1,
+    "word": "collect",
+    "syl": "col·lect",
+    "pos": "verb",
+    "bre": "/kəˈlekt/",
+    "name": "/kəˈlekt/",
+    "vi": "sưu tầm, thu thập",
+    "senses": [
+      {
+        "def": "to bring things together from different people or places as a hobby",
+        "ex": [
+          {
+            "t": "**collect stamps** from around the world",
+            "spk": 0
+          },
+          {
+            "t": "**collect teddy bears**",
+            "spk": 0
+          },
+          {
+            "t": "a big **coin collection**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Nam likes to ___ and postcards whenever his uncle travels overseas.",
+        "a": "collect stamps",
+        "n": "Cụm động từ: collect stamps (sưu tầm tem)."
+      },
+      {
+        "s": "My grandfather showed me his rare ___ from the 1960s.",
+        "a": "coin collection",
+        "n": "Cụm danh từ liên quan: coin collection (bộ sưu tập tiền xu)."
+      }
+    ]
+  },
+  {
+    "id": "D7-004",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 2,
+    "word": "jogging",
+    "syl": "jog·ging",
+    "pos": "noun",
+    "bre": "/ˈdʒɒɡɪŋ/",
+    "name": "/ˈdʒɑːɡɪŋ/",
+    "vi": "chạy bộ chậm",
+    "senses": [
+      {
+        "def": "the activity of running slowly and steadily as a form of exercise",
+        "ex": [
+          {
+            "t": "**go jogging** in the park every morning",
+            "spk": 0
+          },
+          {
+            "t": "wear comfortable **jogging shoes**",
+            "spk": 0
+          },
+          {
+            "t": "a popular **jogging track**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Last Sunday, my father and I ___ around Hoan Kiem Lake at 6 AM.",
+        "a": "went jogging",
+        "n": "Đổi thì quá khứ đơn (last Sunday): go jogging → went jogging."
+      },
+      {
+        "s": "Remember to buy soft ___ so your feet do not hurt when running.",
+        "a": "jogging shoes",
+        "n": "Cụm danh từ: jogging shoes (giày chạy bộ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-005",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 2,
+    "word": "insect",
+    "syl": "in·sect",
+    "pos": "noun",
+    "bre": "/ˈɪnsekt/",
+    "name": "/ˈɪnsekt/",
+    "vi": "côn trùng",
+    "senses": [
+      {
+        "def": "any small creature with six legs and a body divided into three parts",
+        "ex": [
+          {
+            "t": "study **rare insects** in biology",
+            "spk": 0
+          },
+          {
+            "t": "an **insect bite** on her arm",
+            "spk": 0
+          },
+          {
+            "t": "gardens attract **beneficial insects** like bees",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "When camping in the forest, wear long sleeves to avoid an ___.",
+        "a": "insect bite",
+        "n": "Cụm danh từ: insect bite (vết côn trùng cắn)."
+      },
+      {
+        "s": "Planting flowers on the balcony helps attract ___ such as butterflies.",
+        "a": "beneficial insects",
+        "n": "Cụm danh từ: beneficial insects (côn trùng có ích)."
+      }
+    ]
+  },
+  {
+    "id": "D7-006",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 2,
+    "word": "popular",
+    "syl": "pop·u·lar",
+    "pos": "adjective",
+    "bre": "/ˈpɒpjələ(r)/",
+    "name": "/ˈpɑːpjələr/",
+    "vi": "phổ biến, được ưa chuộng",
+    "senses": [
+      {
+        "def": "liked or enjoyed by a large number of people",
+        "ex": [
+          {
+            "t": "a **popular hobby** among teenagers",
+            "spk": 0
+          },
+          {
+            "t": "Yoga is **popular with** both young and old people.",
+            "spk": 2
+          },
+          {
+            "t": "the most **popular sport** in Viet Nam",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE unpopular",
+    "q": [
+      {
+        "s": "Badminton is extremely ___ secondary school students in our town.",
+        "a": "popular with",
+        "n": "Tính từ + giới từ: popular with (được ưa chuộng bởi ai)."
+      },
+      {
+        "s": "Building wooden models has become a very ___ during summer holidays.",
+        "a": "popular hobby",
+        "n": "Cụm danh từ: popular hobby (sở thích phổ biến)."
+      }
+    ]
+  },
+  {
+    "id": "D7-007",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 2,
+    "word": "unusual",
+    "syl": "un·u·su·al",
+    "pos": "adjective",
+    "bre": "/ʌnˈjuːʒuəl/",
+    "name": "/ʌnˈjuːʒuəl/",
+    "vi": "khác thường, độc đáo",
+    "senses": [
+      {
+        "def": "different from what is usual or normal",
+        "ex": [
+          {
+            "t": "an **unusual hobby** like carving eggshells",
+            "spk": 0
+          },
+          {
+            "t": "collect **unusual objects**",
+            "spk": 0
+          },
+          {
+            "t": "It is **unusual for** him to be late.",
+            "spk": 2
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE usual, common",
+    "q": [
+      {
+        "s": "Carving tiny pictures onto fragile eggshells is a very ___.",
+        "a": "unusual hobby",
+        "n": "Cụm danh từ: unusual hobby (sở thích lạ/độc đáo)."
+      },
+      {
+        "s": "Minh is always punctual, so it is quite ___ him to miss the bus.",
+        "a": "unusual for",
+        "n": "Cấu trúc tính từ + giới từ: unusual for (lạ đối với ai)."
+      }
+    ]
+  },
+  {
+    "id": "D7-008",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 3,
+    "word": "benefit",
+    "syl": "ben·e·fit",
+    "pos": "noun",
+    "bre": "/ˈbenɪfɪt/",
+    "name": "/ˈbenɪfɪt/",
+    "vi": "lợi ích / hưởng lợi",
+    "senses": [
+      {
+        "def": "an advantage that something gives you; a helpful and useful effect",
+        "ex": [
+          {
+            "t": "bring many **health benefits**",
+            "spk": 0
+          },
+          {
+            "t": "the **main benefit** of gardening",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to be useful to somebody or improve their life",
+        "ex": [
+          {
+            "t": "**benefit from** regular outdoor exercise",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM advantage · OPPOSITE drawback",
+    "q": [
+      {
+        "s": "Cycling to school every day brings clear ___ for teenagers.",
+        "a": "health benefits",
+        "n": "Nghĩa 1 (danh từ): health benefits (lợi ích sức khỏe)."
+      },
+      {
+        "s": "Both children and elderly people can ___ spending time in green parks.",
+        "a": "benefit from",
+        "n": "Nghĩa 2 (động từ): benefit from (hưởng lợi từ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-009",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 3,
+    "word": "valuable",
+    "syl": "val·u·a·ble",
+    "pos": "adjective",
+    "bre": "/ˈvæljuəbl/",
+    "name": "/ˈvæljuəbl/",
+    "vi": "quý giá, có giá trị",
+    "senses": [
+      {
+        "def": "very useful or important",
+        "ex": [
+          {
+            "t": "learn **valuable lessons** from hobbies",
+            "spk": 0
+          },
+          {
+            "t": "gain **valuable experience**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "worth a lot of money",
+        "ex": [
+          {
+            "t": "a **valuable painting** in the museum",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE worthless",
+    "q": [
+      {
+        "s": "Taking care of a vegetable garden teaches children ___ about patience.",
+        "a": "valuable lessons",
+        "n": "Nghĩa 1 (quý báu): valuable lessons (bài học quý giá)."
+      },
+      {
+        "s": "Security guards carefully protect that ___ from the 18th century.",
+        "a": "valuable painting",
+        "n": "Nghĩa 2 (đắt giá): valuable painting (bức tranh giá trị cao)."
+      }
+    ]
+  },
+  {
+    "id": "D7-010",
+    "grade": 7,
+    "sem": 1,
+    "unit": 1,
+    "level": 3,
+    "word": "responsibility",
+    "syl": "re·spon·si·bil·i·ty",
+    "pos": "noun",
+    "bre": "/rɪˌspɒnsəˈbɪləti/",
+    "name": "/rɪˌspɑːnsəˈbɪləti/",
+    "vi": "trách nhiệm",
+    "senses": [
+      {
+        "def": "a duty to deal with or take care of somebody or something",
+        "ex": [
+          {
+            "t": "**take responsibility** for watering the plants",
+            "spk": 0
+          },
+          {
+            "t": "a strong **sense of responsibility**",
+            "spk": 0
+          },
+          {
+            "t": "share **family responsibilities**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Raising a pet puppy helps young teens develop a strong ___.",
+        "a": "sense of responsibility",
+        "n": "Cụm danh từ 3 từ: sense of responsibility (tinh thần trách nhiệm)."
+      },
+      {
+        "s": "Older children should ___ for keeping their own study area neat.",
+        "a": "take responsibility",
+        "n": "Cụm động từ: take responsibility (nhận trách nhiệm)."
+      }
+    ]
+  },
+  {
+    "id": "D7-011",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 1,
+    "word": "health",
+    "syl": "health",
+    "pos": "noun",
+    "bre": "/helθ/",
+    "name": "/helθ/",
+    "vi": "sức khỏe",
+    "senses": [
+      {
+        "def": "the condition of a person's body or mind",
+        "ex": [
+          {
+            "t": "**good health**",
+            "spk": 0
+          },
+          {
+            "t": "harmful to **human health**",
+            "spk": 0
+          },
+          {
+            "t": "check your **health condition**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Sleeping eight hours a night and eating vegetables are keys to ___.",
+        "a": "good health",
+        "n": "Cụm danh từ trực tiếp: good health (sức khỏe tốt)."
+      },
+      {
+        "s": "Drinking too many sugary soft drinks can seriously damage ___.",
+        "a": "human health",
+        "n": "Cụm danh từ: human health (sức khỏe con người)."
+      }
+    ]
+  },
+  {
+    "id": "D7-012",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 1,
+    "word": "habit",
+    "syl": "hab·it",
+    "pos": "noun",
+    "bre": "/ˈhæbɪt/",
+    "name": "/ˈhæbɪt/",
+    "vi": "thói quen",
+    "senses": [
+      {
+        "def": "a thing that you do often and almost without thinking",
+        "ex": [
+          {
+            "t": "develop **healthy habits** early",
+            "spk": 0
+          },
+          {
+            "t": "break a **bad habit** like biting nails",
+            "spk": 0
+          },
+          {
+            "t": "good **eating habits**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Brushing teeth twice daily and drinking enough water are ___.",
+        "a": "healthy habits",
+        "n": "Cụm danh từ: healthy habits (thói quen lành mạnh)."
+      },
+      {
+        "s": "Staying up past midnight playing games is a ___ that teens should quit.",
+        "a": "bad habit",
+        "n": "Cụm danh từ: bad habit (thói quen xấu)."
+      }
+    ]
+  },
+  {
+    "id": "D7-013",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 1,
+    "word": "exercise",
+    "syl": "ex·er·cise",
+    "pos": "noun",
+    "bre": "/ˈeksəsaɪz/",
+    "name": "/ˈeksərsaɪz/",
+    "vi": "tập thể dục / bài tập",
+    "senses": [
+      {
+        "def": "physical or mental activity that you do to stay healthy or become stronger",
+        "ex": [
+          {
+            "t": "**do exercise** every morning",
+            "spk": 0
+          },
+          {
+            "t": "regular **physical exercise**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "a set of questions in a book that tests your knowledge or practises a skill",
+        "ex": [
+          {
+            "t": "complete the **grammar exercise**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Doctors advise teenagers to get at least 30 minutes of ___ daily.",
+        "a": "physical exercise",
+        "n": "Nghĩa 1 (thể chất): physical exercise (tập thể dục thể chất)."
+      },
+      {
+        "s": "Before starting the listening task, let's finish the ___ on page 20.",
+        "a": "grammar exercise",
+        "n": "Nghĩa 2 (bài tập): grammar exercise (bài tập ngữ pháp)."
+      }
+    ]
+  },
+  {
+    "id": "D7-014",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 2,
+    "word": "diet",
+    "syl": "di·et",
+    "pos": "noun",
+    "bre": "/ˈdaɪət/",
+    "name": "/ˈdaɪət/",
+    "vi": "chế độ ăn uống",
+    "senses": [
+      {
+        "def": "the food and drink that you eat and drink regularly",
+        "ex": [
+          {
+            "t": "follow a **balanced diet**",
+            "spk": 0
+          },
+          {
+            "t": "a **healthy diet** rich in fruit",
+            "spk": 0
+          },
+          {
+            "t": "go **on a diet** to lose weight",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "A ___ includes vegetables, rice, fish, fruit, and plenty of water.",
+        "a": "balanced diet",
+        "n": "Cụm danh từ kinh điển: balanced diet (chế độ ăn cân bằng)."
+      },
+      {
+        "s": "My cousin decided to go ___ and stop eating fast food every night.",
+        "a": "on a diet",
+        "n": "Cụm giới từ 3 từ: on a diet (ăn kiêng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-015",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 2,
+    "word": "vitamin",
+    "syl": "vi·ta·min",
+    "pos": "noun",
+    "bre": "/ˈvɪtəmɪn/",
+    "name": "/ˈvaɪtəmɪn/",
+    "vi": "vi-ta-min",
+    "senses": [
+      {
+        "def": "a natural substance found in food that is an essential part of what humans and animals need to stay healthy",
+        "ex": [
+          {
+            "t": "rich in **vitamin C**",
+            "spk": 0
+          },
+          {
+            "t": "**take vitamins** every winter",
+            "spk": 0
+          },
+          {
+            "t": "**essential vitamins** and minerals",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Oranges, lemons, and guavas are naturally packed with ___.",
+        "a": "vitamin C",
+        "n": "Cụm danh từ: vitamin C."
+      },
+      {
+        "s": "Fresh green leafy vegetables supply your body with ___ and fibre.",
+        "a": "essential vitamins",
+        "n": "Cụm danh từ: essential vitamins (các vitamin thiết yếu)."
+      }
+    ]
+  },
+  {
+    "id": "D7-016",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 2,
+    "word": "skin",
+    "syl": "skin",
+    "pos": "noun",
+    "bre": "/skɪn/",
+    "name": "/skɪn/",
+    "vi": "làn da / vỏ trái cây",
+    "senses": [
+      {
+        "def": "the layer of tissue that covers the body",
+        "ex": [
+          {
+            "t": "protect **your skin** from the sun",
+            "spk": 0
+          },
+          {
+            "t": "treat **dry skin** with cream",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "the natural outer layer that covers a fruit or vegetable",
+        "ex": [
+          {
+            "t": "remove the **banana skin**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "In winter, drinking plenty of water helps prevent chapped lips and ___.",
+        "a": "dry skin",
+        "n": "Nghĩa 1 (da người): dry skin (da khô)."
+      },
+      {
+        "s": "Use sunscreen before going to the beach to protect ___.",
+        "a": "your skin",
+        "n": "Cụm danh từ: your skin (làn da của bạn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-017",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 2,
+    "word": "avoid",
+    "syl": "a·void",
+    "pos": "verb",
+    "bre": "/əˈvɔɪd/",
+    "name": "/əˈvɔɪd/",
+    "vi": "tránh, né tránh",
+    "senses": [
+      {
+        "def": "to prevent something bad from happening; to keep away from somebody or something",
+        "ex": [
+          {
+            "t": "**avoid eating** too much junk food",
+            "spk": 0
+          },
+          {
+            "t": "**avoid touching** your face with dirty hands",
+            "spk": 0
+          },
+          {
+            "t": "**avoid sweetened** drinks",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "To prevent acne, teenagers should wash their faces gently and ___ them.",
+        "a": "avoid touching",
+        "n": "Động từ + V-ing: avoid touching (tránh chạm vào)."
+      },
+      {
+        "s": "Dentists tell children to ___ sticky candies right before bedtime.",
+        "a": "avoid eating",
+        "n": "Động từ + V-ing: avoid eating (tránh ăn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-018",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 3,
+    "word": "affect",
+    "syl": "af·fect",
+    "pos": "verb",
+    "bre": "/əˈfekt/",
+    "name": "/əˈfekt/",
+    "vi": "ảnh hưởng, tác động đến",
+    "senses": [
+      {
+        "def": "to produce a change in somebody or something",
+        "ex": [
+          {
+            "t": "**affect your health** negatively",
+            "spk": 0
+          },
+          {
+            "t": "Reading in dim light **affects your eyes**.",
+            "spk": 2
+          },
+          {
+            "t": "be **deeply affected** by the story",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "NOTE Do not confuse with effect (noun)",
+    "q": [
+      {
+        "s": "Staying awake until 2 AM every night can seriously ___ and focus.",
+        "a": "affect your health",
+        "n": "Cụm động từ 3 từ: affect your health (ảnh hưởng sức khỏe của bạn)."
+      },
+      {
+        "s": "Staring at bright phone screens in the dark badly ___ over time.",
+        "a": "affects your eyes",
+        "n": "Chia ngôi 3 số ít (Staring...): affects your eyes (ảnh hưởng mắt bạn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-019",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 3,
+    "word": "disease",
+    "syl": "dis·ease",
+    "pos": "noun",
+    "bre": "/dɪˈziːz/",
+    "name": "/dɪˈziːz/",
+    "vi": "căn bệnh",
+    "senses": [
+      {
+        "def": "an illness affecting humans, animals, or plants, often caused by infection",
+        "ex": [
+          {
+            "t": "prevent **heart disease**",
+            "spk": 0
+          },
+          {
+            "t": "spread **infectious diseases**",
+            "spk": 0
+          },
+          {
+            "t": "suffer from a **serious disease**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM illness, sickness",
+    "q": [
+      {
+        "s": "Regular jogging and eating less fried fat reduce the risk of ___.",
+        "a": "heart disease",
+        "n": "Cụm danh từ: heart disease (bệnh tim)."
+      },
+      {
+        "s": "Washing hands with soap is the best way to stop the spread of ___.",
+        "a": "infectious diseases",
+        "n": "Cụm danh từ: infectious diseases (bệnh truyền nhiễm)."
+      }
+    ]
+  },
+  {
+    "id": "D7-020",
+    "grade": 7,
+    "sem": 1,
+    "unit": 2,
+    "level": 3,
+    "word": "sunburn",
+    "syl": "sun·burn",
+    "pos": "noun",
+    "bre": "/ˈsʌnbɜːn/",
+    "name": "/ˈsʌnbɜːrn/",
+    "vi": "cháy nắng",
+    "senses": [
+      {
+        "def": "the condition of having painful red skin because you have spent too much time in the sun",
+        "ex": [
+          {
+            "t": "**get sunburn** at the beach",
+            "spk": 0
+          },
+          {
+            "t": "protect against **bad sunburn**",
+            "spk": 0
+          },
+          {
+            "t": "wear a hat to **prevent sunburn**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Yesterday Nam forgot his suncream and ___ on his shoulders.",
+        "a": "got sunburn",
+        "n": "Đổi thì quá khứ đơn (yesterday): get sunburn → got sunburn."
+      },
+      {
+        "s": "Always wear a wide-brimmed hat at midday to ___.",
+        "a": "prevent sunburn",
+        "n": "Cụm động từ: prevent sunburn (ngăn ngừa cháy nắng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-021",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 1,
+    "word": "community",
+    "syl": "com·mu·ni·ty",
+    "pos": "noun",
+    "bre": "/kəˈmjuːnəti/",
+    "name": "/kəˈmjuːnəti/",
+    "vi": "cộng đồng",
+    "senses": [
+      {
+        "def": "all the people who live in a particular area, country, etc.",
+        "ex": [
+          {
+            "t": "**community service** for students",
+            "spk": 0
+          },
+          {
+            "t": "help the **local community**",
+            "spk": 0
+          },
+          {
+            "t": "a **community centre**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Cleaning up the neighbourhood park is a meaningful form of ___.",
+        "a": "community service",
+        "n": "Cụm danh từ trực tiếp: community service (phục vụ cộng đồng)."
+      },
+      {
+        "s": "Our school club raises funds every Tet to support poor families in the ___.",
+        "a": "local community",
+        "n": "Cụm danh từ: local community (cộng đồng địa phương)."
+      }
+    ]
+  },
+  {
+    "id": "D7-022",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 1,
+    "word": "volunteer",
+    "syl": "vol·un·teer",
+    "pos": "noun",
+    "bre": "/ˌvɒlənˈtɪə(r)/",
+    "name": "/ˌvɑːlənˈtɪr/",
+    "vi": "tình nguyện viên / tình nguyện",
+    "senses": [
+      {
+        "def": "a person who does a job without being paid for it",
+        "ex": [
+          {
+            "t": "**volunteer work** at weekends",
+            "spk": 0
+          },
+          {
+            "t": "a **young volunteer**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to offer to do something without being forced or paid",
+        "ex": [
+          {
+            "t": "**volunteer to help** elderly neighbours",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Last summer, my sister did ___ at a rural primary school.",
+        "a": "volunteer work",
+        "n": "Nghĩa 1 (danh từ): volunteer work (công việc tình nguyện)."
+      },
+      {
+        "s": "Every Sunday, Grade 7 students ___ clean the village library.",
+        "a": "volunteer to help",
+        "n": "Nghĩa 2 (động từ 3 từ): volunteer to help (tình nguyện giúp đỡ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-023",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 1,
+    "word": "donate",
+    "syl": "do·nate",
+    "pos": "verb",
+    "bre": "/dəʊˈneɪt/",
+    "name": "/ˈdoʊneɪt/",
+    "vi": "quyên góp, hiến tặng",
+    "senses": [
+      {
+        "def": "to give money, food, clothes, etc. to somebody or something, especially a charity",
+        "ex": [
+          {
+            "t": "**donate blood** to save patients",
+            "spk": 0
+          },
+          {
+            "t": "**donate old books** to rural schools",
+            "spk": 0
+          },
+          {
+            "t": "make a **generous donation**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Healthy adults are encouraged to ___ at the hospital twice a year.",
+        "a": "donate blood",
+        "n": "Cụm động từ: donate blood (hiến máu)."
+      },
+      {
+        "s": "Before the new term starts, our class plans to ___ and notebooks to flood victims.",
+        "a": "donate old books",
+        "n": "Cụm động từ 3 từ: donate old books (quyên góp sách cũ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-024",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 2,
+    "word": "elderly",
+    "syl": "el·der·ly",
+    "pos": "adjective",
+    "bre": "/ˈeldəli/",
+    "name": "/ˈeldərli/",
+    "vi": "cao tuổi, lớn tuổi",
+    "senses": [
+      {
+        "def": "used as a polite word for 'old'",
+        "ex": [
+          {
+            "t": "help **elderly people** cross the street",
+            "spk": 0
+          },
+          {
+            "t": "visit a **nursing home** for elderly residents",
+            "spk": 0
+          },
+          {
+            "t": "care for **elderly neighbours**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE young",
+    "q": [
+      {
+        "s": "On Saturdays, volunteers read newspapers and cook soup for ___.",
+        "a": "elderly people",
+        "n": "Cụm danh từ: elderly people (người cao tuổi)."
+      },
+      {
+        "s": "Minh often helps his ___ carry heavy shopping bags upstairs.",
+        "a": "elderly neighbours",
+        "n": "Cụm danh từ: elderly neighbours (hàng xóm lớn tuổi)."
+      }
+    ]
+  },
+  {
+    "id": "D7-025",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 2,
+    "word": "homeless",
+    "syl": "home·less",
+    "pos": "adjective",
+    "bre": "/ˈhəʊmləs/",
+    "name": "/ˈhoʊmləs/",
+    "vi": "vô gia cư",
+    "senses": [
+      {
+        "def": "having no home",
+        "ex": [
+          {
+            "t": "provide warm meals for **homeless people**",
+            "spk": 0
+          },
+          {
+            "t": "support **homeless children**",
+            "spk": 0
+          },
+          {
+            "t": "a **homeless shelter**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Our charity group distributed warm blankets and hot noodles to ___ last night.",
+        "a": "homeless people",
+        "n": "Cụm danh từ: homeless people (người vô gia cư)."
+      },
+      {
+        "s": "The city opened a new ___ so nobody has to sleep outside in winter.",
+        "a": "homeless shelter",
+        "n": "Cụm danh từ: homeless shelter (nhà tạm trú cho người vô gia cư)."
+      }
+    ]
+  },
+  {
+    "id": "D7-026",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 2,
+    "word": "litter",
+    "syl": "lit·ter",
+    "pos": "noun",
+    "bre": "/ˈlɪtə(r)/",
+    "name": "/ˈlɪtər/",
+    "vi": "rác vứt bừa bãi / xả rác",
+    "senses": [
+      {
+        "def": "small pieces of rubbish such as paper, cans, and bottles that people leave lying in a public place",
+        "ex": [
+          {
+            "t": "**pick up litter** in the school yard",
+            "spk": 0
+          },
+          {
+            "t": "drop **plastic litter**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to leave rubbish lying in an open or public place",
+        "ex": [
+          {
+            "t": "Do not **litter the beach**.",
+            "spk": 2
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM rubbish, trash",
+    "q": [
+      {
+        "s": "Every Friday afternoon, students spend 15 minutes to ___ around the school.",
+        "a": "pick up litter",
+        "n": "Nghĩa 1 (danh từ): pick up litter (nhặt rác)."
+      },
+      {
+        "s": "Tourists are fined heavily if they ___ with empty bottles and bags.",
+        "a": "litter the beach",
+        "n": "Nghĩa 2 (động từ): litter the beach (xả rác trên bãi biển)."
+      }
+    ]
+  },
+  {
+    "id": "D7-027",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 2,
+    "word": "tutor",
+    "syl": "tu·tor",
+    "pos": "verb",
+    "bre": "/ˈtjuːtə(r)/",
+    "name": "/ˈtuːtər/",
+    "vi": "dạy kèm / gia sư",
+    "senses": [
+      {
+        "def": "to teach a child outside of school, especially to give extra help with a subject",
+        "ex": [
+          {
+            "t": "**tutor younger** children in Maths",
+            "spk": 0
+          },
+          {
+            "t": "volunteer to **tutor street** children",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(noun) a private teacher who teaches an individual student or a small group",
+        "ex": [
+          {
+            "t": "a **private tutor**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "After class on Tuesdays, Hoa stays back to ___ students who struggle with English.",
+        "a": "tutor younger",
+        "n": "Nghĩa 1 (động từ): tutor younger (dạy kèm các em nhỏ hơn)."
+      },
+      {
+        "s": "His parents hired a ___ to help him prepare for the scholarship exam.",
+        "a": "private tutor",
+        "n": "Nghĩa 2 (danh từ): private tutor (gia sư riêng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-028",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 3,
+    "word": "service",
+    "syl": "ser·vice",
+    "pos": "noun",
+    "bre": "/ˈsɜːvɪs/",
+    "name": "/ˈsɜːrvɪs/",
+    "vi": "dịch vụ / sự phục vụ",
+    "senses": [
+      {
+        "def": "a system that provides something that the public needs, organized by the government or a company",
+        "ex": [
+          {
+            "t": "**public services** such as buses and libraries",
+            "spk": 0
+          },
+          {
+            "t": "good **customer service**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "help or work that you do for somebody or your community",
+        "ex": [
+          {
+            "t": "**do a service** for the neighbourhood",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Clean parks, buses, and hospitals are vital ___ in every modern town.",
+        "a": "public services",
+        "n": "Nghĩa 1 (dịch vụ công): public services (dịch vụ công cộng)."
+      },
+      {
+        "s": "Shoppers love this bookstore because of its friendly staff and excellent ___.",
+        "a": "customer service",
+        "n": "Cụm danh từ: customer service (dịch vụ chăm sóc khách hàng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-029",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 3,
+    "word": "provide",
+    "syl": "pro·vide",
+    "pos": "verb",
+    "bre": "/prəˈvaɪd/",
+    "name": "/prəˈvaɪd/",
+    "vi": "cung cấp",
+    "senses": [
+      {
+        "def": "to give something to somebody or make it available for them to use",
+        "ex": [
+          {
+            "t": "**provide food** and shelter for victims",
+            "spk": 0
+          },
+          {
+            "t": "**provide students with** free textbooks",
+            "spk": 0
+          },
+          {
+            "t": "the **services provided** by volunteers",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM supply",
+    "q": [
+      {
+        "s": "The Red Cross quickly arrived to ___ and clean water after the storm.",
+        "a": "provide food",
+        "n": "Cụm động từ: provide food (cung cấp thực phẩm)."
+      },
+      {
+        "s": "Our school library ___ thousands of interesting English storybooks.",
+        "a": "provides students with",
+        "n": "Chia ngôi 3 số ít + provide sb with sth: provides students with."
+      }
+    ]
+  },
+  {
+    "id": "D7-030",
+    "grade": 7,
+    "sem": 1,
+    "unit": 3,
+    "level": 3,
+    "word": "proud",
+    "syl": "proud",
+    "pos": "adjective",
+    "bre": "/praʊd/",
+    "name": "/praʊd/",
+    "vi": "tự hào",
+    "senses": [
+      {
+        "def": "feeling pleased and satisfied about something that you own or have done",
+        "ex": [
+          {
+            "t": "be **proud of** your volunteer work",
+            "spk": 0
+          },
+          {
+            "t": "feel **very proud** to help others",
+            "spk": 0
+          },
+          {
+            "t": "a **proud moment** for our class",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE ashamed",
+    "q": [
+      {
+        "s": "We are all ___ our classmates for raising five million dong for charity.",
+        "a": "proud of",
+        "n": "Cấu trúc tính từ + giới từ: proud of (tự hào về)."
+      },
+      {
+        "s": "Winning the community award was a truly ___ for everyone in the club.",
+        "a": "proud moment",
+        "n": "Cụm danh từ: proud moment (khoảnh khắc tự hào)."
+      }
+    ]
+  },
+  {
+    "id": "D7-031",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 1,
+    "word": "concert",
+    "syl": "con·cert",
+    "pos": "noun",
+    "bre": "/ˈkɒnsət/",
+    "name": "/ˈkɑːnsərt/",
+    "vi": "buổi hòa nhạc",
+    "senses": [
+      {
+        "def": "a public performance of music",
+        "ex": [
+          {
+            "t": "a **concert hall** in the city centre",
+            "spk": 0
+          },
+          {
+            "t": "a **rock concert**",
+            "spk": 0
+          },
+          {
+            "t": "**give a concert** for charity",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The national symphony orchestra performs every Saturday at the grand ___.",
+        "a": "concert hall",
+        "n": "Cụm danh từ: concert hall (nhà hát hòa nhạc)."
+      },
+      {
+        "s": "Last month, famous singers gathered to ___ to build bridges in rural areas.",
+        "a": "give a concert",
+        "n": "Cụm động từ 3 từ: give a concert (tổ chức biểu diễn hòa nhạc)."
+      }
+    ]
+  },
+  {
+    "id": "D7-032",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 1,
+    "word": "instrument",
+    "syl": "in·stru·ment",
+    "pos": "noun",
+    "bre": "/ˈɪnstrəmənt/",
+    "name": "/ˈɪnstrəmənt/",
+    "vi": "nhạc cụ / dụng cụ",
+    "senses": [
+      {
+        "def": "an object used for producing musical sounds, for example a piano or a drum",
+        "ex": [
+          {
+            "t": "play a **musical instrument**",
+            "spk": 0
+          },
+          {
+            "t": "a **traditional instrument** like the dan bau",
+            "spk": 0
+          },
+          {
+            "t": "a **string instrument**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Learning to play a ___ like the guitar improves memory and creativity.",
+        "a": "musical instrument",
+        "n": "Cụm danh từ trực tiếp: musical instrument (nhạc cụ)."
+      },
+      {
+        "s": "The monochord (dan bau) is a unique Vietnamese ___ with only one string.",
+        "a": "traditional instrument",
+        "n": "Cụm danh từ: traditional instrument (nhạc cụ truyền thống)."
+      }
+    ]
+  },
+  {
+    "id": "D7-033",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 1,
+    "word": "portrait",
+    "syl": "por·trait",
+    "pos": "noun",
+    "bre": "/ˈpɔːtreɪt/",
+    "name": "/ˈpɔːrtrət/",
+    "vi": "tranh chân dung",
+    "senses": [
+      {
+        "def": "a painting, drawing, or photograph of a person, especially of the head and shoulders",
+        "ex": [
+          {
+            "t": "**paint a portrait** of his mother",
+            "spk": 0
+          },
+          {
+            "t": "a **family portrait** on the wall",
+            "spk": 0
+          },
+          {
+            "t": "a **self-portrait** by Van Gogh",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "In our living room, there is a large framed ___ taken last Tet.",
+        "a": "family portrait",
+        "n": "Cụm danh từ: family portrait (ảnh chân dung gia đình)."
+      },
+      {
+        "s": "For the art competition, Mai used watercolours to ___ of her grandmother.",
+        "a": "paint a portrait",
+        "n": "Cụm động từ 3 từ: paint a portrait (vẽ một bức chân dung)."
+      }
+    ]
+  },
+  {
+    "id": "D7-034",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 2,
+    "word": "exhibition",
+    "syl": "ex·hi·bi·tion",
+    "pos": "noun",
+    "bre": "/ˌeksɪˈbɪʃn/",
+    "name": "/ˌeksɪˈbɪʃn/",
+    "vi": "cuộc triển lãm",
+    "senses": [
+      {
+        "def": "a collection of things, for example works of art, that are shown to the public",
+        "ex": [
+          {
+            "t": "an **art exhibition** at the museum",
+            "spk": 0
+          },
+          {
+            "t": "**hold an exhibition** of student photos",
+            "spk": 0
+          },
+          {
+            "t": "paintings **on exhibition**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Our class visited a contemporary ___ at the Ho Chi Minh City Museum of Fine Arts.",
+        "a": "art exhibition",
+        "n": "Cụm danh từ: art exhibition (triển lãm nghệ thuật)."
+      },
+      {
+        "s": "Every spring, the photography club ___ showing Vietnamese landscapes.",
+        "a": "holds an exhibition",
+        "n": "Chia ngôi 3 số ít: hold an exhibition → holds an exhibition."
+      }
+    ]
+  },
+  {
+    "id": "D7-035",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 2,
+    "word": "gallery",
+    "syl": "gal·ler·y",
+    "pos": "noun",
+    "bre": "/ˈɡæləri/",
+    "name": "/ˈɡæləri/",
+    "vi": "phòng trưng bày tranh",
+    "senses": [
+      {
+        "def": "a room or building for showing works of art, especially to the public",
+        "ex": [
+          {
+            "t": "an **art gallery**",
+            "spk": 0
+          },
+          {
+            "t": "a **photo gallery** online",
+            "spk": 0
+          },
+          {
+            "t": "visit a **local gallery**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "If you love oil paintings, you should visit the National ___ in Ha Noi.",
+        "a": "art gallery",
+        "n": "Cụm danh từ: art gallery (phòng trưng bày nghệ thuật)."
+      },
+      {
+        "s": "My cousin opened a small ___ to display sketches of old Saigon.",
+        "a": "local gallery",
+        "n": "Cụm danh từ: local gallery (phòng tranh địa phương)."
+      }
+    ]
+  },
+  {
+    "id": "D7-036",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 2,
+    "word": "perform",
+    "syl": "per·form",
+    "pos": "verb",
+    "bre": "/pəˈfɔːm/",
+    "name": "/pərˈfɔːrm/",
+    "vi": "biểu diễn / thực hiện",
+    "senses": [
+      {
+        "def": "to entertain an audience by playing a piece of music, acting in a play, etc.",
+        "ex": [
+          {
+            "t": "**perform live** on stage",
+            "spk": 0
+          },
+          {
+            "t": "**perform a song** at the festival",
+            "spk": 0
+          },
+          {
+            "t": "a brilliant **stage performance**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The water puppet artists ___ behind a bamboo screen in the water pool.",
+        "a": "perform live",
+        "n": "Cụm động từ: perform live (biểu diễn trực tiếp)."
+      },
+      {
+        "s": "Last Teachers' Day, Class 7B ___ about school memories and won first prize.",
+        "a": "performed a song",
+        "n": "Đổi thì quá khứ đơn (Last Teachers' Day): perform a song → performed a song."
+      }
+    ]
+  },
+  {
+    "id": "D7-037",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 2,
+    "word": "compose",
+    "syl": "com·pose",
+    "pos": "verb",
+    "bre": "/kəmˈpəʊz/",
+    "name": "/kəmˈpoʊz/",
+    "vi": "sáng tác nhạc",
+    "senses": [
+      {
+        "def": "to write music",
+        "ex": [
+          {
+            "t": "**compose music** for films",
+            "spk": 0
+          },
+          {
+            "t": "**compose a song** about peace",
+            "spk": 0
+          },
+          {
+            "t": "a **famous composer** like Trinh Cong Son",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "In 1944, Van Cao ___ that later became Viet Nam's national anthem.",
+        "a": "composed a song",
+        "n": "Đổi thì quá khứ đơn (In 1944): compose a song → composed a song."
+      },
+      {
+        "s": "Trinh Cong Son is a ___ whose gentle melodies are loved across Viet Nam.",
+        "a": "famous composer",
+        "n": "Cụm danh từ liên quan: famous composer (nhạc sĩ nổi tiếng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-038",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 3,
+    "word": "classical",
+    "syl": "clas·si·cal",
+    "pos": "adjective",
+    "bre": "/ˈklæsɪkl/",
+    "name": "/ˈklæsɪkl/",
+    "vi": "cổ điển",
+    "senses": [
+      {
+        "def": "widely accepted and used for a long time; relating to Western orchestral music of the 18th–19th centuries",
+        "ex": [
+          {
+            "t": "listen to **classical music** while studying",
+            "spk": 0
+          },
+          {
+            "t": "**classical guitar** lessons",
+            "spk": 0
+          },
+          {
+            "t": "a **classical dance** performance",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE modern, pop",
+    "q": [
+      {
+        "s": "Listening to soft ___ by Mozart helps many students concentrate.",
+        "a": "classical music",
+        "n": "Cụm danh từ: classical music (nhạc cổ điển)."
+      },
+      {
+        "s": "My brother takes ___ classes every Saturday afternoon at the cultural house.",
+        "a": "classical guitar",
+        "n": "Cụm danh từ: classical guitar (ghi-ta cổ điển)."
+      }
+    ]
+  },
+  {
+    "id": "D7-039",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 3,
+    "word": "originate",
+    "syl": "o·rig·i·nate",
+    "pos": "verb",
+    "bre": "/əˈrɪdʒɪneɪt/",
+    "name": "/əˈrɪdʒɪneɪt/",
+    "vi": "bắt nguồn từ",
+    "senses": [
+      {
+        "def": "to happen or appear for the first time in a particular place or situation",
+        "ex": [
+          {
+            "t": "**originate in** northern Viet Nam",
+            "spk": 0
+          },
+          {
+            "t": "**originate from** rural rice villages",
+            "spk": 0
+          },
+          {
+            "t": "the **original version** of the folk song",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Vietnamese water puppetry ___ the Red River Delta over a thousand years ago.",
+        "a": "originated in",
+        "n": "Đổi thì quá khứ đơn (a thousand years ago): originate in → originated in."
+      },
+      {
+        "s": "Many traditional folk melodies ___ the daily work songs of farmers.",
+        "a": "originate from",
+        "n": "Động từ + giới từ: originate from (bắt nguồn từ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-040",
+    "grade": 7,
+    "sem": 1,
+    "unit": 4,
+    "level": 3,
+    "word": "prefer",
+    "syl": "pre·fer",
+    "pos": "verb",
+    "bre": "/prɪˈfɜː(r)/",
+    "name": "/prɪˈfɜːr/",
+    "vi": "thích hơn",
+    "senses": [
+      {
+        "def": "to like one thing or person better than another",
+        "ex": [
+          {
+            "t": "**prefer painting** to singing",
+            "spk": 0
+          },
+          {
+            "t": "I **prefer pop** music to jazz.",
+            "spk": 2
+          },
+          {
+            "t": "would **prefer to** visit the art museum",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Unlike her sister who loves karaoke, Linh ___ to singing.",
+        "a": "prefers painting",
+        "n": "Chia ngôi 3 số ít + V-ing: prefer painting → prefers painting."
+      },
+      {
+        "s": "On rainy Sundays, I would ___ stay home and sketch cartoons.",
+        "a": "prefer to",
+        "n": "Cấu trúc would prefer to + V: prefer to."
+      }
+    ]
+  },
+  {
+    "id": "D7-041",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 1,
+    "word": "dish",
+    "syl": "dish",
+    "pos": "noun",
+    "bre": "/dɪʃ/",
+    "name": "/dɪʃ/",
+    "vi": "món ăn / cái đĩa",
+    "senses": [
+      {
+        "def": "food prepared in a particular way as part of a meal",
+        "ex": [
+          {
+            "t": "a **traditional dish** like pho",
+            "spk": 0
+          },
+          {
+            "t": "the **main dish** of the dinner",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "a flat shallow container for cooking food in or serving it from",
+        "ex": [
+          {
+            "t": "**wash the dishes** after meals",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Bun cha is a famous ___ that tourists always try in Ha Noi.",
+        "a": "traditional dish",
+        "n": "Nghĩa 1 (món ăn): traditional dish (món ăn truyền thống)."
+      },
+      {
+        "s": "Every evening, Nam helps his mother clear the table and ___.",
+        "a": "wash the dishes",
+        "n": "Nghĩa 2 (chén đĩa): wash the dishes (rửa chén bát)."
+      }
+    ]
+  },
+  {
+    "id": "D7-042",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 1,
+    "word": "recipe",
+    "syl": "rec·i·pe",
+    "pos": "noun",
+    "bre": "/ˈresəpi/",
+    "name": "/ˈresəpi/",
+    "vi": "công thức nấu ăn",
+    "senses": [
+      {
+        "def": "a set of instructions that tells you how to cook something and the ingredients you need",
+        "ex": [
+          {
+            "t": "a **family recipe** passed down for generations",
+            "spk": 0
+          },
+          {
+            "t": "**follow a recipe** carefully",
+            "spk": 0
+          },
+          {
+            "t": "a **recipe book** for beginners",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "My grandmother's spring rolls taste amazing because she uses a secret ___.",
+        "a": "family recipe",
+        "n": "Cụm danh từ: family recipe (công thức gia truyền)."
+      },
+      {
+        "s": "When baking a cake for the first time, you should ___ step by step.",
+        "a": "follow a recipe",
+        "n": "Cụm động từ 3 từ: follow a recipe (làm theo công thức)."
+      }
+    ]
+  },
+  {
+    "id": "D7-043",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 1,
+    "word": "meal",
+    "syl": "meal",
+    "pos": "noun",
+    "bre": "/miːl/",
+    "name": "/miːl/",
+    "vi": "bữa ăn",
+    "senses": [
+      {
+        "def": "an occasion when people sit down to eat food, especially breakfast, lunch, or dinner",
+        "ex": [
+          {
+            "t": "have a **hot meal** together",
+            "spk": 0
+          },
+          {
+            "t": "three **meals a day**",
+            "spk": 0
+          },
+          {
+            "t": "prepare a **home-cooked meal**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Doctors recommend eating three balanced ___ and avoiding late-night snacks.",
+        "a": "meals a day",
+        "n": "Cụm 3 từ: meals a day (bữa ăn mỗi ngày)."
+      },
+      {
+        "s": "Nothing feels better after school than enjoying my mother's ___.",
+        "a": "home-cooked meal",
+        "n": "Cụm danh từ: home-cooked meal (bữa cơm nhà nấu)."
+      }
+    ]
+  },
+  {
+    "id": "D7-044",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 2,
+    "word": "ingredient",
+    "syl": "in·gre·di·ent",
+    "pos": "noun",
+    "bre": "/ɪnˈɡriːdiənt/",
+    "name": "/ɪnˈɡriːdiənt/",
+    "vi": "nguyên liệu nấu ăn",
+    "senses": [
+      {
+        "def": "one of the things from which something is made, especially one of the foods used together to make a dish",
+        "ex": [
+          {
+            "t": "buy **fresh ingredients** at the market",
+            "spk": 0
+          },
+          {
+            "t": "the **main ingredient** in pho",
+            "spk": 0
+          },
+          {
+            "t": "**natural ingredients** without chemicals",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Good Vietnamese cooking starts with buying ___ early in the morning.",
+        "a": "fresh ingredients",
+        "n": "Cụm danh từ: fresh ingredients (nguyên liệu tươi)."
+      },
+      {
+        "s": "Slow-simmered beef bone broth is the ___ of a delicious bowl of pho.",
+        "a": "main ingredient",
+        "n": "Cụm danh từ số ít: main ingredient (nguyên liệu chính)."
+      }
+    ]
+  },
+  {
+    "id": "D7-045",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 2,
+    "word": "noodle",
+    "syl": "noo·dle",
+    "pos": "noun",
+    "bre": "/ˈnuːdl/",
+    "name": "/ˈnuːdl/",
+    "vi": "mì, bún, phở",
+    "senses": [
+      {
+        "def": "a long thin strip of pasta, made from flour, water, and sometimes egg, used in Asian and Italian cooking",
+        "ex": [
+          {
+            "t": "a bowl of **noodle soup**",
+            "spk": 0
+          },
+          {
+            "t": "**instant noodles**",
+            "spk": 0
+          },
+          {
+            "t": "soft **rice noodles**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "On chilly mornings, Dad loves eating a steaming bowl of beef ___.",
+        "a": "noodle soup",
+        "n": "Cụm danh từ: noodle soup (phở / bún nước)."
+      },
+      {
+        "s": "We shouldn't eat too many ___ because they contain a lot of salt.",
+        "a": "instant noodles",
+        "n": "Cụm danh từ: instant noodles (mì ăn liền)."
+      }
+    ]
+  },
+  {
+    "id": "D7-046",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 2,
+    "word": "sauce",
+    "syl": "sauce",
+    "pos": "noun",
+    "bre": "/sɔːs/",
+    "name": "/sɔːs/",
+    "vi": "nước sốt, nước chấm",
+    "senses": [
+      {
+        "def": "a thick liquid that is eaten with food to add taste to it",
+        "ex": [
+          {
+            "t": "Vietnamese **fish sauce**",
+            "spk": 0
+          },
+          {
+            "t": "**soy sauce** with tofu",
+            "spk": 0
+          },
+          {
+            "t": "sweet and sour **dipping sauce**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Phu Quoc Island is famous across the country for its fragrant ___.",
+        "a": "fish sauce",
+        "n": "Cụm danh từ: fish sauce (nước mắm)."
+      },
+      {
+        "s": "Spring rolls taste much better when served with garlic and chilli ___.",
+        "a": "dipping sauce",
+        "n": "Cụm danh từ: dipping sauce (nước chấm)."
+      }
+    ]
+  },
+  {
+    "id": "D7-047",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 2,
+    "word": "mineral",
+    "syl": "min·er·al",
+    "pos": "noun",
+    "bre": "/ˈmɪnərəl/",
+    "name": "/ˈmɪnərəl/",
+    "vi": "khoáng chất",
+    "senses": [
+      {
+        "def": "a substance that is naturally present in the earth and is not formed from animal or vegetable matter",
+        "ex": [
+          {
+            "t": "drink **mineral water** after sports",
+            "spk": 0
+          },
+          {
+            "t": "**natural minerals** in spring water",
+            "spk": 0
+          },
+          {
+            "t": "essential **vitamins and minerals**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Instead of sweet soda, players drink cool ___ during half-time.",
+        "a": "mineral water",
+        "n": "Cụm danh từ: mineral water (nước khoáng)."
+      },
+      {
+        "s": "Fruit smoothies are packed with ___ that keep your body energized.",
+        "a": "vitamins and minerals",
+        "n": "Cụm 3 từ: vitamins and minerals (vitamin và khoáng chất)."
+      }
+    ]
+  },
+  {
+    "id": "D7-048",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 3,
+    "word": "taste",
+    "syl": "taste",
+    "pos": "noun",
+    "bre": "/teɪst/",
+    "name": "/teɪst/",
+    "vi": "hương vị / nếm thử",
+    "senses": [
+      {
+        "def": "the particular quality that different foods and drinks have that allows you to recognize them",
+        "ex": [
+          {
+            "t": "have a **sweet taste**",
+            "spk": 0
+          },
+          {
+            "t": "a **unique taste**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to have a particular flavour; to test the flavour of food",
+        "ex": [
+          {
+            "t": "This soup **tastes delicious**.",
+            "spk": 2
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Fresh coconut water from Ben Tre has a refreshing and ___.",
+        "a": "sweet taste",
+        "n": "Nghĩa 1 (danh từ hương vị): sweet taste (vị ngọt)."
+      },
+      {
+        "s": "Everyone praised the chef because the grilled fish ___.",
+        "a": "tasted delicious",
+        "n": "Nghĩa 2 (đổi quá khứ đơn sau praised): taste delicious → tasted delicious."
+      }
+    ]
+  },
+  {
+    "id": "D7-049",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 3,
+    "word": "roast",
+    "syl": "roast",
+    "pos": "verb",
+    "bre": "/rəʊst/",
+    "name": "/roʊst/",
+    "vi": "quay, nướng lò",
+    "senses": [
+      {
+        "def": "to cook food, especially meat, without liquid in an oven or over a fire",
+        "ex": [
+          {
+            "t": "**roast a chicken** in the oven",
+            "spk": 0
+          },
+          {
+            "t": "**roast chestnuts** in winter",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(adjective) cooked in an oven or over a fire",
+        "ex": [
+          {
+            "t": "**roast duck** with herbs",
+            "spk": 0
+          },
+          {
+            "t": "**roast beef**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "On Sunday evenings, my aunt sometimes helps Mum ___ with honey.",
+        "a": "roast a chicken",
+        "n": "Nghĩa 1 (động từ 3 từ): roast a chicken (nướng gà)."
+      },
+      {
+        "s": "Lang Son is well known for its crispy and fragrant ___.",
+        "a": "roast duck",
+        "n": "Nghĩa 2 (tính từ): roast duck (vịt quay)."
+      }
+    ]
+  },
+  {
+    "id": "D7-050",
+    "grade": 7,
+    "sem": 1,
+    "unit": 5,
+    "level": 3,
+    "word": "fried",
+    "syl": "fried",
+    "pos": "adjective",
+    "bre": "/fraɪd/",
+    "name": "/fraɪd/",
+    "vi": "chiên, rán",
+    "senses": [
+      {
+        "def": "cooked in hot fat or oil",
+        "ex": [
+          {
+            "t": "a plate of **fried rice**",
+            "spk": 0
+          },
+          {
+            "t": "crispy **fried chicken**",
+            "spk": 0
+          },
+          {
+            "t": "eat less **fried food** for good health",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "COMPARE boiled, steamed",
+    "q": [
+      {
+        "s": "When we are in a hurry, Dad makes egg ___ with green peas and carrots.",
+        "a": "fried rice",
+        "n": "Cụm danh từ: fried rice (cơm chiên)."
+      },
+      {
+        "s": "To keep your skin clear and stay slim, try to eat less ___.",
+        "a": "fried food",
+        "n": "Cụm danh từ: fried food (đồ ăn chiên rán)."
+      }
+    ]
+  },
+  {
+    "id": "D7-051",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 1,
+    "word": "library",
+    "syl": "li·brar·y",
+    "pos": "noun",
+    "bre": "/ˈlaɪbrəri/",
+    "name": "/ˈlaɪbreri/",
+    "vi": "thư viện",
+    "senses": [
+      {
+        "def": "a building in which collections of books, newspapers, etc. are kept for people to read or borrow",
+        "ex": [
+          {
+            "t": "the **school library**",
+            "spk": 0
+          },
+          {
+            "t": "a **public library** in District 1",
+            "spk": 0
+          },
+          {
+            "t": "borrow books **from the library**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "During break time, Huy often reads science magazines in the ___.",
+        "a": "school library",
+        "n": "Cụm danh từ trực tiếp: school library (thư viện trường)."
+      },
+      {
+        "s": "Students with a reader card can borrow three books ___ every week.",
+        "a": "from the library",
+        "n": "Cụm giới từ 3 từ: from the library (từ thư viện)."
+      }
+    ]
+  },
+  {
+    "id": "D7-052",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 1,
+    "word": "playground",
+    "syl": "play·ground",
+    "pos": "noun",
+    "bre": "/ˈpleɪɡraʊnd/",
+    "name": "/ˈpleɪɡraʊnd/",
+    "vi": "sân chơi, sân trường",
+    "senses": [
+      {
+        "def": "an outdoor area where children can play, especially at a school or in a park",
+        "ex": [
+          {
+            "t": "the **school playground**",
+            "spk": 0
+          },
+          {
+            "t": "play **in the playground**",
+            "spk": 0
+          },
+          {
+            "t": "a safe **children's playground**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Our ___ is shaded by tall royal poinciana trees.",
+        "a": "school playground",
+        "n": "Cụm danh từ: school playground (sân chơi trường học)."
+      },
+      {
+        "s": "When the recess bell rings, hundreds of pupils run out to chat ___.",
+        "a": "in the playground",
+        "n": "Cụm giới từ 3 từ: in the playground (ngoài sân trường)."
+      }
+    ]
+  },
+  {
+    "id": "D7-053",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 1,
+    "word": "exam",
+    "syl": "ex·am",
+    "pos": "noun",
+    "bre": "/ɪɡˈzæm/",
+    "name": "/ɪɡˈzæm/",
+    "vi": "kỳ thi, bài kiểm tra",
+    "senses": [
+      {
+        "def": "a formal written, spoken, or practical test, especially at school or college",
+        "ex": [
+          {
+            "t": "**take an exam** at the end of term",
+            "spk": 0
+          },
+          {
+            "t": "the **final exam** in May",
+            "spk": 0
+          },
+          {
+            "t": "**study for exams**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM examination, test",
+    "q": [
+      {
+        "s": "Grade 7 students are revising carefully for the second-term ___.",
+        "a": "final exam",
+        "n": "Cụm danh từ: final exam (kỳ thi cuối kỳ)."
+      },
+      {
+        "s": "Before you ___, make sure you get a good night's sleep.",
+        "a": "take an exam",
+        "n": "Cụm động từ 3 từ: take an exam (tham dự kỳ thi)."
+      }
+    ]
+  },
+  {
+    "id": "D7-054",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 2,
+    "word": "facility",
+    "syl": "fa·cil·i·ty",
+    "pos": "noun",
+    "bre": "/fəˈsɪləti/",
+    "name": "/fəˈsɪləti/",
+    "vi": "cơ sở vật chất",
+    "senses": [
+      {
+        "def": "buildings, services, equipment, etc. that are provided for a particular purpose",
+        "ex": [
+          {
+            "t": "modern **school facilities**",
+            "spk": 0
+          },
+          {
+            "t": "**sports facilities** like a swimming pool",
+            "spk": 0
+          },
+          {
+            "t": "clean **medical facilities**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Our newly built campus boasts modern classrooms and excellent ___.",
+        "a": "school facilities",
+        "n": "Cụm danh từ: school facilities (cơ sở vật chất trường học)."
+      },
+      {
+        "s": "The town invested in new ___ including tennis courts and a gym.",
+        "a": "sports facilities",
+        "n": "Cụm danh từ: sports facilities (cơ sở vật chất thể thao)."
+      }
+    ]
+  },
+  {
+    "id": "D7-055",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 2,
+    "word": "laboratory",
+    "syl": "la·bor·a·to·ry",
+    "pos": "noun",
+    "bre": "/ləˈbɒrətri/",
+    "name": "/ˈlæbrətɔːri/",
+    "vi": "phòng thí nghiệm",
+    "senses": [
+      {
+        "def": "a room or building used for scientific research, experiments, testing, etc.",
+        "ex": [
+          {
+            "t": "a **science laboratory**",
+            "spk": 0
+          },
+          {
+            "t": "a **computer laboratory**",
+            "spk": 0
+          },
+          {
+            "t": "do experiments **in the laboratory**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM lab (informal)",
+    "q": [
+      {
+        "s": "Students must wear safety goggles during chemistry lessons in the ___.",
+        "a": "science laboratory",
+        "n": "Cụm danh từ: science laboratory (phòng thí nghiệm khoa học)."
+      },
+      {
+        "s": "Grade 7 classes practise coding and typing twice a week in the ___.",
+        "a": "computer laboratory",
+        "n": "Cụm danh từ: computer laboratory (phòng máy tính)."
+      }
+    ]
+  },
+  {
+    "id": "D7-056",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 2,
+    "word": "outdoor",
+    "syl": "out·door",
+    "pos": "adjective",
+    "bre": "/ˈaʊtdɔː(r)/",
+    "name": "/ˈaʊtdɔːr/",
+    "vi": "ngoài trời",
+    "senses": [
+      {
+        "def": "used, happening, or located outside rather than in a building",
+        "ex": [
+          {
+            "t": "an **outdoor pool**",
+            "spk": 0
+          },
+          {
+            "t": "enjoy **outdoor sports** like cycling",
+            "spk": 0
+          },
+          {
+            "t": "an **outdoor classroom** in the garden",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE indoor",
+    "q": [
+      {
+        "s": "In summer, the school opens its ___ for swimming lessons.",
+        "a": "outdoor pool",
+        "n": "Cụm danh từ: outdoor pool (hồ bơi ngoài trời)."
+      },
+      {
+        "s": "Football and badminton are popular ___ among Vietnamese teenagers.",
+        "a": "outdoor sports",
+        "n": "Cụm danh từ: outdoor sports (các môn thể thao ngoài trời)."
+      }
+    ]
+  },
+  {
+    "id": "D7-057",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 2,
+    "word": "midterm",
+    "syl": "mid·term",
+    "pos": "adjective",
+    "bre": "/ˌmɪdˈtɜːm/",
+    "name": "/ˌmɪdˈtɜːrm/",
+    "vi": "giữa học kỳ",
+    "senses": [
+      {
+        "def": "in the middle of a school or university term",
+        "ex": [
+          {
+            "t": "a **midterm test** in March",
+            "spk": 0
+          },
+          {
+            "t": "review for **midterm exams**",
+            "spk": 0
+          },
+          {
+            "t": "get high **midterm scores**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Next Wednesday, all Grade 7 classes will sit their English ___.",
+        "a": "midterm test",
+        "n": "Cụm danh từ: midterm test (bài kiểm tra giữa kỳ)."
+      },
+      {
+        "s": "Nam worked really hard and achieved impressive ___ in every subject.",
+        "a": "midterm scores",
+        "n": "Cụm danh từ: midterm scores (điểm thi giữa kỳ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-058",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 3,
+    "word": "entrance",
+    "syl": "en·trance",
+    "pos": "noun",
+    "bre": "/ˈentrəns/",
+    "name": "/ˈentrəns/",
+    "vi": "lối vào / kỳ thi tuyển sinh",
+    "senses": [
+      {
+        "def": "a door, gate, passage, etc. used for entering a room, building, or place",
+        "ex": [
+          {
+            "t": "the **main entrance** of the school",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "the right or opportunity to enter a school, university, or club",
+        "ex": [
+          {
+            "t": "an **entrance exam** for gifted students",
+            "spk": 0
+          },
+          {
+            "t": "pay an **entrance fee** at the museum",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE exit",
+    "q": [
+      {
+        "s": "Parents usually wait for their children outside the ___ at 4:30 PM.",
+        "a": "main entrance",
+        "n": "Nghĩa 1 (cổng vào): main entrance (cổng chính)."
+      },
+      {
+        "s": "To study at Quoc Hoc Hue High School, students must pass a competitive ___.",
+        "a": "entrance exam",
+        "n": "Nghĩa 2 (tuyển sinh): entrance exam (kỳ thi tuyển sinh đầu vào)."
+      }
+    ]
+  },
+  {
+    "id": "D7-059",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 3,
+    "word": "pass",
+    "syl": "pass",
+    "pos": "verb",
+    "bre": "/pɑːs/",
+    "name": "/pæs/",
+    "vi": "thi đậu / chuyền, đi qua",
+    "senses": [
+      {
+        "def": "to achieve the required standard in an exam, a test, etc.",
+        "ex": [
+          {
+            "t": "**pass an exam** with flying colours",
+            "spk": 0
+          },
+          {
+            "t": "**pass the test** easily",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "to move past somebody or something; to hand something to somebody",
+        "ex": [
+          {
+            "t": "**pass the ball** to your teammate",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE fail",
+    "q": [
+      {
+        "s": "Because Linh revised every evening, she ___ with 9.5 out of 10 last week.",
+        "a": "passed the test",
+        "n": "Nghĩa 1 (đổi quá khứ đơn): pass the test → passed the test (thi đậu)."
+      },
+      {
+        "s": "In basketball, good teamwork means knowing when to ___ quickly.",
+        "a": "pass the ball",
+        "n": "Nghĩa 2 (chuyền bóng): pass the ball."
+      }
+    ]
+  },
+  {
+    "id": "D7-060",
+    "grade": 7,
+    "sem": 1,
+    "unit": 6,
+    "level": 3,
+    "word": "gifted",
+    "syl": "gift·ed",
+    "pos": "adjective",
+    "bre": "/ˈɡɪftɪd/",
+    "name": "/ˈɡɪftɪd/",
+    "vi": "có năng khiếu, chuyên",
+    "senses": [
+      {
+        "def": "having a lot of natural ability or intelligence",
+        "ex": [
+          {
+            "t": "a **gifted student** in Mathematics",
+            "spk": 0
+          },
+          {
+            "t": "support **gifted children**",
+            "spk": 0
+          },
+          {
+            "t": "a **gifted musician**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM talented",
+    "q": [
+      {
+        "s": "Khoa won a gold medal in the Math Olympiad; he is truly a ___.",
+        "a": "gifted student",
+        "n": "Cụm danh từ: gifted student (học sinh năng khiếu/chuyên)."
+      },
+      {
+        "s": "Mozart started playing the piano at age three because he was a ___.",
+        "a": "gifted musician",
+        "n": "Cụm danh từ: gifted musician (nhạc sĩ tài năng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-061",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 1,
+    "word": "traffic",
+    "syl": "traf·fic",
+    "pos": "noun",
+    "bre": "/ˈtræfɪk/",
+    "name": "/ˈtræfɪk/",
+    "vi": "giao thông",
+    "senses": [
+      {
+        "def": "the vehicles that are on a road at a particular time",
+        "ex": [
+          {
+            "t": "stuck in a **traffic jam**",
+            "spk": 0
+          },
+          {
+            "t": "stop at the **traffic lights**",
+            "spk": 0
+          },
+          {
+            "t": "follow **traffic rules** carefully",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "We were ten minutes late for school because of a terrible ___.",
+        "a": "traffic jam",
+        "n": "Cụm danh từ trực tiếp: traffic jam (kẹt xe / ùn tắc giao thông)."
+      },
+      {
+        "s": "All drivers must stop immediately when the ___ turn red.",
+        "a": "traffic lights",
+        "n": "Cụm danh từ: traffic lights (đèn tín hiệu giao thông)."
+      }
+    ]
+  },
+  {
+    "id": "D7-062",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 1,
+    "word": "pavement",
+    "syl": "pave·ment",
+    "pos": "noun",
+    "bre": "/ˈpeɪvmənt/",
+    "name": "/ˈpeɪvmənt/",
+    "vi": "vỉa hè, lề đường",
+    "senses": [
+      {
+        "def": "a flat part at the side of a road for people to walk on",
+        "ex": [
+          {
+            "t": "walk **on the pavement**",
+            "spk": 0
+          },
+          {
+            "t": "a **wide pavement** lined with trees",
+            "spk": 0
+          },
+          {
+            "t": "never ride motorbikes **along the pavement**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM sidewalk (NAmE)",
+    "q": [
+      {
+        "s": "For safety, children should always walk ___ instead of on the road.",
+        "a": "on the pavement",
+        "n": "Cụm giới từ 3 từ: on the pavement (trên vỉa hè)."
+      },
+      {
+        "s": "Our district recently built a ___ so elderly people can stroll comfortably.",
+        "a": "wide pavement",
+        "n": "Cụm danh từ: wide pavement (vỉa hè rộng rãi)."
+      }
+    ]
+  },
+  {
+    "id": "D7-063",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 1,
+    "word": "pedestrian",
+    "syl": "pe·des·tri·an",
+    "pos": "noun",
+    "bre": "/pəˈdestriən/",
+    "name": "/pəˈdestriən/",
+    "vi": "người đi bộ",
+    "senses": [
+      {
+        "def": "a person walking in the street and not travelling in a vehicle",
+        "ex": [
+          {
+            "t": "a **pedestrian crossing**",
+            "spk": 0
+          },
+          {
+            "t": "a **pedestrian street** closed to cars",
+            "spk": 0
+          },
+          {
+            "t": "drivers must yield to **all pedestrians**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Always cross the busy avenue at the marked ___.",
+        "a": "pedestrian crossing",
+        "n": "Cụm danh từ: pedestrian crossing (vạch qua đường cho người đi bộ)."
+      },
+      {
+        "s": "At weekends, Nguyen Hue Avenue becomes a lively ___ for families.",
+        "a": "pedestrian street",
+        "n": "Cụm danh từ: pedestrian street (phố đi bộ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-064",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 2,
+    "word": "passenger",
+    "syl": "pas·sen·ger",
+    "pos": "noun",
+    "bre": "/ˈpæsɪndʒə(r)/",
+    "name": "/ˈpæsɪndʒər/",
+    "vi": "hành khách",
+    "senses": [
+      {
+        "def": "a person who is travelling in a car, bus, train, plane, or ship and who is not driving it",
+        "ex": [
+          {
+            "t": "a **bus passenger**",
+            "spk": 0
+          },
+          {
+            "t": "sit in the **passenger seat**",
+            "spk": 0
+          },
+          {
+            "t": "carry over fifty **passengers safely**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "My younger brother loves sitting in the front ___ next to Dad.",
+        "a": "passenger seat",
+        "n": "Cụm danh từ: passenger seat (ghế hành khách)."
+      },
+      {
+        "s": "Every ___ must hold the handrail when the city bus starts moving.",
+        "a": "bus passenger",
+        "n": "Cụm danh từ: bus passenger (hành khách đi xe buýt)."
+      }
+    ]
+  },
+  {
+    "id": "D7-065",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 2,
+    "word": "seatbelt",
+    "syl": "seat·belt",
+    "pos": "noun",
+    "bre": "/ˈsiːtbelt/",
+    "name": "/ˈsiːtbelt/",
+    "vi": "dây an toàn",
+    "senses": [
+      {
+        "def": "a belt that is attached to the seat in a car or plane and that you fasten around yourself for protection",
+        "ex": [
+          {
+            "t": "**fasten your seatbelt** before driving",
+            "spk": 0
+          },
+          {
+            "t": "**wear a seatbelt** in the back seat",
+            "spk": 0
+          },
+          {
+            "t": "check the **safety seatbelt**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Before Dad starts the car engine, he always tells us to ___.",
+        "a": "fasten your seatbelt",
+        "n": "Cụm động từ 3 từ: fasten your seatbelt (thắt dây an toàn)."
+      },
+      {
+        "s": "Last month, my cousin got fined because he forgot to ___ in the front seat.",
+        "a": "wear a seatbelt",
+        "n": "Cụm động từ 3 từ: wear a seatbelt (đeo dây an toàn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-066",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 2,
+    "word": "obey",
+    "syl": "o·bey",
+    "pos": "verb",
+    "bre": "/əˈbeɪ/",
+    "name": "/oʊˈbeɪ/",
+    "vi": "tuân thủ, vâng lời",
+    "senses": [
+      {
+        "def": "to do what you are told or expected to do according to a rule or law",
+        "ex": [
+          {
+            "t": "**obey traffic rules** at all times",
+            "spk": 0
+          },
+          {
+            "t": "**obey the law** strictly",
+            "spk": 0
+          },
+          {
+            "t": "**obey road signs**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE disobey",
+    "q": [
+      {
+        "s": "To prevent road accidents, every cyclist and motorist must ___.",
+        "a": "obey traffic rules",
+        "n": "Cụm động từ 3 từ: obey traffic rules (tuân thủ luật giao thông)."
+      },
+      {
+        "s": "Responsible citizens always ___ even when no police officer is watching.",
+        "a": "obey the law",
+        "n": "Cụm động từ 3 từ: obey the law (tuân thủ pháp luật)."
+      }
+    ]
+  },
+  {
+    "id": "D7-067",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 2,
+    "word": "lane",
+    "syl": "lane",
+    "pos": "noun",
+    "bre": "/leɪn/",
+    "name": "/leɪn/",
+    "vi": "làn đường / con hẻm nhỏ",
+    "senses": [
+      {
+        "def": "a section of a wide road that is marked by painted lines to keep lines of traffic separate",
+        "ex": [
+          {
+            "t": "a **cycle lane** for bicycles",
+            "spk": 0
+          },
+          {
+            "t": "a **bus lane** on the avenue",
+            "spk": 0
+          },
+          {
+            "t": "**change lanes** without signalling",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "a narrow road in the countryside or a quiet alley in a town",
+        "ex": [
+          {
+            "t": "a **country lane**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Cyclists are much safer when cities paint a dedicated green ___.",
+        "a": "cycle lane",
+        "n": "Nghĩa 1 (làn đường): cycle lane (làn đường dành cho xe đạp)."
+      },
+      {
+        "s": "It is very dangerous for drivers to ___ suddenly without turning on indicators.",
+        "a": "change lanes",
+        "n": "Cụm động từ: change lanes (chuyển làn đường)."
+      }
+    ]
+  },
+  {
+    "id": "D7-068",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 3,
+    "word": "safety",
+    "syl": "safe·ty",
+    "pos": "noun",
+    "bre": "/ˈseɪfti/",
+    "name": "/ˈseɪfti/",
+    "vi": "sự an toàn",
+    "senses": [
+      {
+        "def": "the state of being safe and protected from danger or harm",
+        "ex": [
+          {
+            "t": "learn about **road safety** at school",
+            "spk": 0
+          },
+          {
+            "t": "for **your own safety**",
+            "spk": 0
+          },
+          {
+            "t": "follow **safety rules**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE danger",
+    "q": [
+      {
+        "s": "Every September, traffic police visit our school to teach students about ___.",
+        "a": "road safety",
+        "n": "Cụm danh từ: road safety (an toàn giao thông đường bộ)."
+      },
+      {
+        "s": "Wait behind the yellow line on the metro platform for ___.",
+        "a": "your own safety",
+        "n": "Cụm 3 từ: your own safety (sự an toàn của chính bạn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-069",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 3,
+    "word": "fine",
+    "syl": "fine",
+    "pos": "noun",
+    "bre": "/faɪn/",
+    "name": "/faɪn/",
+    "vi": "tiền phạt / khỏe, tốt",
+    "senses": [
+      {
+        "def": "a sum of money that must be paid as punishment for breaking a law or rule",
+        "ex": [
+          {
+            "t": "**pay a fine** for speeding",
+            "spk": 0
+          },
+          {
+            "t": "a **heavy fine** for drunk driving",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(adjective) of high quality; bright and not raining; healthy",
+        "ex": [
+          {
+            "t": "a **fine day** for cycling",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "If you ride through a red light, you will have to ___.",
+        "a": "pay a fine",
+        "n": "Nghĩa 1 (tiền phạt): pay a fine (nộp tiền phạt)."
+      },
+      {
+        "s": "Driving without a helmet or licence can result in a ___.",
+        "a": "heavy fine",
+        "n": "Cụm danh từ: heavy fine (mức phạt nặng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-070",
+    "grade": 7,
+    "sem": 2,
+    "unit": 7,
+    "level": 3,
+    "word": "sign",
+    "syl": "sign",
+    "pos": "noun",
+    "bre": "/saɪn/",
+    "name": "/saɪn/",
+    "vi": "biển báo / ký tên",
+    "senses": [
+      {
+        "def": "a piece of paper, wood, or metal that has writing or a picture on it giving information or a warning",
+        "ex": [
+          {
+            "t": "a **traffic sign** at the junction",
+            "spk": 0
+          },
+          {
+            "t": "a **warning sign** ahead",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to write your name on a document, letter, etc.",
+        "ex": [
+          {
+            "t": "**sign your name** at the bottom",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "A yellow triangle with a red border is always a ___ for drivers.",
+        "a": "warning sign",
+        "n": "Nghĩa 1 (biển báo): warning sign (biển báo nguy hiểm)."
+      },
+      {
+        "s": "Parents need to read the permission slip and ___ at the bottom.",
+        "a": "sign your name",
+        "n": "Nghĩa 2 (động từ ký tên): sign your name (ký tên của bạn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-071",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 1,
+    "word": "documentary",
+    "syl": "doc·u·men·ta·ry",
+    "pos": "noun",
+    "bre": "/ˌdɒkjuˈmentri/",
+    "name": "/ˌdɑːkjuˈmentri/",
+    "vi": "phim tài liệu",
+    "senses": [
+      {
+        "def": "a film or a radio or television programme giving facts about something",
+        "ex": [
+          {
+            "t": "a **wildlife documentary** about elephants",
+            "spk": 0
+          },
+          {
+            "t": "a **documentary film** on history",
+            "spk": 0
+          },
+          {
+            "t": "watch a **short documentary**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Last night, my father watched a fascinating ___ about marine life in Viet Nam.",
+        "a": "wildlife documentary",
+        "n": "Cụm danh từ: wildlife documentary (phim tài liệu động vật hoang dã)."
+      },
+      {
+        "s": "Our history teacher showed a ___ about the building of Ha Noi.",
+        "a": "documentary film",
+        "n": "Cụm danh từ: documentary film (bộ phim tài liệu)."
+      }
+    ]
+  },
+  {
+    "id": "D7-072",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 1,
+    "word": "director",
+    "syl": "di·rec·tor",
+    "pos": "noun",
+    "bre": "/dəˈrektə(r)/",
+    "name": "/daɪˈrektər/",
+    "vi": "đạo diễn / giám đốc",
+    "senses": [
+      {
+        "def": "a person in charge of a film or play who tells the actors and staff what to do",
+        "ex": [
+          {
+            "t": "a **film director**",
+            "spk": 0
+          },
+          {
+            "t": "an **award-winning director**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "one of a group of senior managers who run a company",
+        "ex": [
+          {
+            "t": "the **managing director**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Steven Spielberg is a world-famous American ___ known for Jurassic Park.",
+        "a": "film director",
+        "n": "Nghĩa 1 (đạo diễn): film director (đạo diễn phim)."
+      },
+      {
+        "s": "Victor Vu is an ___ whose movies showcase beautiful Vietnamese scenery.",
+        "a": "award-winning director",
+        "n": "Cụm danh từ: award-winning director (đạo diễn đoạt giải thưởng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-073",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 1,
+    "word": "animation",
+    "syl": "an·i·ma·tion",
+    "pos": "noun",
+    "bre": "/ˌænɪˈmeɪʃn/",
+    "name": "/ˌænɪˈmeɪʃn/",
+    "vi": "phim hoạt hình / kỹ xảo hoạt họa",
+    "senses": [
+      {
+        "def": "the process of making films, videos, and computer games in which drawings or models appear to move",
+        "ex": [
+          {
+            "t": "**computer animation**",
+            "spk": 0
+          },
+          {
+            "t": "an **animation studio** like Pixar",
+            "spk": 0
+          },
+          {
+            "t": "3D **animated film**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Modern cartoons use advanced ___ to make characters look lifelike.",
+        "a": "computer animation",
+        "n": "Cụm danh từ: computer animation (hoạt họa máy tính)."
+      },
+      {
+        "s": "Pixar is a famous ___ that created Toy Story and Coco.",
+        "a": "animation studio",
+        "n": "Cụm danh từ: animation studio (hãng phim hoạt hình)."
+      }
+    ]
+  },
+  {
+    "id": "D7-074",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 2,
+    "word": "horror",
+    "syl": "hor·ror",
+    "pos": "noun",
+    "bre": "/ˈhɒrə(r)/",
+    "name": "/ˈhɔːrər/",
+    "vi": "kinh dị, sự khiếp sợ",
+    "senses": [
+      {
+        "def": "a feeling of great shock, fear, or disgust; a type of film designed to frighten audiences",
+        "ex": [
+          {
+            "t": "a **horror film**",
+            "spk": 0
+          },
+          {
+            "t": "read a **horror story** at night",
+            "spk": 0
+          },
+          {
+            "t": "scream **in horror**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "My little sister refuses to watch a ___ because she gets bad dreams.",
+        "a": "horror film",
+        "n": "Cụm danh từ: horror film (phim kinh dị)."
+      },
+      {
+        "s": "Around the campfire, the boys enjoyed telling a spooky ___.",
+        "a": "horror story",
+        "n": "Cụm danh từ: horror story (truyện kinh dị)."
+      }
+    ]
+  },
+  {
+    "id": "D7-075",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 2,
+    "word": "plot",
+    "syl": "plot",
+    "pos": "noun",
+    "bre": "/plɒt/",
+    "name": "/plɑːt/",
+    "vi": "cốt truyện",
+    "senses": [
+      {
+        "def": "the series of events that form the story of a novel, play, film, etc.",
+        "ex": [
+          {
+            "t": "a **simple plot** easy to follow",
+            "spk": 0
+          },
+          {
+            "t": "an exciting **plot twist** at the end",
+            "spk": 0
+          },
+          {
+            "t": "the **main plot** of the movie",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Children loved the cartoon because it had funny jokes and a ___.",
+        "a": "simple plot",
+        "n": "Cụm danh từ: simple plot (cốt truyện đơn giản)."
+      },
+      {
+        "s": "Nobody expected the surprising ___ in the final ten minutes of the thriller.",
+        "a": "plot twist",
+        "n": "Cụm danh từ: plot twist (cú ngoặt cốt truyện bất ngờ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-076",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 2,
+    "word": "scene",
+    "syl": "scene",
+    "pos": "noun",
+    "bre": "/siːn/",
+    "name": "/siːn/",
+    "vi": "cảnh phim / hiện trường",
+    "senses": [
+      {
+        "def": "part of a film, play, or book in which the action happens in one place",
+        "ex": [
+          {
+            "t": "the **opening scene** of the film",
+            "spk": 0
+          },
+          {
+            "t": "a **fighting scene**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "the place where something happens, especially something unpleasant",
+        "ex": [
+          {
+            "t": "the **scene of** the accident",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The ___ shows a breathtaking sunrise over the green hills of Phu Yen.",
+        "a": "opening scene",
+        "n": "Nghĩa 1 (cảnh phim): opening scene (cảnh mở đầu)."
+      },
+      {
+        "s": "Ambulances arrived within five minutes at the ___ the road crash.",
+        "a": "scene of",
+        "n": "Nghĩa 2 (hiện trường): scene of (hiện trường của)."
+      }
+    ]
+  },
+  {
+    "id": "D7-077",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 2,
+    "word": "review",
+    "syl": "re·view",
+    "pos": "noun",
+    "bre": "/rɪˈvjuː/",
+    "name": "/rɪˈvjuː/",
+    "vi": "bài phê bình, đánh giá",
+    "senses": [
+      {
+        "def": "a report in a newspaper, magazine, or online in which somebody gives their opinion of a book, film, etc.",
+        "ex": [
+          {
+            "t": "a **film review**",
+            "spk": 0
+          },
+          {
+            "t": "receive **good reviews** from critics",
+            "spk": 0
+          },
+          {
+            "t": "**write a review** for the school magazine",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Before buying cinema tickets, I always read a ___ online first.",
+        "a": "film review",
+        "n": "Cụm danh từ: film review (bài đánh giá phim)."
+      },
+      {
+        "s": "The new Vietnamese comedy received ___ from both audiences and critics.",
+        "a": "good reviews",
+        "n": "Cụm danh từ: good reviews (những đánh giá tích cực)."
+      }
+    ]
+  },
+  {
+    "id": "D7-078",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 3,
+    "word": "moving",
+    "syl": "mov·ing",
+    "pos": "adjective",
+    "bre": "/ˈmuːvɪŋ/",
+    "name": "/ˈmuːvɪŋ/",
+    "vi": "cảm động / đang chuyển động",
+    "senses": [
+      {
+        "def": "causing you to have deep feelings of sadness or sympathy",
+        "ex": [
+          {
+            "t": "a **moving story** about family love",
+            "spk": 0
+          },
+          {
+            "t": "a **deeply moving** ending",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "changing position or place; not still",
+        "ex": [
+          {
+            "t": "never jump off a **moving bus**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM touching",
+    "q": [
+      {
+        "s": "Many viewers cried during the ___ about a loyal dog waiting for its owner.",
+        "a": "moving story",
+        "n": "Nghĩa 1 (cảm động): moving story (câu chuyện cảm động)."
+      },
+      {
+        "s": "For your safety, wait for the vehicle to stop; never get off a ___.",
+        "a": "moving bus",
+        "n": "Nghĩa 2 (đang di chuyển): moving bus (xe buýt đang chạy)."
+      }
+    ]
+  },
+  {
+    "id": "D7-079",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 3,
+    "word": "gripping",
+    "syl": "grip·ping",
+    "pos": "adjective",
+    "bre": "/ˈɡrɪpɪŋ/",
+    "name": "/ˈɡrɪpɪŋ/",
+    "vi": "lôi cuốn, hấp dẫn nghẹt thở",
+    "senses": [
+      {
+        "def": "exciting or interesting in a way that keeps your attention completely",
+        "ex": [
+          {
+            "t": "a **gripping thriller**",
+            "spk": 0
+          },
+          {
+            "t": "a **gripping adventure** from start to finish",
+            "spk": 0
+          },
+          {
+            "t": "find the movie **really gripping**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM thrilling · OPPOSITE dull, boring",
+    "q": [
+      {
+        "s": "We could not take our eyes off the screen during that ___.",
+        "a": "gripping thriller",
+        "n": "Cụm danh từ: gripping thriller (phim ly kỳ hấp dẫn)."
+      },
+      {
+        "s": "The book is a ___ that keeps readers turning pages late into the night.",
+        "a": "gripping adventure",
+        "n": "Cụm danh từ: gripping adventure (cuộc phiêu lưu lôi cuốn)."
+      }
+    ]
+  },
+  {
+    "id": "D7-080",
+    "grade": 7,
+    "sem": 2,
+    "unit": 8,
+    "level": 3,
+    "word": "star",
+    "syl": "star",
+    "pos": "verb",
+    "bre": "/stɑː(r)/",
+    "name": "/stɑːr/",
+    "vi": "đóng vai chính / ngôi sao",
+    "senses": [
+      {
+        "def": "to have one of the main parts in a film, play, etc.",
+        "ex": [
+          {
+            "t": "**star in** a famous action movie",
+            "spk": 0
+          },
+          {
+            "t": "a film **starring** young actors",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(noun) a famous and talented actor, singer, or sports player",
+        "ex": [
+          {
+            "t": "a **film star**",
+            "spk": 0
+          },
+          {
+            "t": "a **five-star** hotel",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Last year, that talented Vietnamese actress ___ an international comedy.",
+        "a": "starred in",
+        "n": "Nghĩa 1 (đổi quá khứ đơn): star in → starred in (đóng vai chính trong)."
+      },
+      {
+        "s": "Crowds of fans waited outside the theatre to get a photo with the ___.",
+        "a": "film star",
+        "n": "Nghĩa 2 (danh từ): film star (ngôi sao điện ảnh)."
+      }
+    ]
+  },
+  {
+    "id": "D7-081",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 1,
+    "word": "festival",
+    "syl": "fes·ti·val",
+    "pos": "noun",
+    "bre": "/ˈfestɪvl/",
+    "name": "/ˈfestɪvl/",
+    "vi": "lễ hội",
+    "senses": [
+      {
+        "def": "a series of performances of music, plays, films, etc., usually organized in the same place once a year; a day or period of celebration",
+        "ex": [
+          {
+            "t": "a **music festival**",
+            "spk": 0
+          },
+          {
+            "t": "the **Mid-Autumn Festival**",
+            "spk": 0
+          },
+          {
+            "t": "**attend a festival** with friends",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Children carry bright star-shaped lanterns during the ___.",
+        "a": "Mid-Autumn Festival",
+        "n": "Cụm danh từ trực tiếp: Mid-Autumn Festival (Tết Trung Thu)."
+      },
+      {
+        "s": "Every two years, visitors flock to Da Lat to ___ celebrating flowers.",
+        "a": "attend a festival",
+        "n": "Cụm động từ 3 từ: attend a festival (tham dự lễ hội)."
+      }
+    ]
+  },
+  {
+    "id": "D7-082",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 1,
+    "word": "parade",
+    "syl": "pa·rade",
+    "pos": "noun",
+    "bre": "/pəˈreɪd/",
+    "name": "/pəˈreɪd/",
+    "vi": "cuộc diễu hành",
+    "senses": [
+      {
+        "def": "a public celebration of a special day or event, usually with bands in the streets and decorated vehicles",
+        "ex": [
+          {
+            "t": "a **street parade** with samba dancers",
+            "spk": 0
+          },
+          {
+            "t": "a colourful **lantern parade**",
+            "spk": 0
+          },
+          {
+            "t": "**watch the parade** go by",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The Rio Carnival in Brazil is world-famous for its lively ___.",
+        "a": "street parade",
+        "n": "Cụm danh từ: street parade (cuộc diễu hành đường phố)."
+      },
+      {
+        "s": "In Tuyen Quang, thousands of people line the roads to enjoy the giant ___.",
+        "a": "lantern parade",
+        "n": "Cụm danh từ: lantern parade (diễu hành đèn lồng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-083",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 1,
+    "word": "costume",
+    "syl": "cos·tume",
+    "pos": "noun",
+    "bre": "/ˈkɒstjuːm/",
+    "name": "/ˈkɑːstuːm/",
+    "vi": "trang phục lễ hội",
+    "senses": [
+      {
+        "def": "the clothes worn by people from a particular place or during a particular historical period, or at a festival",
+        "ex": [
+          {
+            "t": "wear **traditional costumes**",
+            "spk": 0
+          },
+          {
+            "t": "a funny **Halloween costume**",
+            "spk": 0
+          },
+          {
+            "t": "a **colourful costume**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "During the village festival, folk singers perform in beautiful ___.",
+        "a": "traditional costumes",
+        "n": "Cụm danh từ: traditional costumes (trang phục truyền thống)."
+      },
+      {
+        "s": "Minh dressed up as a friendly pirate for his ___ last October.",
+        "a": "Halloween costume",
+        "n": "Cụm danh từ: Halloween costume (trang phục hóa trang Halloween)."
+      }
+    ]
+  },
+  {
+    "id": "D7-084",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 2,
+    "word": "lantern",
+    "syl": "lan·tern",
+    "pos": "noun",
+    "bre": "/ˈlæntən/",
+    "name": "/ˈlæntərn/",
+    "vi": "đèn lồng",
+    "senses": [
+      {
+        "def": "a lamp in a transparent case, often a metal case with glass sides, and with a handle so that you can carry it",
+        "ex": [
+          {
+            "t": "a **paper lantern**",
+            "spk": 0
+          },
+          {
+            "t": "a **star lantern** for children",
+            "spk": 0
+          },
+          {
+            "t": "glowing **silk lanterns** in Hoi An",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Every full moon night, Hoi An Ancient Town sparkles with hundreds of ___.",
+        "a": "silk lanterns",
+        "n": "Cụm danh từ: silk lanterns (đèn lồng lụa)."
+      },
+      {
+        "s": "My grandfather taught me how to make a bamboo ___ for Mid-Autumn.",
+        "a": "star lantern",
+        "n": "Cụm danh từ: star lantern (đèn ông sao)."
+      }
+    ]
+  },
+  {
+    "id": "D7-085",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 2,
+    "word": "feast",
+    "syl": "feast",
+    "pos": "noun",
+    "bre": "/fiːst/",
+    "name": "/fiːst/",
+    "vi": "bữa tiệc lớn, yến tiệc",
+    "senses": [
+      {
+        "def": "a large or special meal, especially for a lot of people and to celebrate something",
+        "ex": [
+          {
+            "t": "prepare a **special feast** for Thanksgiving",
+            "spk": 0
+          },
+          {
+            "t": "a **wedding feast**",
+            "spk": 0
+          },
+          {
+            "t": "enjoy a **traditional feast** together",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "On Thanksgiving Day in the US, families gather to share a ___ with roast turkey.",
+        "a": "special feast",
+        "n": "Cụm danh từ: special feast (bữa tiệc đặc biệt)."
+      },
+      {
+        "s": "At Tet, our grandparents prepare a ___ including banh chung and boiled chicken.",
+        "a": "traditional feast",
+        "n": "Cụm danh từ: traditional feast (mâm cỗ truyền thống)."
+      }
+    ]
+  },
+  {
+    "id": "D7-086",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 2,
+    "word": "firework",
+    "syl": "fire·work",
+    "pos": "noun",
+    "bre": "/ˈfaɪəwɜːk/",
+    "name": "/ˈfaɪərwɜːrk/",
+    "vi": "pháo hoa",
+    "senses": [
+      {
+        "def": "a small device containing powder that burns or explodes and produces bright coloured lights and loud noises",
+        "ex": [
+          {
+            "t": "a **fireworks display** at midnight",
+            "spk": 0
+          },
+          {
+            "t": "**set off fireworks** to welcome the New Year",
+            "spk": 0
+          },
+          {
+            "t": "watch **colourful fireworks** over the river",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Da Nang hosts an international ___ every summer along the Han River.",
+        "a": "fireworks display",
+        "n": "Cụm danh từ: fireworks display (màn trình diễn pháo hoa)."
+      },
+      {
+        "s": "Crowds gathered by the Saigon River to watch ___ on New Year's Eve.",
+        "a": "colourful fireworks",
+        "n": "Cụm danh từ: colourful fireworks (pháo hoa rực rỡ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-087",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 2,
+    "word": "carve",
+    "syl": "carve",
+    "pos": "verb",
+    "bre": "/kɑːv/",
+    "name": "/kɑːrv/",
+    "vi": "chạm khắc, khoét",
+    "senses": [
+      {
+        "def": "to make objects, patterns, etc. by cutting away material from wood, stone, or pumpkins",
+        "ex": [
+          {
+            "t": "**carve pumpkins** for Halloween",
+            "spk": 0
+          },
+          {
+            "t": "**carve wood** into statues",
+            "spk": 0
+          },
+          {
+            "t": "delicate **wood carvings**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "In October, American children love to ___ into glowing jack-o'-lanterns.",
+        "a": "carve pumpkins",
+        "n": "Cụm động từ: carve pumpkins (khoét bí ngô)."
+      },
+      {
+        "s": "Skilled artisans in Quang Nam ___ to make intricate temple pillars.",
+        "a": "carve wood",
+        "n": "Cụm động từ: carve wood (chạm khắc gỗ)."
+      }
+    ]
+  },
+  {
+    "id": "D7-088",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 3,
+    "word": "tradition",
+    "syl": "tra·di·tion",
+    "pos": "noun",
+    "bre": "/trəˈdɪʃn/",
+    "name": "/trəˈdɪʃn/",
+    "vi": "truyền thống",
+    "senses": [
+      {
+        "def": "a belief, custom, or way of doing something that has existed for a long time among a particular group of people",
+        "ex": [
+          {
+            "t": "a **family tradition**",
+            "spk": 0
+          },
+          {
+            "t": "**follow a tradition** proudly",
+            "spk": 0
+          },
+          {
+            "t": "**by tradition**, people eat mooncakes at Mid-Autumn",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Wrapping banh chung together on the 29th of lunar December is our cherished ___.",
+        "a": "family tradition",
+        "n": "Cụm danh từ: family tradition (truyền thống gia đình)."
+      },
+      {
+        "s": "___, Vietnamese families visit pagodas on the first morning of the New Year.",
+        "a": "By tradition",
+        "n": "Cụm giới từ cố định: By tradition (theo truyền thống)."
+      }
+    ]
+  },
+  {
+    "id": "D7-089",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 3,
+    "word": "highlight",
+    "syl": "high·light",
+    "pos": "noun",
+    "bre": "/ˈhaɪlaɪt/",
+    "name": "/ˈhaɪlaɪt/",
+    "vi": "điểm nhấn, điểm nổi bật",
+    "senses": [
+      {
+        "def": "the best, most interesting, or most exciting part of something",
+        "ex": [
+          {
+            "t": "the **main highlight** of the festival",
+            "spk": 0
+          },
+          {
+            "t": "a **cultural highlight** of the trip",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(verb) to emphasize something, especially so that people give it more attention",
+        "ex": [
+          {
+            "t": "**highlight key words** in yellow",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The lion dance at midnight was undoubtedly the ___ of our town celebration.",
+        "a": "main highlight",
+        "n": "Nghĩa 1 (điểm nhấn): main highlight (điểm nhấn chính)."
+      },
+      {
+        "s": "When studying Oxford dictionary entries, students should ___ with a marker.",
+        "a": "highlight key words",
+        "n": "Nghĩa 2 (động từ 3 từ): highlight key words (tô đậm từ khóa)."
+      }
+    ]
+  },
+  {
+    "id": "D7-090",
+    "grade": 7,
+    "sem": 2,
+    "unit": 9,
+    "level": 3,
+    "word": "culture",
+    "syl": "cul·ture",
+    "pos": "noun",
+    "bre": "/ˈkʌltʃə(r)/",
+    "name": "/ˈkʌltʃər/",
+    "vi": "văn hóa",
+    "senses": [
+      {
+        "def": "the customs and beliefs, art, way of life, and social organization of a particular country or group",
+        "ex": [
+          {
+            "t": "rich **Vietnamese culture**",
+            "spk": 0
+          },
+          {
+            "t": "preserve **local culture**",
+            "spk": 0
+          },
+          {
+            "t": "learn about **different cultures**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Attending international festivals helps young people respect and understand ___.",
+        "a": "different cultures",
+        "n": "Cụm danh từ: different cultures (các nền văn hóa khác nhau)."
+      },
+      {
+        "s": "Folk music and traditional crafts play a vital role in preserving ___.",
+        "a": "local culture",
+        "n": "Cụm danh từ: local culture (văn hóa địa phương)."
+      }
+    ]
+  },
+  {
+    "id": "D7-091",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 1,
+    "word": "energy",
+    "syl": "en·er·gy",
+    "pos": "noun",
+    "bre": "/ˈenədʒi/",
+    "name": "/ˈenərdʒi/",
+    "vi": "năng lượng",
+    "senses": [
+      {
+        "def": "a source of power, such as fuel, used for driving machines, providing heat, etc.",
+        "ex": [
+          {
+            "t": "**renewable energy** like wind and sun",
+            "spk": 0
+          },
+          {
+            "t": "clean **energy sources**",
+            "spk": 0
+          },
+          {
+            "t": "**wind energy**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Ninh Thuan province produces clean electricity using solar farms and ___.",
+        "a": "wind energy",
+        "n": "Cụm danh từ: wind energy (năng lượng gió)."
+      },
+      {
+        "s": "Countries worldwide are investing heavily in green ___ to stop climate change.",
+        "a": "energy sources",
+        "n": "Cụm danh từ: energy sources (các nguồn năng lượng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-092",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 1,
+    "word": "electricity",
+    "syl": "e·lec·tric·i·ty",
+    "pos": "noun",
+    "bre": "/ɪˌlekˈtrɪsəti/",
+    "name": "/ɪˌlekˈtrɪsəti/",
+    "vi": "điện năng",
+    "senses": [
+      {
+        "def": "a form of energy from charged elementary particles, usually supplied as electric current through cables",
+        "ex": [
+          {
+            "t": "**produce electricity** from water",
+            "spk": 0
+          },
+          {
+            "t": "**save electricity** at school",
+            "spk": 0
+          },
+          {
+            "t": "an **electricity bill**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Hydroelectric dams use rushing river water to ___ for millions of homes.",
+        "a": "produce electricity",
+        "n": "Cụm động từ: produce electricity (sản xuất điện)."
+      },
+      {
+        "s": "Unplugging chargers when not in use is an easy way to ___.",
+        "a": "save electricity",
+        "n": "Cụm động từ: save electricity (tiết kiệm điện)."
+      }
+    ]
+  },
+  {
+    "id": "D7-093",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 1,
+    "word": "coal",
+    "syl": "coal",
+    "pos": "noun",
+    "bre": "/kəʊl/",
+    "name": "/koʊl/",
+    "vi": "than đá",
+    "senses": [
+      {
+        "def": "a hard black mineral that is found below the ground and burnt to produce heat",
+        "ex": [
+          {
+            "t": "**burn coal** to generate power",
+            "spk": 0
+          },
+          {
+            "t": "a **coal mine** in Quang Ninh",
+            "spk": 0
+          },
+          {
+            "t": "fossil fuels like **oil and coal**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Burning too much ___ releases harmful smoke into the atmosphere.",
+        "a": "oil and coal",
+        "n": "Cụm danh từ 3 từ: oil and coal (dầu mỏ và than đá)."
+      },
+      {
+        "s": "Quang Ninh is famous for Ha Long Bay as well as its deep ___.",
+        "a": "coal mine",
+        "n": "Cụm danh từ: coal mine (mỏ than)."
+      }
+    ]
+  },
+  {
+    "id": "D7-094",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 2,
+    "word": "renewable",
+    "syl": "re·new·a·ble",
+    "pos": "adjective",
+    "bre": "/rɪˈnjuːəbl/",
+    "name": "/rɪˈnuːəbl/",
+    "vi": "có thể tái tạo",
+    "senses": [
+      {
+        "def": "that is replaced naturally or controlled carefully and can therefore be used without running out",
+        "ex": [
+          {
+            "t": "**renewable sources** of energy",
+            "spk": 0
+          },
+          {
+            "t": "switch to **renewable power**",
+            "spk": 0
+          },
+          {
+            "t": "**renewable resources** like sunlight and wind",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE non-renewable",
+    "q": [
+      {
+        "s": "Sunlight, wind, and ocean waves are clean and unlimited ___ of energy.",
+        "a": "renewable sources",
+        "n": "Cụm danh từ: renewable sources (nguồn tái tạo)."
+      },
+      {
+        "s": "More factories are installing rooftop panels to switch to ___.",
+        "a": "renewable power",
+        "n": "Cụm danh từ: renewable power (điện năng tái tạo)."
+      }
+    ]
+  },
+  {
+    "id": "D7-095",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 2,
+    "word": "nuclear",
+    "syl": "nu·cle·ar",
+    "pos": "adjective",
+    "bre": "/ˈnjuːkliə(r)/",
+    "name": "/ˈnuːkliər/",
+    "vi": "hạt nhân",
+    "senses": [
+      {
+        "def": "using, producing, or resulting from nuclear energy",
+        "ex": [
+          {
+            "t": "a **nuclear power** station",
+            "spk": 0
+          },
+          {
+            "t": "generate **nuclear energy**",
+            "spk": 0
+          },
+          {
+            "t": "strict **nuclear safety** rules",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Although ___ generates huge amounts of electricity, it can be dangerous if mishandled.",
+        "a": "nuclear energy",
+        "n": "Cụm danh từ: nuclear energy (năng lượng hạt nhân)."
+      },
+      {
+        "s": "Engineers must follow the highest ___ standards at every atomic plant.",
+        "a": "nuclear safety",
+        "n": "Cụm danh từ: nuclear safety (an toàn hạt nhân)."
+      }
+    ]
+  },
+  {
+    "id": "D7-096",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 2,
+    "word": "source",
+    "syl": "source",
+    "pos": "noun",
+    "bre": "/sɔːs/",
+    "name": "/sɔːrs/",
+    "vi": "nguồn gốc, nguồn cung",
+    "senses": [
+      {
+        "def": "a place, person, or thing that you get something from",
+        "ex": [
+          {
+            "t": "a **natural source** of light",
+            "spk": 0
+          },
+          {
+            "t": "an **alternative source** of fuel",
+            "spk": 0
+          },
+          {
+            "t": "a reliable **source of information**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Biogas from farm waste is a cheap and clean ___ of cooking fuel.",
+        "a": "alternative source",
+        "n": "Cụm danh từ: alternative source (nguồn thay thế)."
+      },
+      {
+        "s": "The sun is the most powerful ___ of heat and light on Earth.",
+        "a": "natural source",
+        "n": "Cụm danh từ: natural source (nguồn tự nhiên)."
+      }
+    ]
+  },
+  {
+    "id": "D7-097",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 2,
+    "word": "bill",
+    "syl": "bill",
+    "pos": "noun",
+    "bre": "/bɪl/",
+    "name": "/bɪl/",
+    "vi": "hóa đơn / tờ tiền",
+    "senses": [
+      {
+        "def": "a document that shows how much you owe somebody for goods or services",
+        "ex": [
+          {
+            "t": "pay the **energy bill** every month",
+            "spk": 0
+          },
+          {
+            "t": "a high **water bill**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(NAmE) a piece of paper money (BrE: banknote)",
+        "ex": [
+          {
+            "t": "a **dollar bill**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Installing LED bulbs and solar heaters helped our family cut the monthly ___.",
+        "a": "energy bill",
+        "n": "Nghĩa 1 (hóa đơn): energy bill (hóa đơn tiền điện/năng lượng)."
+      },
+      {
+        "s": "Fix any dripping tap immediately or you will face a surprisingly high ___.",
+        "a": "water bill",
+        "n": "Cụm danh từ: water bill (hóa đơn tiền nước)."
+      }
+    ]
+  },
+  {
+    "id": "D7-098",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 3,
+    "word": "power",
+    "syl": "pow·er",
+    "pos": "noun",
+    "bre": "/ˈpaʊə(r)/",
+    "name": "/ˈpaʊər/",
+    "vi": "điện năng, công suất / quyền lực",
+    "senses": [
+      {
+        "def": "energy that can be collected and used for operating machines, lighting, etc.",
+        "ex": [
+          {
+            "t": "a **power plant**",
+            "spk": 0
+          },
+          {
+            "t": "a sudden **power cut** during the storm",
+            "spk": 0
+          },
+          {
+            "t": "**solar power**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "the ability to control people or things",
+        "ex": [
+          {
+            "t": "the **power of** teamwork",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Last night's thunderstorm caused a ___ across our entire neighbourhood for two hours.",
+        "a": "power cut",
+        "n": "Nghĩa 1 (mất điện): power cut (cúp điện)."
+      },
+      {
+        "s": "The new wind ___ along the coast supplies clean electricity to three provinces.",
+        "a": "power plant",
+        "n": "Cụm danh từ: power plant (nhà máy điện)."
+      }
+    ]
+  },
+  {
+    "id": "D7-099",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 3,
+    "word": "limited",
+    "syl": "lim·it·ed",
+    "pos": "adjective",
+    "bre": "/ˈlɪmɪtɪd/",
+    "name": "/ˈlɪmɪtɪd/",
+    "vi": "có hạn, hạn chế",
+    "senses": [
+      {
+        "def": "not very great in amount or extent; likely to run out",
+        "ex": [
+          {
+            "t": "**limited resources** like coal and oil",
+            "spk": 0
+          },
+          {
+            "t": "a **limited supply** of fresh water",
+            "spk": 0
+          },
+          {
+            "t": "for a **limited time** only",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE unlimited, plentiful",
+    "q": [
+      {
+        "s": "Fossil fuels are ___ that cannot be replaced quickly once burned.",
+        "a": "limited resources",
+        "n": "Cụm danh từ: limited resources (tài nguyên hữu hạn)."
+      },
+      {
+        "s": "Desert towns must conserve water carefully because they have a ___.",
+        "a": "limited supply",
+        "n": "Cụm danh từ: limited supply (nguồn cung hạn chế)."
+      }
+    ]
+  },
+  {
+    "id": "D7-100",
+    "grade": 7,
+    "sem": 2,
+    "unit": 10,
+    "level": 3,
+    "word": "available",
+    "syl": "a·vail·a·ble",
+    "pos": "adjective",
+    "bre": "/əˈveɪləbl/",
+    "name": "/əˈveɪləbl/",
+    "vi": "có sẵn, sẵn sàng",
+    "senses": [
+      {
+        "def": "that you can get, buy, or find",
+        "ex": [
+          {
+            "t": "**widely available** across the country",
+            "spk": 0
+          },
+          {
+            "t": "free Wi-Fi is **available for** students",
+            "spk": 0
+          },
+          {
+            "t": "make clean energy **available to** rural villages",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE unavailable",
+    "q": [
+      {
+        "s": "Thanks to sunny weather, solar panels are now affordable and ___ in Viet Nam.",
+        "a": "widely available",
+        "n": "Cụm trạng-tính từ: widely available (có sẵn rộng rãi)."
+      },
+      {
+        "s": "The government is working hard to make clean electricity ___ remote islands.",
+        "a": "available to",
+        "n": "Tính từ + giới từ: available to (sẵn có cho ai)."
+      }
+    ]
+  },
+  {
+    "id": "D7-101",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 1,
+    "word": "transport",
+    "syl": "trans·port",
+    "pos": "noun",
+    "bre": "/ˈtrænspɔːt/",
+    "name": "/ˈtrænspɔːrt/",
+    "vi": "giao thông vận tải",
+    "senses": [
+      {
+        "def": "a system for carrying people or goods from one place to another using vehicles, roads, etc.",
+        "ex": [
+          {
+            "t": "use **public transport** like buses and metro",
+            "spk": 0
+          },
+          {
+            "t": "a fast **means of transport**",
+            "spk": 0
+          },
+          {
+            "t": "green **air transport**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "NOTE US: transportation",
+    "q": [
+      {
+        "s": "Taking ___ instead of private cars reduces traffic jams and air pollution.",
+        "a": "public transport",
+        "n": "Cụm danh từ kinh điển: public transport (phương tiện công cộng)."
+      },
+      {
+        "s": "In the future, flying cars may become a popular ___ in megacities.",
+        "a": "means of transport",
+        "n": "Cụm danh từ 3 từ: means of transport (phương tiện giao thông)."
+      }
+    ]
+  },
+  {
+    "id": "D7-102",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 1,
+    "word": "fuel",
+    "syl": "fu·el",
+    "pos": "noun",
+    "bre": "/ˈfjuːəl/",
+    "name": "/ˈfjuːəl/",
+    "vi": "nhiên liệu",
+    "senses": [
+      {
+        "def": "any material that produces heat or power, usually when it is burnt",
+        "ex": [
+          {
+            "t": "**fossil fuels** like petrol and coal",
+            "spk": 0
+          },
+          {
+            "t": "**run on fuel**",
+            "spk": 0
+          },
+          {
+            "t": "save money with **clean fuel**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Electric buses do not burn ___ so they produce zero exhaust fumes.",
+        "a": "fossil fuels",
+        "n": "Cụm danh từ: fossil fuels (nhiên liệu hóa thạch)."
+      },
+      {
+        "s": "Engineers are designing future airplanes powered by hydrogen and other ___.",
+        "a": "clean fuel",
+        "n": "Cụm danh từ: clean fuel (nhiên liệu sạch)."
+      }
+    ]
+  },
+  {
+    "id": "D7-103",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 1,
+    "word": "speed",
+    "syl": "speed",
+    "pos": "noun",
+    "bre": "/spiːd/",
+    "name": "/spiːd/",
+    "vi": "tốc độ",
+    "senses": [
+      {
+        "def": "the rate at which somebody or something moves or travels",
+        "ex": [
+          {
+            "t": "travel at **high speed**",
+            "spk": 0
+          },
+          {
+            "t": "obey the **speed limit**",
+            "spk": 0
+          },
+          {
+            "t": "a **high-speed train**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Hyperloop pods could carry passengers between cities at very ___.",
+        "a": "high speed",
+        "n": "Cụm danh từ: high speed (tốc độ cao)."
+      },
+      {
+        "s": "Japan's famous bullet train is a safe and punctual ___.",
+        "a": "high-speed train",
+        "n": "Cụm danh từ: high-speed train (tàu cao tốc)."
+      }
+    ]
+  },
+  {
+    "id": "D7-104",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 2,
+    "word": "driverless",
+    "syl": "driv·er·less",
+    "pos": "adjective",
+    "bre": "/ˈdraɪvələs/",
+    "name": "/ˈdraɪvərləs/",
+    "vi": "không người lái",
+    "senses": [
+      {
+        "def": "controlled by a computer rather than a human driver",
+        "ex": [
+          {
+            "t": "a **driverless car**",
+            "spk": 0
+          },
+          {
+            "t": "a **driverless bus** on campus",
+            "spk": 0
+          },
+          {
+            "t": "test **driverless vehicles** safely",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM self-driving, autonomous",
+    "q": [
+      {
+        "s": "In twenty years, a smart ___ may take you to school while you read.",
+        "a": "driverless car",
+        "n": "Cụm danh từ: driverless car (ô tô không người lái)."
+      },
+      {
+        "s": "Several tech companies are testing ___ with sensors to avoid crashes.",
+        "a": "driverless vehicles",
+        "n": "Cụm danh từ: driverless vehicles (xe không người lái)."
+      }
+    ]
+  },
+  {
+    "id": "D7-105",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 2,
+    "word": "eco-friendly",
+    "syl": "e·co-friend·ly",
+    "pos": "adjective",
+    "bre": "/ˌiːkəʊ ˈfrendli/",
+    "name": "/ˌiːkoʊ ˈfrendli/",
+    "vi": "thân thiện với môi trường",
+    "senses": [
+      {
+        "def": "not harmful to the environment",
+        "ex": [
+          {
+            "t": "an **eco-friendly vehicle**",
+            "spk": 0
+          },
+          {
+            "t": "choose **eco-friendly transport**",
+            "spk": 0
+          },
+          {
+            "t": "build **eco-friendly vehicles** for cities",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM environmentally friendly, green",
+    "q": [
+      {
+        "s": "Because solar-powered boats produce no smoke, each one is an ___.",
+        "a": "eco-friendly vehicle",
+        "n": "Cụm danh từ số ít: eco-friendly vehicle (phương tiện thân thiện môi trường)."
+      },
+      {
+        "s": "To keep urban air fresh, students should choose ___ such as bicycles or electric buses.",
+        "a": "eco-friendly transport",
+        "n": "Cụm danh từ: eco-friendly transport (giao thông xanh)."
+      }
+    ]
+  },
+  {
+    "id": "D7-106",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 2,
+    "word": "pedal",
+    "syl": "ped·al",
+    "pos": "verb",
+    "bre": "/ˈpedl/",
+    "name": "/ˈpedl/",
+    "vi": "đạp xe / bàn đạp",
+    "senses": [
+      {
+        "def": "to ride a bicycle or move something by pushing pedals with your feet",
+        "ex": [
+          {
+            "t": "**pedal faster** up the hill",
+            "spk": 0
+          },
+          {
+            "t": "**pedal a bicycle** to school",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "(noun) a flat bar on a machine such as a bicycle or car that you push down with your foot",
+        "ex": [
+          {
+            "t": "press the **brake pedal**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Nam had to ___ to reach the school gate before the rain started.",
+        "a": "pedal faster",
+        "n": "Nghĩa 1 (động từ): pedal faster (đạp nhanh hơn)."
+      },
+      {
+        "s": "When the traffic light turns yellow, drivers gently press the ___.",
+        "a": "brake pedal",
+        "n": "Nghĩa 2 (danh từ): brake pedal (bàn đạp phanh)."
+      }
+    ]
+  },
+  {
+    "id": "D7-107",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 2,
+    "word": "metro",
+    "syl": "met·ro",
+    "pos": "noun",
+    "bre": "/ˈmetrəʊ/",
+    "name": "/ˈmetroʊ/",
+    "vi": "tàu điện ngầm / metro",
+    "senses": [
+      {
+        "def": "an underground or elevated electric railway system in a city",
+        "ex": [
+          {
+            "t": "take the **metro line**",
+            "spk": 0
+          },
+          {
+            "t": "wait at the **metro station**",
+            "spk": 0
+          },
+          {
+            "t": "travel **by metro** to avoid jams",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "SYNONYM underground (BrE), subway (NAmE)",
+    "q": [
+      {
+        "s": "Commuters in Ho Chi Minh City are excited to travel ___ to Ben Thanh.",
+        "a": "by metro",
+        "n": "Cụm giới từ: by metro (bằng tàu metro)."
+      },
+      {
+        "s": "Our apartment is just a five-minute walk from the nearest ___.",
+        "a": "metro station",
+        "n": "Cụm danh từ: metro station (nhà ga metro)."
+      }
+    ]
+  },
+  {
+    "id": "D7-108",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 3,
+    "word": "system",
+    "syl": "sys·tem",
+    "pos": "noun",
+    "bre": "/ˈsɪstəm/",
+    "name": "/ˈsɪstəm/",
+    "vi": "hệ thống",
+    "senses": [
+      {
+        "def": "an organized set of ideas, theories, or connected machines working together",
+        "ex": [
+          {
+            "t": "a modern **transport system**",
+            "spk": 0
+          },
+          {
+            "t": "an **autopilot system**",
+            "spk": 0
+          },
+          {
+            "t": "the **rail system**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "An efficient ___ helps millions of city workers commute cleanly every morning.",
+        "a": "transport system",
+        "n": "Cụm danh từ: transport system (hệ thống giao thông)."
+      },
+      {
+        "s": "Future sky-cars will rely on an intelligent ___ to fly without crashing.",
+        "a": "autopilot system",
+        "n": "Cụm danh từ: autopilot system (hệ thống lái tự động)."
+      }
+    ]
+  },
+  {
+    "id": "D7-109",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 3,
+    "word": "appear",
+    "syl": "ap·pear",
+    "pos": "verb",
+    "bre": "/əˈpɪə(r)/",
+    "name": "/əˈpɪr/",
+    "vi": "xuất hiện / có vẻ như",
+    "senses": [
+      {
+        "def": "to start to be seen; to arrive or come into existence",
+        "ex": [
+          {
+            "t": "**appear suddenly** in another place",
+            "spk": 0
+          },
+          {
+            "t": "flying cars will **appear soon**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "to give the impression of being or doing something (SYNONYM seem)",
+        "ex": [
+          {
+            "t": "The device **appears to be** very safe.",
+            "spk": 2
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE disappear",
+    "q": [
+      {
+        "s": "In science fiction films, a teleporter lets people vanish here and ___ elsewhere.",
+        "a": "appear suddenly",
+        "n": "Nghĩa 1 (xuất hiện): appear suddenly (xuất hiện đột ngột)."
+      },
+      {
+        "s": "With strong airbags and smart brakes, this electric car ___ completely safe.",
+        "a": "appears to be",
+        "n": "Nghĩa 2 (có vẻ như, 3 từ): appears to be."
+      }
+    ]
+  },
+  {
+    "id": "D7-110",
+    "grade": 7,
+    "sem": 2,
+    "unit": 11,
+    "level": 3,
+    "word": "comfortable",
+    "syl": "com·fort·a·ble",
+    "pos": "adjective",
+    "bre": "/ˈkʌmftəbl/",
+    "name": "/ˈkʌmftəbl/",
+    "vi": "thoải mái, êm ái",
+    "senses": [
+      {
+        "def": "making you feel physically relaxed; pleasant to wear, sit in, or travel in",
+        "ex": [
+          {
+            "t": "a **comfortable journey** by train",
+            "spk": 0
+          },
+          {
+            "t": "soft and **comfortable seats**",
+            "spk": 0
+          },
+          {
+            "t": "feel **comfortable with** new technology",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE uncomfortable",
+    "q": [
+      {
+        "s": "High-speed trains offer spacious cabins and ___ for long trips.",
+        "a": "comfortable seats",
+        "n": "Cụm danh từ: comfortable seats (ghế ngồi êm ái)."
+      },
+      {
+        "s": "Passengers enjoyed a smooth and ___ from Ha Noi to Da Nang.",
+        "a": "comfortable journey",
+        "n": "Cụm danh từ: comfortable journey (chuyến đi thoải mái)."
+      }
+    ]
+  },
+  {
+    "id": "D7-111",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 1,
+    "word": "castle",
+    "syl": "cas·tle",
+    "pos": "noun",
+    "bre": "/ˈkɑːsl/",
+    "name": "/ˈkæsl/",
+    "vi": "lâu đài",
+    "senses": [
+      {
+        "def": "a large strong building with thick high walls and towers, built in the past by kings or queens",
+        "ex": [
+          {
+            "t": "an **ancient castle** in Scotland",
+            "spk": 0
+          },
+          {
+            "t": "visit **Edinburgh Castle**",
+            "spk": 0
+          },
+          {
+            "t": "build a **sand castle** on the beach",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Tourists visiting Scotland always take photos in front of an ___ on a hill.",
+        "a": "ancient castle",
+        "n": "Cụm danh từ: ancient castle (lâu đài cổ kính)."
+      },
+      {
+        "s": "On summer holidays, young children love to build a big ___ by the waves.",
+        "a": "sand castle",
+        "n": "Cụm danh từ: sand castle (lâu đài cát)."
+      }
+    ]
+  },
+  {
+    "id": "D7-112",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 1,
+    "word": "coastline",
+    "syl": "coast·line",
+    "pos": "noun",
+    "bre": "/ˈkəʊstlaɪn/",
+    "name": "/ˈkoʊstlaɪn/",
+    "vi": "đường bờ biển",
+    "senses": [
+      {
+        "def": "the land along a coast, especially when seen from the sea or the air",
+        "ex": [
+          {
+            "t": "a **long coastline**",
+            "spk": 0
+          },
+          {
+            "t": "a **rocky coastline** in New Zealand",
+            "spk": 0
+          },
+          {
+            "t": "along the **beautiful coastline**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Both Australia and Viet Nam are blessed with a ___ and sunny beaches.",
+        "a": "long coastline",
+        "n": "Cụm danh từ: long coastline (đường bờ biển dài)."
+      },
+      {
+        "s": "Seabirds nest high on the cliffs above New Zealand's dramatic ___.",
+        "a": "rocky coastline",
+        "n": "Cụm danh từ: rocky coastline (bờ biển đá dựng)."
+      }
+    ]
+  },
+  {
+    "id": "D7-113",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 1,
+    "word": "kangaroo",
+    "syl": "kan·ga·roo",
+    "pos": "noun",
+    "bre": "/ˌkæŋɡəˈruː/",
+    "name": "/ˌkæŋɡəˈruː/",
+    "vi": "chuột túi (Úc)",
+    "senses": [
+      {
+        "def": "a large Australian animal with a strong tail and back legs, that moves by jumping",
+        "ex": [
+          {
+            "t": "a **wild kangaroo**",
+            "spk": 0
+          },
+          {
+            "t": "a **baby kangaroo** in its mother's pouch",
+            "spk": 0
+          },
+          {
+            "t": "the **symbol of Australia**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "A ___ stays warm and safe inside its mother's pouch for several months.",
+        "a": "baby kangaroo",
+        "n": "Cụm danh từ: baby kangaroo (chuột túi con)."
+      },
+      {
+        "s": "While driving through the Australian outback, we spotted a ___ jumping past.",
+        "a": "wild kangaroo",
+        "n": "Cụm danh từ: wild kangaroo (chuột túi hoang dã)."
+      }
+    ]
+  },
+  {
+    "id": "D7-114",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 2,
+    "word": "native",
+    "syl": "na·tive",
+    "pos": "adjective",
+    "bre": "/ˈneɪtɪv/",
+    "name": "/ˈneɪtɪv/",
+    "vi": "bản xứ, bản địa",
+    "senses": [
+      {
+        "def": "connected with the place where you were born and lived for the first years of your life",
+        "ex": [
+          {
+            "t": "a **native speaker** of English",
+            "spk": 0
+          },
+          {
+            "t": "your **native language**",
+            "spk": 0
+          }
+        ]
+      },
+      {
+        "def": "existing naturally in a place",
+        "ex": [
+          {
+            "t": "animals **native to** Australia",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "Practising listening with a ___ helps students improve their pronunciation.",
+        "a": "native speaker",
+        "n": "Nghĩa 1 (bản xứ): native speaker (người bản xứ)."
+      },
+      {
+        "s": "Koalas and kangaroos are famous marsupials that are ___ Australia.",
+        "a": "native to",
+        "n": "Nghĩa 2 (bản địa): native to (có nguồn gốc tự nhiên tại)."
+      }
+    ]
+  },
+  {
+    "id": "D7-115",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 2,
+    "word": "historic",
+    "syl": "his·tor·ic",
+    "pos": "adjective",
+    "bre": "/hɪˈstɒrɪk/",
+    "name": "/hɪˈstɔːrɪk/",
+    "vi": "mang tính lịch sử",
+    "senses": [
+      {
+        "def": "important in history; likely to be thought of as important at some time in the future",
+        "ex": [
+          {
+            "t": "a **historic building** in London",
+            "spk": 0
+          },
+          {
+            "t": "explore a **historic site**",
+            "spk": 0
+          },
+          {
+            "t": "a **historic city** like Hue",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The Tower of London is a famous ___ standing beside the River Thames.",
+        "a": "historic building",
+        "n": "Cụm danh từ: historic building (tòa nhà lịch sử)."
+      },
+      {
+        "s": "Last summer, our family travelled to Hoi An to visit every ___.",
+        "a": "historic site",
+        "n": "Cụm danh từ: historic site (di tích lịch sử)."
+      }
+    ]
+  },
+  {
+    "id": "D7-116",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 2,
+    "word": "symbol",
+    "syl": "sym·bol",
+    "pos": "noun",
+    "bre": "/ˈsɪmbl/",
+    "name": "/ˈsɪmbl/",
+    "vi": "biểu tượng",
+    "senses": [
+      {
+        "def": "a person, an object, an event, etc. that represents a more general quality or situation",
+        "ex": [
+          {
+            "t": "a **national symbol** of Canada",
+            "spk": 0
+          },
+          {
+            "t": "a **symbol of peace**",
+            "spk": 0
+          },
+          {
+            "t": "the **maple leaf** symbol",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The red maple leaf on the flag is the proud ___ of Canada.",
+        "a": "national symbol",
+        "n": "Cụm danh từ: national symbol (biểu tượng quốc gia)."
+      },
+      {
+        "s": "Around the globe, a white dove is widely recognised as a ___.",
+        "a": "symbol of peace",
+        "n": "Cụm danh từ 3 từ: symbol of peace (biểu tượng hòa bình)."
+      }
+    ]
+  },
+  {
+    "id": "D7-117",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 2,
+    "word": "attraction",
+    "syl": "at·trac·tion",
+    "pos": "noun",
+    "bre": "/əˈtrækʃn/",
+    "name": "/əˈtrækʃn/",
+    "vi": "điểm thu hút du lịch",
+    "senses": [
+      {
+        "def": "an interesting or enjoyable place to go or thing to do",
+        "ex": [
+          {
+            "t": "a popular **tourist attraction**",
+            "spk": 0
+          },
+          {
+            "t": "the **main attraction** of New York",
+            "spk": 0
+          },
+          {
+            "t": "visit **local attractions**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "",
+    "q": [
+      {
+        "s": "The Statue of Liberty is an iconic ___ visited by millions each year.",
+        "a": "tourist attraction",
+        "n": "Cụm danh từ trực tiếp: tourist attraction (điểm thu hút du lịch)."
+      },
+      {
+        "s": "Niagara Falls is the ___ on the border between Canada and the USA.",
+        "a": "main attraction",
+        "n": "Cụm danh từ: main attraction (điểm thu hút chính)."
+      }
+    ]
+  },
+  {
+    "id": "D7-118",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 3,
+    "word": "unique",
+    "syl": "u·nique",
+    "pos": "adjective",
+    "bre": "/juˈniːk/",
+    "name": "/juˈniːk/",
+    "vi": "độc đáo, có một không hai",
+    "senses": [
+      {
+        "def": "being the only one of its kind; very special or unusual",
+        "ex": [
+          {
+            "t": "a **unique culture**",
+            "spk": 0
+          },
+          {
+            "t": "have a **unique opportunity** to practise English",
+            "spk": 0
+          },
+          {
+            "t": "plants **unique to** New Zealand",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE common, ordinary",
+    "q": [
+      {
+        "s": "The Maori people of New Zealand are proud of their rich and ___.",
+        "a": "unique culture",
+        "n": "Cụm danh từ: unique culture (nền văn hóa độc đáo)."
+      },
+      {
+        "s": "The kiwi bird is a flightless bird species that is ___ New Zealand.",
+        "a": "unique to",
+        "n": "Tính từ + giới từ: unique to (độc nhất chỉ có ở)."
+      }
+    ]
+  },
+  {
+    "id": "D7-119",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 3,
+    "word": "ancient",
+    "syl": "an·cient",
+    "pos": "adjective",
+    "bre": "/ˈeɪnʃənt/",
+    "name": "/ˈeɪnʃənt/",
+    "vi": "cổ đại, lâu đời",
+    "senses": [
+      {
+        "def": "belonging to a period of history that is thousands of years in the past; very old",
+        "ex": [
+          {
+            "t": "an **ancient town**",
+            "spk": 0
+          },
+          {
+            "t": "**ancient ruins** in Rome",
+            "spk": 0
+          },
+          {
+            "t": "**ancient traditions** kept alive today",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE modern",
+    "q": [
+      {
+        "s": "Hoi An is a charming ___ famous for its yellow houses and lanterns.",
+        "a": "ancient town",
+        "n": "Cụm danh từ: ancient town (phố cổ)."
+      },
+      {
+        "s": "Scottish Highland games still celebrate many ___ from centuries ago.",
+        "a": "ancient traditions",
+        "n": "Cụm danh từ: ancient traditions (các truyền thống lâu đời)."
+      }
+    ]
+  },
+  {
+    "id": "D7-120",
+    "grade": 7,
+    "sem": 2,
+    "unit": 12,
+    "level": 3,
+    "word": "official",
+    "syl": "of·fi·cial",
+    "pos": "adjective",
+    "bre": "/əˈfɪʃl/",
+    "name": "/əˈfɪʃl/",
+    "vi": "chính thức",
+    "senses": [
+      {
+        "def": "agreed to, said, done, etc. by somebody who is in a position of authority",
+        "ex": [
+          {
+            "t": "an **official language**",
+            "spk": 0
+          },
+          {
+            "t": "check the **official website**",
+            "spk": 0
+          },
+          {
+            "t": "attend an **official ceremony**",
+            "spk": 0
+          }
+        ]
+      }
+    ],
+    "xref": "OPPOSITE unofficial",
+    "q": [
+      {
+        "s": "English is the main ___ spoken in the UK, Australia, and New Zealand.",
+        "a": "official language",
+        "n": "Cụm danh từ: official language (ngôn ngữ chính thức)."
+      },
+      {
+        "s": "For exact ticket times, tourists should check the museum's ___.",
+        "a": "official website",
+        "n": "Cụm danh từ: official website (trang web chính thức)."
+      }
+    ]
+  }
+]

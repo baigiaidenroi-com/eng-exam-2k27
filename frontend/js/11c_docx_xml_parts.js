@@ -206,12 +206,12 @@ const DocxXmlParts = (function () {
   }
 
   function buildHeaderXml(brandText, watermarkOn) {
-    const label = String(brandText || '').trim() || 'ENG-EXAM STUDIO · TAI LIEU LUU HANH NOI BO';
+    const label = String(brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
     const wmPict = watermarkOn
       ? `<w:r><w:pict><v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" path="m@7,l@8,m@5,21600l@6,21600e"><v:path textpathok="t" o:connecttype="custom"/></v:shapetype><v:shape id="PowerPlusWaterMarkObject" type="#_x0000_t136" style="position:absolute;margin-left:0;margin-top:0;width:460pt;height:115pt;rotation:315;z-index:-251657216;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" fillcolor="#E2E8F0" stroked="f"><v:fill opacity=".55"/><v:textpath style="font-family:&quot;Arial&quot;;font-size:1pt" string="${xmlEsc(label.toUpperCase())}"/></v:shape></w:pict></w:r>`
       : '';
     const topBrand = brandText
-      ? runXml(brandText + '  ·  Tai lieu luu hanh noi bo', { italic: true, sz: 15, color: '94A3B8' })
+      ? runXml(brandText + '  ·  Tài liệu lưu hành nội bộ', { italic: true, sz: 15, color: '94A3B8' })
       : '';
     return [
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',

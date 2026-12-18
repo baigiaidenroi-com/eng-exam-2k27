@@ -10,7 +10,7 @@ import pathlib
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_VERSION = "3.3.0"
+APP_VERSION = "4.4.0"
 APP_NAME = "ENG-EXAM STUDIO"
 APP_SHORT = "EngExam"
 
@@ -41,7 +41,7 @@ def build_all():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>{APP_NAME} - Bien bao &amp; Tu dien Global Success 6-9</title>
+  <title>{APP_NAME} - Biển báo &amp; Từ điển Global Success 6–9</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
 {css_bundle}
@@ -55,38 +55,38 @@ def build_all():
       <span class="brand-ver">v{APP_VERSION}</span>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyen che do Gon/Full">Full</button>
-      <button type="button" class="icon-btn" data-act="quick_sync_now" title="Dong bo Delta ngay">&#x21BB;</button>
-      <button type="button" class="icon-btn" data-act="open_act_log" title="Nhat ky hoat dong">&#x1F514;<span class="badge hidden" id="badge-act">0</span></button>
-      <button type="button" class="icon-btn" data-act="open_err_log" title="Nhat ky loi">&#x1F41E;<span class="badge err hidden" id="badge-err">0</span></button>
+      <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyển chế độ Gọn/Full">Full</button>
+      <button type="button" class="icon-btn" data-act="quick_sync_now" title="Đồng bộ Delta ngay">&#x21BB;</button>
+      <button type="button" class="icon-btn" data-act="open_act_log" title="Nhật ký hoạt động">&#x1F514;<span class="badge hidden" id="badge-act">0</span></button>
+      <button type="button" class="icon-btn" data-act="open_err_log" title="Nhật ký lỗi">&#x1F41E;<span class="badge err hidden" id="badge-err">0</span></button>
     </div>
   </header>
 
   <div class="update-banner hidden no-print" id="update-banner">
-    <span id="update-banner-text">Co phien ban moi.</span>
-    <button type="button" class="btn btn-sm btn-primary" data-act="force_update_now">Cap nhat ngay</button>
+    <span id="update-banner-text">Có phiên bản mới.</span>
+    <button type="button" class="btn btn-sm btn-primary" data-act="force_update_now">Cập nhật ngay</button>
   </div>
 
   <nav class="pc-nav no-print" aria-label="Dieu huong chinh">
     <div class="pc-nav-inner">
-      <button type="button" class="pc-tab active" data-route-btn="signs" data-act="nav_go" data-val="signs">&#x1F6A7; Bien bao &amp; Thong bao</button>
-      <button type="button" class="pc-tab" data-route-btn="dict" data-act="nav_go" data-val="dict">&#x1F4D6; Tu dien (2-3 tu)</button>
-      <button type="button" class="pc-tab" data-route-btn="ingest" data-act="nav_go" data-val="ingest">&#x26A1; Nhap &amp; Radar</button>
-      <button type="button" class="pc-tab" data-route-btn="export" data-act="nav_go" data-val="export">&#x1F5A8; Xuat In 2 Cot</button>
-      <button type="button" class="pc-tab" data-route-btn="system" data-act="nav_go" data-val="system">&#x2699; He Thong</button>
+      <button type="button" class="pc-tab active" data-route-btn="signs" data-act="nav_go" data-val="signs">&#x1F6A7; Biển báo &amp; Thông báo</button>
+      <button type="button" class="pc-tab" data-route-btn="dict" data-act="nav_go" data-val="dict">&#x1F4D6; Từ điển (2–3 từ)</button>
+      <button type="button" class="pc-tab" data-route-btn="ingest" data-act="nav_go" data-val="ingest">&#x26A1; Nhập &amp; Radar</button>
+      <button type="button" class="pc-tab" data-route-btn="export" data-act="nav_go" data-val="export">&#x1F5A8; Xuất In Kho riêng</button>
+      <button type="button" class="pc-tab" data-route-btn="system" data-act="nav_go" data-val="system">&#x2699; Hệ Thống</button>
     </div>
   </nav>
 
   <main class="app-main" id="app-main">
-    <div class="panel">Dang khoi dong {APP_NAME}...</div>
+    <div class="panel">Đang khởi động {APP_NAME}...</div>
   </main>
 
   <nav class="bottom-nav no-print" aria-label="Dieu huong di dong">
-    <button type="button" class="bnav-btn active" data-route-btn="signs" data-act="nav_go" data-val="signs"><span class="ico">&#x1F6A7;</span><span>Bien bao</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="dict" data-act="nav_go" data-val="dict"><span class="ico">&#x1F4D6;</span><span>Tu dien</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="ingest" data-act="nav_go" data-val="ingest"><span class="ico">&#x26A1;</span><span>Nhap</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="export" data-act="nav_go" data-val="export"><span class="ico">&#x1F5A8;</span><span>Xuat In</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="system" data-act="nav_go" data-val="system"><span class="ico">&#x2699;</span><span>He Thong</span></button>
+    <button type="button" class="bnav-btn active" data-route-btn="signs" data-act="nav_go" data-val="signs"><span class="ico">&#x1F6A7;</span><span>Biển báo</span></button>
+    <button type="button" class="bnav-btn" data-route-btn="dict" data-act="nav_go" data-val="dict"><span class="ico">&#x1F4D6;</span><span>Từ điển</span></button>
+    <button type="button" class="bnav-btn" data-route-btn="ingest" data-act="nav_go" data-val="ingest"><span class="ico">&#x26A1;</span><span>Nhập</span></button>
+    <button type="button" class="bnav-btn" data-route-btn="export" data-act="nav_go" data-val="export"><span class="ico">&#x1F5A8;</span><span>Xuất In</span></button>
+    <button type="button" class="bnav-btn" data-route-btn="system" data-act="nav_go" data-val="system"><span class="ico">&#x2699;</span><span>Hệ Thống</span></button>
   </nav>
 
   <div id="modal-host"></div>
@@ -130,7 +130,7 @@ def build_all():
     (ROOT / "version.json").write_text(json.dumps(version_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     sw_js = f"""const CACHE_NAME = 'ees-cache-v{APP_VERSION}';
-const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json', './data/qcvn_formulas.json'];
+const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json', './data/qcvn_formulas.json', './data/dict_manifest.json'];
 
 self.addEventListener('install', (ev) => {{
   ev.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

@@ -404,5 +404,153 @@
     "confuse": [
       "W.222a"
     ]
+  },
+  {
+    "code": "S.503b",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "HƯỚNG TÁC DỤNG CỦA BIỂN (SANG TRÁI ←)",
+    "en": "DIRECTION OF APPLICATION (TO THE LEFT)",
+    "syn": [
+      "Applies to the left",
+      "Left side affected",
+      "Starting from here left"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s2_arr_left",
+    "param": "",
+    "stem": "Placed beneath a 'No Parking' sign, what does this left-pointing arrow mean?",
+    "opts": [
+      "The prohibition applies to the section on the left of the sign.",
+      "Drivers must turn left immediately.",
+      "Parking is free on the left side.",
+      "One-way traffic flows to the right."
+    ],
+    "ans": "A",
+    "trap": "Biển phụ mũi tên sang TRÁI = Hiệu lực biển chính áp dụng về phía bên trái.",
+    "confuse": [
+      "S.503a",
+      "S.503d"
+    ]
+  },
+  {
+    "code": "S.503e",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "HƯỚNG TÁC DỤNG CỦA BIỂN (CHIỀU DỌC: TIẾP TỤC VỀ PHÍA TRƯỚC ↑)",
+    "en": "DIRECTION OF APPLICATION (CONTINUES AHEAD ↑)",
+    "syn": [
+      "Rule starts/continues ahead",
+      "Applies beyond this sign",
+      "Forward zone affected"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s2_arr_up",
+    "param": "",
+    "stem": "Placed below a 'No Stopping' sign, what does a single upward arrow (↑) indicate?",
+    "opts": [
+      "The no-stopping zone has just ended.",
+      "The no-stopping rule starts or continues ahead from this sign.",
+      "Vehicles must drive straight only.",
+      "The road goes steeply uphill."
+    ],
+    "ans": "B",
+    "trap": "Mũi tên dọc chỉ LÊN (↑) = Hiệu lực biển chính BẮT ĐẦU/TIẾP TỤC từ sau biển.",
+    "confuse": [
+      "S.503f"
+    ]
+  },
+  {
+    "code": "S.503f",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "HƯỚNG TÁC DỤNG CỦA BIỂN (CHIỀU DỌC: KẾT THÚC TẠI BIỂN ↓)",
+    "en": "DIRECTION OF APPLICATION (ENDS AT THIS SIGN ↓)",
+    "syn": [
+      "Rule ends here",
+      "Applies before this sign only",
+      "End of restriction zone"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s2_arr_down",
+    "param": "",
+    "stem": "Placed below a 'No Parking' sign, what does a downward arrow (↓) tell drivers?",
+    "opts": [
+      "No parking begins right after this sign.",
+      "Parking is forbidden in the underground basement.",
+      "The no-parking restriction applies BEFORE this sign and ENDS here.",
+      "Drivers must slow down immediately."
+    ],
+    "ans": "C",
+    "trap": "Mũi tên dọc chỉ XUỐNG (↓) = Hiệu lực biển chính KẾT THÚC ngay tại vị trí đặt biển.",
+    "confuse": [
+      "S.503e"
+    ]
+  },
+  {
+    "code": "S.506b",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "HƯỚNG ĐƯỜNG ƯU TIÊN (RẼ TRÁI TẠI GIAO LỘ)",
+    "en": "COURSE OF THE PRIORITY ROAD TURNING LEFT",
+    "syn": [
+      "Priority road turns left",
+      "Main route bends left",
+      "Thick line = priority left"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "S_PANEL",
+    "glyph": "s2_prio_left",
+    "param": "",
+    "stem": "What does the thick black line bending left on this panel mean?",
+    "opts": [
+      "Turning left is prohibited at this junction.",
+      "Only trucks may turn left here.",
+      "The road to the left is a dead end.",
+      "The priority road turns to the left at the intersection ahead."
+    ],
+    "ans": "D",
+    "trap": "Nét ĐẬM cong sang trái = Hướng đường ưu tiên rẽ trái tại giao lộ.",
+    "confuse": [
+      "S.506a",
+      "I.401"
+    ]
+  },
+  {
+    "code": "S.505d",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "LOẠI XE ÁP DỤNG (CHỈ ÁP DỤNG CHO XE Ô TÔ CON / XE MÁY)",
+    "en": "APPLIES ONLY TO PASSENGER CARS / MOTORBIKES",
+    "syn": [
+      "Applies to cars only",
+      "Specific vehicle type",
+      "Only passenger vehicles affected"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s2_only_car",
+    "param": "",
+    "stem": "Placed under a speed limit or parking sign, what does this car panel mean?",
+    "opts": [
+      "The main sign above applies specifically to passenger cars.",
+      "Passenger cars are exempt from the sign above.",
+      "Only trucks must obey the sign above.",
+      "Car parking is free here."
+    ],
+    "ans": "A",
+    "trap": "Biển phụ hình ô tô con = Biển chính phía trên CHỈ áp dụng cho ô tô con.",
+    "confuse": [
+      "S.505a",
+      "S.509b"
+    ]
   }
 ]

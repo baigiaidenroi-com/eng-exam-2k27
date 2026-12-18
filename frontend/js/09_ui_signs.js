@@ -98,8 +98,9 @@ const UiSigns = (function () {
   function renderModeBar(myTotal) {
     return `
       <div class="toolbar" style="margin-bottom:10px">
-        <button type="button" class="btn ${flt.mode === 'qcvn' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="qcvn">&#x1F4DA; Thu vien Bien bao QCVN 41:2024 (San dung ngay)</button>
-        <button type="button" class="btn ${flt.mode === 'mine' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="mine">&#x1F4C2; Kho Suu tam &amp; De cua toi (${myTotal})</button>
+        <button type="button" class="btn ${flt.mode === 'qcvn' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="qcvn">&#x1F4DA; Thư viện Biển báo QCVN 41:2024 (485 biển · Dùng ngay)</button>
+        <button type="button" class="btn ${flt.mode === 'mine' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="mine">&#x1F4C2; Kho Sưu tầm &amp; Đề của tôi (${myTotal})</button>
+        <button type="button" class="btn btn-ok" data-act="sign_open_weekly">&#x1F4C5; Xuất Combo Tuần HK2 (1 Tờ A4 = 2 Mặt)</button>
       </div>`;
   }
 
@@ -246,6 +247,7 @@ const UiSigns = (function () {
     },
     act: {
       sign_switch_mode: (el) => { flt.mode = el.getAttribute('data-val') || 'qcvn'; AppShell.renderCurrentRoute(); },
+      sign_open_weekly: () => { if (window.UiDict && UiDict.setFilter) UiDict.setFilter({ mode: 'weekly' }); AppShell.setRoute('dict'); },
       sign_quick_verify: (el) => quickVerify(el.getAttribute('data-id')),
       sign_delete: (el) => removeQuestion(el.getAttribute('data-id')),
       sign_page_prev: () => { if (flt.page > 1) { flt.page--; AppShell.renderCurrentRoute(); } },

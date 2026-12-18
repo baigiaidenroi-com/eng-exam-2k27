@@ -160,3 +160,25 @@
 }
 .adv-details[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
 .adv-details-body { padding: 12px; }
+
+/* v4.1: Oxford Learner's Dictionary Entry Cards (MARRIED sample style) */
+.ox-entry {
+  font-family: "Times New Roman", Georgia, serif; font-size: 14.5px; line-height: 1.48;
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 11px 14px; margin-top: 6px;
+}
+.ox-prompt { font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+.ox-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.ox-word { font-size: 18px; font-weight: 800; color: #334155; letter-spacing: 0.2px; }
+.ox-pos { font-size: 14.5px; color: #475569; }
+.ox-phon { color: #475569; font-size: 13.5px; margin-left: 4px; display: flex; align-items: center; gap: 5px; }
+.ox-ico { display: inline-flex; align-items: center; vertical-align: middle; }
+.ox-ico svg { display: block; }
+.ox-sense { margin-top: 7px; padding-left: 6px; }
+.ox-sense-def { display: flex; align-items: center; gap: 5px; color: #111827; }
+.ox-ex-list { margin: 4px 0 4px 24px; padding: 0; }
+.ox-ex-list li { margin-bottom: 2px; color: #1f2937; }
+.ox-xref { margin: 5px 0 6px 18px; font-size: 13px; color: #475569; font-family: Arial, sans-serif; }
+.ox-q-list { margin-top: 9px; padding-top: 7px; border-top: 1px dashed #cbd5e1; }
+.ox-q-item { margin-bottom: 5px; font-size: 14.5px; }
+.ox-blank { color: #0f172a; font-weight: 600; letter-spacing: 0.3px; }
+.ox-ans-red { color: #dc2626; font-weight: 800; text-decoration: underline; }

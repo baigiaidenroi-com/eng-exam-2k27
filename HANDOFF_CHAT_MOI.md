@@ -1,19 +1,17 @@
-# HANDOFF CONTINUITY - ENG-EXAM STUDIO v3.3.0 FINAL (FULL 428 SIGNS + ANTI-LEAK + FULL EXAM SUITE)
+# HANDOFF CONTINUITY - ENG-EXAM STUDIO v4.4.0 FINAL (COMPLETE EDITION)
 
-## 1. Trang thai Hien tai (HOAN TAT 100% TOAN BO LO TRINH v1.x -> v3.3.0 FINAL)
-- **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tai `eng-exam-2k27.vercel.app`).
-- **Phien ban:** `3.3.0` | **Zero-Setup First:** Dung ngay 100% Thu vien 428 bien bao, Xuat .DOCX Pro, Lich su in cuc bo & Seat Stamp khong can cai GAS hay API Key.
-- **Backend GAS:** 5 tep `backend/00..04*.gs` giu nguyen 100% (chi can neu muon dong bo Kho rieng/PDF AI).
+## 1. Trạng thái Hoàn thiện 100% (v4.4.0 FINAL)
+- **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tại `eng-exam-2k27.vercel.app`).
+- **Phiên bản:** `4.4.0` | **Zero-Setup First:** Dùng 100% không cần GAS hay API Key; 5 tệp `backend/*.gs` giữ nguyên 100%.
+- **Giao diện:** 100% Tiếng Việt có dấu chuẩn chỉnh, 100% In Màu chuẩn Phụ lục M QCVN 41:2024, Đáp án đúng IN ĐẬM MÀU ĐỎ (`#DC2626`).
 
-## 2. Kien truc Kho 428 Bien Bao (Tai luoi 11 tep JSON trong `data/`, 0 lag / 0 tran RAM)
-- `data/qcvn_manifest.json` (6 nhom + 36 Cap de nham) & `data/qcvn_formulas.json` (Bang Tong + 6 Cong thuc dau nhom).
-- 228 FULL QCVN 41:2024: `qcvn_p.json` (60), `qcvn_w.json` (68), `qcvn_r.json` (42), `qcvn_i.json` (44), `qcvn_s.json` (14).
-- 200 FULL PUB (10 tieu nhom x 20 bien): `qcvn_pub_1.json` (001-050), `qcvn_pub_2.json` (051-100), `qcvn_pub_3.json` (101-150), `qcvn_pub_4.json` (151-200).
-- Dong co Vector SVG + ISO/OSHA (`09e_qcvn_glyphs.js`, `09e_qcvn_glyphs_w.js`, `09e_qcvn_glyphs_isp.js`, `09e_qcvn_glyphs_ext.js`, `09e_pub_renderer.js`, `09f_qcvn_svg.js`).
-- Dong co Xuat `.DOCX` Pro & Chong Photo (`11c_docx_xml_parts.js`, `11e_qcvn_docx.js`, `11e2_qcvn_handbook.js`, `09i_qcvn_history.js`):
-  * De Trac Nghiem (2 cot, 2x2 dap an ngan, 1-4 ma de, 3 che do Dap an gom ca anh 180°, Dinh danh HS-01..HS-40).
-  * So Tay Sieu Toc (10-12 bien/mat, ☐☐☐, Khuyet tu khoa chong photo) & Cheat Sheet 36 Bien (1 to A4 2 mat).
-  * Brand-Lock tu do + Watermark VML cheo `#E2E8F0` trong `word/header1.xml` + Lich su in cuc bo theo lop (`ees_qcvn_print_hist_v1`, sao luu trong Backup `.ZIP`).
+## 2. Toàn bộ Kho Dữ liệu Tải Lười JSON (`data/` — 0 lag, 0 tràn RAM)
+- **485 Biển báo Màu QCVN + Công cộng:** `qcvn_p.json` (66), `qcvn_w.json` (84), `qcvn_r.json` (55), `qcvn_i.json` (61), `qcvn_s.json` (19), `qcvn_pub_1..4.json` (200), `qcvn_manifest.json` (40 Cặp Dễ Nhầm), `qcvn_formulas.json` (6 Công thức đầu nhóm).
+- **480 Mục Từ điển Oxford Global Success 6–9 (960 câu điền 2–3 từ, 0 trùng lặp xuyên 4 khối):**
+  - `dict_g6.json` (120), `dict_g7.json` (120), `dict_g8.json` (120), `dict_g9.json` (120), `dict_manifest.json` (4/4 khối đã mở khóa).
+  - Mỗi Unit (48 Unit) chuẩn 10 từ: 3 Mức 1 + 4 Mức 2 + 3 Mức 3 (60 từ HK1 + 60 từ HK2/khối).
 
-## 3. Cac phan khu song song van hoat dong 100%
-- Kho Suu tam & De cua toi (Tab 1 che do 2), Kho Tu dien 2-3 tu TP.HCM (Tab 2 - 240 tu Global Success 6-9), Nhap & Radar PDF/DOCX/AI (Tab 3), Xuat In 2 Cot Kho rieng (Tab 4), He Thong / Mobile 1-Click ZIP / Health Check / Backup-Restore (Tab 5).
+## 3. Hệ thống Xuất Kiềng 3 Chân & Bảo mật Chất xám
+- **Biển báo (`11e_qcvn_docx.js`, `11e2_qcvn_handbook.js`, `11e3_zalo_exporter.js`):** Đề HS 3 cột A4 Dọc (4–5 biển/cột), Bản GV 3 cột Y Hệt (chú thích kế bên hình + nền xám dưới câu, tùy chọn A4 Ngang), Ảnh Giải Zalo HD 1080px (tách đôi không kèm phương án nhiễu), Sổ Tay Màu & Tờ Tóm Tắt 36 Biển.
+- **Từ điển Oxford (`10d_dict_ox_icons.js`, `10e_dict_docx.js`, `10f_dict_zalo.js`, `10g_ui_dict_lib.js`):** Chuẩn mẫu `MARRIED` với 2 mini-icon PNG nhúng (`ox_key.png`, `ox_spk.png`), gạch chân đếm số từ, 3 đầu ra Đề HS / Bản GV Đáp án Đỏ / Ảnh Zalo HD.
+- **Lộ Trình Tuần HK2 — 1 Tờ A4 Hai Mặt (`10h_weekly_combo.js`, `10i_ui_weekly_plan.js`):** Mặt 1 = 15 Biển báo FULL 6 nhóm (3 cột) + Mặt 2 = 5 Từ điển Oxford nửa Unit (2 cột) + Gói 4 Ảnh Giải Zalo Tuần HD + Brand-Lock + Watermark + Seat Stamp + Lịch sử in cục bộ.

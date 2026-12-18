@@ -15,26 +15,26 @@ const UiSystem = (function () {
     main.innerHTML = `
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">1. Thuong Hieu Doc Quyen &amp; Chong Photocopy (Brand-Lock)</h3>
-          <span class="chip chip-ok">Luu rieng tren may nay · 0 lo len GitHub</span>
+          <h3 class="panel-title">1. Thương Hiệu Độc Quyền &amp; Chống Photocopy (Brand-Lock)</h3>
+          <span class="chip chip-ok">Lưu riêng trên máy này · 0 lộ lên GitHub</span>
         </div>
         <div class="field">
-          <label>Ten Thay/Co, Ten Lop hoac SDT/Zalo (tu dong in vao thanh tieu de den &amp; chan trang moi tep .DOCX)</label>
+          <label>Tên Thầy/Cô, Tên Lớp hoặc SĐT/Zalo (tự động in vào tiêu đề, chân trang .DOCX và ảnh Zalo)</label>
           <div class="toolbar" style="margin:0">
             <input class="input input-grow" id="sys-brand-text" value="${escHtml(cfg.brandText || '')}" placeholder="VD: Lop Tieng Anh Thay Tien - 09xx.xxx.xxx" />
-            <button type="button" class="btn btn-primary" data-act="sys_save_brand">Luu Thuong Hieu</button>
+            <button type="button" class="btn btn-primary" data-act="sys_save_brand">Lưu Thương Hiệu</button>
           </div>
           <label style="margin-top:6px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
             <input type="checkbox" id="sys-wm-chk" ${cfg.watermarkOn ? 'checked' : ''} data-chg="sys_toggle_wm" />
-            <span>Bat Watermark chu cheo nhat (#E2E8F0) tren nen moi trang .DOCX (em mat khi in phun, hien dam khi photocopy)</span>
+            <span>Bật Watermark chữ chéo nhạt (#E2E8F0) trên nền mỗi trang .DOCX (êm mắt khi in, hiện đậm khi photocopy)</span>
           </label>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">2. Mobile 1-Click Update tu tep .ZIP (Khong can giai nen)</h3>
-          <span class="chip chip-ok">Phien ban ${escHtml(APP_CONFIG.VERSION)}</span>
+          <h3 class="panel-title">2. Cập nhật 1-Click trên Điện thoại từ tệp .ZIP (Không cần giải nén)</h3>
+          <span class="chip chip-ok">Phiên bản ${escHtml(APP_CONFIG.VERSION)}</span>
         </div>
         <div class="form-grid cols-3" style="margin-bottom:8px">
           <div class="field"><label>GitHub Owner</label><input class="input" id="cfg-gh-owner" value="${escHtml(cfg.ghOwner)}" placeholder="baigiaidenroi-com" /></div>
@@ -47,7 +47,7 @@ const UiSystem = (function () {
         </div>
         <div class="toolbar">
           <input type="file" accept=".zip" class="input input-grow" data-chg="sys_zip_pick" />
-          <button type="button" class="btn btn-primary" data-act="sys_zip_deploy" ${parsedZipState ? '' : 'disabled'}>Day 1 Commit len GitHub</button>
+          <button type="button" class="btn btn-primary" data-act="sys_zip_deploy" ${parsedZipState ? '' : 'disabled'}>Đẩy 1 Commit lên GitHub</button>
         </div>
         <div id="zip-inspect-box">
           ${parsedZipState ? renderZipPreview(parsedZipState) : '<div class="kpi-sub">Chon tep .ZIP ban cap nhat moi de App tu giai nen trong RAM va day len Vercel.</div>'}
@@ -56,19 +56,19 @@ const UiSystem = (function () {
 
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">3. Phien ban PWA, Sao Luu &amp; Khoi Phuc (.ZIP)</h3>
+          <h3 class="panel-title">3. Phiên bản PWA, Sao Luu &amp; Khoi Phuc (.ZIP)</h3>
           <span class="chip chip-blue">v${escHtml(APP_CONFIG.VERSION)}</span>
         </div>
         <div class="toolbar">
-          <button type="button" class="btn" data-act="sys_check_ver">Kiem tra ban moi</button>
-          <button type="button" class="btn btn-err" data-act="force_update_now">Ep xoa Cache &amp; Tai ban moi</button>
-          <button type="button" class="btn" data-act="sys_seed_demo">Nap du lieu mau</button>
-          <button type="button" class="btn" data-act="sys_clear_local">Xoa bo dem IndexedDB</button>
+          <button type="button" class="btn" data-act="sys_check_ver">Kiểm tra bản mới</button>
+          <button type="button" class="btn btn-err" data-act="force_update_now">Ép xóa Cache &amp; Tải bản mới</button>
+          <button type="button" class="btn" data-act="sys_seed_demo">Nạp dữ liệu mẫu</button>
+          <button type="button" class="btn" data-act="sys_clear_local">Xóa bộ đệm IndexedDB</button>
         </div>
         <div class="toolbar" style="margin-bottom:0;padding-top:8px;border-top:1px solid var(--border)">
-          <label><input type="checkbox" id="chk-backup-imgs" checked /> Kem anh bien bao offline</label>
-          <button type="button" class="btn btn-primary" data-act="sys_backup_zip_full">Tai Sao Luu Toan Bo (.ZIP)</button>
-          <label class="btn" style="cursor:pointer">Khoi Phuc Tu Tep .ZIP
+          <label><input type="checkbox" id="chk-backup-imgs" checked /> Kèm ảnh biển báo offline</label>
+          <button type="button" class="btn btn-primary" data-act="sys_backup_zip_full">Tải Sao Lưu Toàn Bộ (.ZIP)</button>
+          <label class="btn" style="cursor:pointer">Khôi Phục Từ Tệp .ZIP
             <input type="file" accept=".zip" class="hidden" data-chg="sys_restore_pick" />
           </label>
         </div>
@@ -76,7 +76,7 @@ const UiSystem = (function () {
 
       <details class="adv-details" ${(cfg.gasUrl || keys.length) ? '' : ''}>
         <summary>
-          <span>&#x1F527; Cai Dat Nang Cao — Tuy Chon (Chi can bat neu muon tu nap PDF/AI hoac dong bo Google Sheets)</span>
+          <span>&#x1F527; Cài Đặt Nâng Cao — Tùy Chọn (Chỉ cần bật nếu muốn tự nạp PDF/AI hoặc đồng bộ Google Sheets)</span>
           <span class="chip ${cfg.gasUrl ? 'chip-ok' : ''}">${cfg.gasUrl ? 'GAS Da noi' : 'Khong bat buoc'} &middot; ${keys.length} AI Key</span>
         </summary>
         <div class="adv-details-body">
@@ -183,13 +183,13 @@ const UiSystem = (function () {
   AppShell.registerHandlers({
     chg: {
       sys_zip_pick: async (el) => { const f = el.files && el.files[0]; if (f) await inspectSelectedZip(f); },
-      sys_toggle_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); AppShell.toast(el.checked ? 'Da bat Watermark chong photo!' : 'Da tat Watermark.', 'ok'); }
+      sys_toggle_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); AppShell.toast(el.checked ? 'Đã bật Watermark chống photo!' : 'Đã tắt Watermark.', 'ok'); }
     },
     act: {
       sys_save_brand: () => {
         const inp = document.getElementById('sys-brand-text');
         saveLocalCfg({ brandText: inp ? inp.value.trim() : '' });
-        AppShell.toast('Da luu Thuong hieu Brand-Lock thanh cong!', 'ok');
+        AppShell.toast('Đã lưu Thương hiệu Brand-Lock thành công!', 'ok');
       },
       sys_save_gas: () => {
         saveLocalCfg({ gasUrl: document.getElementById('cfg-gas-url').value.trim(), appKey: document.getElementById('cfg-app-key').value.trim() });
@@ -248,7 +248,7 @@ const UiSystem = (function () {
         AppShell.toast('Da nap du lieu mau vao kho cuc bo!', 'ok');
       },
       sys_clear_local: async () => {
-        const ok = await AppShell.confirmDialog('Xoa bo dem IndexedDB', 'Xoa toan bo du lieu tam tren trinh duyet (du lieu tren Google Sheets van giu nguyen)?');
+        const ok = await AppShell.confirmDialog('Xóa bộ đệm IndexedDB', 'Xoa toan bo du lieu tam tren trinh duyet (du lieu tren Google Sheets van giu nguyen)?');
         if (!ok) return;
         await IDBStore.clearAllData();
         saveLocalCfg({ lastSyncTs: '' });

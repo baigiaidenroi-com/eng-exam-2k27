@@ -1,0 +1,29 @@
+[APP: eng-exam-studio]
+[VERSION: 4.4.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+BẢN FINAL v4.4.0 — FULL 485 BIỂN MÀU QCVN + 480 TỪ OXFORD LỚP 6–9 (960 CÂU)
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN CÀI ĐẶT HOẶC ĐỤNG VÀO GOOGLE APPS SCRIPT!
+   Mở App là dùng ngay 100% toàn bộ Biển báo + Từ điển + Lộ Trình Tuần + Xuất .DOCX & Ảnh Zalo.
+
+TỔNG HỢP ĐẦY ĐỦ TRONG BẢN FINAL v4.4.0:
+1. KHO 485 BIỂN BÁO MÀU CHUẨN QCVN 41:2024/BGTVT (TẢI LƯỜI JSON · 0 LAG):
+   - 285 Biển Giao thông VN đầy đủ 5 nhóm (P:66, W:84, R:55, I/IE:61, S:19) + 200 Biển Công cộng/Trường học (10 tiểu nhóm x 20) + 40 Cặp Dễ Nhầm + 6 Công thức Đầu Nhóm.
+   - 100% In Màu chuẩn Phụ lục M QCVN (#ED1C24 / #FFDE00 / #0052A5 / #008B45) · Đáp án đúng IN ĐẬM MÀU ĐỎ (#DC2626).
+   - 3 Đầu ra 1-Click: Đề HS 3 Cột A4 Dọc (4–5 biển/cột) · Bản GV 3 Cột Y Hệt Bố Cục (Chú thích FULL ngay kế bên hình & dưới câu) · Ảnh Giải Zalo HD 1080px (không kèm phương án nhiễu, nướng Thương hiệu + Watermark).
+2. KHO 480 MỤC TỪ ĐIỂN OXFORD CHUẨN MẪU (MARRIED) — GLOBAL SUCCESS 6, 7, 8, 9 (960 CÂU ĐIỀN 2–3 TỪ):
+   - Lớp 6: 120 từ (240 câu) · Lớp 7: 120 từ (240 câu) · Lớp 8: 120 từ (240 câu) · Lớp 9: 120 từ (240 câu).
+   - 100% mỗi Unit đủ 10 từ chuẩn SGK (60 HK1 + 60 HK2) chia đều 3 Mức 1 + 4 Mức 2 + 3 Mức 3 · 0 từ trùng lặp xuyên 4 khối.
+   - Nhúng 2 mini-icon PNG chìa khóa Oxford & loa phát âm (0 lỗi font trên Word & LibreOffice Writer).
+3. LỘ TRÌNH TUẦN HK2 — 1 TỜ A4 HAI MẶT MÀU (10h_weekly_combo.js & 10i_ui_weekly_plan.js):
+   - Mặc định mở sẵn HK2 (Unit 7–12 · 12 Tuần) cho cả 4 khối 6–9; năm sau bấm 1-Click sang HK1 (Unit 1–6 · 12 Tuần).
+   - Mặt 1: 15 Biển báo FULL 6 nhóm (3 cột A4 Màu) | Mặt 2: 5 Từ điển Oxford nửa Unit (2 cột = 10 câu) + Góc tự chấm Zalo.
+   - 3 nút Xuất 1-Click: Phiếu HS 1 Tờ A4 (2 Mặt Màu) · Bản GV 1 Tờ A4 (Đáp án Đỏ) · Gói 4 Ảnh Giải Zalo Tuần HD.
+
+CẬP NHẬT 1-CLICK (30 GIÂY):
+- PC Windows: Giải nén eng-exam-studio-v4.4.zip đè vào thư mục dự án cũ -> Bấm đúp 1_CLICK_DAY_LEN_GITHUB.bat -> Đợi 30s -> Ctrl+Shift+R.
+- Mobile    : Hệ Thống -> Mục 2 -> Chọn thẳng tệp eng-exam-studio-v4.4.zip -> Nhập PIN -> Đẩy 1 Commit -> Đợi 35s tự tải lại.

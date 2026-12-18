@@ -11,6 +11,7 @@ Gate 6: SHA-256 manifest diff audit
 
 import hashlib
 import json
+from collections import Counter
 import pathlib
 import py_compile
 import re
@@ -253,6 +254,36 @@ def run_audit():
                     errors.append(
                         f"[GATE 2b] Load-order TDZ crash: {ff.name}:{ln_no} calls '{sym}' before {sym_order[sym][1]} loads"
                     )
+
+
+    # --- GATE 2c: Oxford Dictionary Zero-Duplicate & 2-3 Word Answer Audit ---
+    dm_path = ROOT / "data" / "dict_manifest.json"
+    if dm_path.exists():
+        dm = json.loads(dm_path.read_text(encoding="utf-8"))
+        seen_words = {}
+        for gr in dm.get("grades", []):
+            if not gr.get("ready"):
+                continue
+            df = ROOT / gr["file"]
+            entries = json.loads(df.read_text(encoding="utf-8"))
+            if len(entries) != 120:
+                errors.append(f"[GATE 2c] {gr['file']} must have 120 entries (10/unit x 12), found {len(entries)}")
+            for u_chk in range(1, 13):
+                u_arr = [x for x in entries if int(x.get("unit", 0)) == u_chk]
+                if len(u_arr) != 10:
+                    errors.append(f"[GATE 2c] {gr['file']} Unit {u_chk} has {len(u_arr)} entries (must be 10)")
+                lv_cnt = Counter(int(x.get("level", 0)) for x in u_arr)
+                if lv_cnt != {1: 3, 2: 4, 3: 3}:
+                    errors.append(f"[GATE 2c] {gr['file']} Unit {u_chk} levels={dict(lv_cnt)} (must be 3/4/3)")
+            for e in entries:
+                w = e["word"].lower().strip()
+                if w in seen_words:
+                    errors.append(f"[GATE 2c] Duplicate dictionary headword '{w}' in {e['id']} and {seen_words[w]}")
+                seen_words[w] = e["id"]
+                for qi, qobj in enumerate(e.get("q", [])):
+                    wc = len(str(qobj.get("a", "")).strip().split())
+                    if wc < 2 or wc > 3:
+                        errors.append(f"[GATE 2c] {e['id']} Q{qi+1} answer '{qobj.get('a')}' has {wc} words (must be 2-3)")
 
     # --- GATE 3: Event Delegation, 0 Native Dialogs, 0 Inline HTML Events ---
     used_acts, used_inps, used_chgs = set(), set(), set()

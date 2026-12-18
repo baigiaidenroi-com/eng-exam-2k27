@@ -1241,5 +1241,386 @@
       "R.411",
       "P.127c"
     ]
+  },
+  {
+    "code": "R.301i",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "HƯỚNG ĐI THẲNG VÀ RẼ PHẢI / TRÁI TẠI ĐẢO AN TOÀN",
+    "en": "PROCEED AHEAD OR TURN PAST TRAFFIC ISLAND",
+    "syn": [
+      "Follow island direction",
+      "Go straight or turn",
+      "Mandatory direction at island"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "r2_island_dir",
+    "param": "",
+    "stem": "What does this circular blue sign direct drivers to do?",
+    "opts": [
+      "Make a U-turn around the traffic island.",
+      "Stop and park next to the island.",
+      "Follow the mandatory forward or right direction past the island.",
+      "Reverse into the side street."
+    ],
+    "ans": "C",
+    "trap": "Hiệu lệnh bắt buộc hướng đi tại khu vực có đảo giao thông.",
+    "confuse": [
+      "R.301f"
+    ]
+  },
+  {
+    "code": "R.403e",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "ĐƯỜNG DÀNH CHO XE MÁY (MÔ TÔ)",
+    "en": "ROAD RESERVED FOR MOTORCYCLES ONLY",
+    "syn": [
+      "Motorbikes-only road",
+      "Motorcycles exclusively",
+      "No cars or trucks allowed"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r2_road_moto",
+    "param": "",
+    "stem": "Which vehicles are allowed on a road with this rectangular blue sign?",
+    "opts": [
+      "Passenger cars and heavy trucks.",
+      "Buses and school coaches only.",
+      "Pedestrians walking dogs.",
+      "Motorcycles and motorbikes exclusively."
+    ],
+    "ans": "D",
+    "trap": "Đường dành riêng cho xe máy (R.403e), khác biển làn đường R.412d.",
+    "confuse": [
+      "R.404e",
+      "P.104"
+    ]
+  },
+  {
+    "code": "R.403f",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "ĐƯỜNG DÀNH CHO XE ĐẠP / XE THÔ SƠ (HÌNH CHỮ NHẬT)",
+    "en": "ROAD RESERVED FOR BICYCLES / NON-MOTORIZED VEHICLES",
+    "syn": [
+      "Cycleway only",
+      "Dedicated bicycle road",
+      "No motor vehicles"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r2_road_bike",
+    "param": "",
+    "stem": "Who is permitted to travel on this road?",
+    "opts": [
+      "Bicycles and non-motorized vehicles only.",
+      "Motorbikes and cars at high speed.",
+      "Heavy lorries carrying farm goods.",
+      "City express buses only."
+    ],
+    "ans": "A",
+    "trap": "Đường dành riêng cho xe đạp / xe thô sơ (hình chữ nhật xanh).",
+    "confuse": [
+      "R.404f",
+      "R.304",
+      "P.110a"
+    ]
+  },
+  {
+    "code": "R.404e",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT ĐƯỜNG DÀNH CHO XE MÁY",
+    "en": "END OF ROAD RESERVED FOR MOTORCYCLES",
+    "syn": [
+      "Motorbike road ends",
+      "Mixed traffic resumes",
+      "Dedicated motorbike road finishes"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r2_road_moto",
+    "param": "",
+    "stem": "What does this sign crossed by a red diagonal stripe mean?",
+    "opts": [
+      "Motorcycles are banned from the city ahead.",
+      "The road reserved exclusively for motorcycles ends here.",
+      "A new motorbike-only highway begins.",
+      "Motorbikes must stop immediately."
+    ],
+    "ans": "B",
+    "trap": "Gạch đỏ chéo = Hết đoạn đường dành riêng cho xe máy.",
+    "confuse": [
+      "R.403e"
+    ]
+  },
+  {
+    "code": "R.404f",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT ĐƯỜNG DÀNH CHO XE ĐẠP / XE THÔ SƠ",
+    "en": "END OF ROAD RESERVED FOR BICYCLES",
+    "syn": [
+      "Cycleway ends",
+      "Bicycle-only road finishes",
+      "Shared traffic ahead"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r2_road_bike",
+    "param": "",
+    "stem": "What does this sign indicate to cyclists?",
+    "opts": [
+      "Bicycles are strictly prohibited ahead.",
+      "A new cycle path starts right here.",
+      "The dedicated road for bicycles ends here; watch out for mixed traffic.",
+      "Cyclists must carry their bikes across."
+    ],
+    "ans": "C",
+    "trap": "Gạch đỏ chéo = Hết đường dành riêng cho xe đạp.",
+    "confuse": [
+      "R.403f"
+    ]
+  },
+  {
+    "code": "R.412h",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ TẢI VÀ XE KHÁCH",
+    "en": "DEDICATED LANE FOR TRUCKS AND BUSES",
+    "syn": [
+      "Truck & bus lane only",
+      "Heavy vehicles lane",
+      "Reserved for lorries and coaches"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "r2_lane_truck_bus",
+    "param": "",
+    "stem": "Which vehicles should use this lane?",
+    "opts": [
+      "Bicycles and pedestrians.",
+      "Passenger cars and taxis only.",
+      "Motorbikes under 50cc.",
+      "Trucks and passenger buses."
+    ],
+    "ans": "D",
+    "trap": "Làn đường dành riêng cho cả xe tải và xe khách.",
+    "confuse": [
+      "R.412c",
+      "R.412a"
+    ]
+  },
+  {
+    "code": "R.412j",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ CON",
+    "en": "END OF DEDICATED PASSENGER CAR LANE",
+    "syn": [
+      "Car lane ends",
+      "Car-only lane finishes",
+      "General lanes resume"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_car",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "The dedicated lane for passenger cars ends here.",
+      "Passenger cars are prohibited ahead.",
+      "A new car-only lane starts here.",
+      "Parking is banned in this lane."
+    ],
+    "ans": "A",
+    "trap": "Gạch đỏ chéo trên biển làn xe con = Hết làn dành riêng cho ô tô con.",
+    "confuse": [
+      "R.412b"
+    ]
+  },
+  {
+    "code": "R.412k",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ TẢI",
+    "en": "END OF DEDICATED TRUCK LANE",
+    "syn": [
+      "Truck lane ends",
+      "Lorry lane finishes",
+      "Mixed lanes ahead"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_truck",
+    "param": "",
+    "stem": "What does this sign tell truck drivers?",
+    "opts": [
+      "Trucks are banned from this highway.",
+      "The dedicated lane for trucks ends here.",
+      "Trucks must increase speed to 90 km/h.",
+      "A weigh station is located ahead."
+    ],
+    "ans": "B",
+    "trap": "Hết làn đường dành riêng cho xe ô tô tải.",
+    "confuse": [
+      "R.412c"
+    ]
+  },
+  {
+    "code": "R.412l",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO XE MÔ TÔ (XE MÁY)",
+    "en": "END OF DEDICATED MOTORCYCLE LANE",
+    "syn": [
+      "Motorbike lane ends",
+      "Motorcycle-only lane finishes",
+      "Watch for mixed traffic"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_moto",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Motorbikes cannot drive any further.",
+      "Motorbikes must turn left immediately.",
+      "The dedicated lane for motorcycles ends here.",
+      "Motorbike parking begins ahead."
+    ],
+    "ans": "C",
+    "trap": "Hết làn đường dành riêng cho xe máy.",
+    "confuse": [
+      "R.412d"
+    ]
+  },
+  {
+    "code": "R.412m",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO XE ĐẠP",
+    "en": "END OF DEDICATED BICYCLE LANE",
+    "syn": [
+      "Cycle lane ends",
+      "Bike lane finishes",
+      "Share road carefully ahead"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_bike",
+    "param": "",
+    "stem": "What does this sign warn cyclists?",
+    "opts": [
+      "Bicycles are banned from entering the town.",
+      "A new cycling track begins.",
+      "Cyclists must stop and dismount.",
+      "The dedicated bicycle lane ends here."
+    ],
+    "ans": "D",
+    "trap": "Hết làn đường dành riêng cho xe đạp.",
+    "confuse": [
+      "R.412e"
+    ]
+  },
+  {
+    "code": "R.412n",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO Ô TÔ VÀ XE MÁY",
+    "en": "END OF DEDICATED CAR AND MOTORCYCLE LANE",
+    "syn": [
+      "Car & motorbike lane ends",
+      "Dedicated motor lane finishes",
+      "Normal traffic ahead"
+    ],
+    "freq": 1,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "rect_car_moto",
+    "param": "",
+    "stem": "What does this sign show?",
+    "opts": [
+      "The dedicated lane for cars and motorcycles ends here.",
+      "Cars and motorbikes are banned ahead.",
+      "Only buses may continue ahead.",
+      "Parking is permitted in this lane."
+    ],
+    "ans": "A",
+    "trap": "Hết làn đường dành riêng cho xe ô tô và xe máy.",
+    "confuse": [
+      "R.412f"
+    ]
+  },
+  {
+    "code": "R.412o",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG CHO XE MÁY VÀ XE ĐẠP",
+    "en": "END OF DEDICATED MOTORBIKE AND BICYCLE LANE",
+    "syn": [
+      "Two-wheeler lane ends",
+      "Moto & bike lane finishes",
+      "Merge carefully ahead"
+    ],
+    "freq": 1,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_moto_bike",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Two-wheelers are prohibited ahead.",
+      "The dedicated lane for motorcycles and bicycles ends here.",
+      "Only trucks may enter this lane.",
+      "A bike shop is closed ahead."
+    ],
+    "ans": "B",
+    "trap": "Hết làn đường dành riêng cho xe máy và xe đạp.",
+    "confuse": [
+      "R.412g"
+    ]
+  },
+  {
+    "code": "R.420z",
+    "group": "R",
+    "sub": "zone",
+    "vi": "TỐC ĐỘ TỐI ĐA CHO PHÉP TRONG KHU VỰC KIỂM SOÁT",
+    "en": "REGULATORY SPEED ZONE BEGINS",
+    "syn": [
+      "Controlled speed zone",
+      "Follow posted zone speed",
+      "Urban regulatory zone"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "r2_reg_zone",
+    "param": "50",
+    "stem": "What does this blue regulatory zone sign inform drivers?",
+    "opts": [
+      "Speed limits no longer apply.",
+      "You are leaving the expressway.",
+      "You are entering a regulated traffic zone with mandatory lane and speed rules.",
+      "Parking is completely free inside."
+    ],
+    "ans": "C",
+    "trap": "Khu vực quy định hiệu lệnh tốc độ và tổ chức giao thông bắt buộc.",
+    "confuse": [
+      "R.420"
+    ]
   }
 ]

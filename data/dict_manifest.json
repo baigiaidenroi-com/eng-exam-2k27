@@ -1,0 +1,90 @@
+{
+  "standard": "Oxford Learner's Dictionary · Global Success 6–9",
+  "version": "4.4.0",
+  "grades": [
+    {
+      "grade": 6,
+      "name": "Lớp 6 (Global Success 6)",
+      "ready": true,
+      "file": "data/dict_g6.json",
+      "count": 120,
+      "units": [
+        "1: My New School",
+        "2: My House",
+        "3: My Friends",
+        "4: My Neighbourhood",
+        "5: Natural Wonders of Viet Nam",
+        "6: Our Tet Holiday",
+        "7: Television",
+        "8: Sports and Games",
+        "9: Cities of the World",
+        "10: Our Houses in the Future",
+        "11: Our Greener World",
+        "12: Robots"
+      ]
+    },
+    {
+      "grade": 7,
+      "name": "Lớp 7 (Global Success 7)",
+      "ready": true,
+      "file": "data/dict_g7.json",
+      "count": 120,
+      "units": [
+        "1: Hobbies",
+        "2: Healthy Living",
+        "3: Community Service",
+        "4: Music and Arts",
+        "5: Food and Drink",
+        "6: A Visit to a School",
+        "7: Traffic",
+        "8: Films",
+        "9: Festivals around the World",
+        "10: Energy Sources",
+        "11: Travelling in the Future",
+        "12: English-speaking Countries"
+      ]
+    },
+    {
+      "grade": 8,
+      "name": "Lớp 8 (Global Success 8)",
+      "ready": true,
+      "file": "data/dict_g8.json",
+      "count": 120,
+      "units": [
+        "1: Leisure Time",
+        "2: Life in the Countryside",
+        "3: Teenagers",
+        "4: Ethnic Groups of Viet Nam",
+        "5: Our Customs and Traditions",
+        "6: Lifestyles",
+        "7: Environmental Protection",
+        "8: Shopping",
+        "9: Natural Disasters",
+        "10: Communication in the Future",
+        "11: Science and Technology",
+        "12: Life on Other Planets"
+      ]
+    },
+    {
+      "grade": 9,
+      "name": "Lớp 9 (Global Success 9)",
+      "ready": true,
+      "file": "data/dict_g9.json",
+      "count": 120,
+      "units": [
+        "1: Local Community",
+        "2: City Life",
+        "3: Healthy Living for Teens",
+        "4: Remembering the Past",
+        "5: Our Experiences",
+        "6: Vietnamese Lifestyle: Then and Now",
+        "7: Natural Wonders of the World",
+        "8: Tourism",
+        "9: World Englishes",
+        "10: Planet Earth",
+        "11: Electronic Devices",
+        "12: Career Paths"
+      ]
+    }
+  ]
+}

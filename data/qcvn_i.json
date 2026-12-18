@@ -1276,5 +1276,513 @@
       "IE.452",
       "I.431"
     ]
+  },
+  {
+    "code": "I.405c",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "ĐƯỜNG CỤT (RẼ TRÁI)",
+    "en": "DEAD END ON THE LEFT (NO THROUGH ROAD)",
+    "syn": [
+      "No exit on left",
+      "Cul-de-sac left",
+      "No through road left"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_dead_left",
+    "param": "",
+    "stem": "What does this rectangular blue sign indicate?",
+    "opts": [
+      "Drivers must turn left to reach the main highway.",
+      "Left turns are prohibited at this junction.",
+      "A hospital entrance is on the left.",
+      "The side road on the left is a dead end with no outlet."
+    ],
+    "ans": "D",
+    "trap": "Vạch ĐỎ chặn ngang đầu nhánh TRÁI = Đường cụt bên trái (đối xứng I.405a).",
+    "confuse": [
+      "I.405a",
+      "I.405b"
+    ]
+  },
+  {
+    "code": "I.407b",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "ĐƯỜNG MỘT CHIỀU (RẼ PHẢI)",
+    "en": "ONE-WAY STREET TO THE RIGHT",
+    "syn": [
+      "One-way traffic right",
+      "Traffic flows right only",
+      "Single direction right"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_oneway_r",
+    "param": "",
+    "stem": "What does this horizontal blue arrow sign show?",
+    "opts": [
+      "Traffic on the cross street flows one way to the right only.",
+      "Drivers must turn left immediately.",
+      "Two-way traffic crosses from both sides.",
+      "Parking is banned on the right."
+    ],
+    "ans": "A",
+    "trap": "Biển chữ nhật xanh mũi tên ngang phải = Đường một chiều hướng sang phải.",
+    "confuse": [
+      "I.407a",
+      "I.407c",
+      "R.301b"
+    ]
+  },
+  {
+    "code": "I.407c",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "ĐƯỜNG MỘT CHIỀU (RẼ TRÁI)",
+    "en": "ONE-WAY STREET TO THE LEFT",
+    "syn": [
+      "One-way traffic left",
+      "Traffic flows left only",
+      "Single direction left"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_oneway_l",
+    "param": "",
+    "stem": "What does this blue sign mean?",
+    "opts": [
+      "Left turns are strictly forbidden.",
+      "Traffic on this street flows one way to the left only.",
+      "A dead end is located on the left.",
+      "Buses only may drive to the left."
+    ],
+    "ans": "B",
+    "trap": "Biển chữ nhật xanh mũi tên ngang trái = Đường một chiều hướng sang trái.",
+    "confuse": [
+      "I.407b",
+      "R.301c"
+    ]
+  },
+  {
+    "code": "I.408a",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "NƠI ĐỖ XE MỘT PHẦN TRÊN HÈ PHỐ",
+    "en": "PARKING PARTLY ON THE SIDEWALK / PAVEMENT",
+    "syn": [
+      "Half-on pavement parking",
+      "Park two wheels on curb",
+      "Designated curb parking"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_park_curb",
+    "param": "",
+    "stem": "How should drivers park their cars at this sign (very common in 600-question test)?",
+    "opts": [
+      "Parking is completely prohibited on both road and pavement.",
+      "Park completely in the middle of the traffic lane.",
+      "Park with two wheels on the sidewalk and two wheels on the roadway.",
+      "Only motorbikes may park on the pavement."
+    ],
+    "ans": "C",
+    "trap": "Cực hay hỏi trong 600 câu Bộ Công An: I.408a = Được phép đỗ xe MỘT PHẦN trên hè phố.",
+    "confuse": [
+      "I.408",
+      "P.131a"
+    ]
+  },
+  {
+    "code": "I.413b",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "RẼ RA ĐƯỜNG CÓ LÀN ĐƯỜNG DÀNH CHO XE Ô TÔ KHÁCH (RẼ TRÁI)",
+    "en": "TURNING LEFT ONTO A ROAD WITH A BUS LANE",
+    "syn": [
+      "Bus lane on left cross street",
+      "Watch for bus lane left",
+      "Dedicated bus lane to left"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "I_RECT",
+    "glyph": "i2_bus_left",
+    "param": "",
+    "stem": "What does this sign inform drivers turning left?",
+    "opts": [
+      "Buses are prohibited on the left street.",
+      "Only buses may turn left here.",
+      "The road on the left is a dead end.",
+      "The cross street to the left has a dedicated lane for buses."
+    ],
+    "ans": "D",
+    "trap": "Báo hiệu khi rẽ trái sẽ nhập vào đường có làn riêng cho xe buýt.",
+    "confuse": [
+      "I.413a",
+      "I.413c"
+    ]
+  },
+  {
+    "code": "I.413c",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "RẼ RA ĐƯỜNG CÓ LÀN ĐƯỜNG DÀNH CHO XE Ô TÔ KHÁCH (RẼ PHẢI)",
+    "en": "TURNING RIGHT ONTO A ROAD WITH A BUS LANE",
+    "syn": [
+      "Bus lane on right cross street",
+      "Watch for bus lane right",
+      "Dedicated bus lane to right"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "I_RECT",
+    "glyph": "i2_bus_right",
+    "param": "",
+    "stem": "What does this sign tell drivers planning to turn right?",
+    "opts": [
+      "The cross street to the right includes a dedicated bus lane.",
+      "Turning right is forbidden for all cars.",
+      "The bus station on the right is closed.",
+      "Trucks must turn right immediately."
+    ],
+    "ans": "A",
+    "trap": "Báo hiệu khi rẽ phải sẽ nhập vào đường có làn riêng cho xe buýt.",
+    "confuse": [
+      "I.413a",
+      "I.413b"
+    ]
+  },
+  {
+    "code": "I.423b",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "ĐƯỜNG NGƯỜI ĐI BỘ SANG NGANG (HƯỚNG SANG PHẢI)",
+    "en": "PEDESTRIAN CROSSING (RIGHT-FACING)",
+    "syn": [
+      "Zebra crossing right",
+      "Crosswalk location",
+      "Yield to pedestrians here"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_cross_r",
+    "param": "",
+    "stem": "What does this blue square pedestrian sign mark?",
+    "opts": [
+      "Pedestrians are forbidden to cross here.",
+      "The exact location of a pedestrian zebra crossing.",
+      "A jogging track in a park.",
+      "A footbridge 500 meters ahead."
+    ],
+    "ans": "B",
+    "trap": "Vị trí vạch người đi bộ sang ngang ngay tại nơi đặt biển.",
+    "confuse": [
+      "I.423a",
+      "W.224"
+    ]
+  },
+  {
+    "code": "I.424b",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "CẦU VƯỢT QUA ĐƯỜNG CHO NGƯỜI ĐI BỘ (HƯỚNG ĐI LÊN BÊN PHẢI)",
+    "en": "PEDESTRIAN FOOTBRIDGE (STAIRS ASCENDING RIGHT)",
+    "syn": [
+      "Overhead walkway right",
+      "Pedestrian bridge stairs",
+      "Safe road crossing above"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_bridge_r",
+    "param": "",
+    "stem": "What crossing facility is shown by this sign?",
+    "opts": [
+      "An underground subway station.",
+      "A railway crossing without barriers.",
+      "An overhead pedestrian footbridge with stairs going up.",
+      "An escalator inside a shopping mall."
+    ],
+    "ans": "C",
+    "trap": "Cầu vượt đi bộ qua đường (hình người đi lên cầu thang).",
+    "confuse": [
+      "I.424a",
+      "I.424d"
+    ]
+  },
+  {
+    "code": "I.424d",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "HẦM CHUI QUA ĐƯỜNG CHO NGƯỜI ĐI BỘ (HƯỚNG ĐI XUỐNG BÊN PHẢI)",
+    "en": "PEDESTRIAN UNDERPASS (STAIRS DESCENDING RIGHT)",
+    "syn": [
+      "Subway crossing right",
+      "Underground footpath",
+      "Walkway below road"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_subway_r",
+    "param": "",
+    "stem": "What does this blue sign guide pedestrians to use?",
+    "opts": [
+      "An overhead bridge above the highway.",
+      "A bus stop across the street.",
+      "A steep mountain trail.",
+      "An underground pedestrian underpass to cross safely beneath traffic."
+    ],
+    "ans": "D",
+    "trap": "Hầm chui đi bộ qua đường (hình người đi xuống cầu thang).",
+    "confuse": [
+      "I.424c",
+      "I.424b"
+    ]
+  },
+  {
+    "code": "I.427b",
+    "group": "I",
+    "sub": "services",
+    "vi": "TRẠM KIỂM TRA TẢI TRỌNG XE",
+    "en": "VEHICLE WEIGH STATION / WEIGHT CHECK",
+    "syn": [
+      "Truck weighbridge",
+      "Load inspection station",
+      "Axle weight check"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_weigh",
+    "param": "CÂN XE",
+    "stem": "What facility is ahead when trucks see this sign?",
+    "opts": [
+      "A vehicle weigh station to check truck weight limits.",
+      "A free car wash and repair shop.",
+      "A highway rest stop with hotels.",
+      "A toll booth for passenger cars only."
+    ],
+    "ans": "A",
+    "trap": "Weigh station / Weight check = Trạm kiểm tra tải trọng (cân xe tải).",
+    "confuse": [
+      "P.115"
+    ]
+  },
+  {
+    "code": "I.434b",
+    "group": "I",
+    "sub": "services",
+    "vi": "ĐIỂM DỪNG XE ĐIỆN / METRO",
+    "en": "TRAM / METRO BOARDING STOP",
+    "syn": [
+      "Light rail stop",
+      "City train station",
+      "Electric tram stop"
+    ],
+    "freq": 1,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_metro_stop",
+    "param": "METRO",
+    "stem": "What public transit point does this sign mark?",
+    "opts": [
+      "An intercity bus garage.",
+      "A boarding stop for urban trams or metro trains.",
+      "A taxi stand at the airport.",
+      "A bicycle parking zone."
+    ],
+    "ans": "B",
+    "trap": "Điểm dừng đón trả khách của xe điện / tàu điện đô thị.",
+    "confuse": [
+      "I.434a",
+      "I.435"
+    ]
+  },
+  {
+    "code": "I.439",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "BIỂN TÊN CẦU",
+    "en": "BRIDGE NAME SIGN",
+    "syn": [
+      "Bridge identification plate",
+      "River bridge name",
+      "Crossing name marker"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_bridge_name",
+    "param": "CẦU SÀI GÒN",
+    "stem": "What information does this rectangular blue sign provide?",
+    "opts": [
+      "The maximum weight limit of the bridge.",
+      "A warning that the bridge is closed.",
+      "The official name of the bridge you are approaching.",
+      "The depth of the river below."
+    ],
+    "ans": "C",
+    "trap": "Biển chỉ dẫn tên cầu (VD: Cầu Sài Gòn, Cầu Mỹ Thuận).",
+    "confuse": [
+      "I.449"
+    ]
+  },
+  {
+    "code": "I.441a",
+    "group": "I",
+    "sub": "services",
+    "vi": "BÁO HIỆU PHÍA TRƯỚC CÓ CÔNG TRƯỜNG THI CÔNG (500M)",
+    "en": "ROADWORKS 500M AHEAD",
+    "syn": [
+      "Construction 500m ahead",
+      "Work zone approaching",
+      "Slow down — Roadworks in 500m"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i2_work_500",
+    "param": "500m",
+    "stem": "What does this blue sign tell drivers?",
+    "opts": [
+      "Roadworks have just finished 500m ago.",
+      "The road is closed for 500 days.",
+      "Parking is permitted 500m ahead.",
+      "Road construction begins 500 meters ahead; prepare to slow down."
+    ],
+    "ans": "D",
+    "trap": "Báo trước công trường thi công ở cự ly 500m (I.441a), 100m (I.441b), 50m (I.441c).",
+    "confuse": [
+      "I.440",
+      "W.227"
+    ]
+  },
+  {
+    "code": "I.446",
+    "group": "I",
+    "sub": "services",
+    "vi": "NƠI ĐỖ XE DÀNH CHO NGƯỜI KHUYẾT TẬT",
+    "en": "PARKING RESERVED FOR PEOPLE WITH DISABILITIES",
+    "syn": [
+      "Disabled parking only",
+      "Wheelchair parking space",
+      "Accessible parking bay"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i2_park_disabled",
+    "param": "",
+    "stem": "Who is legally allowed to park in a space marked with this sign?",
+    "opts": [
+      "Vehicles carrying or driven by people with disabilities.",
+      "Any driver who is in a hurry for 5 minutes.",
+      "Delivery trucks unloading goods.",
+      "Motorbikes and bicycles only."
+    ],
+    "ans": "A",
+    "trap": "Biển chữ P kèm biểu tượng xe lăn = Nơi đỗ xe DÀNH RIÊNG cho người khuyết tật.",
+    "confuse": [
+      "I.408",
+      "PUB.148"
+    ]
+  },
+  {
+    "code": "IE.455",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "TỐC ĐỘ TỐI ĐA VÀ TỐI THIỂU TRÊN ĐƯỜNG CAO TỐC (VD: 120 / 60)",
+    "en": "EXPRESSWAY MAXIMUM & MINIMUM SPEED LIMITS",
+    "syn": [
+      "Max 120 / Min 60 km/h",
+      "Highway speed range",
+      "Expressway speed panel"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i2_hwy_spd",
+    "param": "120|60",
+    "stem": "What speed range must drivers maintain on an expressway with this green sign?",
+    "opts": [
+      "Drive slower than 60 km/h at all times.",
+      "Drive between 60 km/h (minimum) and 120 km/h (maximum).",
+      "Drive at exactly 180 km/h.",
+      "Only trucks may drive at 120 km/h."
+    ],
+    "ans": "B",
+    "trap": "Biển cao tốc ghép tốc độ TỐI ĐA (viền đỏ 120) và TỐI THIỂU (nền xanh 60).",
+    "confuse": [
+      "P.127",
+      "R.306",
+      "IE.452"
+    ]
+  },
+  {
+    "code": "IE.456",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "KHOẢNG CÁCH AN TOÀN TỐI THIỂU TRÊN CAO TỐC (0M – 50M – 100M)",
+    "en": "SAFE FOLLOWING DISTANCE CHECK ON EXPRESSWAY",
+    "syn": [
+      "Keep 100m safe gap",
+      "Following distance markers",
+      "Do not tailgate on highway"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i2_hwy_gap",
+    "param": "100m",
+    "stem": "What is the purpose of these green distance-check signs on an expressway?",
+    "opts": [
+      "To show the distance to the next gas station.",
+      "To measure the length of container trucks.",
+      "To help drivers judge and maintain a safe following distance at high speed.",
+      "To mark where cars can park on the shoulder."
+    ],
+    "ans": "C",
+    "trap": "Biển kiểm tra khoảng cách an toàn giữa hai xe trên đường cao tốc (0m–50m–100m).",
+    "confuse": [
+      "P.121"
+    ]
+  },
+  {
+    "code": "IE.457",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "NHẬP LÀN ĐƯỜNG CAO TỐC",
+    "en": "EXPRESSWAY MERGING LANE AHEAD",
+    "syn": [
+      "Traffic merging ahead",
+      "Highway on-ramp merge",
+      "Yield when merging"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i2_hwy_merge",
+    "param": "",
+    "stem": "What does this green merging-arrow sign warn expressway drivers?",
+    "opts": [
+      "The expressway splits into two exits.",
+      "All traffic must stop completely.",
+      "U-turns are allowed across the median.",
+      "Vehicles from an on-ramp are merging into the expressway ahead."
+    ],
+    "ans": "D",
+    "trap": "Biển báo nhập làn trên đường cao tốc (giảm tốc/nhường hợp lý khi nhập làn).",
+    "confuse": [
+      "IE.465"
+    ]
   }
 ]
