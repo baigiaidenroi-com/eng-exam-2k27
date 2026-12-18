@@ -1,8 +1,8 @@
-# HANDOFF CONTINUITY - ENG-EXAM STUDIO v4.6.0 FINAL (COMPLETE EDITION)
+# HANDOFF CONTINUITY - ENG-EXAM STUDIO v5.0.0 FINAL (COMPLETE EDITION)
 
-## 1. Trạng thái Hoàn thiện 100% (v4.6.0 FINAL)
+## 1. Trạng thái Hoàn thiện 100% (v5.0.0 FINAL)
 - **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tại `eng-exam-2k27.vercel.app`).
-- **Phiên bản:** `4.6.0` | **Zero-Setup First:** Dùng 100% không cần GAS hay API Key; 5 tệp `backend/*.gs` giữ nguyên 100%.
+- **Phiên bản:** `5.0.0` | **Zero-Setup First:** Dùng 100% không cần GAS hay API Key; 5 tệp `backend/*.gs` giữ nguyên 100%.
 - **Giao diện:** 100% Tiếng Việt có dấu chuẩn chỉnh, 100% In Màu chuẩn Phụ lục M QCVN 41:2024, Đáp án đúng IN ĐẬM MÀU ĐỎ (`#DC2626`).
 
 ## 2. Toàn bộ Kho Dữ liệu Tải Lười JSON (`data/` — 0 lag, 0 tràn RAM)
@@ -16,11 +16,14 @@
 - **Từ điển Oxford (`10d_dict_ox_icons.js`, `10e_dict_docx.js`, `10f_dict_zalo.js`, `10g_ui_dict_lib.js`):** Chuẩn mẫu `MARRIED` với 2 mini-icon PNG nhúng (`ox_key.png`, `ox_spk.png`), gạch chân đếm số từ, 3 đầu ra Đề HS / Bản GV Đáp án Đỏ / Ảnh Zalo HD.
 - **Lộ Trình Tuần HK2 — 1 Tờ A4 Hai Mặt (`10h_weekly_combo.js`, `10i_ui_weekly_plan.js`):** Mặt 1 = 15 Biển báo FULL 6 nhóm (3 cột) + Mặt 2 = 5 Từ điển Oxford nửa Unit (2 cột) + Gói 4 Ảnh Giải Zalo Tuần HD + Brand-Lock + Watermark + Seat Stamp + Lịch sử in cục bộ.
 
-## 4. Cải tiến UX & Hotfix v4.6.0
+## 4. Cải tiến UX & Hotfix v5.0.0
 - Tinh gọn thanh menu còn 4 tab (`Phát Bài Tuần`, `Kho 485 Biển Báo`, `Kho 480 Từ Điển`, `Hệ Thống`); đặt `weekly` làm trang chủ mặc định 3 bước trực quan có theo dõi `✓ Đã in` từng tuần.
 - Gập gọn các tùy chọn in nâng cao bằng `<details class="adv-mini">` để giao diện sạch mắt.
 - Vá lỗi xuất PNG biển `P.120` (đổi `&larr;/&rarr;` sang `← →`) + thêm Chốt 2d trong `qa_auditor.py`.
 
-## 5. Hotfix v4.6.0
+## 5. Hotfix v5.0.0
 - Chuyển toàn bộ Phiếu Tuần 2 Mặt (`10h_weekly_combo.js`) & Từ điển 2 cột (`10e_dict_docx.js`) sang kiến trúc **1-Section bảng phẳng** (0 section break lỗi trên LibreOffice Writer), khóa cứng **12 biển FULL 6 nhóm (3 cột × 4 hàng) ở Mặt 1 + 5 từ Oxford + Ô số 6 ở Mặt 2** -> đảm bảo 100% đúng **2 trang A4 (không lố trang 3)** cho cả Bản HS lẫn Bản GV.
 - Vá lỗi tràn SVG xem trước trên Web bằng `.wk-sign-svg`.
+
+## 6. Nâng cấp v5.0.0 (36 Tuần Liên Tục 0 Review + Xoắn Ốc 4 Tầng)
+- Thay thế `10h_weekly_combo.js` bằng 3 mô-đun sạch: `10h_weekly_engine.js` (phân hoạch 485 biển vào 36 tuần liên tục 13–14 biển/tuần + song ánh riêng từng khối + 4 tầng Xoắn Ốc + 18 tuần/học kỳ không review), `10h2_weekly_docx.js` (1-Section bảng phẳng khít 2 mặt A4 cho cả 4 tầng HS & GV), `10h3_weekly_zalo.js` (4 ảnh Zalo HD đúng tầng).

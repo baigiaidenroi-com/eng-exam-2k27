@@ -1,19 +1,19 @@
 /**
- * 10i_ui_weekly_plan.js - TAB CHÍNH: Phát Bài Hàng Tuần — 1 Tờ A4 Hai Mặt Màu (v4.5)
- * Thiết kế trực quan 3 bước siêu gọn:
- *   Bước 1: Chọn Khối (6/7/8/9) · Học kỳ (HK2/HK1) · Thẻ Tuần (có dấu ✓ Đã in)
- *   Bước 2: Bấm 3 nút Xuất lớn (Phiếu HS 2 Mặt A4 · Bản GV Đỏ · 4 Ảnh Giải Zalo)
- *   Bước 3: Xem trước song song Mặt 1 (15 Biển FULL 6 nhóm) & Mặt 2 (5 Từ Oxford nửa Unit)
+ * 10i_ui_weekly_plan.js - TAB CHÍNH: Phát Bài Tuần Liên Tục (36 Tuần/Năm · 0 Tuần Review · Xoắn Ốc 4 Tầng) (v5.0)
+ * - Học kỳ 1: 18 tuần liên tục (U1A–U6C) · Học kỳ 2: 18 tuần liên tục (U7A–U12C) = 36 tuần/năm.
+ * - Phủ 100% 485 Biển báo (gồm đủ 200 Nhóm 6) + 120 Từ điển Oxford riêng mỗi khối, KHÔNG tuần nào trùng nhau!
+ * - Xoắn Ốc 4 Tầng: Lớp 6 (Nối Nghĩa gốc) · Lớp 7 (Nối Từ đồng nghĩa) · Lớp 8 (Tình huống → Hình) · Lớp 9 (Tự điền Từ khóa Thi 10).
  */
 
 const UiWeeklyPlan = (function () {
-  const DONE_KEY = 'ees_weekly_done_v1';
+  const DONE_KEY = 'ees_weekly_done_v2';
   const st = {
     grade: 9,
     sem: 2,
     weekInSem: 1,
     classTag: '',
     wordCountBlanks: true,
+    forcePlainMcq: false,
     loading: false,
     loadError: '',
     signCache: {},
@@ -82,62 +82,96 @@ const UiWeeklyPlan = (function () {
     }
   }
 
+  function renderPartBPreviewHtml(partB) {
+    if (partB.mode === 'PLAIN_MCQ') {
+      return `
+        <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1">
+          <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:6px">Phần B · ${partB.signs.length} Biển mở rộng (Trắc nghiệm thường)</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+            ${partB.signs.map((s, i) => `
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
+                <div class="wk-sign-svg">${QcvnSvg.renderSvg(s)}</div>
+                <div style="font-size:11px;font-weight:800;color:#1e3a8a">Câu ${10 + i} · ${escHtml(s.code)}</div>
+                <div style="font-size:10.5px;color:#334155">${escHtml(s.vi)}</div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    return `
+      <div style="margin-top:8px;padding-top:8px;border-top:1.5px dashed #2563eb">
+        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">${escHtml(partB.title)}</div>
+        <div style="display:grid;grid-template-columns:repeat(${partB.answers.length},minmax(0,1fr));gap:5px">
+          ${partB.answers.map((a) => `
+            <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:5px;text-align:center">
+              <div class="wk-sign-svg" style="width:46px;height:46px">${QcvnSvg.renderSvg(a.sign)}</div>
+              <div style="font-size:10.5px;font-weight:800;color:#dc2626">
+                C${a.qNum}: ${escHtml(partB.mode === 'RECALL_FILL' ? a.phrase : (a.answerLetter + ' (' + a.sign.code + ')'))}
+              </div>
+              <div style="font-size:10px;color:#334155;line-height:1.2">${escHtml(a.sign.vi)}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
   function renderHtml() {
     if (!st.dictManifest || !st.signCache.P || !st.dictCache[st.grade]) {
       if (!st.loading && !st.loadError) ensureDataLoaded();
       if (st.loadError) {
         return `<div class="panel" style="border-color:var(--err)"><strong>Lỗi tải dữ liệu:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="wk_retry">Thử lại</button></div>`;
       }
-      return '<div class="panel">Đang chuẩn bị Phiếu Phát Bài Tuần (1 Tờ A4 Hai Mặt Màu)...</div>';
+      return '<div class="panel">Đang chuẩn bị Lộ trình 36 Tuần Liên Tục (485 Biển báo + 480 Từ điển Oxford)...</div>';
     }
 
     const cfg = loadLocalCfg();
     const doneMap = loadDoneMap();
     const grades = st.dictManifest.grades || [];
     const curGObj = grades.find((x) => x.grade === st.grade) || grades[0];
-    const plan = WeeklyCombo.buildSemesterPlan(st.sem);
-    const activeW = plan.find((p) => p.weekInSem === st.weekInSem) || plan[0];
-    const signs = WeeklyCombo.pickWeeklySigns(st.signCache, activeW.globalWeekIdx);
-    const dicts = WeeklyCombo.pickWeeklyDictEntries(st.dictCache[st.grade], activeW.unit, activeW.part);
-    const unitTitle = (curGObj.units && curGObj.units[activeW.unit - 1]) || ('Unit ' + activeW.unit);
-    const activeKey = `G${st.grade}_S${st.sem}_W${activeW.weekInSem}`;
+    const plan = WeeklyEngine.buildSemesterPlan(st.sem);
+    const packet = WeeklyEngine.getWeeklyPacket(st.grade, st.sem, st.weekInSem, st.signCache, st.dictCache[st.grade], st.forcePlainMcq);
+    const wk = packet.weekInfo;
+    const unitTitle = (curGObj.units && curGObj.units[wk.unit - 1]) || ('Unit ' + wk.unit);
+    const activeKey = `G${st.grade}_S${st.sem}_W${wk.weekInSem}`;
     const isDone = Boolean(doneMap[activeKey]);
     const stamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
+    const pubCnt = packet.allSigns.filter((s) => s.group === 'PUB').length;
 
     return `
       <div class="panel wk-hero">
         <div class="wk-step-row">
           <div class="wk-step-badge">BƯỚC 1</div>
           <div style="flex:1">
-            <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần Phát Bài</div>
-            <div class="kpi-sub">Mỗi Unit học 2–3 tuần được chia gọn thành 2 Phiếu (Phần A: 5 từ đầu · Phần B: 5 từ sau). Mỗi tuần in đúng <strong>1 tờ A4 (2 mặt màu)</strong>.</div>
+            <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần (36 Tuần Liên Tục · 0 Tuần Review)</div>
+            <div class="kpi-sub">Phủ <strong>100% 485 Biển (gồm đủ 200 Nhóm 6)</strong> + <strong>120 Từ Oxford riêng khối</strong> trong 1 năm · Mỗi khối có Tầng Xoắn Ốc riêng để không nhàm!</div>
           </div>
           <div class="toolbar" style="margin:0;gap:6px">
-            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (Unit 7–12)</button>
-            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (Unit 1–6)</button>
+            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (18 Tuần · U7–U12)</button>
+            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (18 Tuần · U1–U6)</button>
           </div>
         </div>
 
         <div class="wk-grade-bar">
-          ${grades.map((g) => `
-            <button type="button" class="wk-grade-btn ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">
-              Lớp ${g.grade}
-              <span>Global Success ${g.grade}</span>
-            </button>`).join('')}
+          ${grades.map((g) => {
+            const tInfo = WeeklyEngine.TIERS[g.grade];
+            return `
+              <button type="button" class="wk-grade-btn ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">
+                Lớp ${g.grade}
+                <span>${escHtml(tInfo ? tInfo.shortName : '')}</span>
+              </button>`;
+          }).join('')}
         </div>
 
         <div class="wk-grid">
           ${plan.map((w) => {
             const k = `G${st.grade}_S${st.sem}_W${w.weekInSem}`;
             const done = Boolean(doneMap[k]);
-            const cur = w.weekInSem === activeW.weekInSem;
+            const cur = w.weekInSem === wk.weekInSem;
             return `
               <button type="button" class="wk-card ${cur ? 'active' : ''} ${done ? 'done' : ''}" data-act="wk_set_week" data-val="${w.weekInSem}">
                 <div class="wk-card-top">
                   <strong>Tuần ${w.weekInSem}</strong>
-                  ${done ? '<span class="wk-done-tag">&#x2713; Đã in</span>' : ''}
+                  ${done ? '<span class="wk-done-tag">&#x2713;</span>' : ''}
                 </div>
-                <div class="wk-card-sub">Unit ${w.unit} · Phần ${w.part}</div>
+                <div class="wk-card-sub">U${w.unit}${w.part} · Mức ${w.levelFocus} (${w.dictCount} từ)</div>
               </button>`;
           }).join('')}
         </div>
@@ -148,9 +182,12 @@ const UiWeeklyPlan = (function () {
           <div class="wk-step-badge">BƯỚC 2</div>
           <div style="flex:1">
             <div class="wk-step-title">
-              Khối ${st.grade} · HK${st.sem} · Tuần ${activeW.weekInSem} — Unit ${escHtml(unitTitle)} (Phần ${activeW.part})
+              Lớp ${st.grade} · HK${st.sem} · Tuần ${wk.weekInSem}/18 — Unit ${escHtml(unitTitle)} (Phần ${wk.part})
             </div>
-            <div class="kpi-sub">${escHtml(activeW.partLabel)} · Mặt 1: 12 Biển FULL 6 nhóm (khít 2 mặt A4) + Mặt 2: 5 Từ Oxford (10 câu)</div>
+            <div class="kpi-sub">
+              <strong>${escHtml(packet.tierInfo.shortName)}:</strong> ${escHtml(packet.tierInfo.desc)}
+              · Mặt 1: <strong>${packet.allSigns.length} biển</strong> (${packet.allSigns.length - pubCnt} QCVN + ${pubCnt} Nhóm 6) · Mặt 2: <strong>${packet.dicts.length} từ</strong> (${packet.dicts.length * 2} câu)
+            </div>
           </div>
           <button type="button" class="btn btn-sm ${isDone ? 'btn-ok' : ''}" data-act="wk_toggle_done">
             ${isDone ? '&#x2713; Đã phát tuần này' : 'Đánh dấu đã in'}
@@ -161,22 +198,22 @@ const UiWeeklyPlan = (function () {
           <button type="button" class="wk-big-btn primary" data-act="wk_exp_student" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x2B07;</div>
             <div>
-              <strong>1. Tải Phiếu Học Sinh (1 Tờ A4 · 2 Mặt Màu)</strong>
-              <span>Mặt 1: 12 Biển báo (3 cột × 4 hàng) · Mặt 2: 5 Từ điển Oxford 2 cột</span>
+              <strong>1. Tải Phiếu Học Sinh (Khít 2 Mặt A4)</strong>
+              <span>Mặt 1: ${packet.allSigns.length} Biển (A+B) · Mặt 2: ${packet.dicts.length} Từ Oxford</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F469;&#x200D;&#x1F3EB;</div>
             <div>
-              <strong>2. Tải Bản Giáo Viên (Đáp Án Đỏ Full)</strong>
-              <span>Bố cục 2 mặt y hệt HS · Đáp án ĐỎ + Chú thích kế bên</span>
+              <strong>2. Tải Bản Giáo Viên (Khít 2 Mặt A4)</strong>
+              <span>Đáp án ĐẬM ĐỎ đúng Tầng ${packet.tierInfo.tier || 'Thường'} + Chú thích Full</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn zalo" data-act="wk_exp_zalo" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F4F1;</div>
             <div>
-              <strong>3. Tải 4 Ảnh Giải Zalo (Gửi Nhóm Lớp)</strong>
-              <span>3 ảnh Biển báo + 1 ảnh Từ điển HD · Chống lộ đề</span>
+              <strong>3. Tải 4 Ảnh Giải Zalo (Đúng Tầng ${packet.tierInfo.tier || 'Thường'})</strong>
+              <span>2 ảnh Phần A + 1 ảnh Phần B + 1 ảnh Từ điển HD</span>
             </div>
           </button>
         </div>
@@ -184,12 +221,13 @@ const UiWeeklyPlan = (function () {
         ${st.exporting ? `<div class="kpi-sub" style="margin-top:8px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
 
         <details class="adv-mini" style="margin-top:10px">
-          <summary>&#x2699; Tùy chọn in &amp; Chống photocopy (Thương hiệu, Tên lớp, Watermark, Định danh HS)</summary>
+          <summary>&#x2699; Tùy chọn in &amp; Chống photocopy (Thương hiệu, Tên lớp, Watermark, Định danh HS, Tắt Xoắn Ốc)</summary>
           <div class="toolbar" style="margin:8px 0 0;gap:6px">
-            <input class="input" style="flex:1 1 220px;padding:6px 8px;font-size:12.5px" placeholder="Thương hiệu in vào phiếu (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
-            <input class="input" style="width:125px;padding:6px 8px;font-size:12.5px" placeholder="Tên lớp (VD: 9A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ (___ ___)</label>
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark chéo nhạt</label>
+            <input class="input" style="flex:1 1 210px;padding:6px 8px;font-size:12.5px" placeholder="Thương hiệu in vào phiếu (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+            <input class="input" style="width:120px;padding:6px 8px;font-size:12.5px" placeholder="Tên lớp (VD: 9A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ</label>
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark nhạt</label>
+            <label class="chip chip-warn" style="cursor:pointer" title="Nếu tick, toàn bộ biển sẽ xuất dạng Trắc nghiệm A/B/C/D như nhau cho mọi khối"><input type="checkbox" ${st.forcePlainMcq ? 'checked' : ''} data-chg="wk_plain_mcq" /> Tắt Xoắn Ốc (100% Trắc nghiệm)</label>
             <button type="button" class="btn btn-sm ${stamps.length ? 'btn-primary' : ''}" data-act="seat_open_modal">Định danh HS (${stamps.length})</button>
           </div>
         </details>
@@ -198,26 +236,27 @@ const UiWeeklyPlan = (function () {
       <div class="form-grid cols-2">
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · 12 Biển báo FULL 6 nhóm (3 Cột × 4 hàng)</h4>
-            <span class="chip chip-blue">2 Cấm · 2 Nguy hiểm · 2 Hiệu lệnh · 2 Chỉ dẫn · 1 Phụ · 3 Công cộng</span>
+            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · Phần A (9 Trắc nghiệm) + Phần B (${packet.partB.signs.length} Biển Tầng ${packet.tierInfo.tier || 'Thường'})</h4>
+            <span class="chip chip-blue">Gồm ${pubCnt} biển Nhóm 6</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-            ${signs.map((s, idx) => `
+            ${packet.partA.map((s, idx) => `
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
                 <div class="wk-sign-svg">${QcvnSvg.renderSvg(s)}</div>
-                <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-top:3px">Câu ${idx + 1} · ${escHtml(s.code)}</div>
+                <div style="font-size:11px;font-weight:800;color:#1e3a8a">Câu ${idx + 1} · ${escHtml(s.code)}</div>
                 <div style="font-size:10.5px;color:#334155;line-height:1.25">${escHtml(s.vi)}</div>
               </div>`).join('')}
           </div>
+          ${renderPartBPreviewHtml(packet.partB)}
         </div>
 
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F4D6; MẶT 2 · 5 Mục Từ điển Oxford Unit ${activeW.unit} (${activeW.part})</h4>
-            <span class="chip chip-ok">10 câu điền 2–3 từ</span>
+            <h4 class="panel-title" style="font-size:14px">&#x1F4D6; MẶT 2 · ${packet.dicts.length} Mục Từ điển Oxford Unit ${wk.unit} (${wk.part})</h4>
+            <span class="chip chip-ok">Mức ${wk.levelFocus} · ${packet.dicts.length * 2} câu</span>
           </div>
           <div class="card-list" style="gap:7px">
-            ${dicts.map((e, idx) => `
+            ${packet.dicts.map((e, idx) => `
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                   <strong style="font-size:13.5px">${idx + 1}. ${escHtml(e.word.toUpperCase())} <em style="font-weight:400;color:#475569">(${escHtml(e.pos)})</em></strong>
@@ -232,10 +271,7 @@ const UiWeeklyPlan = (function () {
   }
 
   async function runWeeklyExport(mode) {
-    const plan = WeeklyCombo.buildSemesterPlan(st.sem);
-    const activeW = plan.find((p) => p.weekInSem === st.weekInSem) || plan[0];
-    const signs = WeeklyCombo.pickWeeklySigns(st.signCache, activeW.globalWeekIdx);
-    const dicts = WeeklyCombo.pickWeeklyDictEntries(st.dictCache[st.grade], activeW.unit, activeW.part);
+    const packet = WeeklyEngine.getWeeklyPacket(st.grade, st.sem, st.weekInSem, st.signCache, st.dictCache[st.grade], st.forcePlainMcq);
     const cfg = loadLocalCfg();
     const stamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
 
@@ -256,15 +292,15 @@ const UiWeeklyPlan = (function () {
         seatStamps: stamps
       };
       if (mode === 'zalo') {
-        const res = await WeeklyCombo.exportWeeklyZaloPack(activeW, signs, dicts, opts, onStep);
-        AppShell.toast(`Đã tải ${res.fileName} (${res.count} ảnh HD gửi thẳng Zalo)!`, 'ok');
+        const res = await WeeklyZalo.exportWeeklyZaloPack(packet, opts, onStep);
+        AppShell.toast(`Đã tải ${res.fileName} (${res.count} ảnh HD đúng Tầng ${packet.tierInfo.tier || 'Thường'})!`, 'ok');
       } else if (mode === 'teacher') {
-        const info = await WeeklyCombo.exportWeeklySheetDocx(activeW, signs, dicts, opts, true, onStep);
+        const info = await WeeklyDocx.exportWeeklySheetDocx(packet, opts, true, onStep);
         AppShell.toast(`Đã tải Bản Giáo Viên 2 Mặt ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
       } else {
-        const info = await WeeklyCombo.exportWeeklySheetDocx(activeW, signs, dicts, opts, false, onStep);
-        markWeekDone(st.grade, st.sem, activeW.weekInSem, true);
-        AppShell.toast(`Đã tải Phiếu HS 1 Tờ A4 (2 Mặt) ${info.fileName} & đánh dấu Đã in!`, 'ok');
+        const info = await WeeklyDocx.exportWeeklySheetDocx(packet, opts, false, onStep);
+        markWeekDone(st.grade, st.sem, packet.weekInfo.weekInSem, true);
+        AppShell.toast(`Đã tải Phiếu HS 2 Mặt A4 ${info.fileName} & đánh dấu ✓ Đã in!`, 'ok');
       }
     } finally {
       st.exporting = false;
@@ -276,7 +312,10 @@ const UiWeeklyPlan = (function () {
   AppShell.registerRoute('weekly', (main) => { main.innerHTML = renderHtml(); });
   AppShell.registerHandlers({
     inp: { wk_class_tag: (el) => { st.classTag = el.value; } },
-    chg: { wk_wcblank: (el) => { st.wordCountBlanks = el.checked; AppShell.renderCurrentRoute(); } },
+    chg: {
+      wk_wcblank: (el) => { st.wordCountBlanks = el.checked; AppShell.renderCurrentRoute(); },
+      wk_plain_mcq: (el) => { st.forcePlainMcq = el.checked; AppShell.renderCurrentRoute(); }
+    },
     act: {
       wk_retry: () => { st.loadError = ''; ensureDataLoaded(); },
       wk_set_sem: (el) => { st.sem = Number(el.getAttribute('data-val')) || 2; st.weekInSem = 1; AppShell.renderCurrentRoute(); },

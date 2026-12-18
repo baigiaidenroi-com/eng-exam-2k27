@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '4.6.0',
-  BUILD_LABEL: 'v4.6.0 (Khóa cứng Phiếu Tuần Chuẩn Khít 2 Mặt A4 cho cả HS & GV · Vá lỗi mất trang Từ điển & SVG tràn)',
+  VERSION: '5.0.0',
+  BUILD_LABEL: 'v5.0.0 (Lộ Trình 36 Tuần Liên Tục 0 Review · Phủ 100% 485 Biển + 480 Từ · Xoắn Ốc 4 Tầng Lớp 6–9)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

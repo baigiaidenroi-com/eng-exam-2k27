@@ -1,7 +1,7 @@
 {
   "app": "eng-exam-studio",
-  "version": "4.6.0",
-  "build_time": "18/12/2026 17:19",
+  "version": "5.0.0",
+  "build_time": "18/12/2026 17:46",
   "modules_css": [
     "01_base_layout.css",
     "02_components.css",
@@ -43,7 +43,9 @@
     "10e_dict_docx.js",
     "10f_dict_zalo.js",
     "10g_ui_dict_lib.js",
-    "10h_weekly_combo.js",
+    "10h2_weekly_docx.js",
+    "10h3_weekly_zalo.js",
+    "10h_weekly_engine.js",
     "10i_ui_weekly_plan.js",
     "11_ui_ingest_export.js",
     "11a_exam_shuffler.js",

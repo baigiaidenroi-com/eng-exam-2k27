@@ -444,7 +444,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v4.6.0</span>
+      <span class="brand-ver">v5.0.0</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyển chế độ Gọn/Full">Full</button>
@@ -500,8 +500,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '4.6.0',
-  BUILD_LABEL: 'v4.6.0 (Khóa cứng Phiếu Tuần Chuẩn Khít 2 Mặt A4 cho cả HS & GV · Vá lỗi mất trang Từ điển & SVG tràn)',
+  VERSION: '5.0.0',
+  BUILD_LABEL: 'v5.0.0 (Lộ Trình 36 Tuần Liên Tục 0 Review · Phủ 100% 485 Biển + 480 Từ · Xoắn Ốc 4 Tầng Lớp 6–9)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -7578,31 +7578,17 @@ const UiDictLib = (function () {
 window.UiDictLib = UiDictLib;
 
 
-/* === 10h_weekly_combo.js === */
+/* === 10h2_weekly_docx.js === */
 /**
- * 10h_weekly_combo.js - Động cơ Xuất Phiếu Tuần 1 Tờ A4 Hai Mặt CHUẨN KHÍT 2 TRANG (v4.6)
- * Kiến trúc 1-Section Tuyệt Đối (0 lỗi section break trên LibreOffice Writer & Microsoft Word):
- *   - MẶT 1 (Trang 1 — CHÍNH XÁC 1 TRANG): Bảng phẳng 3 cột x 4 hàng = 12 Biển báo FULL 6 nhóm
- *     (2 Cấm + 2 Nguy hiểm + 2 Hiệu lệnh + 2 Chỉ dẫn + 1 Biển phụ + 3 Công cộng).
- *     Bản GV dùng bảng phẳng 6 cột (gridSpan=2) không lồng bảng -> khít 100% trong Trang 1!
- *   - Ngắt trang tường minh duy nhất (<w:br w:type="page"/>) -> Sang thẳng Trang 2.
- *   - MẶT 2 (Trang 2 — CHÍNH XÁC 1 TRANG): Bảng phẳng 2 cột x 3 hàng gồm 5 Mục Từ điển Oxford nửa Unit (10 câu)
- *     + Ô số 6 đối xứng: Góc tự chấm Zalo & sửa lỗi sai (HS) / Bảng Chấm Nhanh Siêu Tốc (GV).
+ * 10h2_weekly_docx.js - Xuất Phiếu Tuần 1 Tờ A4 Hai Mặt CHUẨN KHÍT 2 TRANG cho Xoắn Ốc 4 Tầng (v5.0)
+ * - Đúng 1 <w:sectPr> toàn văn bản + 1 dấu ngắt trang tường minh -> 100% đúng 2 trang (Pages 1 and 2 of 2)
+ *   trên cả LibreOffice Writer & Microsoft Word cho cả Phiếu HS lẫn Bản GV!
+ * - Mặt 1: Phần A (9 Biển 3x3) + Phần B (4–5 Biển theo Tầng Lớp 6/7/8/9) = 13–14 Biển FULL 6 nhóm.
+ * - Mặt 2: 3–4 Mục Từ điển Oxford (2x2) + Khung Tự Chấm Zalo (HS) / Bảng Chấm Nhanh Đáp Án Đỏ (GV).
  */
 
-const WeeklyCombo = (function () {
-  // 12 signs = 4 rows x 3 cols -> FULL 6 groups, guaranteed 100% fit on Page 1 for BOTH Student & Teacher!
-  const SIGN_QUOTAS = [
-    { g: 'P', n: 2 },
-    { g: 'W', n: 2 },
-    { g: 'R', n: 2 },
-    { g: 'I', n: 2 },
-    { g: 'S', n: 1 },
-    { g: 'PUB', n: 3 }
-  ];
-
-  // Tight uniform A4 spec: 6.5mm top/bottom, 7mm left/right -> 11112 twips usable width
-  const SHEET_SPEC = {
+const WeeklyDocx = (function () {
+  const SPEC = {
     pgSz: '<w:pgSz w:w="11906" w:h="16838"/>',
     pgMar: '<w:pgMar w:top="340" w:right="397" w:bottom="340" w:left="397" w:header="140" w:footer="170" w:gutter="0"/>',
     fullW: 11112,
@@ -7610,50 +7596,9 @@ const WeeklyCombo = (function () {
     col2W: 5556
   };
 
-  function pickWeeklySigns(signCacheByGroup, globalWeekIdx) {
-    const out = [];
-    SIGN_QUOTAS.forEach((q) => {
-      const pool = (signCacheByGroup[q.g] || []).slice().sort((a, b) => (b.freq - a.freq) || a.code.localeCompare(b.code));
-      if (!pool.length) return;
-      const start = (globalWeekIdx * q.n) % pool.length;
-      for (let i = 0; i < q.n; i++) {
-        out.push(pool[(start + i) % pool.length]);
-      }
-    });
-    return out;
-  }
-
-  function pickWeeklyDictEntries(gradeEntries, unit, part) {
-    const unitArr = (gradeEntries || [])
-      .filter((e) => Number(e.unit) === Number(unit))
-      .sort((a, b) => (a.level - b.level) || a.id.localeCompare(b.id));
-    return part === 'B' ? unitArr.slice(5, 10) : unitArr.slice(0, 5);
-  }
-
-  function buildSemesterPlan(sem) {
-    const startUnit = sem === 2 ? 7 : 1;
-    const plan = [];
-    for (let u = 0; u < 6; u++) {
-      const unitNum = startUnit + u;
-      plan.push({
-        weekInSem: u * 2 + 1,
-        globalWeekIdx: (sem === 2 ? 12 : 0) + u * 2,
-        sem, unit: unitNum, part: 'A',
-        partLabel: 'Phần A · Làm quen & Vận dụng (3 Mức 1 + 2 Mức 2)'
-      });
-      plan.push({
-        weekInSem: u * 2 + 2,
-        globalWeekIdx: (sem === 2 ? 12 : 0) + u * 2 + 1,
-        sem, unit: unitNum, part: 'B',
-        partLabel: 'Phần B · Vận dụng & Nâng cao (2 Mức 2 + 3 Mức 3)'
-      });
-    }
-    return plan;
-  }
-
-  function buildStudentSignsGridXml(signs, mediaMap, docPrRef) {
+  function buildStudentMcqGrid(signs, mediaMap, docPrRef, startNum) {
     const P = DocxXmlParts;
-    const cw = SHEET_SPEC.col3W;
+    const cw = SPEC.col3W;
     const rows = [];
     for (let r = 0; r < signs.length; r += 3) {
       const cells = [0, 1, 2].map((c) => {
@@ -7662,61 +7607,55 @@ const WeeklyCombo = (function () {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const m = mediaMap[s.code];
         const inner = [
-          P.pXml(P.runXml(`Câu ${idx + 1}. `, { bold: true, sz: 16, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: 16 }), { before: 6, after: 10, line: 192 }),
-          m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.6) : '',
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: 16, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: 16 }), { before: 4, after: 8, line: 188 }),
+          m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.55) : '',
           ...['A', 'B', 'C', 'D'].map((k, oi) =>
-            P.pXml(P.runXml(`${k}. `, { bold: true, sz: 15 }) + P.runXml(s.opts[oi] || '', { sz: 15 }), { before: 3, after: 6, line: 186, indentLeft: 25 })
+            P.pXml(P.runXml(`${k}. `, { bold: true, sz: 15 }) + P.runXml(s.opts[oi] || '', { sz: 15 }), { before: 2, after: 5, line: 182, indentLeft: 20 })
           )
         ].join('');
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${inner}</w:tc>`;
       });
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells.join('') + '</w:tr>');
     }
-    return `<w:tbl><w:tblPr><w:tblW w:w="${SHEET_SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+    return `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="22" w:type="dxa"/><w:left w:w="45" w:type="dxa"/><w:bottom w:w="26" w:type="dxa"/><w:right w:w="45" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblCellMar><w:top w:w="18" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:bottom w:w="22" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
       `<w:tblGrid><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
 
-  // Flat 6-column table (ZERO nested tables): 3 signs per horizontal group, guaranteed to fit strictly on Page 1!
-  function buildTeacherSignsGridXml(signs, mediaMap, docPrRef) {
+  function buildTeacherMcqGrid(signs, mediaMap, docPrRef, startNum) {
     const P = DocxXmlParts;
-    const cw = SHEET_SPEC.col3W;
-    const imgW = 900;
+    const cw = SPEC.col3W;
+    const imgW = 880;
     const txtW = cw - imgW;
     const rows = [];
 
     for (let r = 0; r < signs.length; r += 3) {
       const grp = [0, 1, 2].map((c) => ({ idx: r + c, s: signs[r + c] || null }));
 
-      // Row A: Stem across 2 sub-columns
       const rStem = grp.map(({ idx, s }) => {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
-          P.pXml(P.runXml(`Câu ${idx + 1}. `, { bold: true, sz: 14, color: '0F172A' }) + P.runXml(s.stem || '', { sz: 14 }), { before: 4, after: 4, line: 170 }) +
-          '</w:tc>';
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: 14, color: '0F172A' }) + P.runXml(s.stem || '', { sz: 14 }), { before: 3, after: 3, line: 168 }) + '</w:tc>';
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rStem + '</w:tr>');
 
-      // Row B: Color Sign (left) + [Code · ĐÁP ÁN ĐỎ · EN · VI] (right)
       const rMid = grp.map(({ s }) => {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${imgW}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc><w:tc><w:tcPr><w:tcW w:w="${txtW}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const m = mediaMap[s.code];
         const cImg = `<w:tc><w:tcPr><w:tcW w:w="${imgW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-          (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.25) : P.pXml('', { after: 0 })) + '</w:tc>';
+          (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.2) : P.pXml('', { after: 0 })) + '</w:tc>';
         const cTxt = `<w:tc><w:tcPr><w:tcW w:w="${txtW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: 13, color: 'DC2626' }), { before: 2, after: 3, line: 162 }) +
-          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: 12, color: '0F172A' }), { before: 0, after: 3, line: 158 }) +
-          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: 12, color: '1D4ED8' }), { before: 0, after: 2, line: 158 }) +
-          '</w:tc>';
+          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: 13, color: 'DC2626' }), { before: 1, after: 2, line: 158 }) +
+          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: 12, color: '0F172A' }), { before: 0, after: 2, line: 155 }) +
+          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: 12, color: '1D4ED8' }), { before: 0, after: 1, line: 155 }) + '</w:tc>';
         return cImg + cTxt;
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rMid + '</w:tr>');
 
-      // Row C: 4 Options (Bold Red Correct) + Compact Synonyms & Explanation
       const rBot = grp.map(({ s }) => {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const optPs = ['A', 'B', 'C', 'D'].map((k, oi) => {
@@ -7724,113 +7663,228 @@ const WeeklyCombo = (function () {
           return P.pXml(
             P.runXml(`${k}. `, { bold: true, sz: 13, color: ok ? 'DC2626' : '0F172A' }) +
             P.runXml(s.opts[oi] || '', { bold: ok, sz: 13, color: ok ? 'DC2626' : '0F172A' }),
-            { before: 1, after: 2, line: 162, indentLeft: 15 }
+            { before: 1, after: 2, line: 160, indentLeft: 12 }
           );
         }).join('');
         const synTxt = Array.isArray(s.syn) && s.syn.length ? s.syn.slice(0, 3).join(' · ') : '';
         const noteP = P.pXml(
           (synTxt ? P.runXml('ĐN: ', { bold: true, sz: 12, color: '1E3A8A' }) + P.runXml(synTxt + ' | ', { italic: true, sz: 12, color: '334155' }) : '') +
           (s.trap ? P.runXml('Mẹo: ', { bold: true, sz: 12, color: '92400E' }) + P.runXml(s.trap, { sz: 12, color: '1F2937' }) : ''),
-          { before: 4, after: 4, line: 158 }
+          { before: 3, after: 3, line: 154 }
         );
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${optPs}${noteP}</w:tc>`;
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rBot + '</w:tr>');
     }
 
-    return `<w:tbl><w:tblPr><w:tblW w:w="${SHEET_SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+    return `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:insideH w:val="single" w:sz="2" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="94A3B8"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="12" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="14" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblCellMar><w:top w:w="10" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="12" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
       `<w:tblGrid><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
 
-  function buildSlot6BoxXml(signs, dictEntries, isTeacher, brandText) {
+  // Renders Part B (4 or 5 signs) cleanly in 1 compact flat table for ALL 4 Spiral Tiers!
+  function buildPartBBlock(partB, mediaMap, docPrRef, isTeacher) {
     const P = DocxXmlParts;
+    const n = (partB.signs || []).length;
+    if (!n) return '';
+    const colW = Math.floor(SPEC.fullW / n);
+    const gridCols = Array.from({ length: n }, (_, i) => `<w:gridCol w:w="${i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW}"/>`).join('');
+    const bar = P.pXml('', { before: 0, after: 12, line: 40 }) +
+      QcvnDocx.blackBarXml(partB.title, isTeacher ? 'ĐÁP ÁN ĐỎ & CHÚ THÍCH FULL' : 'PHẦN NÂNG CẤP THEO KHỐI LỚP', SPEC.fullW);
+
+    if (partB.mode === 'MATCH_EN' || partB.mode === 'MATCH_SYN') {
+      const imgCells = partB.answers.map((ansObj, i) => {
+        const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
+        const m = mediaMap[ansObj.sign.code];
+        const lbl = isTeacher
+          ? P.pXml(P.runXml(`Câu ${ansObj.qNum} → ${ansObj.answerLetter}`, { bold: true, sz: 14, color: 'DC2626' }), { align: 'center', before: 2, after: 4, line: 165 })
+          : P.pXml(P.runXml(`Câu ${ansObj.qNum}: _____`, { bold: true, sz: 14, color: '0F172A' }), { align: 'center', before: 2, after: 4, line: 165 });
+        const viNote = isTeacher
+          ? P.pXml(P.runXml(`[${ansObj.sign.code}] ${ansObj.sign.vi}`, { bold: true, sz: 12, color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 155 })
+          : '';
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${lbl}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.32) : ''}${viNote}</w:tc>`;
+      }).join('');
+
+      const bankText = partB.bank.map((b) => `${b.letter}. ${b.text}`).join('     |     ');
+      const bankRow = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
+        P.pXml(P.runXml('NGÂN HÀNG NỐI:  ', { bold: true, sz: 14, color: '1E3A8A' }) + P.runXml(bankText, { bold: true, sz: 14, color: '0F172A' }), { before: 8, after: 8, line: 185 }) +
+        (isTeacher ? P.pXml(P.runXml('Giải thích nhanh: ', { bold: true, sz: 12, color: '92400E' }) + P.runXml(partB.answers.map((a) => `C${a.qNum}(${a.answerLetter}): ${a.sign.vi}`).join(' · '), { sz: 12, color: '334155' }), { before: 2, after: 4, line: 160 }) : '') +
+        '</w:tc></w:tr>';
+
+      return bar +
+        `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+        '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
+        '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="14" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+        `<w:tblGrid>${gridCols}</w:tblGrid>` +
+        `<w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>${bankRow}</w:tbl>`;
+    }
+
+    if (partB.mode === 'REVERSE_IMG') {
+      const imgCells = partB.bank.map((b, i) => {
+        const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
+        const m = mediaMap[b.sign.code];
+        const hdr = P.pXml(P.runXml(`HÌNH [${b.letter}]` + (isTeacher ? ` · ${b.sign.code}` : ''), { bold: true, sz: 14, color: '1E3A8A' }), { align: 'center', before: 2, after: 4, line: 165 });
+        const vi = isTeacher ? P.pXml(P.runXml(b.sign.vi, { bold: true, sz: 11, color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 150 }) : '';
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${hdr}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.25) : ''}${vi}</w:tc>`;
+      }).join('');
+
+      const sitPs = partB.answers.map((a) => {
+        const ansPart = isTeacher
+          ? P.runXml(` → HÌNH [${a.answerLetter}] (${a.sign.code}: ${a.sign.vi})`, { bold: true, sz: 13, color: 'DC2626' })
+          : P.runXml('  → Chọn Hình: [ ___ ]', { bold: true, sz: 13, color: '1E3A8A' });
+        return P.pXml(
+          P.runXml(`Câu ${a.qNum}. `, { bold: true, sz: 14, color: '0F172A' }) +
+          P.runXml(a.situation, { sz: 14, color: '1F2937' }) + ansPart,
+          { before: 4, after: 5, line: 172 }
+        );
+      }).join('');
+
+      return bar +
+        `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+        '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
+        '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="14" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+        `<w:tblGrid>${gridCols}</w:tblGrid>` +
+        `<w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>` +
+        `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${sitPs}</w:tc></w:tr></w:tbl>`;
+    }
+
+    // RECALL_FILL (Grade 9 — Active Recall Keyword Completion)
+    const cells = partB.answers.map((a, i) => {
+      const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
+      const m = mediaMap[a.sign.code];
+      const top = P.pXml(P.runXml(`Câu ${a.qNum} (${a.wordCount} từ)` + (isTeacher ? ` · ${a.sign.code}` : ''), { bold: true, sz: 13, color: '0F172A' }), { align: 'center', before: 2, after: 4, line: 162 });
+      const mid = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.32) : '';
+      const bot = isTeacher
+        ? P.pXml(P.runXml(a.phrase, { bold: true, sz: 13, color: 'DC2626' }), { align: 'center', before: 4, after: 3, line: 160 }) +
+          P.pXml(P.runXml(a.sign.vi, { bold: true, sz: 11, color: '1D4ED8' }), { align: 'center', before: 1, after: 2, line: 152 }) +
+          P.pXml(P.runXml('ĐN: ' + (a.sign.syn || []).slice(0, 2).join(' · '), { italic: true, sz: 11, color: '334155' }), { align: 'center', before: 1, after: 2, line: 150 })
+        : P.pXml(P.runXml(a.cue, { bold: true, sz: 13, color: '1E3A8A' }), { align: 'center', before: 6, after: 6, line: 165 }) +
+          P.pXml(P.runXml('..............................', { sz: 13, color: '64748B' }), { align: 'center', before: 4, after: 4, line: 160 });
+      return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${top}${mid}${bot}</w:tc>`;
+    }).join('');
+
+    return bar +
+      `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+      '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
+      '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="16" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblGrid>${gridCols}</w:tblGrid>` +
+      `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`;
+  }
+
+  function buildSummaryBoxXml(packet, isTeacher, brandText) {
+    const P = DocxXmlParts;
+    const totalS = packet.allSigns.length;
+    const totalD = packet.dicts.length * 2;
     if (isTeacher) {
-      const signKey = signs.map((s, i) => `${i + 1}-${s.ans}`).join(' · ');
-      const dictLines = [];
+      const kA = packet.partA.map((s, i) => `${i + 1}-${s.ans}`).join(' · ');
+      let kB = '';
+      if (packet.partB.mode === 'PLAIN_MCQ') {
+        kB = packet.partB.signs.map((s, i) => `${10 + i}-${s.ans}`).join(' · ');
+      } else if (packet.partB.mode === 'RECALL_FILL') {
+        kB = packet.partB.answers.map((a) => `${a.qNum}: ${a.phrase}`).join(' · ');
+      } else {
+        kB = packet.partB.answers.map((a) => `${a.qNum}-${a.answerLetter}`).join(' · ');
+      }
+      const dLines = [];
       let qn = 1;
-      dictEntries.forEach((e) => {
-        (e.q || []).forEach((qObj) => {
-          dictLines.push(`${qn}. ${qObj.a}`);
-          qn++;
-        });
-      });
+      packet.dicts.forEach((e) => (e.q || []).forEach((q) => { dLines.push(`${qn}. ${q.a}`); qn++; }));
+
       return [
-        P.pXml(P.runXml('BẢNG CHẤM NHANH SIÊU TỐC (DÀNH CHO GIÁO VIÊN)', { bold: true, sz: 16, color: 'DC2626' }), { before: 12, after: 20, line: 200, bottomRule: true }),
-        P.pXml(P.runXml('Mặt 1 — 12 Biển báo: ', { bold: true, sz: 15, color: '0F172A' }) + P.runXml(signKey, { bold: true, sz: 15, color: 'DC2626' }), { before: 10, after: 22, line: 205 }),
-        P.pXml(P.runXml('Mặt 2 — 10 Câu Từ điển Oxford:', { bold: true, sz: 15, color: '0F172A' }), { before: 8, after: 10, line: 200 }),
-        ...dictLines.map((ln) => P.pXml(P.runXml(ln, { bold: true, sz: 15, color: 'DC2626' }), { before: 4, after: 6, line: 185, indentLeft: 80 })),
-        P.pXml(P.runXml(brandText ? ('Tài liệu nội bộ: ' + brandText) : 'Giữ riêng trên bàn GV — Gửi 4 Ảnh Giải Zalo cho lớp cuối tuần.', { italic: true, sz: 13, color: '64748B' }), { before: 20, after: 6, line: 180 })
+        P.pXml(P.runXml(`BẢNG CHẤM NHANH SIÊU TỐC — LỚP ${packet.grade} (${packet.tierInfo.shortName})`, { bold: true, sz: 15, color: 'DC2626' }), { before: 8, after: 14, line: 190, bottomRule: true }),
+        P.pXml(P.runXml('Mặt 1 · Phần A (1–9): ', { bold: true, sz: 14 }) + P.runXml(kA, { bold: true, sz: 14, color: 'DC2626' }), { before: 6, after: 8, line: 185 }),
+        P.pXml(P.runXml(`Mặt 1 · Phần B (10–${totalS}): `, { bold: true, sz: 14 }) + P.runXml(kB, { bold: true, sz: 14, color: 'DC2626' }), { before: 4, after: 12, line: 185 }),
+        P.pXml(P.runXml(`Mặt 2 · Từ điển (${totalD} câu): `, { bold: true, sz: 14 }) + P.runXml(dLines.join('   |   '), { bold: true, sz: 14, color: 'DC2626' }), { before: 4, after: 12, line: 185 }),
+        P.pXml(P.runXml(brandText ? ('Nội bộ GV: ' + brandText) : 'Gửi 4 Ảnh Giải Zalo HD cho lớp tự chấm cuối tuần.', { italic: true, sz: 13, color: '64748B' }), { before: 6, after: 4, line: 175 })
       ].join('');
     }
+
     return [
-      P.pXml(P.runXml('GÓC TỰ CHẤM ZALO & SỬA LỖI SAI', { bold: true, sz: 16, color: '1E3A8A' }), { before: 12, after: 18, line: 200, bottomRule: true }),
-      P.pXml(P.runXml('• Điểm Mặt 1 (Biển báo):  ____ / 12     |     Điểm Mặt 2 (Từ điển):  ____ / 10', { bold: true, sz: 15, color: '0F172A' }), { before: 8, after: 18, line: 200 }),
-      P.pXml(P.runXml('• Hướng dẫn: Dùng bút đỏ đối chiếu 4 ảnh giải trên nhóm Zalo lớp, sau đó chép lại Nghĩa Tiếng Việt + 2 từ đồng nghĩa (hoặc cụm 2–3 từ điển) của ĐÚNG những câu làm sai:', { italic: true, sz: 14, color: '334155' }), { before: 4, after: 22, line: 190 }),
-      P.pXml(P.runXml('1. ..........................................................................................................', { sz: 15, color: '64748B' }), { before: 12, after: 18, line: 210 }),
-      P.pXml(P.runXml('2. ..........................................................................................................', { sz: 15, color: '64748B' }), { before: 12, after: 18, line: 210 }),
-      P.pXml(P.runXml('3. ..........................................................................................................', { sz: 15, color: '64748B' }), { before: 12, after: 18, line: 210 }),
-      P.pXml(P.runXml('4. ..........................................................................................................', { sz: 15, color: '64748B' }), { before: 12, after: 18, line: 210 }),
-      P.pXml(P.runXml('5. ..........................................................................................................', { sz: 15, color: '64748B' }), { before: 12, after: 10, line: 210 })
+      P.pXml(P.runXml('GÓC TỰ CHẤM ZALO & SỬA LỖI SAI', { bold: true, sz: 16, color: '1E3A8A' }), { before: 8, after: 14, line: 195, bottomRule: true }),
+      P.pXml(P.runXml(`• Điểm Mặt 1 (Biển báo): ____ / ${totalS}     |     Điểm Mặt 2 (Từ điển): ____ / ${totalD}`, { bold: true, sz: 15, color: '0F172A' }), { before: 6, after: 14, line: 195 }),
+      P.pXml(P.runXml('• Dùng bút đỏ đối chiếu 4 ảnh giải trên nhóm Zalo lớp, sau đó ghi lại Nghĩa Việt + 2 từ đồng nghĩa (hoặc cụm 2–3 từ điển) của ĐÚNG các câu làm sai:', { italic: true, sz: 14, color: '334155' }), { before: 4, after: 16, line: 185 }),
+      ...[1, 2, 3, 4].map((n) => P.pXml(P.runXml(`${n}. ..........................................................................................................`, { sz: 14, color: '64748B' }), { before: 10, after: 14, line: 200 }))
     ].join('');
   }
 
-  function buildDictPage2GridXml(signs, dictEntries, opts, isTeacher, docPrRef, brandText) {
-    const halfW = SHEET_SPEC.col2W;
+  function buildPage2DictXml(packet, opts, isTeacher, docPrRef, mediaMap, brandText, overflowSigns) {
+    const P = DocxXmlParts;
+    const halfW = SPEC.col2W;
+    const dicts = packet.dicts;
     const rows = [];
     let qNum = 1;
-    // 3 rows x 2 cols: Slots 0..4 = 5 Oxford Entries, Slot 5 = Self-Check / Quick Grading Box
-    for (let r = 0; r < 3; r++) {
-      const iL = r * 2;
-      const iR = r * 2 + 1;
-      const xmlL = dictEntries[iL]
-        ? OxDictDocx.buildOxfordCellInnerXml(dictEntries[iL], qNum, opts, isTeacher, docPrRef, true)
-        : '';
-      if (dictEntries[iL]) qNum += (dictEntries[iL].q || []).length;
 
-      let xmlR = '';
-      if (iR < dictEntries.length) {
-        xmlR = OxDictDocx.buildOxfordCellInnerXml(dictEntries[iR], qNum, opts, isTeacher, docPrRef, true);
-        qNum += (dictEntries[iR].q || []).length;
-      } else {
-        xmlR = buildSlot6BoxXml(signs, dictEntries, isTeacher, brandText);
+    if (dicts.length <= 3) {
+      // 2x2 grid: 3 Oxford entries + Slot 4 Summary Box
+      for (let r = 0; r < 2; r++) {
+        const iL = r * 2;
+        const iR = r * 2 + 1;
+        const xmlL = dicts[iL] ? OxDictDocx.buildOxfordCellInnerXml(dicts[iL], qNum, opts, isTeacher, docPrRef, true) : '';
+        if (dicts[iL]) qNum += (dicts[iL].q || []).length;
+        let xmlR = '';
+        let bgR = '';
+        if (iR < dicts.length) {
+          xmlR = OxDictDocx.buildOxfordCellInnerXml(dicts[iR], qNum, opts, isTeacher, docPrRef, true);
+          qNum += (dicts[iR].q || []).length;
+        } else {
+          xmlR = buildSummaryBoxXml(packet, isTeacher, brandText);
+          bgR = '<w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>';
+        }
+        rows.push(
+          '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/>${bgR}</w:tcPr>${xmlR}</w:tc></w:tr>`
+        );
       }
-
-      const bgR = (iR >= dictEntries.length) ? '<w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>' : '';
+    } else {
+      // 4 Oxford entries in 2x2 grid + full-width bottom Summary Row
+      for (let r = 0; r < 2; r++) {
+        const iL = r * 2;
+        const iR = r * 2 + 1;
+        const xmlL = OxDictDocx.buildOxfordCellInnerXml(dicts[iL], qNum, opts, isTeacher, docPrRef, true);
+        qNum += (dicts[iL].q || []).length;
+        const xmlR = OxDictDocx.buildOxfordCellInnerXml(dicts[iR], qNum, opts, isTeacher, docPrRef, true);
+        qNum += (dicts[iR].q || []).length;
+        rows.push(
+          '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlR}</w:tc></w:tr>`
+        );
+      }
       rows.push(
-        '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
-        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
-        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/>${bgR}</w:tcPr>${xmlR}</w:tc>` +
-        '</w:tr>'
+        `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText)}</w:tc></w:tr>`
       );
     }
 
-    return `<w:tbl><w:tblPr><w:tblW w:w="${SHEET_SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+    let out = `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="28" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="28" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblCellMar><w:top w:w="26" w:type="dxa"/><w:left w:w="56" w:type="dxa"/><w:bottom w:w="26" w:type="dxa"/><w:right w:w="56" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
       `<w:tblGrid><w:gridCol w:w="${halfW}"/><w:gridCol w:w="${halfW}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
+
+    // Only used when forcePlainMcq puts 12 MCQ on Page 1 and 1–2 extra MCQ signs neatly on Page 2
+    if (overflowSigns && overflowSigns.length) {
+      out += P.pXml('', { before: 0, after: 14, line: 40 }) +
+        (isTeacher ? buildTeacherMcqGrid(overflowSigns, mediaMap, docPrRef, 13) : buildStudentMcqGrid(overflowSigns, mediaMap, docPrRef, 13));
+    }
+    return out;
   }
 
-  async function exportWeeklySheetDocx(weekInfo, signs, dictEntries, opts, isTeacher, onStep) {
-    if (!signs.length || !dictEntries.length) {
-      throw new Error('Chưa tải đủ dữ liệu Biển báo và Từ điển cho tuần này.');
-    }
+  async function exportWeeklySheetDocx(packet, opts, isTeacher, onStep) {
     const P = DocxXmlParts;
     const brandText = String(opts.brandText || '').trim();
     const watermarkOn = Boolean(opts.watermarkOn);
     const hasHeader = Boolean(brandText || watermarkOn);
-    const grade = (dictEntries[0] && dictEntries[0].grade) || 9;
     const stamps = (!isTeacher && Array.isArray(opts.seatStamps)) ? opts.seatStamps : [];
     const copies = stamps.length ? stamps : [''];
+    const wk = packet.weekInfo;
 
-    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(signs, 240, onStep);
+    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(packet.allSigns, 240, onStep);
     const oxIcons = await OxIcons.getDocxIconPngs();
     mediaList.push(
       { rId: 'rIdOxKey', fileName: 'ox_key.png', bytes: oxIcons.key.bytes, w: oxIcons.key.w, h: oxIcons.key.h },
@@ -7839,110 +7893,644 @@ const WeeklyCombo = (function () {
 
     const docPrRef = { next: 1 };
     const body = [];
-    const clsTxt = opts.classTag ? `LỚP ${String(opts.classTag).toUpperCase()}` : `KHỐI ${grade}`;
-    const weekTitle = `TUẦN ${weekInfo.weekInSem} (HK${weekInfo.sem}) · UNIT ${weekInfo.unit}${weekInfo.part} — ${clsTxt}`;
+    const clsTxt = opts.classTag ? `LỚP ${String(opts.classTag).toUpperCase()}` : `KHỐI ${packet.grade}`;
+    const tag = `TUẦN ${wk.weekInSem} (HK${wk.sem}) · UNIT ${wk.unit}${wk.part} — ${clsTxt}`;
+
+    const isPlain = packet.partB.mode === 'PLAIN_MCQ';
+    const page1PlainSigns = isPlain ? packet.allSigns.slice(0, 12) : [];
+    const page2Overflow = isPlain ? packet.allSigns.slice(12) : [];
 
     for (let ci = 0; ci < copies.length; ci++) {
       const seat = copies[ci];
       if (ci > 0) body.push(P.pageBreakXml());
 
-      // === TRANG 1 (MẶT 1): 12 BIỂN BÁO FULL 6 NHÓM (3 CỘT × 4 HÀNG) ===
-      const h1Title = isTeacher
-        ? `BẢN GIÁO VIÊN (MẶT 1/2) · ${weekTitle} — 12 BIỂN BÁO FULL 6 NHÓM`
-        : `PHIẾU ${weekTitle} · MẶT 1: 12 BIỂN BÁO FULL 6 NHÓM`;
+      const h1 = isTeacher
+        ? `BẢN GIÁO VIÊN (MẶT 1/2) · ${tag} — ${packet.tierInfo.shortName.toUpperCase()}`
+        : `PHIẾU ${tag} · MẶT 1: ${packet.allSigns.length} BIỂN BÁO (${packet.tierInfo.shortName.toUpperCase()})`;
       const info1 = isTeacher
-        ? 'Đáp án IN ĐẬM MÀU ĐỎ · Chú thích FULL ngay kế bên · Vừa khít 2 mặt = 1 tờ A4'
+        ? `Đáp án IN ĐẬM MÀU ĐỎ · Chú thích FULL ngay kế bên · Khít đúng 2 mặt A4 (${packet.allSigns.length} biển + ${packet.dicts.length} từ)`
         : (seat
-          ? `Bản riêng: ${seat}   |   Lớp: ${opts.classTag || '.......'}   |   Tự chấm Mặt 1: ___/12`
-          : `Họ và tên: .............................................   Lớp: ${opts.classTag || '.......'}   Tự chấm Mặt 1: ___/12`);
+          ? `Bản riêng: ${seat}   |   Lớp: ${opts.classTag || '.......'}   |   Tự chấm Mặt 1: ___/${packet.allSigns.length}`
+          : `Họ và tên: .............................................   Lớp: ${opts.classTag || '.......'}   Tự chấm Mặt 1: ___/${packet.allSigns.length}`);
 
       body.push(
-        QcvnDocx.blackBarXml(h1Title, brandText, SHEET_SPEC.fullW),
-        P.pXml(P.runXml(info1, { bold: true, sz: 15, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 12, after: 18, line: 190 }),
-        isTeacher
-          ? buildTeacherSignsGridXml(signs, mediaMap, docPrRef)
-          : buildStudentSignsGridXml(signs, mediaMap, docPrRef)
+        QcvnDocx.blackBarXml(h1, brandText, SPEC.fullW),
+        P.pXml(P.runXml(info1, { bold: true, sz: 15, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 8, after: 12, line: 185 })
       );
 
-      // === NGẮT TRANG DUY NHẤT -> SANG THẲNG TRANG 2 (MẶT 2) ===
+      if (isPlain) {
+        body.push(isTeacher
+          ? buildTeacherMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1)
+          : buildStudentMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1));
+      } else {
+        body.push(
+          isTeacher ? buildTeacherMcqGrid(packet.partA, mediaMap, docPrRef, 1) : buildStudentMcqGrid(packet.partA, mediaMap, docPrRef, 1),
+          buildPartBBlock(packet.partB, mediaMap, docPrRef, isTeacher)
+        );
+      }
+
       body.push(P.pageBreakXml());
 
-      // === TRANG 2 (MẶT 2): 5 MỤC TỪ ĐIỂN OXFORD + Ô 6 TỰ CHẤM / CHẤM NHANH ===
-      const h2Title = isTeacher
-        ? `BẢN GIÁO VIÊN (MẶT 2/2) · ${weekTitle} — 5 TỪ ĐIỂN OXFORD (10 CÂU)`
-        : `PHIẾU ${weekTitle} · MẶT 2: 5 MỤC TỪ ĐIỂN OXFORD (10 CÂU)`;
+      const h2 = isTeacher
+        ? `BẢN GIÁO VIÊN (MẶT 2/2) · ${tag} — ${packet.dicts.length} TỪ ĐIỂN OXFORD (${packet.dicts.length * 2} CÂU)`
+        : `PHIẾU ${tag} · MẶT 2: ${packet.dicts.length} MỤC TỪ ĐIỂN OXFORD (${wk.partLabel.toUpperCase()})`;
 
       body.push(
-        QcvnDocx.blackBarXml(h2Title, brandText, SHEET_SPEC.fullW),
-        P.pXml('', { before: 0, after: 16, line: 50 }),
-        buildDictPage2GridXml(signs, dictEntries, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, brandText)
+        QcvnDocx.blackBarXml(h2, brandText, SPEC.fullW),
+        P.pXml('', { before: 0, after: 14, line: 45 }),
+        buildPage2DictXml(packet, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, mediaMap, brandText, page2Overflow)
       );
     }
 
-    // SINGLE <w:sectPr> FOR THE ENTIRE DOCUMENT -> 0 blank pages, EXACT 2 PAGES!
     const hRef = hasHeader ? '<w:headerReference w:type="default" r:id="rIdHeader1"/>' : '';
-    body.push(`<w:sectPr>${hRef}<w:footerReference w:type="default" r:id="rIdFooter1"/>${SHEET_SPEC.pgSz}${SHEET_SPEC.pgMar}<w:cols w:num="1"/></w:sectPr>`);
+    body.push(`<w:sectPr>${hRef}<w:footerReference w:type="default" r:id="rIdFooter1"/>${SPEC.pgSz}${SPEC.pgMar}<w:cols w:num="1"/></w:sectPr>`);
 
     const blob = QcvnDocx.packDocxBlob(body.join(''), mediaList, brandText, watermarkOn);
     const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
     const role = isTeacher ? 'BanGV_2MatA4' : 'PhieuHS_2MatA4';
-    const fname = `Combo_Lop${grade}_HK${weekInfo.sem}_Tuan${weekInfo.weekInSem}_U${weekInfo.unit}${weekInfo.part}_${role}_${stamp}.docx`;
+    const fname = `Combo_Lop${packet.grade}_HK${wk.sem}_Tuan${wk.weekInSem}_U${wk.unit}${wk.part}_${role}_${stamp}.docx`;
     QcvnDocx.downloadBlob(blob, fname);
     ObsLogger.logActivity('WEEKLY_COMBO_DOCX', `Đã xuất ${fname} (${formatBytes(blob.size)})`);
     return { fileName: fname, bytes: blob.size };
   }
 
-  async function exportWeeklyZaloPack(weekInfo, signs, dictEntries, opts, onStep) {
-    const grade = (dictEntries[0] && dictEntries[0].grade) || 9;
-    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
-    const baseTag = `L${grade}_HK${weekInfo.sem}_T${weekInfo.weekInSem}_U${weekInfo.unit}${weekInfo.part}`;
-    const files = [];
+  return { exportWeeklySheetDocx };
+})();
 
-    // 3 crisp Zalo PNGs for 12 Signs (4 signs per image -> extra readable on mobile!)
-    const perImg = 4;
-    const signPages = Math.ceil(signs.length / perImg);
-    for (let p = 0; p < signPages; p++) {
-      if (onStep) onStep(p + 1, signPages + 1, `Ảnh Zalo Biển báo ${p + 1}/${signPages}`);
-      const chunk = signs.slice(p * perImg, (p + 1) * perImg);
-      const rendered = await ZaloExporter.renderSinglePagePng(chunk, p * perImg + 1, p + 1, signPages, opts);
-      files.push({ path: `1_Zalo_BienBao_${baseTag}_${p + 1}of${signPages}_${stamp}.png`, bytes: rendered.bytes });
+window.WeeklyDocx = WeeklyDocx;
+
+
+/* === 10h3_weekly_zalo.js === */
+/**
+ * 10h3_weekly_zalo.js - Xuất Gói 4 Ảnh Giải Zalo HD 1080px Theo Đúng Tầng Xoắn Ốc (v5.0)
+ * - Ảnh 1 & 2: Giải Phần A (9 câu Trắc nghiệm — 5 câu + 4 câu, tách đôi không kèm 3 phương án nhiễu).
+ * - Ảnh 3: Giải Phần B (4–5 câu Đặc thù đúng Tầng Lớp 6/7/8/9: Nối Nghĩa / Nối Đồng nghĩa / Tình huống->Hình / Tự điền Từ khóa).
+ * - Ảnh 4: Giải Mặt 2 (3–4 Mục Từ điển Oxford nửa Unit — Đáp án Đậm Đỏ + Giải thích ngữ pháp).
+ * - Nướng sẵn Thương hiệu & Watermark chéo vào điểm ảnh PNG để bảo vệ chất xám tuyệt đối!
+ */
+
+const WeeklyZalo = (function () {
+  const IMG_W = 1080;
+
+  function loadImg(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error('Lỗi đọc ảnh khi vẽ thẻ Zalo Phần B.'));
+      im.src = dataUrl;
+    });
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let cur = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const test = cur + ' ' + words[i];
+      if (ctx.measureText(test).width <= maxW) cur = test;
+      else { lines.push(cur); cur = words[i]; }
+    }
+    lines.push(cur);
+    return lines;
+  }
+
+  function buildPartBHeadline(partB, ansObj) {
+    if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}]: ${ansObj.answerText}`;
+    if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}] (ĐỒNG NGHĨA): ${ansObj.answerText}`;
+    if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → CHỌN HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
+    return `★ CÂU ${ansObj.qNum} → TỪ KHÓA ĐÚNG: ${ansObj.phrase}`;
+  }
+
+  function measureCardH(ctx, partB, ansObj) {
+    const maxW = IMG_W - 252;
+    let h = 34;
+    ctx.font = 'bold 23px Arial, sans-serif';
+    h += wrapLines(ctx, buildPartBHeadline(partB, ansObj), maxW).length * 30 + 6;
+    ctx.font = 'bold 21px Arial, sans-serif';
+    h += wrapLines(ctx, `${ansObj.sign.en} — ${ansObj.sign.vi}`, maxW).length * 28;
+    if (partB.mode === 'REVERSE_IMG' && ansObj.situation) {
+      ctx.font = 'italic 20px Arial, sans-serif';
+      h += wrapLines(ctx, 'Tình huống: ' + ansObj.situation, maxW).length * 26 + 4;
+    }
+    if (Array.isArray(ansObj.sign.syn) && ansObj.sign.syn.length) {
+      ctx.font = 'italic 20px Arial, sans-serif';
+      h += wrapLines(ctx, 'Đồng nghĩa: ' + ansObj.sign.syn.join(' · '), maxW).length * 26 + 4;
+    }
+    if (ansObj.sign.trap) {
+      ctx.font = '20px Arial, sans-serif';
+      h += wrapLines(ctx, 'Mẹo nhớ: ' + ansObj.sign.trap, maxW).length * 26 + 8;
+    }
+    return Math.max(202, h + 26);
+  }
+
+  async function renderPartBZaloPng(packet, opts) {
+    const partB = packet.partB;
+    const wk = packet.weekInfo;
+    const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
+    const cls = String(opts.classTag || '').trim();
+    const hdrTitle = `ĐÁP ÁN PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''}`;
+    const hdrSub = `Khối ${packet.grade} · HK${wk.sem} · Tuần ${wk.weekInSem} (Unit ${wk.unit}${wk.part}) · ${brand}`;
+
+    const probe = document.createElement('canvas');
+    probe.width = IMG_W;
+    probe.height = 100;
+    const pCtx = probe.getContext('2d');
+    const heights = partB.answers.map((a) => measureCardH(pCtx, partB, a));
+    probe.width = 0;
+
+    const topH = 112;
+    const botH = 56;
+    const gap = 16;
+    const totalH = topH + heights.reduce((acc, v) => acc + v + gap, 0) + botH + 18;
+
+    const cv = document.createElement('canvas');
+    cv.width = IMG_W;
+    cv.height = totalH;
+    const ctx = cv.getContext('2d');
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillRect(0, 0, IMG_W, totalH);
+
+    // Subtle baked watermark
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+    ctx.font = 'bold 42px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    for (let wy = 230; wy < totalH; wy += 340) {
+      ctx.save();
+      ctx.translate(IMG_W / 2, wy);
+      ctx.rotate(-0.36);
+      ctx.fillText(brand.toUpperCase(), 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Header
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, IMG_W, topH);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 27px Arial, sans-serif';
+    ctx.fillText(hdrTitle, 30, 48);
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(hdrSub, 30, 86);
+
+    let y = topH + 18;
+    const maxW = IMG_W - 252;
+    for (let i = 0; i < partB.answers.length; i++) {
+      const a = partB.answers[i];
+      const ch = heights[i];
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(24, y, IMG_W - 48, ch);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, y, IMG_W - 48, ch);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(24, y, 8, ch);
+
+      const png = await QcvnSvg.renderSignToPng(a.sign, 220);
+      const im = await loadImg(png.dataUrl);
+      ctx.drawImage(im, 48, y + 24, 150, 150);
+
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(48, y + ch - 34, 150, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`CÂU ${a.qNum} · ${a.sign.code}`, 123, y + ch - 15);
+      ctx.textAlign = 'left';
+
+      const tx = 222;
+      let ty = y + 36;
+
+      ctx.fillStyle = '#dc2626';
+      ctx.font = 'bold 23px Arial, sans-serif';
+      wrapLines(ctx, buildPartBHeadline(partB, a), maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 30; });
+
+      ty += 4;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = 'bold 21px Arial, sans-serif';
+      wrapLines(ctx, `${a.sign.en} — ${a.sign.vi}`, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 28; });
+
+      if (partB.mode === 'REVERSE_IMG' && a.situation) {
+        ty += 3;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'italic 20px Arial, sans-serif';
+        wrapLines(ctx, 'Tình huống: ' + a.situation, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      }
+
+      if (Array.isArray(a.sign.syn) && a.sign.syn.length) {
+        ty += 3;
+        ctx.fillStyle = '#334155';
+        ctx.font = 'italic 20px Arial, sans-serif';
+        wrapLines(ctx, 'Đồng nghĩa: ' + a.sign.syn.join(' · '), maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      }
+
+      if (a.sign.trap) {
+        ty += 3;
+        ctx.fillStyle = '#92400e';
+        ctx.font = '20px Arial, sans-serif';
+        wrapLines(ctx, 'Mẹo nhớ: ' + a.sign.trap, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      }
+
+      y += ch + gap;
     }
 
-    // 1 crisp Zalo PNG for 5 Oxford Dictionary Entries
-    if (onStep) onStep(signPages + 1, signPages + 1, 'Ảnh Zalo Từ điển Oxford (5 từ)');
-    const dRend = OxDictZalo.renderPage(dictEntries, 1, 1, 1, opts);
-    files.push({ path: `2_Zalo_TuDien_${baseTag}_1of1_${stamp}.png`, bytes: dRend.bytes });
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, totalH - botH, IMG_W, botH);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 19px Arial, sans-serif';
+    ctx.fillText(`${brand}  |  Đáp án Phần B (Xoắn Ốc Tầng ${packet.tierInfo.tier})  |  ${nowGmt7()}`, 30, totalH - 21);
+
+    const dataUrl = cv.toDataURL('image/png');
+    const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');
+    cv.width = 0;
+    cv.height = 0;
+    return { bytes };
+  }
+
+  async function exportWeeklyZaloPack(packet, opts, onStep) {
+    const wk = packet.weekInfo;
+    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
+    const tag = `L${packet.grade}_HK${wk.sem}_T${wk.weekInSem}_U${wk.unit}${wk.part}`;
+    const files = [];
+
+    if (packet.partB.mode === 'PLAIN_MCQ') {
+      const allS = packet.allSigns;
+      const pages = Math.ceil(allS.length / 5);
+      for (let p = 0; p < pages; p++) {
+        if (onStep) onStep(p + 1, pages + 1, `Ảnh Zalo Biển báo ${p + 1}/${pages}`);
+        const chunk = allS.slice(p * 5, (p + 1) * 5);
+        const r = await ZaloExporter.renderSinglePagePng(chunk, p * 5 + 1, p + 1, pages, opts);
+        files.push({ path: `1_Zalo_BienBao_${tag}_${p + 1}of${pages}_${stamp}.png`, bytes: r.bytes });
+      }
+    } else {
+      // Image 1: Part A (Câu 1–5)
+      if (onStep) onStep(1, 4, 'Ảnh 1/4: Biển báo Phần A (Câu 1–5)');
+      const r1 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(0, 5), 1, 1, 2, opts);
+      files.push({ path: `1_Zalo_BienBao_PhanA_1of2_${tag}_${stamp}.png`, bytes: r1.bytes });
+
+      // Image 2: Part A (Câu 6–9)
+      if (onStep) onStep(2, 4, 'Ảnh 2/4: Biển báo Phần A (Câu 6–9)');
+      const r2 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(5, 9), 6, 2, 2, opts);
+      files.push({ path: `2_Zalo_BienBao_PhanA_2of2_${tag}_${stamp}.png`, bytes: r2.bytes });
+
+      // Image 3: Part B (Tier-specific Câu 10–13/14)
+      if (onStep) onStep(3, 4, `Ảnh 3/4: Biển báo Phần B (${packet.tierInfo.shortName})`);
+      const r3 = await renderPartBZaloPng(packet, opts);
+      files.push({ path: `3_Zalo_BienBao_PhanB_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r3.bytes });
+    }
+
+    // Image 4: Oxford Dictionary (3 or 4 entries)
+    if (onStep) onStep(files.length + 1, files.length + 1, `Ảnh cuối: Từ điển Oxford (${packet.dicts.length} từ)`);
+    const rD = OxDictZalo.renderPage(packet.dicts, 1, 1, 1, opts);
+    files.push({ path: `4_Zalo_TuDien_Oxford_${tag}_${stamp}.png`, bytes: rD.bytes });
 
     const zipBlob = ZipEngine.buildStoreZip(files, 'application/zip');
-    const zipName = `Zalo_Combo_${baseTag}_${files.length}AnhHD_${stamp}.zip`;
+    const zipName = `Zalo_Combo_${tag}_${files.length}AnhHD_${stamp}.zip`;
     QcvnDocx.downloadBlob(zipBlob, zipName);
     ObsLogger.logActivity('WEEKLY_COMBO_ZALO', `Đã xuất ${zipName} (${files.length} ảnh HD)`);
     return { fileName: zipName, count: files.length };
   }
 
-  return { pickWeeklySigns, pickWeeklyDictEntries, buildSemesterPlan, exportWeeklySheetDocx, exportWeeklyZaloPack };
+  return { exportWeeklyZaloPack };
 })();
 
-window.WeeklyCombo = WeeklyCombo;
+window.WeeklyZalo = WeeklyZalo;
+
+
+/* === 10h_weekly_engine.js === */
+/**
+ * 10h_weekly_engine.js - Động cơ Lộ Trình 36 Tuần Liên Tục (0 Tuần Review) & Xoắn Ốc 4 Tầng (v5.0)
+ * - Phủ 100.0% toàn bộ 485 Biển báo (285 QCVN + 200 Nhóm 6 PUB) trong 36 tuần liên tục (13–14 biển/tuần),
+ *   KHÔNG trùng lặp giữa các tuần trong cùng 1 năm học.
+ * - Phủ 100.0% toàn bộ 120 Từ điển Oxford của mỗi khối (12 Unit x 3 tuần: A=3 M1, B=4 M2, C=3 M3).
+ * - Xoắn Ốc 4 Tầng: Mỗi khối học trọn 485 biển với thứ tự hoán vị riêng (song ánh trên 36 tuần)
+ *   và dạng bài Phần B nâng cấp theo từng khối lớp để KHÔNG nhàm, KHÔNG khoanh vẹt!
+ */
+
+const WeeklyEngine = (function () {
+  const TIERS = {
+    6: {
+      tier: 1, mode: 'MATCH_EN',
+      shortName: 'Tầng 1 · Nhận diện Nghĩa gốc',
+      desc: '9 câu Trắc nghiệm A/B/C/D + Nối Hình với Nghĩa Tiếng Anh gốc (làm quen trực quan).'
+    },
+    7: {
+      tier: 2, mode: 'MATCH_SYN',
+      shortName: 'Tầng 2 · Phản xạ Từ Đồng Nghĩa',
+      desc: '9 câu Trắc nghiệm đảo vị trí + Nối Hình với Cụm Từ Đồng Nghĩa (Synonyms).'
+    },
+    8: {
+      tier: 3, mode: 'REVERSE_IMG',
+      shortName: 'Tầng 3 · Tư Duy Ngược (Tình huống → Hình)',
+      desc: '9 câu Trắc nghiệm đảo vị trí + Đọc Tình Huống thực tế chọn đúng Hình biển báo [A–E].'
+    },
+    9: {
+      tier: 4, mode: 'RECALL_FILL',
+      shortName: 'Tầng 4 · Tự Điền Từ Khóa (Thực chiến Thi 10)',
+      desc: '9 câu Trắc nghiệm đảo vị trí + Nhìn Hình tự viết Cụm Từ Khóa Tiếng Anh (gợi ý chữ cái đầu).'
+    }
+  };
+
+  // Bijective weekly mappings on {0..35}: gcd(k, 36) = 1 -> guarantees 100% 485/485 signs per grade!
+  const GRADE_WEEK_PERM = {
+    6: (w) => w,
+    7: (w) => (w * 5 + 7) % 36,
+    8: (w) => (w * 11 + 13) % 36,
+    9: (w) => (w * 17 + 23) % 36
+  };
+
+  // Deterministic PRNG (Mulberry32) so every grade+week always produces identical Student/Teacher/Zalo keys!
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function seededShuffle(arr, seed) {
+    const rng = mulberry32(seed);
+    const cp = arr.slice();
+    for (let i = cp.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = cp[i]; cp[i] = cp[j]; cp[j] = tmp;
+    }
+    return cp;
+  }
+
+  function shuffleSignOptions(sign, seed) {
+    const keys = ['A', 'B', 'C', 'D'];
+    const pairs = keys.map((k, idx) => ({ text: (sign.opts && sign.opts[idx]) || '', ok: sign.ans === k }));
+    const mixed = seededShuffle(pairs, seed);
+    let newAns = 'A';
+    const newOpts = mixed.map((p, idx) => {
+      if (p.ok) newAns = keys[idx];
+      return p.text;
+    });
+    return Object.assign({}, sign, { opts: newOpts, ans: newAns });
+  }
+
+  function extractPrimaryPhrase(sign) {
+    let s = String(sign.en || '').toUpperCase();
+    s = s.split(/\s*[/—(]\s*/)[0].trim();
+    s = s.replace(/^(DANGER|CAUTION|WARNING|NOTICE|PLEASE|FOR)\s*:\s*/i, '').trim();
+    if (s.length < 4 && Array.isArray(sign.syn) && sign.syn.length) {
+      s = String(sign.syn[0]).toUpperCase().trim();
+    }
+    const words = s.split(/\s+/).filter(Boolean);
+    const trimmed = words.length > 4 && s.length > 28 ? words.slice(0, 4) : words.slice(0, 5);
+    return trimmed.join(' ');
+  }
+
+  function makeFirstLetterCue(phrase) {
+    return String(phrase || '').split(/\s+/).filter(Boolean).map((w) => {
+      const clean = w.replace(/[^A-Z0-9-]/gi, '');
+      if (clean.length <= 1) return clean;
+      return clean[0] + '_'.repeat(clean.length - 1);
+    }).join('  ');
+  }
+
+  // Exact 36-bucket partition of all 485 signs: 17 weeks x 14 + 19 weeks x 13 = 485/485 (5-6 PUB/week, 7-8 QCVN/week)
+  function buildBalanced36Buckets(signCacheByGroup) {
+    const pubBySub = {};
+    (signCacheByGroup.PUB || []).forEach((s) => {
+      const sk = s.sub || 'other';
+      if (!pubBySub[sk]) pubBySub[sk] = [];
+      pubBySub[sk].push(s);
+    });
+    const subKeys = Object.keys(pubBySub).sort();
+    const pubStream = [];
+    for (let i = 0; i < 25; i++) {
+      subKeys.forEach((sk) => {
+        if (i < pubBySub[sk].length) pubStream.push(pubBySub[sk][i]);
+      });
+    }
+
+    const buckets = Array.from({ length: 36 }, () => []);
+    ['W', 'P', 'I', 'R', 'S'].forEach((gid) => {
+      const ordered = (signCacheByGroup[gid] || []).slice().sort((a, b) => (b.freq - a.freq) || a.code.localeCompare(b.code));
+      ordered.forEach((s) => {
+        let best = 0;
+        for (let w = 1; w < 36; w++) {
+          const curLen = buckets[w].length;
+          const bestLen = buckets[best].length;
+          if (curLen < bestLen) { best = w; continue; }
+          if (curLen === bestLen) {
+            const cG = buckets[w].filter((x) => x.group === gid).length;
+            const bG = buckets[best].filter((x) => x.group === gid).length;
+            if (cG < bG) best = w;
+          }
+        }
+        buckets[best].push(s);
+      });
+    });
+
+    pubStream.forEach((s) => {
+      let best = 0;
+      for (let w = 1; w < 36; w++) {
+        const curLen = buckets[w].length;
+        const bestLen = buckets[best].length;
+        if (curLen < bestLen) { best = w; continue; }
+        if (curLen === bestLen) {
+          const cP = buckets[w].filter((x) => x.group === 'PUB').length;
+          const bP = buckets[best].filter((x) => x.group === 'PUB').length;
+          if (cP < bP) best = w;
+        }
+      }
+      buckets[best].push(s);
+    });
+
+    const gOrd = { P: 0, W: 1, R: 2, I: 3, S: 4, PUB: 5 };
+    buckets.forEach((b) => b.sort((a, x) => (gOrd[a.group] - gOrd[x.group]) || a.code.localeCompare(x.code)));
+    return buckets;
+  }
+
+  // 18 continuous weeks per semester (6 Units x 3 weeks: A=3 L1, B=4 L2, C=3 L3) — ZERO Review weeks!
+  function buildSemesterPlan(sem) {
+    const startUnit = sem === 2 ? 7 : 1;
+    const plan = [];
+    for (let u = 0; u < 6; u++) {
+      const unitNum = startUnit + u;
+      const baseW = u * 3;
+      const globalBase = (sem === 2 ? 18 : 0) + baseW;
+      plan.push({
+        weekInSem: baseW + 1, globalWeekIdx: globalBase,
+        sem, unit: unitNum, part: 'A', levelFocus: 1, dictCount: 3,
+        partLabel: 'Phần A · Mức 1 Làm quen (3 từ = 6 câu)'
+      });
+      plan.push({
+        weekInSem: baseW + 2, globalWeekIdx: globalBase + 1,
+        sem, unit: unitNum, part: 'B', levelFocus: 2, dictCount: 4,
+        partLabel: 'Phần B · Mức 2 Vận dụng (4 từ = 8 câu)'
+      });
+      plan.push({
+        weekInSem: baseW + 3, globalWeekIdx: globalBase + 2,
+        sem, unit: unitNum, part: 'C', levelFocus: 3, dictCount: 3,
+        partLabel: 'Phần C · Mức 3 Nâng cao (3 từ = 6 câu)'
+      });
+    }
+    return plan;
+  }
+
+  function pickWeeklyDictEntries(gradeEntries, unit, part) {
+    const unitArr = (gradeEntries || [])
+      .filter((e) => Number(e.unit) === Number(unit))
+      .sort((a, b) => (a.level - b.level) || a.id.localeCompare(b.id));
+    if (part === 'A') return unitArr.slice(0, 3);  // 3 Level-1 entries
+    if (part === 'B') return unitArr.slice(3, 7);  // 4 Level-2 entries
+    return unitArr.slice(7, 10);                   // 3 Level-3 entries
+  }
+
+  function buildPartBChallenge(rawPartB, tierInfo, seed) {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const n = rawPartB.length;
+    const mode = tierInfo.mode;
+
+    if (mode === 'MATCH_EN' || mode === 'MATCH_SYN') {
+      const usedCue = new Set();
+      const items = rawPartB.map((s) => {
+        let cue = extractPrimaryPhrase(s);
+        if (mode === 'MATCH_SYN' && Array.isArray(s.syn) && s.syn.length) {
+          const pick = s.syn.find((x) => !usedCue.has(String(x).toLowerCase())) || s.syn[0];
+          cue = String(pick);
+        }
+        usedCue.add(cue.toLowerCase());
+        return { sign: s, cue };
+      });
+      const shuffledIdx = seededShuffle(items.map((_, i) => i), seed + 77);
+      const bank = shuffledIdx.map((origIdx, pos) => ({ letter: letters[pos], text: items[origIdx].cue, origIdx }));
+      const keyBySignIdx = {};
+      bank.forEach((b) => { keyBySignIdx[b.origIdx] = b.letter; });
+      return {
+        mode,
+        title: mode === 'MATCH_EN'
+          ? `PHẦN B (Câu 10–${9 + n}): NỐI HÌNH BIỂN BÁO VỚI NGHĨA TIẾNG ANH GỐC (A–${letters[n - 1]})`
+          : `PHẦN B (Câu 10–${9 + n}): NỐI HÌNH BIỂN BÁO VỚI CỤM TỪ ĐỒNG NGHĨA — SYNONYMS (A–${letters[n - 1]})`,
+        signs: rawPartB,
+        bank,
+        answers: rawPartB.map((s, idx) => ({
+          qNum: 10 + idx, sign: s, answerLetter: keyBySignIdx[idx], answerText: items[idx].cue
+        }))
+      };
+    }
+
+    if (mode === 'REVERSE_IMG') {
+      // Images are labelled [A]..[E]; Situations are shuffled so students read Situation -> pick Image Letter!
+      const bank = rawPartB.map((s, idx) => ({ letter: letters[idx], sign: s }));
+      const sitOrder = seededShuffle(rawPartB.map((_, i) => i), seed + 99);
+      const answers = sitOrder.map((origIdx, pos) => {
+        const s = rawPartB[origIdx];
+        const okIdx = ['A', 'B', 'C', 'D'].indexOf(s.ans);
+        const sitText = okIdx >= 0 ? (s.opts[okIdx] || s.en) : s.en;
+        return {
+          qNum: 10 + pos, sign: s, answerLetter: letters[origIdx],
+          situation: sitText, answerText: `Hình [${letters[origIdx]}] (${s.code})`
+        };
+      });
+      return {
+        mode,
+        title: `PHẦN B (Câu 10–${9 + n}): TƯ DUY NGƯỢC — ĐỌC TÌNH HUỐNG & CHỌN ĐÚNG HÌNH BIỂN BÁO [A–${letters[n - 1]}]`,
+        signs: rawPartB,
+        bank,
+        answers
+      };
+    }
+
+    // RECALL_FILL (Grade 9 — Active Recall Keyword Completion)
+    const answers = rawPartB.map((s, idx) => {
+      const phrase = extractPrimaryPhrase(s);
+      const wc = phrase.split(/\s+/).filter(Boolean).length;
+      return {
+        qNum: 10 + idx, sign: s, phrase, wordCount: wc,
+        cue: makeFirstLetterCue(phrase), answerText: phrase
+      };
+    });
+    return {
+      mode: 'RECALL_FILL',
+      title: `PHẦN B (Câu 10–${9 + n}): TỰ NHỚ CHỦ ĐỘNG THI 10 — NHÌN HÌNH VIẾT CỤM TỪ KHÓA TIẾNG ANH`,
+      signs: rawPartB,
+      bank: [],
+      answers
+    };
+  }
+
+  function getWeeklyPacket(grade, sem, weekInSem, signCacheByGroup, dictEntries, forcePlainMcq) {
+    const g = Number(grade) || 9;
+    const s = Number(sem) === 1 ? 1 : 2;
+    const plan = buildSemesterPlan(s);
+    const weekInfo = plan.find((p) => p.weekInSem === Number(weekInSem)) || plan[0];
+    const buckets = buildBalanced36Buckets(signCacheByGroup);
+    const mappedIdx = (GRADE_WEEK_PERM[g] || GRADE_WEEK_PERM[6])(weekInfo.globalWeekIdx);
+    const rawWeekSigns = (buckets[mappedIdx] || []).slice();
+
+    // Split rawWeekSigns (13 or 14) into Part A (9 MCQ) & Part B (4 or 5 Tier Challenge) with balanced QCVN + PUB!
+    const needB = rawWeekSigns.length - 9; // 4 or 5
+    const qcvnPool = rawWeekSigns.filter((x) => x.group !== 'PUB');
+    const pubPool = rawWeekSigns.filter((x) => x.group === 'PUB');
+    const takePubB = Math.min(pubPool.length, needB >= 5 ? 3 : 2);
+    const takeQcvnB = Math.min(qcvnPool.length, needB - takePubB);
+
+    const rawPartB = qcvnPool.slice(qcvnPool.length - takeQcvnB).concat(pubPool.slice(pubPool.length - takePubB));
+    const bSet = new Set(rawPartB.map((x) => x.code));
+    const rawPartA = rawWeekSigns.filter((x) => !bSet.has(x.code));
+
+    const baseSeed = g * 10007 + weekInfo.globalWeekIdx * 97 + 31;
+    const partA = rawPartA.map((sg, idx) => (g === 6 ? sg : shuffleSignOptions(sg, baseSeed + idx * 17)));
+    const tierInfo = forcePlainMcq
+      ? { tier: 0, mode: 'PLAIN_MCQ', shortName: 'Chế độ Trắc nghiệm thường', desc: 'Tất cả biển báo dạng Trắc nghiệm A/B/C/D.' }
+      : (TIERS[g] || TIERS[6]);
+
+    const partB = forcePlainMcq
+      ? {
+        mode: 'PLAIN_MCQ',
+        title: `PHẦN B (Câu 10–${9 + rawPartB.length}): TRẮC NGHIỆM MỞ RỘNG`,
+        signs: rawPartB.map((sg, idx) => shuffleSignOptions(sg, baseSeed + 500 + idx * 19)),
+        bank: [], answers: []
+      }
+      : buildPartBChallenge(rawPartB, tierInfo, baseSeed + 333);
+
+    const dicts = pickWeeklyDictEntries(dictEntries, weekInfo.unit, weekInfo.part);
+    return {
+      grade: g,
+      weekInfo,
+      tierInfo,
+      partA,
+      partB,
+      allSigns: partA.concat(partB.signs || rawPartB),
+      dicts
+    };
+  }
+
+  return { TIERS, buildBalanced36Buckets, buildSemesterPlan, pickWeeklyDictEntries, getWeeklyPacket, extractPrimaryPhrase, makeFirstLetterCue };
+})();
+
+window.WeeklyEngine = WeeklyEngine;
 
 
 /* === 10i_ui_weekly_plan.js === */
 /**
- * 10i_ui_weekly_plan.js - TAB CHÍNH: Phát Bài Hàng Tuần — 1 Tờ A4 Hai Mặt Màu (v4.5)
- * Thiết kế trực quan 3 bước siêu gọn:
- *   Bước 1: Chọn Khối (6/7/8/9) · Học kỳ (HK2/HK1) · Thẻ Tuần (có dấu ✓ Đã in)
- *   Bước 2: Bấm 3 nút Xuất lớn (Phiếu HS 2 Mặt A4 · Bản GV Đỏ · 4 Ảnh Giải Zalo)
- *   Bước 3: Xem trước song song Mặt 1 (15 Biển FULL 6 nhóm) & Mặt 2 (5 Từ Oxford nửa Unit)
+ * 10i_ui_weekly_plan.js - TAB CHÍNH: Phát Bài Tuần Liên Tục (36 Tuần/Năm · 0 Tuần Review · Xoắn Ốc 4 Tầng) (v5.0)
+ * - Học kỳ 1: 18 tuần liên tục (U1A–U6C) · Học kỳ 2: 18 tuần liên tục (U7A–U12C) = 36 tuần/năm.
+ * - Phủ 100% 485 Biển báo (gồm đủ 200 Nhóm 6) + 120 Từ điển Oxford riêng mỗi khối, KHÔNG tuần nào trùng nhau!
+ * - Xoắn Ốc 4 Tầng: Lớp 6 (Nối Nghĩa gốc) · Lớp 7 (Nối Từ đồng nghĩa) · Lớp 8 (Tình huống → Hình) · Lớp 9 (Tự điền Từ khóa Thi 10).
  */
 
 const UiWeeklyPlan = (function () {
-  const DONE_KEY = 'ees_weekly_done_v1';
+  const DONE_KEY = 'ees_weekly_done_v2';
   const st = {
     grade: 9,
     sem: 2,
     weekInSem: 1,
     classTag: '',
     wordCountBlanks: true,
+    forcePlainMcq: false,
     loading: false,
     loadError: '',
     signCache: {},
@@ -8011,62 +8599,96 @@ const UiWeeklyPlan = (function () {
     }
   }
 
+  function renderPartBPreviewHtml(partB) {
+    if (partB.mode === 'PLAIN_MCQ') {
+      return `
+        <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1">
+          <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:6px">Phần B · ${partB.signs.length} Biển mở rộng (Trắc nghiệm thường)</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+            ${partB.signs.map((s, i) => `
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
+                <div class="wk-sign-svg">${QcvnSvg.renderSvg(s)}</div>
+                <div style="font-size:11px;font-weight:800;color:#1e3a8a">Câu ${10 + i} · ${escHtml(s.code)}</div>
+                <div style="font-size:10.5px;color:#334155">${escHtml(s.vi)}</div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    return `
+      <div style="margin-top:8px;padding-top:8px;border-top:1.5px dashed #2563eb">
+        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">${escHtml(partB.title)}</div>
+        <div style="display:grid;grid-template-columns:repeat(${partB.answers.length},minmax(0,1fr));gap:5px">
+          ${partB.answers.map((a) => `
+            <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:5px;text-align:center">
+              <div class="wk-sign-svg" style="width:46px;height:46px">${QcvnSvg.renderSvg(a.sign)}</div>
+              <div style="font-size:10.5px;font-weight:800;color:#dc2626">
+                C${a.qNum}: ${escHtml(partB.mode === 'RECALL_FILL' ? a.phrase : (a.answerLetter + ' (' + a.sign.code + ')'))}
+              </div>
+              <div style="font-size:10px;color:#334155;line-height:1.2">${escHtml(a.sign.vi)}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
   function renderHtml() {
     if (!st.dictManifest || !st.signCache.P || !st.dictCache[st.grade]) {
       if (!st.loading && !st.loadError) ensureDataLoaded();
       if (st.loadError) {
         return `<div class="panel" style="border-color:var(--err)"><strong>Lỗi tải dữ liệu:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="wk_retry">Thử lại</button></div>`;
       }
-      return '<div class="panel">Đang chuẩn bị Phiếu Phát Bài Tuần (1 Tờ A4 Hai Mặt Màu)...</div>';
+      return '<div class="panel">Đang chuẩn bị Lộ trình 36 Tuần Liên Tục (485 Biển báo + 480 Từ điển Oxford)...</div>';
     }
 
     const cfg = loadLocalCfg();
     const doneMap = loadDoneMap();
     const grades = st.dictManifest.grades || [];
     const curGObj = grades.find((x) => x.grade === st.grade) || grades[0];
-    const plan = WeeklyCombo.buildSemesterPlan(st.sem);
-    const activeW = plan.find((p) => p.weekInSem === st.weekInSem) || plan[0];
-    const signs = WeeklyCombo.pickWeeklySigns(st.signCache, activeW.globalWeekIdx);
-    const dicts = WeeklyCombo.pickWeeklyDictEntries(st.dictCache[st.grade], activeW.unit, activeW.part);
-    const unitTitle = (curGObj.units && curGObj.units[activeW.unit - 1]) || ('Unit ' + activeW.unit);
-    const activeKey = `G${st.grade}_S${st.sem}_W${activeW.weekInSem}`;
+    const plan = WeeklyEngine.buildSemesterPlan(st.sem);
+    const packet = WeeklyEngine.getWeeklyPacket(st.grade, st.sem, st.weekInSem, st.signCache, st.dictCache[st.grade], st.forcePlainMcq);
+    const wk = packet.weekInfo;
+    const unitTitle = (curGObj.units && curGObj.units[wk.unit - 1]) || ('Unit ' + wk.unit);
+    const activeKey = `G${st.grade}_S${st.sem}_W${wk.weekInSem}`;
     const isDone = Boolean(doneMap[activeKey]);
     const stamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
+    const pubCnt = packet.allSigns.filter((s) => s.group === 'PUB').length;
 
     return `
       <div class="panel wk-hero">
         <div class="wk-step-row">
           <div class="wk-step-badge">BƯỚC 1</div>
           <div style="flex:1">
-            <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần Phát Bài</div>
-            <div class="kpi-sub">Mỗi Unit học 2–3 tuần được chia gọn thành 2 Phiếu (Phần A: 5 từ đầu · Phần B: 5 từ sau). Mỗi tuần in đúng <strong>1 tờ A4 (2 mặt màu)</strong>.</div>
+            <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần (36 Tuần Liên Tục · 0 Tuần Review)</div>
+            <div class="kpi-sub">Phủ <strong>100% 485 Biển (gồm đủ 200 Nhóm 6)</strong> + <strong>120 Từ Oxford riêng khối</strong> trong 1 năm · Mỗi khối có Tầng Xoắn Ốc riêng để không nhàm!</div>
           </div>
           <div class="toolbar" style="margin:0;gap:6px">
-            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (Unit 7–12)</button>
-            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (Unit 1–6)</button>
+            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (18 Tuần · U7–U12)</button>
+            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (18 Tuần · U1–U6)</button>
           </div>
         </div>
 
         <div class="wk-grade-bar">
-          ${grades.map((g) => `
-            <button type="button" class="wk-grade-btn ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">
-              Lớp ${g.grade}
-              <span>Global Success ${g.grade}</span>
-            </button>`).join('')}
+          ${grades.map((g) => {
+            const tInfo = WeeklyEngine.TIERS[g.grade];
+            return `
+              <button type="button" class="wk-grade-btn ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">
+                Lớp ${g.grade}
+                <span>${escHtml(tInfo ? tInfo.shortName : '')}</span>
+              </button>`;
+          }).join('')}
         </div>
 
         <div class="wk-grid">
           ${plan.map((w) => {
             const k = `G${st.grade}_S${st.sem}_W${w.weekInSem}`;
             const done = Boolean(doneMap[k]);
-            const cur = w.weekInSem === activeW.weekInSem;
+            const cur = w.weekInSem === wk.weekInSem;
             return `
               <button type="button" class="wk-card ${cur ? 'active' : ''} ${done ? 'done' : ''}" data-act="wk_set_week" data-val="${w.weekInSem}">
                 <div class="wk-card-top">
                   <strong>Tuần ${w.weekInSem}</strong>
-                  ${done ? '<span class="wk-done-tag">&#x2713; Đã in</span>' : ''}
+                  ${done ? '<span class="wk-done-tag">&#x2713;</span>' : ''}
                 </div>
-                <div class="wk-card-sub">Unit ${w.unit} · Phần ${w.part}</div>
+                <div class="wk-card-sub">U${w.unit}${w.part} · Mức ${w.levelFocus} (${w.dictCount} từ)</div>
               </button>`;
           }).join('')}
         </div>
@@ -8077,9 +8699,12 @@ const UiWeeklyPlan = (function () {
           <div class="wk-step-badge">BƯỚC 2</div>
           <div style="flex:1">
             <div class="wk-step-title">
-              Khối ${st.grade} · HK${st.sem} · Tuần ${activeW.weekInSem} — Unit ${escHtml(unitTitle)} (Phần ${activeW.part})
+              Lớp ${st.grade} · HK${st.sem} · Tuần ${wk.weekInSem}/18 — Unit ${escHtml(unitTitle)} (Phần ${wk.part})
             </div>
-            <div class="kpi-sub">${escHtml(activeW.partLabel)} · Mặt 1: 12 Biển FULL 6 nhóm (khít 2 mặt A4) + Mặt 2: 5 Từ Oxford (10 câu)</div>
+            <div class="kpi-sub">
+              <strong>${escHtml(packet.tierInfo.shortName)}:</strong> ${escHtml(packet.tierInfo.desc)}
+              · Mặt 1: <strong>${packet.allSigns.length} biển</strong> (${packet.allSigns.length - pubCnt} QCVN + ${pubCnt} Nhóm 6) · Mặt 2: <strong>${packet.dicts.length} từ</strong> (${packet.dicts.length * 2} câu)
+            </div>
           </div>
           <button type="button" class="btn btn-sm ${isDone ? 'btn-ok' : ''}" data-act="wk_toggle_done">
             ${isDone ? '&#x2713; Đã phát tuần này' : 'Đánh dấu đã in'}
@@ -8090,22 +8715,22 @@ const UiWeeklyPlan = (function () {
           <button type="button" class="wk-big-btn primary" data-act="wk_exp_student" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x2B07;</div>
             <div>
-              <strong>1. Tải Phiếu Học Sinh (1 Tờ A4 · 2 Mặt Màu)</strong>
-              <span>Mặt 1: 12 Biển báo (3 cột × 4 hàng) · Mặt 2: 5 Từ điển Oxford 2 cột</span>
+              <strong>1. Tải Phiếu Học Sinh (Khít 2 Mặt A4)</strong>
+              <span>Mặt 1: ${packet.allSigns.length} Biển (A+B) · Mặt 2: ${packet.dicts.length} Từ Oxford</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F469;&#x200D;&#x1F3EB;</div>
             <div>
-              <strong>2. Tải Bản Giáo Viên (Đáp Án Đỏ Full)</strong>
-              <span>Bố cục 2 mặt y hệt HS · Đáp án ĐỎ + Chú thích kế bên</span>
+              <strong>2. Tải Bản Giáo Viên (Khít 2 Mặt A4)</strong>
+              <span>Đáp án ĐẬM ĐỎ đúng Tầng ${packet.tierInfo.tier || 'Thường'} + Chú thích Full</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn zalo" data-act="wk_exp_zalo" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F4F1;</div>
             <div>
-              <strong>3. Tải 4 Ảnh Giải Zalo (Gửi Nhóm Lớp)</strong>
-              <span>3 ảnh Biển báo + 1 ảnh Từ điển HD · Chống lộ đề</span>
+              <strong>3. Tải 4 Ảnh Giải Zalo (Đúng Tầng ${packet.tierInfo.tier || 'Thường'})</strong>
+              <span>2 ảnh Phần A + 1 ảnh Phần B + 1 ảnh Từ điển HD</span>
             </div>
           </button>
         </div>
@@ -8113,12 +8738,13 @@ const UiWeeklyPlan = (function () {
         ${st.exporting ? `<div class="kpi-sub" style="margin-top:8px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
 
         <details class="adv-mini" style="margin-top:10px">
-          <summary>&#x2699; Tùy chọn in &amp; Chống photocopy (Thương hiệu, Tên lớp, Watermark, Định danh HS)</summary>
+          <summary>&#x2699; Tùy chọn in &amp; Chống photocopy (Thương hiệu, Tên lớp, Watermark, Định danh HS, Tắt Xoắn Ốc)</summary>
           <div class="toolbar" style="margin:8px 0 0;gap:6px">
-            <input class="input" style="flex:1 1 220px;padding:6px 8px;font-size:12.5px" placeholder="Thương hiệu in vào phiếu (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
-            <input class="input" style="width:125px;padding:6px 8px;font-size:12.5px" placeholder="Tên lớp (VD: 9A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ (___ ___)</label>
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark chéo nhạt</label>
+            <input class="input" style="flex:1 1 210px;padding:6px 8px;font-size:12.5px" placeholder="Thương hiệu in vào phiếu (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+            <input class="input" style="width:120px;padding:6px 8px;font-size:12.5px" placeholder="Tên lớp (VD: 9A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ</label>
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark nhạt</label>
+            <label class="chip chip-warn" style="cursor:pointer" title="Nếu tick, toàn bộ biển sẽ xuất dạng Trắc nghiệm A/B/C/D như nhau cho mọi khối"><input type="checkbox" ${st.forcePlainMcq ? 'checked' : ''} data-chg="wk_plain_mcq" /> Tắt Xoắn Ốc (100% Trắc nghiệm)</label>
             <button type="button" class="btn btn-sm ${stamps.length ? 'btn-primary' : ''}" data-act="seat_open_modal">Định danh HS (${stamps.length})</button>
           </div>
         </details>
@@ -8127,26 +8753,27 @@ const UiWeeklyPlan = (function () {
       <div class="form-grid cols-2">
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · 12 Biển báo FULL 6 nhóm (3 Cột × 4 hàng)</h4>
-            <span class="chip chip-blue">2 Cấm · 2 Nguy hiểm · 2 Hiệu lệnh · 2 Chỉ dẫn · 1 Phụ · 3 Công cộng</span>
+            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · Phần A (9 Trắc nghiệm) + Phần B (${packet.partB.signs.length} Biển Tầng ${packet.tierInfo.tier || 'Thường'})</h4>
+            <span class="chip chip-blue">Gồm ${pubCnt} biển Nhóm 6</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-            ${signs.map((s, idx) => `
+            ${packet.partA.map((s, idx) => `
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
                 <div class="wk-sign-svg">${QcvnSvg.renderSvg(s)}</div>
-                <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-top:3px">Câu ${idx + 1} · ${escHtml(s.code)}</div>
+                <div style="font-size:11px;font-weight:800;color:#1e3a8a">Câu ${idx + 1} · ${escHtml(s.code)}</div>
                 <div style="font-size:10.5px;color:#334155;line-height:1.25">${escHtml(s.vi)}</div>
               </div>`).join('')}
           </div>
+          ${renderPartBPreviewHtml(packet.partB)}
         </div>
 
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F4D6; MẶT 2 · 5 Mục Từ điển Oxford Unit ${activeW.unit} (${activeW.part})</h4>
-            <span class="chip chip-ok">10 câu điền 2–3 từ</span>
+            <h4 class="panel-title" style="font-size:14px">&#x1F4D6; MẶT 2 · ${packet.dicts.length} Mục Từ điển Oxford Unit ${wk.unit} (${wk.part})</h4>
+            <span class="chip chip-ok">Mức ${wk.levelFocus} · ${packet.dicts.length * 2} câu</span>
           </div>
           <div class="card-list" style="gap:7px">
-            ${dicts.map((e, idx) => `
+            ${packet.dicts.map((e, idx) => `
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                   <strong style="font-size:13.5px">${idx + 1}. ${escHtml(e.word.toUpperCase())} <em style="font-weight:400;color:#475569">(${escHtml(e.pos)})</em></strong>
@@ -8161,10 +8788,7 @@ const UiWeeklyPlan = (function () {
   }
 
   async function runWeeklyExport(mode) {
-    const plan = WeeklyCombo.buildSemesterPlan(st.sem);
-    const activeW = plan.find((p) => p.weekInSem === st.weekInSem) || plan[0];
-    const signs = WeeklyCombo.pickWeeklySigns(st.signCache, activeW.globalWeekIdx);
-    const dicts = WeeklyCombo.pickWeeklyDictEntries(st.dictCache[st.grade], activeW.unit, activeW.part);
+    const packet = WeeklyEngine.getWeeklyPacket(st.grade, st.sem, st.weekInSem, st.signCache, st.dictCache[st.grade], st.forcePlainMcq);
     const cfg = loadLocalCfg();
     const stamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
 
@@ -8185,15 +8809,15 @@ const UiWeeklyPlan = (function () {
         seatStamps: stamps
       };
       if (mode === 'zalo') {
-        const res = await WeeklyCombo.exportWeeklyZaloPack(activeW, signs, dicts, opts, onStep);
-        AppShell.toast(`Đã tải ${res.fileName} (${res.count} ảnh HD gửi thẳng Zalo)!`, 'ok');
+        const res = await WeeklyZalo.exportWeeklyZaloPack(packet, opts, onStep);
+        AppShell.toast(`Đã tải ${res.fileName} (${res.count} ảnh HD đúng Tầng ${packet.tierInfo.tier || 'Thường'})!`, 'ok');
       } else if (mode === 'teacher') {
-        const info = await WeeklyCombo.exportWeeklySheetDocx(activeW, signs, dicts, opts, true, onStep);
+        const info = await WeeklyDocx.exportWeeklySheetDocx(packet, opts, true, onStep);
         AppShell.toast(`Đã tải Bản Giáo Viên 2 Mặt ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
       } else {
-        const info = await WeeklyCombo.exportWeeklySheetDocx(activeW, signs, dicts, opts, false, onStep);
-        markWeekDone(st.grade, st.sem, activeW.weekInSem, true);
-        AppShell.toast(`Đã tải Phiếu HS 1 Tờ A4 (2 Mặt) ${info.fileName} & đánh dấu Đã in!`, 'ok');
+        const info = await WeeklyDocx.exportWeeklySheetDocx(packet, opts, false, onStep);
+        markWeekDone(st.grade, st.sem, packet.weekInfo.weekInSem, true);
+        AppShell.toast(`Đã tải Phiếu HS 2 Mặt A4 ${info.fileName} & đánh dấu ✓ Đã in!`, 'ok');
       }
     } finally {
       st.exporting = false;
@@ -8205,7 +8829,10 @@ const UiWeeklyPlan = (function () {
   AppShell.registerRoute('weekly', (main) => { main.innerHTML = renderHtml(); });
   AppShell.registerHandlers({
     inp: { wk_class_tag: (el) => { st.classTag = el.value; } },
-    chg: { wk_wcblank: (el) => { st.wordCountBlanks = el.checked; AppShell.renderCurrentRoute(); } },
+    chg: {
+      wk_wcblank: (el) => { st.wordCountBlanks = el.checked; AppShell.renderCurrentRoute(); },
+      wk_plain_mcq: (el) => { st.forcePlainMcq = el.checked; AppShell.renderCurrentRoute(); }
+    },
     act: {
       wk_retry: () => { st.loadError = ''; ensureDataLoaded(); },
       wk_set_sem: (el) => { st.sem = Number(el.getAttribute('data-val')) || 2; st.weekInSem = 1; AppShell.renderCurrentRoute(); },

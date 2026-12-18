@@ -1,0 +1,30 @@
+[APP: eng-exam-studio]
+[VERSION: 5.0.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT LỚN v5.0.0 — 36 TUẦN LIÊN TỤC (0 REVIEW) + XOẮN ỐC 4 TẦNG LỚP 6–9
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+NÂNG CẤP ĐỘT PHÁ TRONG v5.0.0:
+1. LỘ TRÌNH 36 TUẦN LIÊN TỤC (18 TUẦN HK1 + 18 TUẦN HK2 · KHÔNG CÓ TUẦN REVIEW):
+   - 100% không tuần nào trùng tuần nào trong cùng 1 năm học!
+   - Phủ TRỌN VẸN 485 / 485 BIỂN BÁO (285 QCVN + đủ 200/200 Nhóm 6): mỗi tuần có 13–14 biển
+     (gồm 7–8 QCVN + 5–6 Nhóm 6 lấy xen kẽ từ 5–6 tiểu nhóm khác nhau -> tuần nào cũng đẹp rực rỡ).
+   - Phủ TRỌN VẸN 120 / 120 TỪ ĐIỂN OXFORD của từng khối (12 Unit x 3 tuần:
+     Phần A = 3 từ Mức 1 · Phần B = 4 từ Mức 2 · Phần C = 3 từ Mức 3).
+2. MÔ HÌNH XOẮN ỐC 4 TẦNG (CẢ 4 NĂM HỌC FULL 485 BIỂN NHƯNG KHÔNG NHÀM, KHÔNG KHOANH VẸT):
+   - Thứ tự 36 tuần biển báo + thứ tự đáp án A/B/C/D hoán vị song ánh riêng cho từng khối 6, 7, 8, 9.
+   - Mặt 1 = Phần A (9 câu Trắc nghiệm 3x3) + Phần B (4–5 câu ĐẶC THÙ THEO KHỐI):
+     * LỚP 6 (Tầng 1): Nối Hình ↔ Nghĩa Tiếng Anh gốc (nhẹ nhàng làm quen).
+     * LỚP 7 (Tầng 2): Nối Hình ↔ Cụm Từ Đồng Nghĩa — Synonyms (mở rộng từ vựng).
+     * LỚP 8 (Tầng 3): Tư Duy Ngược — Đọc Tình Huống thực tế chọn đúng Hình [A–E].
+     * LỚP 9 (Tầng 4): Tự Nhớ Chủ Động Thi 10 — Nhìn Hình tự viết Cụm Từ Khóa (gợi ý chữ cái đầu).
+   - Có sẵn công tắc "Tắt Xoắn Ốc (100% Trắc nghiệm)" trong Tùy chọn in nâng cao nếu cần.
+3. KHÓA CỨNG ĐÚNG 2 MẶT A4 (HS & GV) + 4 ẢNH GIẢI ZALO ĐÚNG TẦNG:
+   - Phiếu HS & Bản GV dùng kiến trúc 1-Section bảng phẳng -> 100% khít đúng 2 trang A4 (Pages 1 and 2 of 2).
+   - Gói 4 Ảnh Giải Zalo HD 1080px tự động đổi định dạng Ảnh 3 theo đúng Tầng Lớp 6/7/8/9,
+     tách đôi chống lộ đề & nướng Thương hiệu + Watermark vào điểm ảnh.
