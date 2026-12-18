@@ -1,13 +1,11 @@
 /**
- * 11e3_zalo_exporter.js - 1-Click HD Zalo Answer Key PNG Exporter (1080px Mobile-First)
- * Split-Asset Anti-Leak Architecture:
- * - Prints ONLY: Question # + Code + Full-Color Sign + BOLD RED Answer + Correct Option Text
- *   + UPPERCASE EN/VI + Full Synonyms + Giải thích/Mẹo nhớ (NO wrong distractors!).
- * - Bakes Brand-Lock header/footer & subtle diagonal watermark directly into PNG pixels.
+ * 11e3_zalo_exporter.js - Xuất Ảnh Giải Biển Báo Zalo HD 1080px (v5.3)
+ * - 3 câu/ảnh dọc siêu nét: Công thức -> ★ Đáp án Đậm Đỏ -> ✂️ Dịch -> ❌ Loại bẫy & Mẹo nhớ -> 🔄 Đồng nghĩa.
+ * - Tách đôi chống lộ đề (không in 3 phương án nhiễu) + nướng Brand-Lock & Watermark vào điểm ảnh PNG.
  */
 
 const ZaloExporter = (function () {
-  const PER_IMAGE = 5;
+  const PER_IMAGE = 3;
   const IMG_W = 1080;
 
   function loadImg(dataUrl) {
@@ -26,69 +24,87 @@ const ZaloExporter = (function () {
     let cur = words[0];
     for (let i = 1; i < words.length; i++) {
       const test = cur + ' ' + words[i];
-      if (ctx.measureText(test).width <= maxW) {
-        cur = test;
-      } else {
-        lines.push(cur);
-        cur = words[i];
-      }
+      if (ctx.measureText(test).width <= maxW) cur = test;
+      else { lines.push(cur); cur = words[i]; }
     }
     lines.push(cur);
     return lines;
   }
 
-  function measureCardHeight(ctx, sign) {
-    const textW = IMG_W - 250;
-    let h = 34;
-    ctx.font = 'bold 24px Arial, sans-serif';
-    h += wrapLines(ctx, `${sign.en}`, textW).length * 30;
-    ctx.font = 'bold 21px Arial, sans-serif';
-    h += wrapLines(ctx, `${sign.vi}`, textW).length * 27;
+  function buildSignBlocks(sign) {
+    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: sign.trap || '' };
     const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
     const ansTxt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
-    ctx.font = 'bold 22px Arial, sans-serif';
-    h += wrapLines(ctx, `ĐÁP ÁN ${sign.ans}: ${ansTxt}`, textW).length * 29 + 8;
-    const synLine = Array.isArray(sign.syn) && sign.syn.length ? ('Đồng nghĩa: ' + sign.syn.join(' · ')) : '';
-    if (synLine) {
-      ctx.font = 'italic 20px Arial, sans-serif';
-      h += wrapLines(ctx, synLine, textW).length * 26 + 4;
+    const synLine = Array.isArray(sign.syn) && sign.syn.length ? ('Đồng nghĩa hay thi: ' + sign.syn.join(' · ')) : '';
+    return { ped, ansTxt, synLine };
+  }
+
+  function measureCardHeight(ctx, sign) {
+    const topW = IMG_W - 256;
+    const fullW = IMG_W - 104;
+    const { ped, ansTxt, synLine } = buildSignBlocks(sign);
+
+    let rightH = 26;
+    ctx.font = 'bold 23px Arial, sans-serif';
+    rightH += wrapLines(ctx, String(sign.en || '').toUpperCase(), topW).length * 29;
+    ctx.font = 'bold 20px Arial, sans-serif';
+    rightH += wrapLines(ctx, String(sign.vi || '').toUpperCase(), topW).length * 26 + 8;
+    ctx.font = 'bold 21px Arial, sans-serif';
+    rightH += wrapLines(ctx, `★ ĐÁP ÁN ${sign.ans}: ${ansTxt}`, topW).length * 28 + 8;
+    const topBlockH = Math.max(198, rightH + 10);
+
+    let botH = 14;
+    if (ped.visualFormula) {
+      ctx.font = 'bold 19px Arial, sans-serif';
+      botH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
     }
-    if (sign.trap) {
+    if (ped.chunkGloss) {
       ctx.font = '20px Arial, sans-serif';
-      h += wrapLines(ctx, 'Mẹo nhớ: ' + sign.trap, textW).length * 26 + 8;
+      botH += wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW).length * 27 + 12;
     }
-    return Math.max(198, h + 26);
+    if (ped.eliminationTip) {
+      ctx.font = 'bold 19px Arial, sans-serif';
+      botH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
+    }
+    if (ped.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      botH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+    }
+    if (synLine) {
+      ctx.font = 'italic 19px Arial, sans-serif';
+      botH += wrapLines(ctx, '🔄 ' + synLine, fullW).length * 25 + 10;
+    }
+    return { total: topBlockH + botH + 18, topBlockH };
   }
 
   async function renderSinglePagePng(chunk, startNum, pageIdx, totalPages, opts) {
+    if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
     const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
     const cls = String(opts.classTag || '').trim();
-    const headerTitle = `ĐÁP ÁN & GIẢI THÍCH BIỂN BÁO${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
+    const headerTitle = `GIẢI CHI TIẾT BIỂN BÁO${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
 
     const probe = document.createElement('canvas');
     probe.width = IMG_W;
     probe.height = 100;
     const pCtx = probe.getContext('2d');
-    const heights = chunk.map((s) => measureCardHeight(pCtx, s));
+    const metrics = chunk.map((s) => measureCardHeight(pCtx, s));
     probe.width = 0;
 
-    const topH = 112;
-    const botH = 58;
+    const topH = 114;
+    const botH = 56;
     const gap = 18;
-    const totalH = topH + heights.reduce((a, b) => a + b + gap, 0) + botH + 16;
+    const totalH = topH + metrics.reduce((a, m) => a + m.total + gap, 0) + botH + 18;
 
     const cv = document.createElement('canvas');
     cv.width = IMG_W;
     cv.height = totalH;
     const ctx = cv.getContext('2d');
 
-    // Background
     ctx.fillStyle = '#f1f5f9';
     ctx.fillRect(0, 0, IMG_W, totalH);
 
-    // Subtle diagonal watermark baked into pixels
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
     ctx.font = 'bold 42px Arial, sans-serif';
     ctx.textAlign = 'center';
     for (let wy = 240; wy < totalH; wy += 360) {
@@ -100,105 +116,113 @@ const ZaloExporter = (function () {
     }
     ctx.restore();
 
-    // Top Header Bar
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, IMG_W, topH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 31px Arial, sans-serif';
-    ctx.fillText(headerTitle, 32, 48);
+    ctx.font = 'bold 30px Arial, sans-serif';
+    ctx.fillText(headerTitle, 30, 46);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 21px Arial, sans-serif';
-    ctx.fillText(`Biên soạn độc quyền: ${brand}  ·  Học sinh tự chấm bút đỏ & ghi lại các câu sai`, 32, 86);
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(`Công thức → Dịch chi tiết → Loại bẫy · Biên soạn: ${brand}`, 30, 86);
 
     let y = topH + 18;
+    const topW = IMG_W - 256;
+    const fullW = IMG_W - 104;
+
     for (let i = 0; i < chunk.length; i++) {
       const s = chunk[i];
-      const ch = heights[i];
+      const ch = metrics[i].total;
+      const topBlockH = metrics[i].topBlockH;
       const qNum = startNum + i;
+      const { ped, ansTxt, synLine } = buildSignBlocks(s);
 
-      // White card box
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 2;
       ctx.strokeRect(24, y, IMG_W - 48, ch);
-
-      // Left red accent bar
       ctx.fillStyle = '#dc2626';
       ctx.fillRect(24, y, 8, ch);
 
-      // Sign PNG
       const png = await QcvnSvg.renderSignToPng(s, 220);
       const im = await loadImg(png.dataUrl);
-      ctx.drawImage(im, 48, y + 26, 152, 152);
+      ctx.drawImage(im, 48, y + 16, 148, 148);
 
-      // Question number badge under sign
       ctx.fillStyle = '#1e3a8a';
-      ctx.fillRect(48, y + ch - 34, 152, 26);
+      ctx.fillRect(48, y + 168, 148, 26);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.font = 'bold 16px Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`CÂU ${qNum} · ${s.code}`, 124, y + ch - 15);
+      ctx.fillText(`CÂU ${qNum} · ${s.code}`, 122, y + 186);
       ctx.textAlign = 'left';
 
-      // Right text column
-      const tx = 222;
-      const maxW = IMG_W - 252;
       let ty = y + 36;
-
+      const tx = 220;
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 24px Arial, sans-serif';
-      wrapLines(ctx, String(s.en || '').toUpperCase(), maxW).forEach((ln) => {
-        ctx.fillText(ln, tx, ty);
-        ty += 30;
-      });
+      ctx.font = 'bold 23px Arial, sans-serif';
+      wrapLines(ctx, String(s.en || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
 
       ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      wrapLines(ctx, String(s.vi || '').toUpperCase(), maxW).forEach((ln) => {
-        ctx.fillText(ln, tx, ty);
-        ty += 27;
-      });
+      ctx.font = 'bold 20px Arial, sans-serif';
+      wrapLines(ctx, String(s.vi || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
 
-      ty += 4;
-      const ansIdx = ['A', 'B', 'C', 'D'].indexOf(s.ans);
-      const ansTxt = ansIdx >= 0 ? (s.opts[ansIdx] || '') : '';
+      ty += 6;
       ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 22px Arial, sans-serif';
-      wrapLines(ctx, `★ ĐÁP ÁN ${s.ans}: ${ansTxt}`, maxW).forEach((ln) => {
-        ctx.fillText(ln, tx, ty);
-        ty += 29;
-      });
+      ctx.font = 'bold 21px Arial, sans-serif';
+      wrapLines(ctx, `★ ĐÁP ÁN ${s.ans}: ${ansTxt}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 28; });
 
-      if (Array.isArray(s.syn) && s.syn.length) {
-        ty += 3;
-        ctx.fillStyle = '#334155';
-        ctx.font = 'italic 20px Arial, sans-serif';
-        wrapLines(ctx, 'Đồng nghĩa: ' + s.syn.join(' · '), maxW).forEach((ln) => {
-          ctx.fillText(ln, tx, ty);
-          ty += 26;
-        });
+      let by = y + topBlockH + 8;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(48, by - 8);
+      ctx.lineTo(IMG_W - 44, by - 8);
+      ctx.stroke();
+
+      const bx = 50;
+      if (ped.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+        ctx.fillStyle = '#eff6ff';
+        ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        fLines.forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        by += 10;
       }
-
-      if (s.trap) {
-        ty += 3;
-        ctx.fillStyle = '#92400e';
+      if (ped.chunkGloss) {
+        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(44, by - 4, IMG_W - 88, gLines.length * 27 + 10);
+        ctx.fillStyle = '#065f46';
         ctx.font = '20px Arial, sans-serif';
-        wrapLines(ctx, 'Mẹo nhớ: ' + s.trap, maxW).forEach((ln) => {
-          ctx.fillText(ln, tx, ty);
-          ty += 26;
-        });
+        gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
+        by += 12;
       }
-
+      if (ped.eliminationTip) {
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        by += 8;
+      }
+      if (ped.memoryTip) {
+        ctx.fillStyle = '#334155';
+        ctx.font = '19px Arial, sans-serif';
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        by += 8;
+      }
+      if (synLine) {
+        ctx.fillStyle = '#475569';
+        ctx.font = 'italic 19px Arial, sans-serif';
+        wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+      }
       y += ch + gap;
     }
 
-    // Footer bar
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 19px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Bản giải đáp án Zalo (không kèm phương án nhiễu)  |  ${nowGmt7()}`, 32, totalH - 22);
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText(`${brand}  |  Giải chi tiết Zalo (chống lộ đề)  |  ${nowGmt7()}`, 30, totalH - 21);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');
@@ -209,6 +233,7 @@ const ZaloExporter = (function () {
 
   async function exportZaloKeyImages(signs, opts, onStep) {
     if (!signs || !signs.length) throw new Error('Không có biển báo nào để xuất ảnh Zalo.');
+    if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
     const totalPages = Math.ceil(signs.length / PER_IMAGE);
     const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
     const cls = String(opts.classTag || 'Lop').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -218,28 +243,19 @@ const ZaloExporter = (function () {
       if (onStep) onStep(p + 1, totalPages, `Ảnh Zalo ${p + 1}/${totalPages}`);
       const chunk = signs.slice(p * PER_IMAGE, (p + 1) * PER_IMAGE);
       const rendered = await renderSinglePagePng(chunk, p * PER_IMAGE + 1, p + 1, totalPages, opts);
-      outFiles.push({
-        path: `Zalo_Giai_${cls}_${p + 1}of${totalPages}_${stamp}.png`,
-        bytes: rendered.bytes,
-        dataUrl: rendered.dataUrl
-      });
+      outFiles.push({ path: `Zalo_Giai_${cls}_${p + 1}of${totalPages}_${stamp}.png`, bytes: rendered.bytes });
     }
 
-    // If <= 3 images, download PNGs directly for instant drag-and-drop into Zalo! If > 3, package into 1 ZIP.
     if (outFiles.length <= 3) {
       for (let i = 0; i < outFiles.length; i++) {
-        const blob = new Blob([outFiles[i].bytes], { type: 'image/png' });
-        QcvnDocx.downloadBlob(blob, outFiles[i].path);
+        QcvnDocx.downloadBlob(new Blob([outFiles[i].bytes], { type: 'image/png' }), outFiles[i].path);
         if (i < outFiles.length - 1) await new Promise((r) => setTimeout(r, 350));
       }
-      ObsLogger.logActivity('ZALO_PNG', `Đã xuất ${outFiles.length} ảnh giải Zalo HD (${signs.length} câu).`);
       return { count: outFiles.length, mode: 'PNG', fileName: outFiles[0].path };
     }
-
-    const zipBlob = ZipEngine.buildStoreZip(outFiles.map((f) => ({ path: f.path, bytes: f.bytes })), 'application/zip');
+    const zipBlob = ZipEngine.buildStoreZip(outFiles, 'application/zip');
     const zipName = `Zalo_Giai_${cls}_${signs.length}Cau_${outFiles.length}Anh_${stamp}.zip`;
     QcvnDocx.downloadBlob(zipBlob, zipName);
-    ObsLogger.logActivity('ZALO_ZIP', `Đã xuất gói ${zipName} (${outFiles.length} ảnh HD).`);
     return { count: outFiles.length, mode: 'ZIP', fileName: zipName };
   }
 

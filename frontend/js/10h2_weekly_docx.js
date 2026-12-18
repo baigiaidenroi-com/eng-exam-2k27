@@ -310,6 +310,10 @@ const WeeklyDocx = (function () {
   }
 
   async function exportWeeklySheetDocx(packet, opts, isTeacher, onStep) {
+    if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
+    if (isTeacher && window.WeeklyTeacherDocx) {
+      return WeeklyTeacherDocx.exportTeacherDocx(packet, opts, onStep);
+    }
     const P = DocxXmlParts;
     const brandText = String(opts.brandText || '').trim();
     const watermarkOn = Boolean(opts.watermarkOn);

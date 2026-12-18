@@ -1,9 +1,8 @@
 /**
- * 10h3_weekly_zalo.js - Xuất Gói 4 Ảnh Giải Zalo HD 1080px Theo Đúng Tầng Xoắn Ốc (v5.0)
- * - Ảnh 1 & 2: Giải Phần A (9 câu Trắc nghiệm — 5 câu + 4 câu, tách đôi không kèm 3 phương án nhiễu).
- * - Ảnh 3: Giải Phần B (4–5 câu Đặc thù đúng Tầng Lớp 6/7/8/9: Nối Nghĩa / Nối Đồng nghĩa / Tình huống->Hình / Tự điền Từ khóa).
- * - Ảnh 4: Giải Mặt 2 (3–4 Mục Từ điển Oxford nửa Unit — Đáp án Đậm Đỏ + Giải thích ngữ pháp).
- * - Nướng sẵn Thương hiệu & Watermark chéo vào điểm ảnh PNG để bảo vệ chất xám tuyệt đối!
+ * 10h3_weekly_zalo.js - Gói Ảnh Giải Zalo Tuần Chuẩn Sư Phạm (v5.3)
+ * - Ảnh 1–2: Giải Biển báo Phần A (6 câu -> 3 câu/ảnh: Công thức + Đáp án Đỏ + ✂️ Dịch + Loại bẫy).
+ * - Ảnh 3–4: Giải Biển báo Phần B (7–8 câu đúng Tầng Lớp 6/7/8/9: Công thức + ✂️ Dịch + Mẹo nhớ).
+ * - Ảnh 5–6: Giải Từ điển Oxford (2 mục/ảnh: ① Nhìn thấy -> ② Loại bỏ -> ③ Chốt -> ④ Dịch).
  */
 
 const WeeklyZalo = (function () {
@@ -39,26 +38,52 @@ const WeeklyZalo = (function () {
     return `★ CÂU ${ansObj.qNum} → TỪ KHÓA ĐÚNG: ${ansObj.phrase}`;
   }
 
-  function measureCardH(ctx, partB, ansObj) {
-    const maxW = IMG_W - 252;
-    let h = 34;
-    ctx.font = 'bold 23px Arial, sans-serif';
-    h += wrapLines(ctx, buildPartBHeadline(partB, ansObj), maxW).length * 30 + 6;
-    ctx.font = 'bold 21px Arial, sans-serif';
-    h += wrapLines(ctx, `${ansObj.sign.en} — ${ansObj.sign.vi}`, maxW).length * 28;
-    if (partB.mode === 'REVERSE_IMG' && ansObj.situation) {
-      ctx.font = 'italic 20px Arial, sans-serif';
-      h += wrapLines(ctx, 'Tình huống: ' + ansObj.situation, maxW).length * 26 + 4;
+  function buildPartBData(partB, a) {
+    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(a.sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: a.sign.trap || '' };
+    let glossLine = ped.chunkGloss;
+    if (partB.mode === 'REVERSE_IMG' && a.situation && window.PedagogyEngine) {
+      glossLine = PedagogyEngine.glossChunkSentence(a.situation, '', '');
+    } else if (partB.mode === 'RECALL_FILL' && window.PedagogyEngine) {
+      glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, a.sign.vi.toLowerCase());
     }
-    if (Array.isArray(ansObj.sign.syn) && ansObj.sign.syn.length) {
-      ctx.font = 'italic 20px Arial, sans-serif';
-      h += wrapLines(ctx, 'Đồng nghĩa: ' + ansObj.sign.syn.join(' · '), maxW).length * 26 + 4;
+    const synLine = Array.isArray(a.sign.syn) && a.sign.syn.length ? ('Đồng nghĩa hay thi: ' + a.sign.syn.join(' · ')) : '';
+    return { ped, glossLine, synLine };
+  }
+
+  function measureCardH(ctx, partB, a) {
+    const topW = IMG_W - 256;
+    const fullW = IMG_W - 104;
+    const { ped, glossLine, synLine } = buildPartBData(partB, a);
+
+    let rH = 26;
+    ctx.font = 'bold 22px Arial, sans-serif';
+    rH += wrapLines(ctx, buildPartBHeadline(partB, a), topW).length * 29 + 6;
+    ctx.font = 'bold 20px Arial, sans-serif';
+    rH += wrapLines(ctx, `${a.sign.en} — ${a.sign.vi}`, topW).length * 26 + 6;
+    const topBlockH = Math.max(198, rH + 10);
+
+    let bH = 14;
+    if (ped.visualFormula) {
+      ctx.font = 'bold 19px Arial, sans-serif';
+      bH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
     }
-    if (ansObj.sign.trap) {
+    if (glossLine) {
       ctx.font = '20px Arial, sans-serif';
-      h += wrapLines(ctx, 'Mẹo nhớ: ' + ansObj.sign.trap, maxW).length * 26 + 8;
+      bH += wrapLines(ctx, '✂️ DỊCH: ' + glossLine, fullW).length * 27 + 12;
     }
-    return Math.max(202, h + 26);
+    if (ped.eliminationTip) {
+      ctx.font = 'bold 19px Arial, sans-serif';
+      bH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
+    }
+    if (ped.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      bH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+    }
+    if (synLine) {
+      ctx.font = 'italic 19px Arial, sans-serif';
+      bH += wrapLines(ctx, '🔄 ' + synLine, fullW).length * 25 + 10;
+    }
+    return { total: topBlockH + bH + 18, topBlockH };
   }
 
   async function renderPartBZaloPng(packet, answersSlice, partPageIdx, partTotalPages, opts) {
@@ -66,20 +91,20 @@ const WeeklyZalo = (function () {
     const wk = packet.weekInfo;
     const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
     const cls = String(opts.classTag || '').trim();
-    const hdrTitle = `ĐÁP ÁN PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (${partPageIdx}/${partTotalPages})`;
+    const hdrTitle = `GIẢI PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (${partPageIdx}/${partTotalPages})`;
     const hdrSub = `Khối ${packet.grade} · HK${wk.sem} · Tuần ${wk.weekInSem} (Unit ${wk.unit}${wk.part}) · ${brand}`;
 
     const probe = document.createElement('canvas');
     probe.width = IMG_W;
     probe.height = 100;
     const pCtx = probe.getContext('2d');
-    const heights = answersSlice.map((a) => measureCardH(pCtx, partB, a));
+    const metrics = answersSlice.map((a) => measureCardH(pCtx, partB, a));
     probe.width = 0;
 
-    const topH = 112;
+    const topH = 114;
     const botH = 56;
-    const gap = 16;
-    const totalH = topH + heights.reduce((acc, v) => acc + v + gap, 0) + botH + 18;
+    const gap = 18;
+    const totalH = topH + metrics.reduce((acc, m) => acc + m.total + gap, 0) + botH + 18;
 
     const cv = document.createElement('canvas');
     cv.width = IMG_W;
@@ -89,12 +114,11 @@ const WeeklyZalo = (function () {
     ctx.fillStyle = '#f1f5f9';
     ctx.fillRect(0, 0, IMG_W, totalH);
 
-    // Subtle baked watermark
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
     ctx.font = 'bold 42px Arial, sans-serif';
     ctx.textAlign = 'center';
-    for (let wy = 230; wy < totalH; wy += 340) {
+    for (let wy = 240; wy < totalH; wy += 360) {
       ctx.save();
       ctx.translate(IMG_W / 2, wy);
       ctx.rotate(-0.36);
@@ -103,21 +127,24 @@ const WeeklyZalo = (function () {
     }
     ctx.restore();
 
-    // Header
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, IMG_W, topH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 27px Arial, sans-serif';
-    ctx.fillText(hdrTitle, 30, 48);
+    ctx.font = 'bold 26px Arial, sans-serif';
+    ctx.fillText(hdrTitle, 30, 46);
     ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.font = 'bold 19px Arial, sans-serif';
     ctx.fillText(hdrSub, 30, 86);
 
     let y = topH + 18;
-    const maxW = IMG_W - 252;
+    const topW = IMG_W - 256;
+    const fullW = IMG_W - 104;
+
     for (let i = 0; i < answersSlice.length; i++) {
       const a = answersSlice[i];
-      const ch = heights[i];
+      const ch = metrics[i].total;
+      const topBlockH = metrics[i].topBlockH;
+      const { ped, glossLine, synLine } = buildPartBData(partB, a);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
@@ -129,57 +156,79 @@ const WeeklyZalo = (function () {
 
       const png = await QcvnSvg.renderSignToPng(a.sign, 220);
       const im = await loadImg(png.dataUrl);
-      ctx.drawImage(im, 48, y + 24, 150, 150);
+      ctx.drawImage(im, 48, y + 16, 148, 148);
 
       ctx.fillStyle = '#1e3a8a';
-      ctx.fillRect(48, y + ch - 34, 150, 26);
+      ctx.fillRect(48, y + 168, 148, 26);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.font = 'bold 16px Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`CÂU ${a.qNum} · ${a.sign.code}`, 123, y + ch - 15);
+      ctx.fillText(`CÂU ${a.qNum} · ${a.sign.code}`, 122, y + 186);
       ctx.textAlign = 'left';
 
-      const tx = 222;
       let ty = y + 36;
-
+      const tx = 220;
       ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 23px Arial, sans-serif';
-      wrapLines(ctx, buildPartBHeadline(partB, a), maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 30; });
+      ctx.font = 'bold 22px Arial, sans-serif';
+      wrapLines(ctx, buildPartBHeadline(partB, a), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
 
-      ty += 4;
+      ty += 6;
       ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      wrapLines(ctx, `${a.sign.en} — ${a.sign.vi}`, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 28; });
+      ctx.font = 'bold 20px Arial, sans-serif';
+      wrapLines(ctx, `${a.sign.en} — ${a.sign.vi}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
 
-      if (partB.mode === 'REVERSE_IMG' && a.situation) {
-        ty += 3;
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'italic 20px Arial, sans-serif';
-        wrapLines(ctx, 'Tình huống: ' + a.situation, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      let by = y + topBlockH + 8;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(48, by - 8);
+      ctx.lineTo(IMG_W - 44, by - 8);
+      ctx.stroke();
+
+      const bx = 50;
+      if (ped.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+        ctx.fillStyle = '#eff6ff';
+        ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        fLines.forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        by += 10;
       }
-
-      if (Array.isArray(a.sign.syn) && a.sign.syn.length) {
-        ty += 3;
-        ctx.fillStyle = '#334155';
-        ctx.font = 'italic 20px Arial, sans-serif';
-        wrapLines(ctx, 'Đồng nghĩa: ' + a.sign.syn.join(' · '), maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
-      }
-
-      if (a.sign.trap) {
-        ty += 3;
-        ctx.fillStyle = '#92400e';
+      if (glossLine) {
+        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + glossLine, fullW);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(44, by - 4, IMG_W - 88, gLines.length * 27 + 10);
+        ctx.fillStyle = '#065f46';
         ctx.font = '20px Arial, sans-serif';
-        wrapLines(ctx, 'Mẹo nhớ: ' + a.sign.trap, maxW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+        gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
+        by += 12;
       }
-
+      if (ped.eliminationTip) {
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        by += 8;
+      }
+      if (ped.memoryTip) {
+        ctx.fillStyle = '#334155';
+        ctx.font = '19px Arial, sans-serif';
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        by += 8;
+      }
+      if (synLine) {
+        ctx.fillStyle = '#475569';
+        ctx.font = 'italic 19px Arial, sans-serif';
+        wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+      }
       y += ch + gap;
     }
 
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 19px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Đáp án Phần B (Xoắn Ốc Tầng ${packet.tierInfo.tier})  |  ${nowGmt7()}`, 30, totalH - 21);
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText(`${brand}  |  Giải Phần B (Tầng ${packet.tierInfo.tier})  |  ${nowGmt7()}`, 30, totalH - 21);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');
@@ -189,47 +238,56 @@ const WeeklyZalo = (function () {
   }
 
   async function exportWeeklyZaloPack(packet, opts, onStep) {
+    if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
     const wk = packet.weekInfo;
     const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
     const tag = `L${packet.grade}_HK${wk.sem}_T${wk.weekInSem}_U${wk.unit}${wk.part}`;
     const files = [];
+    const dictPages = Math.ceil(packet.dicts.length / 2);
 
     if (packet.partB.mode === 'PLAIN_MCQ') {
       const allS = packet.allSigns;
-      const pages = Math.ceil(allS.length / 5);
+      const pages = Math.ceil(allS.length / 3);
       for (let p = 0; p < pages; p++) {
-        if (onStep) onStep(p + 1, pages + 1, `Ảnh Zalo Biển báo ${p + 1}/${pages}`);
-        const chunk = allS.slice(p * 5, (p + 1) * 5);
-        const r = await ZaloExporter.renderSinglePagePng(chunk, p * 5 + 1, p + 1, pages, opts);
+        if (onStep) onStep(p + 1, pages + dictPages, `Ảnh Biển báo ${p + 1}/${pages}`);
+        const chunk = allS.slice(p * 3, (p + 1) * 3);
+        const r = await ZaloExporter.renderSinglePagePng(chunk, p * 3 + 1, p + 1, pages, opts);
         files.push({ path: `1_Zalo_BienBao_${tag}_${p + 1}of${pages}_${stamp}.png`, bytes: r.bytes });
       }
     } else {
-      // Image 1: Part A (6 MCQ: Câu 1–6)
-      if (onStep) onStep(1, 4, 'Ảnh 1/4: Biển báo Phần A (Câu 1–6)');
-      const r1 = await ZaloExporter.renderSinglePagePng(packet.partA, 1, 1, 1, opts);
-      files.push({ path: `1_Zalo_BienBao_PhanA_${tag}_${stamp}.png`, bytes: r1.bytes });
+      const totalSteps = 4 + dictPages;
+      if (onStep) onStep(1, totalSteps, 'Ảnh 1: Biển báo Phần A (Câu 1–3)');
+      const r1 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(0, 3), 1, 1, 2, opts);
+      files.push({ path: `1_Zalo_BienBao_PhanA_1of2_${tag}_${stamp}.png`, bytes: r1.bytes });
 
-      // Image 2 & 3: Part B (7–8 Tier-specific items split cleanly 4 + 3/4)
+      if (onStep) onStep(2, totalSteps, 'Ảnh 2: Biển báo Phần A (Câu 4–6)');
+      const r2 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(3, 6), 4, 2, 2, opts);
+      files.push({ path: `2_Zalo_BienBao_PhanA_2of2_${tag}_${stamp}.png`, bytes: r2.bytes });
+
       const ansB = packet.partB.answers || [];
       const midB = Math.ceil(ansB.length / 2);
-      if (onStep) onStep(2, 4, `Ảnh 2/4: Phần B (${packet.tierInfo.shortName} · 1/2)`);
-      const r2 = await renderPartBZaloPng(packet, ansB.slice(0, midB), 1, 2, opts);
-      files.push({ path: `2_Zalo_BienBao_PhanB_1of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r2.bytes });
+      if (onStep) onStep(3, totalSteps, `Ảnh 3: Phần B (${packet.tierInfo.shortName} · 1/2)`);
+      const r3 = await renderPartBZaloPng(packet, ansB.slice(0, midB), 1, 2, opts);
+      files.push({ path: `3_Zalo_BienBao_PhanB_1of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r3.bytes });
 
-      if (onStep) onStep(3, 4, `Ảnh 3/4: Phần B (${packet.tierInfo.shortName} · 2/2)`);
-      const r3 = await renderPartBZaloPng(packet, ansB.slice(midB), 2, 2, opts);
-      files.push({ path: `3_Zalo_BienBao_PhanB_2of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r3.bytes });
+      if (onStep) onStep(4, totalSteps, `Ảnh 4: Phần B (${packet.tierInfo.shortName} · 2/2)`);
+      const r4 = await renderPartBZaloPng(packet, ansB.slice(midB), 2, 2, opts);
+      files.push({ path: `4_Zalo_BienBao_PhanB_2of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r4.bytes });
     }
 
-    // Image 4: Oxford Dictionary (3 or 4 entries)
-    if (onStep) onStep(files.length + 1, files.length + 1, `Ảnh cuối: Từ điển Oxford (${packet.dicts.length} từ)`);
-    const rD = OxDictZalo.renderPage(packet.dicts, 1, 1, 1, opts);
-    files.push({ path: `4_Zalo_TuDien_Oxford_${tag}_${stamp}.png`, bytes: rD.bytes });
+    let qCur = 1;
+    for (let dp = 0; dp < dictPages; dp++) {
+      const dChunk = packet.dicts.slice(dp * 2, (dp + 1) * 2);
+      if (onStep) onStep(files.length + 1, files.length + (dictPages - dp), `Ảnh Từ điển Oxford ${dp + 1}/${dictPages}`);
+      const rD = OxDictZalo.renderPage(dChunk, qCur, dp + 1, dictPages, opts);
+      qCur = rD.nextQ;
+      files.push({ path: `${files.length + 1}_Zalo_TuDien_Oxford_${dp + 1}of${dictPages}_${tag}_${stamp}.png`, bytes: rD.bytes });
+    }
 
     const zipBlob = ZipEngine.buildStoreZip(files, 'application/zip');
-    const zipName = `Zalo_Combo_${tag}_${files.length}AnhHD_${stamp}.zip`;
+    const zipName = `Zalo_GiaiChiTiet_${tag}_${files.length}AnhHD_${stamp}.zip`;
     QcvnDocx.downloadBlob(zipBlob, zipName);
-    ObsLogger.logActivity('WEEKLY_COMBO_ZALO', `Đã xuất ${zipName} (${files.length} ảnh HD)`);
+    ObsLogger.logActivity('WEEKLY_COMBO_ZALO', `Đã xuất ${zipName} (${files.length} ảnh HD chuẩn tư duy)`);
     return { fileName: zipName, count: files.length };
   }
 

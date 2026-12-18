@@ -1,0 +1,27 @@
+[APP: eng-exam-studio]
+[VERSION: 5.3.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v5.3.0 — BẢN GV THOÁNG ĐẸP (KHÔNG DÍNH CHỮ + ĐỦ 180°) & ZALO ④ DỊCH
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+NÂNG CẤP TRỌNG TÂM TRONG v5.3.0:
+1. BẢN GIÁO VIÊN (.DOCX) THIẾT KẾ LẠI HOÀN TOÀN THOÁNG ĐẸP (10h2b_weekly_teacher_docx.js):
+   - Vì Bản GV không in phát nên KHÔNG ép nhét trong 2 trang A4 nữa -> trình bày 3–4 trang cực thoáng!
+   - Cỡ chữ 10–11pt, giãn dòng chuẩn 1.1–1.15x (line 256–276 twips), đệm ô rộng -> 0% bị dính chữ/dấu tiếng Việt.
+   - Phần A & Phần B Biển báo: lưới 2 cột rộng (9.8 cm/cột), hình màu 2.0 cm, Đáp án Đỏ + Công thức + Dịch + Loại bẫy + Đồng nghĩa + Mẹo nhớ.
+   - Phần Từ điển Oxford: bố cục 1 cột toàn khổ (19.6 cm) kèm Hộp Phân tích Tư duy 4 bước (① Nhìn thấy & Dự đoán -> ② Loại bỏ -> ③ Chốt đáp án -> ④ Dịch).
+   - Có đủ Bảng Chấm Nhanh GV viền đỏ VÀ nguyên khung Chữ Ngược 180° y hệt Bản Học Sinh!
+   - Sửa luôn giãn dòng thoáng (246–256 twips) cho các nút Xuất Bản GV lẻ ở Tab Biển báo & Từ điển.
+2. ĐỔI NHÃN CHUẨN GỌN THEO YÊU CẦU:
+   - "④ Ngắt cụm & Dịch (cuối cùng)" -> "④ Dịch:" (trên ảnh Zalo Từ điển & Bản GV).
+   - "✂️ NGẮT CỤM & DỊCH:" -> "✂️ DỊCH:" (trên ảnh Zalo Biển báo).
+3. ĐỘNG CƠ TƯ DUY 4 BƯỚC & TỪ ĐIỂN DỊCH CỤM (10c2_pedagogy_engine.js + data/gloss_vi.json):
+   - Tải lười 371 cụm từ + 1.402 từ vựng (47 KB, offline 100%, 0 lag).
+   - Ảnh Giải Zalo HD 1080px tách đôi chống lộ đề + nướng Thương hiệu & Watermark vào điểm ảnh.
+   - Khung Chữ Ngược 180° trên cả HS & GV nâng cấp chuỗi 3 bước không lộ đáp án (①→②→③).
+4. BẢN HỌC SINH (.DOCX) VẪN KHÓA CỨNG ĐÚNG 2 MẶT A4 (Pages 1 and 2 of 2) VỚI CỠ CHỮ >= 10PT.

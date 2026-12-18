@@ -1,13 +1,11 @@
 /**
- * 10f_dict_zalo.js - 1-Click HD 1080px Zalo Answer Key PNG Exporter for Oxford Dictionary Entries (v4.1)
- * Split-Asset Anti-Leak:
- * - Prints ONLY: Word + IPA + Vietnamese meaning + BOLD RED Answers (Câu 1, 2...) + Grammar Explanation
- *   (Does NOT reprint full blank sentences or dictionary entries to prevent easy redistribution).
- * - Bakes Brand-Lock & diagonal watermark directly into PNG pixels.
+ * 10f_dict_zalo.js - Xuất Ảnh Giải Từ Điển Oxford Zalo HD 1080px Theo Tư Duy 4 Bước (v5.3)
+ * - 2 mục từ (= 4 câu) / ảnh dọc siêu nét:
+ *     ① NHÌN THẤY & DỰ ĐOÁN  ->  ② LOẠI BỎ  ->  ③ CHỐT ĐÁP ÁN (ĐẬM ĐỎ)  ->  ④ DỊCH.
  */
 
 const OxDictZalo = (function () {
-  const PER_IMAGE = 5;
+  const PER_IMAGE = 2;
   const IMG_W = 1080;
 
   function wrapLines(ctx, text, maxW) {
@@ -24,35 +22,45 @@ const OxDictZalo = (function () {
     return lines;
   }
 
-  function measureHeight(ctx, entry) {
-    const maxW = IMG_W - 96;
-    let h = 84;
+  function measureEntryCard(ctx, entry) {
+    const maxW = IMG_W - 104;
+    let h = 88;
     (entry.q || []).forEach((qObj) => {
-      ctx.font = 'bold 23px Arial, sans-serif';
-      h += wrapLines(ctx, `Câu 99: ${qObj.a}`, maxW).length * 30;
-      ctx.font = '20px Arial, sans-serif';
-      h += wrapLines(ctx, `↳ ${qObj.n || ''}`, maxW - 20).length * 26 + 12;
+      const ped = window.PedagogyEngine ? PedagogyEngine.analyzeDictPedagogy(entry, qObj, false) : { step1: '', step2: '', step3: qObj.a, step4: '' };
+      h += 34;
+      ctx.font = 'bold 19px Arial, sans-serif';
+      h += wrapLines(ctx, '① NHÌN THẤY & DỰ ĐOÁN: ' + ped.step1, maxW).length * 26 + 6;
+      ctx.font = '19px Arial, sans-serif';
+      h += wrapLines(ctx, '② LOẠI BỎ: ' + ped.step2, maxW).length * 25 + 6;
+      ctx.font = 'bold 21px Arial, sans-serif';
+      h += wrapLines(ctx, '③ CHỐT ĐÁP ÁN: ' + ped.step3, maxW).length * 28 + 8;
+      if (ped.step4) {
+        ctx.font = '20px Arial, sans-serif';
+        h += wrapLines(ctx, '④ DỊCH: ' + ped.step4, maxW).length * 27 + 16;
+      }
+      h += 12;
     });
-    return h + 20;
+    return h + 14;
   }
 
   function renderPage(chunk, startQNum, pageIdx, totalPages, opts) {
     const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
     const cls = String(opts.classTag || '').trim();
-    const gNum = (chunk[0] && chunk[0].grade) || 6;
-    const title = `ĐÁP ÁN TỪ ĐIỂN OXFORD LỚP ${gNum}${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
+    const gNum = (chunk[0] && chunk[0].grade) || 9;
+    const title = `PHÂN TÍCH TƯ DUY TỪ ĐIỂN LỚP ${gNum}${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
 
     const probe = document.createElement('canvas');
     probe.width = IMG_W;
     probe.height = 100;
     const pCtx = probe.getContext('2d');
-    const heights = chunk.map((e) => measureHeight(pCtx, e));
+    const heights = chunk.map((e) => measureEntryCard(pCtx, e));
     probe.width = 0;
 
-    const topH = 112;
-    const botH = 56;
-    const gap = 16;
-    const totalH = topH + heights.reduce((a, b) => a + b + gap, 0) + botH + 16;
+    const topH = 114;
+    const bannerH = 54;
+    const botH = 54;
+    const gap = 18;
+    const totalH = topH + bannerH + heights.reduce((a, b) => a + b + gap, 0) + botH + 22;
 
     const cv = document.createElement('canvas');
     cv.width = IMG_W;
@@ -62,12 +70,11 @@ const OxDictZalo = (function () {
     ctx.fillStyle = '#f1f5f9';
     ctx.fillRect(0, 0, IMG_W, totalH);
 
-    // Diagonal watermark baked into pixels
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
     ctx.font = 'bold 42px Arial, sans-serif';
     ctx.textAlign = 'center';
-    for (let wy = 230; wy < totalH; wy += 340) {
+    for (let wy = 240; wy < totalH; wy += 360) {
       ctx.save();
       ctx.translate(IMG_W / 2, wy);
       ctx.rotate(-0.36);
@@ -76,19 +83,24 @@ const OxDictZalo = (function () {
     }
     ctx.restore();
 
-    // Header
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, IMG_W, topH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 30px Arial, sans-serif';
-    ctx.fillText(title, 32, 48);
+    ctx.font = 'bold 29px Arial, sans-serif';
+    ctx.fillText(title, 30, 46);
     ctx.fillStyle = '#93c5fd';
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText(`Biên soạn độc quyền: ${brand}  ·  Tự chấm bút đỏ & chép lại cụm 2–3 từ bị sai`, 32, 86);
+    ctx.fillText(`Phương pháp 4 bước tự suy luận (Học cách làm, không học vẹt) · ${brand}`, 30, 86);
 
-    let y = topH + 18;
+    ctx.fillStyle = '#dbeafe';
+    ctx.fillRect(0, topH, IMG_W, bannerH);
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 19px Arial, sans-serif';
+    ctx.fillText('QUY TRÌNH:  ① Nhìn dấu hiệu & Dự đoán  →  ② Loại cụm sai  →  ③ Chốt & Đổi dạng  →  ④ Dịch', 46, topH + 34);
+
+    let y = topH + bannerH + 18;
     let qCur = startQNum;
-    const maxW = IMG_W - 96;
+    const maxW = IMG_W - 104;
 
     for (let i = 0; i < chunk.length; i++) {
       const e = chunk[i];
@@ -99,58 +111,66 @@ const OxDictZalo = (function () {
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 2;
       ctx.strokeRect(24, y, IMG_W - 48, ch);
-
       ctx.fillStyle = '#1d4ed8';
       ctx.fillRect(24, y, 8, ch);
 
-      // Word header line
       let ty = y + 36;
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 26px Arial, sans-serif';
-      const head = `${e.word.toUpperCase()} (${e.pos})  ·  BrE ${e.bre}`;
-      ctx.fillText(head, 48, ty);
+      ctx.fillText(`${e.word.toUpperCase()} (${e.pos})  ·  BrE ${e.bre}`, 48, ty);
 
       ty += 30;
       ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      ctx.fillText(`Nghĩa: ${e.vi}   |   Unit ${e.unit} · Mức ${e.level}${e.xref ? (' · ' + e.xref) : ''}`, 48, ty);
-      ty += 12;
-
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.beginPath();
-      ctx.moveTo(48, ty);
-      ctx.lineTo(IMG_W - 48, ty);
-      ctx.stroke();
-      ty += 28;
+      ctx.font = 'bold 20px Arial, sans-serif';
+      ctx.fillText(`Nghĩa gốc: ${e.vi}   |   Unit ${e.unit} · Mức ${e.level}${e.xref ? (' · ' + e.xref) : ''}`, 48, ty);
+      ty += 16;
 
       (e.q || []).forEach((qObj) => {
+        const ped = window.PedagogyEngine ? PedagogyEngine.analyzeDictPedagogy(e, qObj, false) : { step1: '', step2: '', step3: qObj.a, step4: '' };
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(46, ty - 6, IMG_W - 92, 32);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 20px Arial, sans-serif';
+        ctx.fillText(`▸ CÂU ${qCur} — PHÂN TÍCH TƯ DUY TỪNG BƯỚC:`, 56, ty + 16);
+        ty += 36;
+
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 19px Arial, sans-serif';
+        wrapLines(ctx, '① NHÌN THẤY & DỰ ĐOÁN: ' + ped.step1, maxW).forEach((ln) => { ctx.fillText(ln, 54, ty + 14); ty += 26; });
+        ty += 6;
+
+        ctx.fillStyle = '#b45309';
+        ctx.font = '19px Arial, sans-serif';
+        wrapLines(ctx, '② LOẠI BỎ: ' + ped.step2, maxW).forEach((ln) => { ctx.fillText(ln, 54, ty + 14); ty += 25; });
+        ty += 6;
+
         ctx.fillStyle = '#dc2626';
-        ctx.font = 'bold 23px Arial, sans-serif';
-        wrapLines(ctx, `★ Câu ${qCur}:  ${qObj.a}`, maxW).forEach((ln) => {
-          ctx.fillText(ln, 48, ty);
-          ty += 30;
-        });
-        if (qObj.n) {
-          ctx.fillStyle = '#334155';
-          ctx.font = '20px Arial, sans-serif';
-          wrapLines(ctx, `↳ ${qObj.n}`, maxW - 18).forEach((ln) => {
-            ctx.fillText(ln, 66, ty);
-            ty += 26;
-          });
-        }
+        ctx.font = 'bold 21px Arial, sans-serif';
+        wrapLines(ctx, '③ CHỐT ĐÁP ÁN: ' + ped.step3, maxW).forEach((ln) => { ctx.fillText(ln, 54, ty + 15); ty += 28; });
         ty += 8;
+
+        if (ped.step4) {
+          const gLines = wrapLines(ctx, '④ DỊCH: ' + ped.step4, maxW);
+          ctx.fillStyle = '#ecfdf5';
+          ctx.fillRect(46, ty - 4, IMG_W - 92, gLines.length * 27 + 10);
+          ctx.fillStyle = '#065f46';
+          ctx.font = '20px Arial, sans-serif';
+          gLines.forEach((ln) => { ctx.fillText(ln, 54, ty + 18); ty += 27; });
+          ty += 16;
+        }
+        ty += 12;
         qCur++;
       });
 
       y += ch + gap;
     }
 
-    // Footer
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 19px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Đáp án Từ điển Zalo (không kèm đề trống)  |  ${nowGmt7()}`, 32, totalH - 21);
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText(`${brand}  |  Giải Tư Duy Từ Điển Zalo (chống lộ đề trống)  |  ${nowGmt7()}`, 30, totalH - 20);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');
@@ -161,6 +181,7 @@ const OxDictZalo = (function () {
 
   async function exportZaloImages(entries, opts, onStep) {
     if (!entries || !entries.length) throw new Error('Không có mục từ điển nào để xuất ảnh Zalo.');
+    if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
     const totalPages = Math.ceil(entries.length / PER_IMAGE);
     const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
     const cls = String(opts.classTag || ('Lop' + (entries[0].grade || 6))).replace(/[^a-zA-Z0-9_-]/g, '');

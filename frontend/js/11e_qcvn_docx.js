@@ -34,7 +34,7 @@ const QcvnDocx = (function () {
       key: '3P', cols: 3, landscape: false,
       pgSz: '<w:pgSz w:w="11906" w:h="16838"/>',
       pgMar: '<w:pgMar w:top="454" w:right="454" w:bottom="454" w:left="454" w:header="240" w:footer="240" w:gutter="0"/>',
-      fullW: 10998, colSpace: 226, colW: 3515, imgCm: 1.78, szStem: 17, szOpt: 16, line: 204,
+      fullW: 10998, colSpace: 226, colW: 3515, imgCm: 1.78, szStem: 18, szOpt: 17, line: 242,
       label: '3 Cột A4 Dọc'
     };
   }
@@ -187,7 +187,7 @@ const QcvnDocx = (function () {
     const P = DocxXmlParts;
     const leftW = sp.key === '3P' ? 1140 : 1360;
     const rightW = sp.colW - leftW;
-    const noteSz = sp.key === '3P' ? 14 : 16;
+    const noteSz = sp.key === '3P' ? 16 : 17;
 
     const r1 = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${sp.colW}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>` +
       P.pXml(P.runXml(`Câu ${idx + 1}. `, { bold: true, sz: sp.szStem, color: '0F172A' }) + P.runXml(s.stem || '', { sz: sp.szStem }), { before: 8, after: 10, line: sp.line, keepNext: true }) +
@@ -197,9 +197,9 @@ const QcvnDocx = (function () {
       (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, sp.key === '3P' ? 1.65 : 1.95) : P.pXml('', { after: 0 })) +
       '</w:tc>';
     const sideCell = `<w:tc><w:tcPr><w:tcW w:w="${rightW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-      P.pXml(P.runXml(`[${s.code}] · ĐÁP ÁN: ${s.ans}`, { bold: true, sz: noteSz, color: 'DC2626' }), { before: 4, after: 6, line: 190, keepNext: true }) +
-      P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: noteSz, color: '0F172A' }), { before: 2, after: 6, line: 190, keepNext: true }) +
-      P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: noteSz, color: '1D4ED8' }), { before: 2, after: 4, line: 190, keepNext: true }) +
+      P.pXml(P.runXml(`[${s.code}] · ĐÁP ÁN: ${s.ans}`, { bold: true, sz: noteSz, color: 'DC2626' }), { before: 4, after: 6, line: 256, keepNext: true }) +
+      P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: noteSz, color: '0F172A' }), { before: 2, after: 6, line: 256, keepNext: true }) +
+      P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: noteSz, color: '1D4ED8' }), { before: 2, after: 4, line: 256, keepNext: true }) +
       '</w:tc>';
     const r2 = `<w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCell}${sideCell}</w:tr>`;
 
@@ -215,8 +215,8 @@ const QcvnDocx = (function () {
 
     const synStr = Array.isArray(s.syn) && s.syn.length ? s.syn.join(' · ') : '';
     const notePs = [
-      synStr ? P.pXml(P.runXml('Đồng nghĩa: ', { bold: true, sz: noteSz, color: '1E3A8A' }) + P.runXml(synStr, { italic: true, sz: noteSz, color: '334155' }), { before: 4, after: 6, line: 188 }) : '',
-      s.trap ? P.pXml(P.runXml('Giải thích: ', { bold: true, sz: noteSz, color: '92400E' }) + P.runXml(s.trap, { sz: noteSz, color: '1F2937' }), { before: 4, after: 6, line: 188 }) : ''
+      synStr ? P.pXml(P.runXml('Đồng nghĩa: ', { bold: true, sz: noteSz, color: '1E3A8A' }) + P.runXml(synStr, { italic: true, sz: noteSz, color: '334155' }), { before: 4, after: 6, line: 252 }) : '',
+      s.trap ? P.pXml(P.runXml('Giải thích: ', { bold: true, sz: noteSz, color: '92400E' }) + P.runXml(s.trap, { sz: noteSz, color: '1F2937' }), { before: 4, after: 6, line: 252 }) : ''
     ].join('');
     const r4 = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${sp.colW}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/></w:tcPr>${notePs || P.pXml('', { after: 0 })}</w:tc></w:tr>`;
 

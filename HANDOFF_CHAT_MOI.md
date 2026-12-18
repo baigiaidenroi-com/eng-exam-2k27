@@ -1,8 +1,8 @@
-# HANDOFF CONTINUITY - ENG-EXAM STUDIO v5.2.0 FINAL (COMPLETE EDITION)
+# HANDOFF CONTINUITY - ENG-EXAM STUDIO v5.3.0 FINAL (COMPLETE EDITION)
 
-## 1. Trạng thái Hoàn thiện 100% (v5.2.0 FINAL)
+## 1. Trạng thái Hoàn thiện 100% (v5.3.0 FINAL)
 - **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tại `eng-exam-2k27.vercel.app`).
-- **Phiên bản:** `5.2.0` | **Zero-Setup First:** Dùng 100% không cần GAS hay API Key; 5 tệp `backend/*.gs` giữ nguyên 100%.
+- **Phiên bản:** `5.3.0` | **Zero-Setup First:** Dùng 100% không cần GAS hay API Key; 5 tệp `backend/*.gs` giữ nguyên 100%.
 - **Giao diện:** 100% Tiếng Việt có dấu chuẩn chỉnh, 100% In Màu chuẩn Phụ lục M QCVN 41:2024, Đáp án đúng IN ĐẬM MÀU ĐỎ (`#DC2626`).
 
 ## 2. Toàn bộ Kho Dữ liệu Tải Lười JSON (`data/` — 0 lag, 0 tràn RAM)
@@ -16,23 +16,28 @@
 - **Từ điển Oxford (`10d_dict_ox_icons.js`, `10e_dict_docx.js`, `10f_dict_zalo.js`, `10g_ui_dict_lib.js`):** Chuẩn mẫu `MARRIED` với 2 mini-icon PNG nhúng (`ox_key.png`, `ox_spk.png`), gạch chân đếm số từ, 3 đầu ra Đề HS / Bản GV Đáp án Đỏ / Ảnh Zalo HD.
 - **Lộ Trình Tuần HK2 — 1 Tờ A4 Hai Mặt (`10h_weekly_combo.js`, `10i_ui_weekly_plan.js`):** Mặt 1 = 15 Biển báo FULL 6 nhóm (3 cột) + Mặt 2 = 5 Từ điển Oxford nửa Unit (2 cột) + Gói 4 Ảnh Giải Zalo Tuần HD + Brand-Lock + Watermark + Seat Stamp + Lịch sử in cục bộ.
 
-## 4. Cải tiến UX & Hotfix v5.2.0
+## 4. Cải tiến UX & Hotfix v5.3.0
 - Tinh gọn thanh menu còn 4 tab (`Phát Bài Tuần`, `Kho 485 Biển Báo`, `Kho 480 Từ Điển`, `Hệ Thống`); đặt `weekly` làm trang chủ mặc định 3 bước trực quan có theo dõi `✓ Đã in` từng tuần.
 - Gập gọn các tùy chọn in nâng cao bằng `<details class="adv-mini">` để giao diện sạch mắt.
 - Vá lỗi xuất PNG biển `P.120` (đổi `&larr;/&rarr;` sang `← →`) + thêm Chốt 2d trong `qa_auditor.py`.
 
-## 5. Hotfix v5.2.0
+## 5. Hotfix v5.3.0
 - Chuyển toàn bộ Phiếu Tuần 2 Mặt (`10h_weekly_combo.js`) & Từ điển 2 cột (`10e_dict_docx.js`) sang kiến trúc **1-Section bảng phẳng** (0 section break lỗi trên LibreOffice Writer), khóa cứng **12 biển FULL 6 nhóm (3 cột × 4 hàng) ở Mặt 1 + 5 từ Oxford + Ô số 6 ở Mặt 2** -> đảm bảo 100% đúng **2 trang A4 (không lố trang 3)** cho cả Bản HS lẫn Bản GV.
 - Vá lỗi tràn SVG xem trước trên Web bằng `.wk-sign-svg`.
 
-## 6. Nâng cấp v5.2.0 (36 Tuần Liên Tục 0 Review + Xoắn Ốc 4 Tầng)
+## 6. Nâng cấp v5.3.0 (36 Tuần Liên Tục 0 Review + Xoắn Ốc 4 Tầng)
 - Thay thế `10h_weekly_combo.js` bằng 3 mô-đun sạch: `10h_weekly_engine.js` (phân hoạch 485 biển vào 36 tuần liên tục 13–14 biển/tuần + song ánh riêng từng khối + 4 tầng Xoắn Ốc + 18 tuần/học kỳ không review), `10h2_weekly_docx.js` (1-Section bảng phẳng khít 2 mặt A4 cho cả 4 tầng HS & GV), `10h3_weekly_zalo.js` (4 ảnh Zalo HD đúng tầng).
 
-## 7. Nâng cấp v5.2.0 (AutoFit Kín 2 Mặt A4 + Vá Tràn Chữ 485 Biển)
+## 7. Nâng cấp v5.3.0 (AutoFit Kín 2 Mặt A4 + Vá Tràn Chữ 485 Biển)
 - Thêm `10h4_weekly_autofit.js` tự co giãn cỡ hình & cỡ chữ tối đa cho Mặt 1 (tới 2.3cm / 9.5pt) & Mặt 2 (1 cột Oxford 10–11.5pt cho tuần 3 từ, 2 cột 9–10.5pt cho tuần 4 từ + giãn dòng kẻ tự chấm) -> kín 88–95% cả 2 mặt A4, 0 trang trắng thừa.
 - Áp dụng `fitF()` & hệ số `0.74` cho toàn bộ 485 biển SVG (vá triệt để `P.127d` `80/60`, `P.120`, `W.245b`, `IE.454`, 170+ biển `ISO_*` Nhóm 6).
 
-## 8. Nâng cấp v5.2.0 (Min 10pt HS + Biển Số To Rõ + HD Tư Duy In Ngược 180°)
+## 8. Nâng cấp v5.3.0 (Min 10pt HS + Biển Số To Rõ + HD Tư Duy In Ngược 180°)
 - Phóng to toàn bộ 35 biển QCVN có số (riêng `P.127d` xếp chéo 80/60 cỡ 27, gạch chéo nằm sau số).
 - Đổi Mặt 1 thành `6 MCQ (2x3) + 7–8 Phần B (2x4)` để khóa cứng cỡ chữ HS `>= 10pt` (hình tới `2.22cm`), xóa dòng `.....` thừa ở Phần B Lớp 9 & giãn 2 dòng viết tay rộng rãi.
 - Thêm `10h5_dict_guide_png.js`: tự sinh Hướng Dẫn Tư Duy Suy Luận (0 lộ đáp án trên 960 câu) và kết xuất PNG 300 DPI xoay ngược 180° ở cỡ chữ lớn `10–10.5pt` vào section riêng đáy Mặt 2.
+
+## 9. Nâng cấp v5.3.0 (Bản GV Thoáng Đẹp Không Ép 2 Trang + Đủ 180° + Zalo Tư Duy 4 Bước & ④ Dịch)
+- Thêm `data/gloss_vi.json` (371 cụm + 1.402 từ), `frontend/js/10c2_pedagogy_engine.js` (phân tích công thức Biển báo & 4 bước Từ điển), `frontend/js/10h2b_weekly_teacher_docx.js` (Bản GV thoáng đẹp 2 cột Biển báo + 1 cột Từ điển + 4 bước phân tích + Bảng chấm nhanh + đủ khung 180°, `line >= 254` toàn bộ, 0 dính chữ).
+- Đổi nhãn `④ Ngắt cụm & Dịch` -> `④ Dịch:` (`10f_dict_zalo.js`, `10h3_weekly_zalo.js`, `11e3_zalo_exporter.js`).
+- Nâng giãn dòng thoáng ở `11e_qcvn_docx.js` & `10e_dict_docx.js` cho bản GV lẻ.

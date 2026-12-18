@@ -56,7 +56,7 @@ const OxDictDocx = (function () {
       xml += P.pXml(
         P.runXml('↳ ', { bold: true, sz: Math.max(13, szBody - 2), color: '1D4ED8' }) +
         P.runXml(qObj.n, { italic: true, sz: Math.max(13, szBody - 2), color: '334155' }),
-        { before: 0, after: prof.compact ? 10 : 20, line: Math.max(175, ln - 18), indentLeft: prof.compact ? 80 : 180 }
+        { before: 0, after: prof.compact ? 10 : 20, line: Math.max(246, ln), indentLeft: prof.compact ? 80 : 180 }
       );
     }
     return xml;

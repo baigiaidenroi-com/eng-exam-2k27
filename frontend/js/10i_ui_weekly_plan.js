@@ -122,6 +122,7 @@ const UiWeeklyPlan = (function () {
       return '<div class="panel">Đang chuẩn bị Lộ trình 36 Tuần Liên Tục (485 Biển báo + 480 Từ điển Oxford)...</div>';
     }
 
+    if (window.PedagogyEngine) PedagogyEngine.ensureGlossLoaded();
     const cfg = loadLocalCfg();
     const doneMap = loadDoneMap();
     const grades = st.dictManifest.grades || [];
@@ -205,15 +206,15 @@ const UiWeeklyPlan = (function () {
           <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F469;&#x200D;&#x1F3EB;</div>
             <div>
-              <strong>2. Tải Bản Giáo Viên (Khít 2 Mặt A4)</strong>
-              <span>Đáp án ĐẬM ĐỎ đúng Tầng ${packet.tierInfo.tier || 'Thường'} + Chú thích Full</span>
+              <strong>2. Tải Bản Giáo Viên (Thoải mái · Đủ 180°)</strong>
+              <span>Trình bày rộng dễ nhìn (không ép 2 trang) · Không dính chữ</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn zalo" data-act="wk_exp_zalo" ${st.exporting ? 'disabled' : ''}>
             <div class="wk-big-ico">&#x1F4F1;</div>
             <div>
-              <strong>3. Tải 4 Ảnh Giải Zalo (Đúng Tầng ${packet.tierInfo.tier || 'Thường'})</strong>
-              <span>1 ảnh Phần A + 2 ảnh Phần B + 1 ảnh Từ điển HD</span>
+              <strong>3. Tải Gói Ảnh Giải Zalo Chi Tiết (Chuẩn Tư Duy)</strong>
+              <span>Công thức · Tư duy 4 bước · ④ Dịch (5–6 ảnh HD)</span>
             </div>
           </button>
         </div>

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ees-cache-v5.2.0';
-const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json', './data/qcvn_formulas.json', './data/dict_manifest.json'];
+const CACHE_NAME = 'ees-cache-v5.3.0';
+const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json', './data/qcvn_formulas.json', './data/dict_manifest.json', './data/gloss_vi.json'];
 
 self.addEventListener('install', (ev) => {
   ev.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
