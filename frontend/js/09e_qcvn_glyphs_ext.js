@@ -4,6 +4,13 @@
  */
 
 const QcvnGlyphsExt = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function miniTruck(c, tx, ty, sc) {
     return `<g transform="translate(${tx},${ty}) scale(${sc || 0.48}) translate(-50,-50)">
       <rect x="18" y="34" width="42" height="26" rx="2" fill="${c}"/>
@@ -43,16 +50,16 @@ const QcvnGlyphsExt = (function () {
       case 'p_lane_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[1] || '60'}</text>
           <line x1="31" y1="78" x2="31" y2="62" stroke="${white}" stroke-width="4"/><polygon points="31,56 25,64 37,64" fill="${white}"/>
           <line x1="69" y1="78" x2="69" y2="62" stroke="${white}" stroke-width="4"/><polygon points="69,56 63,64 75,64" fill="${white}"/>`;
       }
       case 'p_veh_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[1] || '60'}</text>
           ${miniCar(white, 31, 68, 0.36)}${miniTruck(white, 69, 68, 0.36)}`;
       }
       case 'p_no_straight':
@@ -80,11 +87,11 @@ const QcvnGlyphsExt = (function () {
       case 'w_expr_ahead':
         return `<polygon points="36,78 44,44 47,44 43,78" fill="${ink}"/><polygon points="64,78 56,44 53,44 57,78" fill="${ink}"/><rect x="30" y="54" width="40" height="6" fill="${ink}"/>`;
       case 'w_clearance':
-        return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '4.2m'}</text>`;
+        const tC = p || '4.2m'; const szC = fitF(tC, 36, 14, 9); return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szC}" fill="${ink}">${tC}</text>`;
       case 'w_rail_bars':
         return `<g fill="${red}"><polygon points="30,18 70,32 70,42 30,28"/><polygon points="30,42 70,56 70,66 30,52"/><polygon points="30,66 70,80 70,90 30,76"/></g>`;
       case 'w_slow_bi':
-        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${ink}">ĐI CHẬM</text><text x="50" y="75" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${p || 'SLOW'}</text>`;
+        return `<text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8.5" fill="${ink}">ĐI CHẬM</text><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${p || 'SLOW'}</text>`;
       case 'w_obs_left':
         return `<rect x="52" y="42" width="12" height="12" rx="2" fill="${ink}"/><path d="M52,79 V62 L38,54" fill="none" stroke="${ink}" stroke-width="5"/><polygon points="31,50 42,49 37,59" fill="${ink}"/>`;
 
@@ -118,9 +125,9 @@ const QcvnGlyphsExt = (function () {
       case 'i_ahead_bus':
         return `<line x1="20" y1="50" x2="80" y2="50" stroke="${white}" stroke-width="3" stroke-dasharray="6,4"/><line x1="30" y1="36" x2="70" y2="36" stroke="${white}" stroke-width="5"/><polygon points="78,36 66,29 66,43" fill="${white}"/><rect x="34" y="57" width="32" height="16" rx="3" fill="${white}"/>`;
       case 'i_dir_post':
-        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'HA NOI 15km'}</text><line x1="24" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="6"/><polygon points="78,62 63,52 63,72" fill="${white}"/>`;
+        const tDP = p || 'HA NOI 15km'; const szDP = fitF(tDP, 66, 11.5, 7.5); return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szDP}" fill="${white}">${tDP}</text><line x1="24" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="6"/><polygon points="78,62 63,52 63,72" fill="${white}"/>`;
       case 'i_arrow_place':
-        return `<polygon points="18,36 64,36 82,50 64,64 18,64" fill="${white}"/><text x="46" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${blue}">${p || 'CENTER'}</text>`;
+        const tAP = (p || 'CENTER').replace(/\s*→\s*/g, '').trim(); const szAP = fitF(tAP, 44, 11, 7.5); return `<polygon points="18,36 64,36 82,50 64,64 18,64" fill="${white}"/><text x="45" y="54" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAP}" fill="${blue}">${tAP}</text>`;
       case 'i_detour':
         return `<path d="M32,76 V60 H66 V36 H36" fill="none" stroke="${white}" stroke-width="7" stroke-linejoin="round"/><polygon points="24,36 39,27 39,45" fill="${white}"/><line x1="24" y1="50" x2="42" y2="50" stroke="${red}" stroke-width="6"/>`;
       case 'i_truck_dir':
@@ -146,17 +153,17 @@ const QcvnGlyphsExt = (function () {
       case 'i_escape_lane':
         return `<line x1="36" y1="78" x2="36" y2="26" stroke="${white}" stroke-width="8"/><path d="M36,64 H64 V30" fill="none" stroke="${white}" stroke-width="7"/><rect x="57" y="22" width="14" height="14" fill="${red}"/><rect x="57" y="22" width="7" height="7" fill="#fff"/><rect x="64" y="29" width="7" height="7" fill="#fff"/>`;
       case 'i_street_name':
-        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">ĐƯỜNG</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'LE LOI ST.'}</text>`;
+        const tSN = p || 'LE LOI ST.'; const szSN = fitF(tSN, 66, 11.5, 7.5); return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${white}">ĐƯỜNG</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szSN}" fill="${white}">${tSN}</text>`;
       case 'i_rest_area':
-        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${white}">${p || 'REST 2km'}</text><text x="50" y="68" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">P · WC · ☕</text>`;
+        const tRA = p || 'REST 2km'; const szRA = fitF(tRA, 66, 12.5, 8); return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szRA}" fill="${white}">${tRA}</text><text x="50" y="67" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${white}">P · WC · CAFE</text>`;
 
       /* === EXTENDED S === */
       case 's_bridge_wt':
-        return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '10t / 15t'}</text>`;
+        const tBW = p || '10t / 15t'; const szBW = fitF(tBW, 68, 13, 8); return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBW}" fill="${ink}">${tBW}</text>`;
       case 's_axle_sub':
-        return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '6t/trục'}</text>`;
+        const tAX = (p || '6t/trục').replace('truc', 'trục'); const szAX = fitF(tAX, 68, 13.5, 8); return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAX}" fill="${ink}">${tAX}</text>`;
       case 's_except':
-        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${p || 'EXCEPT BUSES'}</text>`;
+        const tEX = p || 'EXCEPT BUSES'; const szEX = fitF(tEX, 68, 10.5, 7.5); return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szEX}" fill="${ink}">${tEX}</text>`;
       case 's_ice_fog':
         return `<g stroke="${ink}" stroke-width="4" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="76"/><line x1="27" y1="37" x2="73" y2="63"/><line x1="73" y1="37" x2="27" y2="63"/></g><circle cx="50" cy="50" r="5" fill="#fff" stroke="${ink}" stroke-width="3"/>`;
       default:

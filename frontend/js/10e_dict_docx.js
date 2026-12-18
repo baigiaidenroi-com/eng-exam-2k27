@@ -1,7 +1,7 @@
 /**
- * 10e_dict_docx.js - Oxford Learner's Dictionary Exam Builder (.DOCX) (v4.6)
+ * 10e_dict_docx.js - Oxford Learner's Dictionary Exam Builder (.DOCX) (v5.1)
  * - 100% authentic MARRIED sample layout with embedded ox_key.png & ox_spk.png
- * - Flat 2-column table layout (ZERO nested tables, ZERO LibreOffice section-break blank pages)
+ * - Supports adaptive typography profiles (1-Col Classic 10-11.5pt & 2-Col 8.5-10.5pt)
  */
 
 const OxDictDocx = (function () {
@@ -36,7 +36,7 @@ const OxDictDocx = (function () {
     }).join('');
   }
 
-  function sentenceParagraphXml(qNum, qObj, opts, isTeacher, szBody, compact) {
+  function sentenceParagraphXml(qNum, qObj, opts, isTeacher, szBody, prof) {
     const P = DocxXmlParts;
     const parts = String(qObj.s || '').split('___');
     const left = parts[0] || '';
@@ -45,57 +45,63 @@ const OxDictDocx = (function () {
       ? P.runXml(qObj.a, { bold: true, underline: true, sz: szBody, color: 'DC2626' })
       : P.runXml(OxIcons.buildBlankStr(qObj.a, opts.wordCountBlanks), { sz: szBody, color: '0F172A' });
 
-    const ln = compact ? 185 : 225;
+    const ln = prof.ln || 220;
+    const spA = prof.compact ? 14 : 26;
     let xml = P.pXml(
       P.runXml(`${qNum}. `, { bold: true, sz: szBody, color: '0F172A' }) +
       P.runXml(left, { sz: szBody }) + blankOrAns + P.runXml(right, { sz: szBody }),
-      { before: compact ? 12 : 20, after: isTeacher ? 4 : (compact ? 14 : 26), line: ln, indentLeft: compact ? 20 : 50 }
+      { before: prof.compact ? 12 : 22, after: isTeacher ? 6 : spA, line: ln, indentLeft: prof.compact ? 25 : 60 }
     );
     if (isTeacher && qObj.n) {
       xml += P.pXml(
-        P.runXml('↳ ', { bold: true, sz: szBody - 2, color: '1D4ED8' }) +
-        P.runXml(qObj.n, { italic: true, sz: szBody - 2, color: '334155' }),
-        { before: 0, after: compact ? 10 : 22, line: compact ? 175 : 200, indentLeft: compact ? 80 : 180 }
+        P.runXml('↳ ', { bold: true, sz: Math.max(13, szBody - 2), color: '1D4ED8' }) +
+        P.runXml(qObj.n, { italic: true, sz: Math.max(13, szBody - 2), color: '334155' }),
+        { before: 0, after: prof.compact ? 10 : 20, line: Math.max(175, ln - 18), indentLeft: prof.compact ? 80 : 180 }
       );
     }
     return xml;
   }
 
-  // Returns pure paragraphs XML (NO wrapper table) so it fits cleanly inside flat 2-col or 1-col tables
-  function buildOxfordCellInnerXml(entry, startQNum, opts, isTeacher, docPrRef, compact) {
+  // Accepts either boolean `compact` (backward compatible) or explicit typography profile object
+  function buildOxfordCellInnerXml(entry, startQNum, opts, isTeacher, docPrRef, profOrCompact) {
     const P = DocxXmlParts;
-    const szMain = compact ? 15 : 20;
-    const szSub = compact ? 14 : 18;
-    const szWord = compact ? 19 : 25;
-    const icoPt = compact ? 8.2 : 10.5;
-    const ln = compact ? 185 : 220;
+    const prof = (profOrCompact && typeof profOrCompact === 'object')
+      ? profOrCompact
+      : (profOrCompact
+        ? { szM: 16, szS: 15, szW: 20, ico: 8.5, ln: 192, twoPhon: false, compact: true }
+        : { szM: 21, szS: 19, szW: 26, ico: 10.8, ln: 230, twoPhon: true, compact: false });
+
+    const szMain = prof.szM;
+    const szSub = prof.szS;
+    const szWord = prof.szW;
+    const icoPt = prof.ico;
+    const ln = prof.ln;
     const blocks = [];
 
-    const promptTxt = `Look up the entry of “${entry.word.toUpperCase()}” in a dictionary. Complete the sentences with two or three words.`;
-    blocks.push(P.pXml(P.runXml(promptTxt, { bold: true, sz: szMain, color: '0F172A' }), { before: 8, after: compact ? 16 : 36, line: ln }));
+    const promptTxt = `Look up the entry of the word “${entry.word.toUpperCase()}” in a dictionary. Use what you can get from the entry to complete the sentences with two or three words.`;
+    blocks.push(P.pXml(P.runXml(promptTxt, { bold: true, sz: szMain, color: '0F172A' }), { before: prof.compact ? 8 : 14, after: prof.compact ? 18 : 34, line: ln }));
 
-    const viBadge = isTeacher ? P.runXml(`  [${entry.vi} · U${entry.unit} · M${entry.level}]`, { bold: true, sz: szSub - 1, color: '1D4ED8' }) : '';
+    const viBadge = isTeacher ? P.runXml(`   [${entry.vi} · Unit ${entry.unit} · Mức ${entry.level}]`, { bold: true, sz: Math.max(13, szSub - 1), color: '1D4ED8' }) : '';
     blocks.push(P.pXml(
-      tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt + 1.2) +
+      tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt + 1.4) +
       P.runXml(' ' + (entry.syl || entry.word) + ' ', { bold: true, sz: szWord, color: '334155' }) +
       P.runXml(entry.pos || '', { italic: true, sz: szMain, color: '334155' }) + viBadge,
-      { before: 6, after: compact ? 10 : 18, line: ln }
+      { before: prof.compact ? 6 : 12, after: prof.compact ? 12 : 20, line: ln }
     ));
 
-    if (compact) {
-      // 1 crisp line with BrE & NAmE to guarantee 100% fit on 1 A4 side for 5 entries
+    if (prof.twoPhon) {
+      blocks.push(
+        P.pXml(P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 4, after: 10, line: ln - 10, indentLeft: 50 }),
+        P.pXml(P.runXml(`NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 2, after: 22, line: ln - 10, indentLeft: 50 })
+      );
+    } else {
       blocks.push(P.pXml(
         P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) +
         tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt) +
         P.runXml(`    NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) +
         tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt),
-        { before: 2, after: 14, line: ln, indentLeft: 30 }
+        { before: 2, after: 14, line: ln - 6, indentLeft: 30 }
       ));
-    } else {
-      blocks.push(
-        P.pXml(P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 4, after: 10, line: 205, indentLeft: 50 }),
-        P.pXml(P.runXml(`NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 2, after: 22, line: 205, indentLeft: 50 })
-      );
     }
 
     (entry.senses || []).forEach((sn, si) => {
@@ -103,29 +109,29 @@ const OxDictDocx = (function () {
         P.runXml(`${si + 1} `, { bold: true, sz: szSub, color: '0F172A' }) +
         tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt) +
         P.runXml(' ' + (sn.def || ''), { sz: szSub, color: '1F2937' }),
-        { before: compact ? 8 : 14, after: compact ? 8 : 14, line: ln, indentLeft: compact ? 25 : 50 }
+        { before: prof.compact ? 8 : 14, after: prof.compact ? 8 : 14, line: ln, indentLeft: prof.compact ? 25 : 50 }
       ));
       (sn.ex || []).forEach((exObj) => {
         let spkRuns = '';
         if (exObj.spk >= 1) spkRuns += P.runXml(' ', { sz: szSub }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt - 0.5);
         if (exObj.spk >= 2) spkRuns += P.runXml(' ', { sz: szSub }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt - 0.5);
         blocks.push(P.pXml(
-          P.runXml('• ', { bold: true, sz: szSub, color: '64748B' }) +
+          P.runXml('•  ', { bold: true, sz: szSub, color: '64748B' }) +
           exampleRunsXml(exObj.t, szSub) + spkRuns,
-          { before: compact ? 3 : 6, after: compact ? 6 : 12, line: ln, indentLeft: compact ? 130 : 220 }
+          { before: prof.compact ? 4 : 7, after: prof.compact ? 6 : 12, line: ln, indentLeft: prof.compact ? 130 : 220 }
         ));
       });
     });
 
     if (entry.xref) {
       blocks.push(P.pXml(
-        P.runXml('→ ' + entry.xref, { bold: true, sz: szSub - 1, color: '475569' }),
-        { before: compact ? 6 : 12, after: compact ? 12 : 24, line: ln, indentLeft: compact ? 90 : 180 }
+        P.runXml('→ ' + entry.xref, { bold: true, sz: Math.max(13, szSub - 1), color: '475569' }),
+        { before: prof.compact ? 6 : 12, after: prof.compact ? 12 : 22, line: ln, indentLeft: prof.compact ? 90 : 180 }
       ));
     }
 
     (entry.q || []).forEach((qObj, qi) => {
-      blocks.push(sentenceParagraphXml(startQNum + qi, qObj, opts, isTeacher, szMain, compact));
+      blocks.push(sentenceParagraphXml(startQNum + qi, qObj, opts, isTeacher, szMain, prof));
     });
 
     return blocks.join('');

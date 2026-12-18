@@ -1,0 +1,28 @@
+[APP: eng-exam-studio]
+[VERSION: 5.1.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v5.1.0 — TỰ CO GIÃN CHỮ+HÌNH KÍN 2 MẶT A4 & VÁ LỖI BIỂN 80/60
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+NÂNG CẤP CHÍNH TRONG v5.1.0:
+1. ĐỘNG CƠ TỰ CO GIÃN LINH HOẠT CHỮ + HÌNH TỐI ĐA KÍN 2 MẶT A4 (10h4_weekly_autofit.js):
+   - Không còn khoảng trắng thừa 30–55% ở cuối trang như v5.0!
+   - Mặt 1 (Biển báo): tự động đo độ dài chữ từng tuần và phóng to hình biển báo tối đa (tới 2.3cm)
+     cùng cỡ chữ tối đa (tới 9.5pt HS / 8pt GV) để kín 88–95% tờ A4 mà tuyệt đối không lố trang 3.
+   - Mặt 2 (Từ điển Oxford):
+     * Tuần A & C (3 từ): tự chuyển sang BỐ CỤC 1 CỘT OXFORD CHUẨN ĐỀ THI (10–11.5pt to rõ như mẫu MARRIED) +
+       ô Góc tự chấm Zalo tự giãn dòng kẻ phủ kín trang!
+     * Tuần B (4 từ): bố cục 2 cột 2x2 phóng to (9–10.5pt) + ô Góc tự chấm cuối trang phủ kín trang!
+   - Vẫn giữ nguyên 100% ĐỦ 120 từ/khối/năm (3+4+3 = 10 từ/Unit x 12 Unit = 480 từ/4 khối = 960 câu)
+     và 100% ĐỦ 485/485 biển báo (285 QCVN + 200 Nhóm 6) trong 36 tuần liên tục.
+2. RÀ SOÁT & VÁ TRIỆT ĐỂ 100% LỖI HIỂN THỊ TRÀN CHỮ TRÊN TOÀN BỘ 485 BIỂN BÁO:
+   - Vá dứt điểm biển P.127d ("80/60" tràn ra khỏi vòng tròn) bằng hàm fitF() tự co cỡ chữ nằm gọn
+     trong đường tròn kèm lề trắng thoáng đẹp.
+   - Rà soát & áp dụng fitF() cho toàn bộ 27 biển QCVN có chữ (P.115–P.121, P.127a–d, W.239b, W.245b,
+     I.414a, I.415, I.439, I.449, IE.454, IE.463, S.505b/c, S.509a/b) và siết hệ số 0.74 + lề trong
+     cho toàn bộ 170+ biển ISO Nhóm 6 (PUB.012, PUB.025, PUB.030, PUB.042...) + thay emoji ☕ bằng CAFE.

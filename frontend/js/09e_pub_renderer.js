@@ -12,7 +12,7 @@ const PubRenderer = (function () {
 
   function fitSize(text, maxPx, baseSz) {
     const len = Math.max(1, String(text || '').length);
-    return Math.max(7.5, Math.min(baseSz, Number((maxPx / (len * 0.62)).toFixed(1))));
+    return Math.max(6.2, Math.min(baseSz, Number((maxPx / (len * 0.74)).toFixed(1))));
   }
 
   function getMiniIcon(name, c) {
@@ -165,7 +165,7 @@ const PubRenderer = (function () {
 
     if (tpl === 'ISO_PROHIBIT_TXT') {
       const lbl = parts.join(' ') || String(sign.en || '').slice(0, 18);
-      const sz = fitSize(lbl, 82, 11);
+      const sz = fitSize(lbl, 70, 10.5);
       let innerGlyph = '';
       if (gl.startsWith('ico_')) {
         innerGlyph = `<g transform="translate(30,17) scale(1.0)">${getMiniIcon(gl, pal.ink)}</g>`;
@@ -190,7 +190,7 @@ const PubRenderer = (function () {
     else if (tpl === 'ISO_SAFETY') { hdrBg = pal.green; hdrTxt = '#ffffff'; }
     else if (tpl === 'ISO_LABEL') { hdrBg = '#111827'; hdrTxt = '#ffffff'; }
 
-    const hdrSz = fitSize(header, 78, 12.5);
+    const hdrSz = fitSize(header, 70, 11.5);
     const iconColor = tpl === 'ISO_DANGER' ? pal.red : (tpl === 'ISO_SAFETY' ? pal.green : pal.ink);
     const iconSvg = gl.startsWith('ico_')
       ? `<g transform="translate(34,30) scale(0.78)">${getMiniIcon(gl, iconColor)}</g>`
@@ -204,7 +204,7 @@ const PubRenderer = (function () {
       `<rect x="9" y="9" width="82" height="20" rx="3" fill="${hdrBg}"/>` +
       `<text x="50" y="23.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${hdrSz}" fill="${hdrTxt}">${escXml(header)}</text>` +
       iconSvg +
-      renderTextLines(lines, yBase, yStep, pal.ink, 80, 12.5);
+      renderTextLines(lines, yBase, yStep, pal.ink, 72, 11.5);
   }
 
   return { renderFrame, getMiniIcon };

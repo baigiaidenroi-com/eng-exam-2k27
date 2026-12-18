@@ -4,6 +4,13 @@
  */
 
 const QcvnGlyphs = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function carBody(c, yOff, scale) {
     const sc = scale || 1;
     const ty = yOff || 0;
@@ -113,21 +120,21 @@ const QcvnGlyphs = (function () {
       case 'animal_cart':
         return `<rect x="20" y="44" width="24" height="14" fill="${ink}"/><circle cx="32" cy="63" r="6" fill="none" stroke="${ink}" stroke-width="3.5"/><line x1="44" y1="52" x2="56" y2="48" stroke="${ink}" stroke-width="3.5"/><rect x="54" y="42" width="22" height="12" rx="3" fill="${ink}"/><circle cx="77" cy="40" r="5" fill="${ink}"/><path d="M57,54 V68 M63,54 V68 M71,54 V68 M75,54 V68" stroke="${ink}" stroke-width="3.5"/>`;
       case 'text_big':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${p.length > 3 ? 28 : 38}" fill="${ink}">${p}</text>`;
+        const szB = fitF(p, 58, 36, 14); return `<text x="50" y="${(50 + szB * 0.34).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szB}" fill="${ink}">${p}</text>`;
       case 'axle_weight':
-        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="${ink}">${p || '7t'}</text><line x1="30" y1="64" x2="70" y2="64" stroke="${ink}" stroke-width="4"/><circle cx="30" cy="64" r="6" fill="${ink}"/><circle cx="70" cy="64" r="6" fill="${ink}"/>`;
+        const tA = p || '7t'; const szA = fitF(tA, 50, 26, 13); return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szA}" fill="${ink}">${tA}</text><line x1="30" y1="64" x2="70" y2="64" stroke="${ink}" stroke-width="4"/><circle cx="30" cy="64" r="6" fill="${ink}"/><circle cx="70" cy="64" r="6" fill="${ink}"/>`;
       case 'limit_height':
-        return `<polygon points="50,18 42,28 58,28" fill="${ink}"/><polygon points="50,82 42,72 58,72" fill="${ink}"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${ink}">${p || '3.5m'}</text>`;
+        const tH = p || '3.5m'; const szH = fitF(tH, 54, 22, 12); return `<polygon points="50,18 42,28 58,28" fill="${ink}"/><polygon points="50,82 42,72 58,72" fill="${ink}"/><text x="50" y="${(50 + szH * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szH}" fill="${ink}">${tH}</text>`;
       case 'limit_width':
-        return `<polygon points="18,50 28,42 28,58" fill="${ink}"/><polygon points="82,50 72,42 72,58" fill="${ink}"/><text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${ink}">${p || '2.5m'}</text>`;
+        const tW = p || '2.5m'; const szW = fitF(tW, 38, 18, 11); return `<polygon points="16,50 26,42 26,58" fill="${ink}"/><polygon points="84,50 74,42 74,58" fill="${ink}"/><text x="50" y="${(50 + szW * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szW}" fill="${ink}">${tW}</text>`;
       case 'limit_length':
         return truckBody(ink, -10, 0.72, '') + `<line x1="25" y1="68" x2="75" y2="68" stroke="${ink}" stroke-width="3"/><polygon points="22,68 30,63 30,73" fill="${ink}"/><polygon points="78,68 70,63 70,73" fill="${ink}"/><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10m'}</text>`;
       case 'limit_trailer_len':
-        return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">← ${p || '12m'} →</text>`;
+        const tTL = '← ' + (p || '12m') + ' →'; const szTL = fitF(tTL, 52, 13, 9); return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szTL}" fill="${ink}">${tTL}</text>`;
       case 'min_dist':
         return carBody(ink, -18, 0.5) + carBody(ink, 18, 0.5) + `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '50m'}</text>`;
       case 'night_speed':
-        return `<text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${white}">${p || '60'}</text><text x="50" y="72" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="${white}">22h - 05h</text>`;
+        const tNS = p || '60'; const szNS = fitF(tNS, 54, 32, 14); return `<text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szNS}" fill="${white}">${tNS}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="700" font-size="9.5" fill="${white}">22h - 05h</text>`;
       case 'turn_left':
         return `<path d="M62,74 V44 H35" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><polygon points="24,44 40,32 40,56" fill="${ink}"/>`;
       case 'turn_right':
@@ -153,11 +160,11 @@ const QcvnGlyphs = (function () {
       case 'end_overtake':
         return `<g opacity="0.55"><g transform="translate(-14,0)">${carBody(ink, 2, 0.62)}</g><g transform="translate(15,0)">${carBody(ink, 2, 0.62)}</g></g>`;
       case 'end_speed':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="36" fill="${ink}" opacity="0.55">${p || '50'}</text>`;
+        const tES = p || '50'; const szES = fitF(tES, 58, 34, 14); return `<text x="50" y="${(50 + szES * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szES}" fill="${ink}" opacity="0.7">${tES}</text>`;
       case 'stop_text':
-        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${white}">${p || 'STOP'}</text>`;
+        const tST = p || 'STOP'; const szST = fitF(tST, 64, 24, 14); return `<text x="50" y="${(50 + szST * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szST}" fill="${white}">${tST}</text>`;
       case 'text_white':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="38" fill="${white}">${p || '60'}</text>`;
+        const tW2 = p || '60'; const szW2 = fitF(tW2, 58, 36, 15); return `<text x="50" y="${(50 + szW2 * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szW2}" fill="${white}">${tW2}</text>`;
       case 'roundabout':
         return `<g fill="none" stroke="${white}" stroke-width="5.5" stroke-linecap="round"><path d="M50,24 A26,26 0 0 1 73,38"/><path d="M74,56 A26,26 0 0 1 46,76"/><path d="M30,66 A26,26 0 0 1 36,28"/></g><polygon points="76,42 66,35 76,29" fill="${white}"/><polygon points="41,76 52,70 50,82" fill="${white}"/><polygon points="39,24 28,28 36,36" fill="${white}"/>`;
       case 'arrow_up':
@@ -196,7 +203,7 @@ const QcvnGlyphs = (function () {
       case 'city_in':
         return `<g fill="${ink}"><rect x="16" y="48" width="14" height="24"/><rect x="33" y="34" width="16" height="38"/><polygon points="31,34 41,24 51,34"/><rect x="52" y="42" width="14" height="30"/><rect x="69" y="50" width="15" height="22"/><rect x="14" y="72" width="72" height="4"/></g>`;
       default:
-        return `<text x="50" y="56" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || name}</text>`;
+        const tDef = p || name; const szDef = fitF(tDef, 56, 15, 8); return `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szDef}" fill="${ink}">${tDef}</text>`;
     }
   }
 

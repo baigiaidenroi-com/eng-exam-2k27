@@ -4,6 +4,13 @@
  */
 
 const QcvnGlyphsISP = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function whiteCard(inner) {
     return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/>` + inner;
   }
@@ -61,13 +68,13 @@ const QcvnGlyphsISP = (function () {
       case 'i_etc':
         return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${white}">${p || 'ETC'}</text><path d="M32,60 Q50,48 68,60 M39,69 Q50,60 61,69" fill="none" stroke="${white}" stroke-width="4" stroke-linecap="round"/>`;
       case 'i_sos':
-        return `<text x="50" y="48" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${white}">${p || 'SOS'}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="${white}">KHAN CAP</text>`;
+        return `<text x="50" y="48" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${white}">${p || 'SOS'}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="${white}">KHẨN CẤP</text>`;
       case 'i_exit_hwy':
         return `<text x="46" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">${p || 'EXIT'}</text><path d="M30,74 L66,46" stroke="${white}" stroke-width="8" stroke-linecap="round"/><polygon points="76,38 56,42 68,57" fill="${white}"/>`;
 
       /* === GROUP S: SUPPLEMENTARY PANELS === */
       case 's_scope':
-        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${ink}">${p || '500m'}</text>`;
+        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '500m'}</text>`;
       case 's_dist':
         return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${ink}">${p || '200m'}</text>`;
       case 's_arr_right':
@@ -83,9 +90,9 @@ const QcvnGlyphsISP = (function () {
       case 's_chevron':
         return `<g fill="${red}"><polygon points="22,22 36,22 50,50 36,78 22,78 36,50"/><polygon points="50,22 64,22 78,50 64,78 50,78 64,50"/></g>`;
       case 's_time':
-        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">06h - 09h</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">16h - 19h</text>`;
+        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13.5" fill="${ink}">06h - 09h</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13.5" fill="${ink}">16h - 19h</text>`;
       case 's_text':
-        return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">CHIỀU CAO</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || 'AN TOÀN 4.5m'}</text>`;
+        const tSTx = p || 'AN TOÀN 4.5m'; const szSTx = fitF(tSTx, 68, 11.5, 7.5); return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${ink}">CHIỀU CAO</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szSTx}" fill="${ink}">${tSTx}</text>`;
 
       /* === GROUP PUB: PUBLIC, SCHOOL & INTERNATIONAL SAFETY === */
       case 'pub_no_smoke':

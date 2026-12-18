@@ -3,6 +3,13 @@
  */
 
 const QcvnGlyphsExt2 = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function miniCar(c, tx, ty, sc) {
     return `<g transform="translate(${tx},${ty}) scale(${sc || 0.45}) translate(-50,-50)" fill="${c}">
       <path d="M25,54 L32,38 H68 L75,54 H80 V66 H73 V72 H63 V66 H37 V72 H27 V66 H20 V54 Z"/>
@@ -128,14 +135,14 @@ const QcvnGlyphsExt2 = (function () {
       case 'i2_metro_stop':
         return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/><rect x="32" y="26" width="36" height="30" rx="4" fill="${blue}"/><rect x="37" y="31" width="26" height="12" fill="#fff"/><text x="50" y="73" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${blue}">${p || 'METRO'}</text>`;
       case 'i2_bridge_name':
-        return `<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">TÊN CẦU</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">${p || 'CẦU SÀI GÒN'}</text>`;
+        const tBN = p || 'CẦU SÀI GÒN'; const szBN = fitF(tBN, 66, 10.5, 7.5); return `<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${white}">TÊN CẦU</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBN}" fill="${white}">${tBN}</text>`;
       case 'i2_work_500':
         return `<polygon points="50,20 74,56 26,56" fill="#ffde00" stroke="${red}" stroke-width="4"/><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${white}">${p || '500m'}</text>`;
       case 'i2_park_disabled':
         return `<text x="34" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="${white}">P</text><circle cx="62" cy="40" r="5" fill="${white}"/><path d="M62,46 V58 H73 L77,70" fill="none" stroke="${white}" stroke-width="4.5" stroke-linecap="round"/><path d="M55,54 A10,10 0 1 0 69,66" fill="none" stroke="${white}" stroke-width="4"/>`;
       case 'i2_hwy_spd': {
         const parts = (p || '120|60').split('|');
-        return `<circle cx="50" cy="34" r="16" fill="#fff" stroke="${red}" stroke-width="4.5"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[0] || '120'}</text>
+        return `<circle cx="50" cy="34" r="16" fill="#fff" stroke="${red}" stroke-width="4.5"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '120'}</text>
           <circle cx="50" cy="69" r="15" fill="${blue}" stroke="#fff" stroke-width="2"/><text x="50" y="74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">${parts[1] || '60'}</text>`;
       }
       case 'i2_hwy_gap':

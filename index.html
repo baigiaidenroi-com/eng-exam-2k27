@@ -444,7 +444,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v5.0.0</span>
+      <span class="brand-ver">v5.1.0</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyển chế độ Gọn/Full">Full</button>
@@ -500,8 +500,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '5.0.0',
-  BUILD_LABEL: 'v5.0.0 (Lộ Trình 36 Tuần Liên Tục 0 Review · Phủ 100% 485 Biển + 480 Từ · Xoắn Ốc 4 Tầng Lớp 6–9)',
+  VERSION: '5.1.0',
+  BUILD_LABEL: 'v5.1.0 (Tự Co Giãn Chữ+Hình Kín Trang A4 · 1 Cột Oxford To Rõ · Vá Tràn Chữ Biển 80/60 & 485 Biển)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -4060,7 +4060,7 @@ const PubRenderer = (function () {
 
   function fitSize(text, maxPx, baseSz) {
     const len = Math.max(1, String(text || '').length);
-    return Math.max(7.5, Math.min(baseSz, Number((maxPx / (len * 0.62)).toFixed(1))));
+    return Math.max(6.2, Math.min(baseSz, Number((maxPx / (len * 0.74)).toFixed(1))));
   }
 
   function getMiniIcon(name, c) {
@@ -4213,7 +4213,7 @@ const PubRenderer = (function () {
 
     if (tpl === 'ISO_PROHIBIT_TXT') {
       const lbl = parts.join(' ') || String(sign.en || '').slice(0, 18);
-      const sz = fitSize(lbl, 82, 11);
+      const sz = fitSize(lbl, 70, 10.5);
       let innerGlyph = '';
       if (gl.startsWith('ico_')) {
         innerGlyph = `<g transform="translate(30,17) scale(1.0)">${getMiniIcon(gl, pal.ink)}</g>`;
@@ -4238,7 +4238,7 @@ const PubRenderer = (function () {
     else if (tpl === 'ISO_SAFETY') { hdrBg = pal.green; hdrTxt = '#ffffff'; }
     else if (tpl === 'ISO_LABEL') { hdrBg = '#111827'; hdrTxt = '#ffffff'; }
 
-    const hdrSz = fitSize(header, 78, 12.5);
+    const hdrSz = fitSize(header, 70, 11.5);
     const iconColor = tpl === 'ISO_DANGER' ? pal.red : (tpl === 'ISO_SAFETY' ? pal.green : pal.ink);
     const iconSvg = gl.startsWith('ico_')
       ? `<g transform="translate(34,30) scale(0.78)">${getMiniIcon(gl, iconColor)}</g>`
@@ -4252,7 +4252,7 @@ const PubRenderer = (function () {
       `<rect x="9" y="9" width="82" height="20" rx="3" fill="${hdrBg}"/>` +
       `<text x="50" y="23.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${hdrSz}" fill="${hdrTxt}">${escXml(header)}</text>` +
       iconSvg +
-      renderTextLines(lines, yBase, yStep, pal.ink, 80, 12.5);
+      renderTextLines(lines, yBase, yStep, pal.ink, 72, 11.5);
   }
 
   return { renderFrame, getMiniIcon };
@@ -4268,6 +4268,13 @@ window.PubRenderer = PubRenderer;
  */
 
 const QcvnGlyphs = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function carBody(c, yOff, scale) {
     const sc = scale || 1;
     const ty = yOff || 0;
@@ -4377,21 +4384,21 @@ const QcvnGlyphs = (function () {
       case 'animal_cart':
         return `<rect x="20" y="44" width="24" height="14" fill="${ink}"/><circle cx="32" cy="63" r="6" fill="none" stroke="${ink}" stroke-width="3.5"/><line x1="44" y1="52" x2="56" y2="48" stroke="${ink}" stroke-width="3.5"/><rect x="54" y="42" width="22" height="12" rx="3" fill="${ink}"/><circle cx="77" cy="40" r="5" fill="${ink}"/><path d="M57,54 V68 M63,54 V68 M71,54 V68 M75,54 V68" stroke="${ink}" stroke-width="3.5"/>`;
       case 'text_big':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${p.length > 3 ? 28 : 38}" fill="${ink}">${p}</text>`;
+        const szB = fitF(p, 58, 36, 14); return `<text x="50" y="${(50 + szB * 0.34).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szB}" fill="${ink}">${p}</text>`;
       case 'axle_weight':
-        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="${ink}">${p || '7t'}</text><line x1="30" y1="64" x2="70" y2="64" stroke="${ink}" stroke-width="4"/><circle cx="30" cy="64" r="6" fill="${ink}"/><circle cx="70" cy="64" r="6" fill="${ink}"/>`;
+        const tA = p || '7t'; const szA = fitF(tA, 50, 26, 13); return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szA}" fill="${ink}">${tA}</text><line x1="30" y1="64" x2="70" y2="64" stroke="${ink}" stroke-width="4"/><circle cx="30" cy="64" r="6" fill="${ink}"/><circle cx="70" cy="64" r="6" fill="${ink}"/>`;
       case 'limit_height':
-        return `<polygon points="50,18 42,28 58,28" fill="${ink}"/><polygon points="50,82 42,72 58,72" fill="${ink}"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${ink}">${p || '3.5m'}</text>`;
+        const tH = p || '3.5m'; const szH = fitF(tH, 54, 22, 12); return `<polygon points="50,18 42,28 58,28" fill="${ink}"/><polygon points="50,82 42,72 58,72" fill="${ink}"/><text x="50" y="${(50 + szH * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szH}" fill="${ink}">${tH}</text>`;
       case 'limit_width':
-        return `<polygon points="18,50 28,42 28,58" fill="${ink}"/><polygon points="82,50 72,42 72,58" fill="${ink}"/><text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${ink}">${p || '2.5m'}</text>`;
+        const tW = p || '2.5m'; const szW = fitF(tW, 38, 18, 11); return `<polygon points="16,50 26,42 26,58" fill="${ink}"/><polygon points="84,50 74,42 74,58" fill="${ink}"/><text x="50" y="${(50 + szW * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szW}" fill="${ink}">${tW}</text>`;
       case 'limit_length':
         return truckBody(ink, -10, 0.72, '') + `<line x1="25" y1="68" x2="75" y2="68" stroke="${ink}" stroke-width="3"/><polygon points="22,68 30,63 30,73" fill="${ink}"/><polygon points="78,68 70,63 70,73" fill="${ink}"/><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10m'}</text>`;
       case 'limit_trailer_len':
-        return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">← ${p || '12m'} →</text>`;
+        const tTL = '← ' + (p || '12m') + ' →'; const szTL = fitF(tTL, 52, 13, 9); return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szTL}" fill="${ink}">${tTL}</text>`;
       case 'min_dist':
         return carBody(ink, -18, 0.5) + carBody(ink, 18, 0.5) + `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '50m'}</text>`;
       case 'night_speed':
-        return `<text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${white}">${p || '60'}</text><text x="50" y="72" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="${white}">22h - 05h</text>`;
+        const tNS = p || '60'; const szNS = fitF(tNS, 54, 32, 14); return `<text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szNS}" fill="${white}">${tNS}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="700" font-size="9.5" fill="${white}">22h - 05h</text>`;
       case 'turn_left':
         return `<path d="M62,74 V44 H35" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><polygon points="24,44 40,32 40,56" fill="${ink}"/>`;
       case 'turn_right':
@@ -4417,11 +4424,11 @@ const QcvnGlyphs = (function () {
       case 'end_overtake':
         return `<g opacity="0.55"><g transform="translate(-14,0)">${carBody(ink, 2, 0.62)}</g><g transform="translate(15,0)">${carBody(ink, 2, 0.62)}</g></g>`;
       case 'end_speed':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="36" fill="${ink}" opacity="0.55">${p || '50'}</text>`;
+        const tES = p || '50'; const szES = fitF(tES, 58, 34, 14); return `<text x="50" y="${(50 + szES * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szES}" fill="${ink}" opacity="0.7">${tES}</text>`;
       case 'stop_text':
-        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${white}">${p || 'STOP'}</text>`;
+        const tST = p || 'STOP'; const szST = fitF(tST, 64, 24, 14); return `<text x="50" y="${(50 + szST * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szST}" fill="${white}">${tST}</text>`;
       case 'text_white':
-        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="38" fill="${white}">${p || '60'}</text>`;
+        const tW2 = p || '60'; const szW2 = fitF(tW2, 58, 36, 15); return `<text x="50" y="${(50 + szW2 * 0.35).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szW2}" fill="${white}">${tW2}</text>`;
       case 'roundabout':
         return `<g fill="none" stroke="${white}" stroke-width="5.5" stroke-linecap="round"><path d="M50,24 A26,26 0 0 1 73,38"/><path d="M74,56 A26,26 0 0 1 46,76"/><path d="M30,66 A26,26 0 0 1 36,28"/></g><polygon points="76,42 66,35 76,29" fill="${white}"/><polygon points="41,76 52,70 50,82" fill="${white}"/><polygon points="39,24 28,28 36,36" fill="${white}"/>`;
       case 'arrow_up':
@@ -4460,7 +4467,7 @@ const QcvnGlyphs = (function () {
       case 'city_in':
         return `<g fill="${ink}"><rect x="16" y="48" width="14" height="24"/><rect x="33" y="34" width="16" height="38"/><polygon points="31,34 41,24 51,34"/><rect x="52" y="42" width="14" height="30"/><rect x="69" y="50" width="15" height="22"/><rect x="14" y="72" width="72" height="4"/></g>`;
       default:
-        return `<text x="50" y="56" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || name}</text>`;
+        const tDef = p || name; const szDef = fitF(tDef, 56, 15, 8); return `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szDef}" fill="${ink}">${tDef}</text>`;
     }
   }
 
@@ -4477,6 +4484,13 @@ window.QcvnGlyphs = QcvnGlyphs;
  */
 
 const QcvnGlyphsExt = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function miniTruck(c, tx, ty, sc) {
     return `<g transform="translate(${tx},${ty}) scale(${sc || 0.48}) translate(-50,-50)">
       <rect x="18" y="34" width="42" height="26" rx="2" fill="${c}"/>
@@ -4516,16 +4530,16 @@ const QcvnGlyphsExt = (function () {
       case 'p_lane_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[1] || '60'}</text>
           <line x1="31" y1="78" x2="31" y2="62" stroke="${white}" stroke-width="4"/><polygon points="31,56 25,64 37,64" fill="${white}"/>
           <line x1="69" y1="78" x2="69" y2="62" stroke="${white}" stroke-width="4"/><polygon points="69,56 63,64 75,64" fill="${white}"/>`;
       }
       case 'p_veh_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[1] || '60'}</text>
           ${miniCar(white, 31, 68, 0.36)}${miniTruck(white, 69, 68, 0.36)}`;
       }
       case 'p_no_straight':
@@ -4553,11 +4567,11 @@ const QcvnGlyphsExt = (function () {
       case 'w_expr_ahead':
         return `<polygon points="36,78 44,44 47,44 43,78" fill="${ink}"/><polygon points="64,78 56,44 53,44 57,78" fill="${ink}"/><rect x="30" y="54" width="40" height="6" fill="${ink}"/>`;
       case 'w_clearance':
-        return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '4.2m'}</text>`;
+        const tC = p || '4.2m'; const szC = fitF(tC, 36, 14, 9); return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szC}" fill="${ink}">${tC}</text>`;
       case 'w_rail_bars':
         return `<g fill="${red}"><polygon points="30,18 70,32 70,42 30,28"/><polygon points="30,42 70,56 70,66 30,52"/><polygon points="30,66 70,80 70,90 30,76"/></g>`;
       case 'w_slow_bi':
-        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${ink}">ĐI CHẬM</text><text x="50" y="75" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${p || 'SLOW'}</text>`;
+        return `<text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8.5" fill="${ink}">ĐI CHẬM</text><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${p || 'SLOW'}</text>`;
       case 'w_obs_left':
         return `<rect x="52" y="42" width="12" height="12" rx="2" fill="${ink}"/><path d="M52,79 V62 L38,54" fill="none" stroke="${ink}" stroke-width="5"/><polygon points="31,50 42,49 37,59" fill="${ink}"/>`;
 
@@ -4591,9 +4605,9 @@ const QcvnGlyphsExt = (function () {
       case 'i_ahead_bus':
         return `<line x1="20" y1="50" x2="80" y2="50" stroke="${white}" stroke-width="3" stroke-dasharray="6,4"/><line x1="30" y1="36" x2="70" y2="36" stroke="${white}" stroke-width="5"/><polygon points="78,36 66,29 66,43" fill="${white}"/><rect x="34" y="57" width="32" height="16" rx="3" fill="${white}"/>`;
       case 'i_dir_post':
-        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'HA NOI 15km'}</text><line x1="24" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="6"/><polygon points="78,62 63,52 63,72" fill="${white}"/>`;
+        const tDP = p || 'HA NOI 15km'; const szDP = fitF(tDP, 66, 11.5, 7.5); return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szDP}" fill="${white}">${tDP}</text><line x1="24" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="6"/><polygon points="78,62 63,52 63,72" fill="${white}"/>`;
       case 'i_arrow_place':
-        return `<polygon points="18,36 64,36 82,50 64,64 18,64" fill="${white}"/><text x="46" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${blue}">${p || 'CENTER'}</text>`;
+        const tAP = (p || 'CENTER').replace(/\s*→\s*/g, '').trim(); const szAP = fitF(tAP, 44, 11, 7.5); return `<polygon points="18,36 64,36 82,50 64,64 18,64" fill="${white}"/><text x="45" y="54" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAP}" fill="${blue}">${tAP}</text>`;
       case 'i_detour':
         return `<path d="M32,76 V60 H66 V36 H36" fill="none" stroke="${white}" stroke-width="7" stroke-linejoin="round"/><polygon points="24,36 39,27 39,45" fill="${white}"/><line x1="24" y1="50" x2="42" y2="50" stroke="${red}" stroke-width="6"/>`;
       case 'i_truck_dir':
@@ -4619,17 +4633,17 @@ const QcvnGlyphsExt = (function () {
       case 'i_escape_lane':
         return `<line x1="36" y1="78" x2="36" y2="26" stroke="${white}" stroke-width="8"/><path d="M36,64 H64 V30" fill="none" stroke="${white}" stroke-width="7"/><rect x="57" y="22" width="14" height="14" fill="${red}"/><rect x="57" y="22" width="7" height="7" fill="#fff"/><rect x="64" y="29" width="7" height="7" fill="#fff"/>`;
       case 'i_street_name':
-        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">ĐƯỜNG</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'LE LOI ST.'}</text>`;
+        const tSN = p || 'LE LOI ST.'; const szSN = fitF(tSN, 66, 11.5, 7.5); return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${white}">ĐƯỜNG</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szSN}" fill="${white}">${tSN}</text>`;
       case 'i_rest_area':
-        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${white}">${p || 'REST 2km'}</text><text x="50" y="68" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">P · WC · ☕</text>`;
+        const tRA = p || 'REST 2km'; const szRA = fitF(tRA, 66, 12.5, 8); return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szRA}" fill="${white}">${tRA}</text><text x="50" y="67" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${white}">P · WC · CAFE</text>`;
 
       /* === EXTENDED S === */
       case 's_bridge_wt':
-        return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '10t / 15t'}</text>`;
+        const tBW = p || '10t / 15t'; const szBW = fitF(tBW, 68, 13, 8); return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBW}" fill="${ink}">${tBW}</text>`;
       case 's_axle_sub':
-        return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '6t/trục'}</text>`;
+        const tAX = (p || '6t/trục').replace('truc', 'trục'); const szAX = fitF(tAX, 68, 13.5, 8); return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAX}" fill="${ink}">${tAX}</text>`;
       case 's_except':
-        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${p || 'EXCEPT BUSES'}</text>`;
+        const tEX = p || 'EXCEPT BUSES'; const szEX = fitF(tEX, 68, 10.5, 7.5); return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szEX}" fill="${ink}">${tEX}</text>`;
       case 's_ice_fog':
         return `<g stroke="${ink}" stroke-width="4" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="76"/><line x1="27" y1="37" x2="73" y2="63"/><line x1="73" y1="37" x2="27" y2="63"/></g><circle cx="50" cy="50" r="5" fill="#fff" stroke="${ink}" stroke-width="3"/>`;
       default:
@@ -4649,6 +4663,13 @@ window.QcvnGlyphsExt = QcvnGlyphsExt;
  */
 
 const QcvnGlyphsExt2 = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function miniCar(c, tx, ty, sc) {
     return `<g transform="translate(${tx},${ty}) scale(${sc || 0.45}) translate(-50,-50)" fill="${c}">
       <path d="M25,54 L32,38 H68 L75,54 H80 V66 H73 V72 H63 V66 H37 V72 H27 V66 H20 V54 Z"/>
@@ -4774,14 +4795,14 @@ const QcvnGlyphsExt2 = (function () {
       case 'i2_metro_stop':
         return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/><rect x="32" y="26" width="36" height="30" rx="4" fill="${blue}"/><rect x="37" y="31" width="26" height="12" fill="#fff"/><text x="50" y="73" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${blue}">${p || 'METRO'}</text>`;
       case 'i2_bridge_name':
-        return `<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">TÊN CẦU</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">${p || 'CẦU SÀI GÒN'}</text>`;
+        const tBN = p || 'CẦU SÀI GÒN'; const szBN = fitF(tBN, 66, 10.5, 7.5); return `<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${white}">TÊN CẦU</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBN}" fill="${white}">${tBN}</text>`;
       case 'i2_work_500':
         return `<polygon points="50,20 74,56 26,56" fill="#ffde00" stroke="${red}" stroke-width="4"/><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${white}">${p || '500m'}</text>`;
       case 'i2_park_disabled':
         return `<text x="34" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="${white}">P</text><circle cx="62" cy="40" r="5" fill="${white}"/><path d="M62,46 V58 H73 L77,70" fill="none" stroke="${white}" stroke-width="4.5" stroke-linecap="round"/><path d="M55,54 A10,10 0 1 0 69,66" fill="none" stroke="${white}" stroke-width="4"/>`;
       case 'i2_hwy_spd': {
         const parts = (p || '120|60').split('|');
-        return `<circle cx="50" cy="34" r="16" fill="#fff" stroke="${red}" stroke-width="4.5"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[0] || '120'}</text>
+        return `<circle cx="50" cy="34" r="16" fill="#fff" stroke="${red}" stroke-width="4.5"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '120'}</text>
           <circle cx="50" cy="69" r="15" fill="${blue}" stroke="#fff" stroke-width="2"/><text x="50" y="74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">${parts[1] || '60'}</text>`;
       }
       case 'i2_hwy_gap':
@@ -4818,6 +4839,13 @@ window.QcvnGlyphsExt2 = QcvnGlyphsExt2;
  */
 
 const QcvnGlyphsISP = (function () {
+  function fitF(t, maxPx, maxSz, minSz) {
+    const s = String(t || '');
+    const len = Math.max(1, s.length);
+    const fac = /^[0-9./\-\s←→]+$/.test(s) ? 0.65 : 0.74;
+    return Math.max(minSz || 7, Math.min(maxSz, Number((maxPx / (len * fac)).toFixed(1))));
+  }
+
   function whiteCard(inner) {
     return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/>` + inner;
   }
@@ -4875,13 +4903,13 @@ const QcvnGlyphsISP = (function () {
       case 'i_etc':
         return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${white}">${p || 'ETC'}</text><path d="M32,60 Q50,48 68,60 M39,69 Q50,60 61,69" fill="none" stroke="${white}" stroke-width="4" stroke-linecap="round"/>`;
       case 'i_sos':
-        return `<text x="50" y="48" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${white}">${p || 'SOS'}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="${white}">KHAN CAP</text>`;
+        return `<text x="50" y="48" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${white}">${p || 'SOS'}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="${white}">KHẨN CẤP</text>`;
       case 'i_exit_hwy':
         return `<text x="46" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">${p || 'EXIT'}</text><path d="M30,74 L66,46" stroke="${white}" stroke-width="8" stroke-linecap="round"/><polygon points="76,38 56,42 68,57" fill="${white}"/>`;
 
       /* === GROUP S: SUPPLEMENTARY PANELS === */
       case 's_scope':
-        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${ink}">${p || '500m'}</text>`;
+        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '500m'}</text>`;
       case 's_dist':
         return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${ink}">${p || '200m'}</text>`;
       case 's_arr_right':
@@ -4897,9 +4925,9 @@ const QcvnGlyphsISP = (function () {
       case 's_chevron':
         return `<g fill="${red}"><polygon points="22,22 36,22 50,50 36,78 22,78 36,50"/><polygon points="50,22 64,22 78,50 64,78 50,78 64,50"/></g>`;
       case 's_time':
-        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">06h - 09h</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">16h - 19h</text>`;
+        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13.5" fill="${ink}">06h - 09h</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13.5" fill="${ink}">16h - 19h</text>`;
       case 's_text':
-        return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">CHIỀU CAO</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || 'AN TOÀN 4.5m'}</text>`;
+        const tSTx = p || 'AN TOÀN 4.5m'; const szSTx = fitF(tSTx, 68, 11.5, 7.5); return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${ink}">CHIỀU CAO</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szSTx}" fill="${ink}">${tSTx}</text>`;
 
       /* === GROUP PUB: PUBLIC, SCHOOL & INTERNATIONAL SAFETY === */
       case 'pub_no_smoke':
@@ -6776,9 +6804,9 @@ window.OxIcons = OxIcons;
 
 /* === 10e_dict_docx.js === */
 /**
- * 10e_dict_docx.js - Oxford Learner's Dictionary Exam Builder (.DOCX) (v4.6)
+ * 10e_dict_docx.js - Oxford Learner's Dictionary Exam Builder (.DOCX) (v5.1)
  * - 100% authentic MARRIED sample layout with embedded ox_key.png & ox_spk.png
- * - Flat 2-column table layout (ZERO nested tables, ZERO LibreOffice section-break blank pages)
+ * - Supports adaptive typography profiles (1-Col Classic 10-11.5pt & 2-Col 8.5-10.5pt)
  */
 
 const OxDictDocx = (function () {
@@ -6813,7 +6841,7 @@ const OxDictDocx = (function () {
     }).join('');
   }
 
-  function sentenceParagraphXml(qNum, qObj, opts, isTeacher, szBody, compact) {
+  function sentenceParagraphXml(qNum, qObj, opts, isTeacher, szBody, prof) {
     const P = DocxXmlParts;
     const parts = String(qObj.s || '').split('___');
     const left = parts[0] || '';
@@ -6822,57 +6850,63 @@ const OxDictDocx = (function () {
       ? P.runXml(qObj.a, { bold: true, underline: true, sz: szBody, color: 'DC2626' })
       : P.runXml(OxIcons.buildBlankStr(qObj.a, opts.wordCountBlanks), { sz: szBody, color: '0F172A' });
 
-    const ln = compact ? 185 : 225;
+    const ln = prof.ln || 220;
+    const spA = prof.compact ? 14 : 26;
     let xml = P.pXml(
       P.runXml(`${qNum}. `, { bold: true, sz: szBody, color: '0F172A' }) +
       P.runXml(left, { sz: szBody }) + blankOrAns + P.runXml(right, { sz: szBody }),
-      { before: compact ? 12 : 20, after: isTeacher ? 4 : (compact ? 14 : 26), line: ln, indentLeft: compact ? 20 : 50 }
+      { before: prof.compact ? 12 : 22, after: isTeacher ? 6 : spA, line: ln, indentLeft: prof.compact ? 25 : 60 }
     );
     if (isTeacher && qObj.n) {
       xml += P.pXml(
-        P.runXml('↳ ', { bold: true, sz: szBody - 2, color: '1D4ED8' }) +
-        P.runXml(qObj.n, { italic: true, sz: szBody - 2, color: '334155' }),
-        { before: 0, after: compact ? 10 : 22, line: compact ? 175 : 200, indentLeft: compact ? 80 : 180 }
+        P.runXml('↳ ', { bold: true, sz: Math.max(13, szBody - 2), color: '1D4ED8' }) +
+        P.runXml(qObj.n, { italic: true, sz: Math.max(13, szBody - 2), color: '334155' }),
+        { before: 0, after: prof.compact ? 10 : 20, line: Math.max(175, ln - 18), indentLeft: prof.compact ? 80 : 180 }
       );
     }
     return xml;
   }
 
-  // Returns pure paragraphs XML (NO wrapper table) so it fits cleanly inside flat 2-col or 1-col tables
-  function buildOxfordCellInnerXml(entry, startQNum, opts, isTeacher, docPrRef, compact) {
+  // Accepts either boolean `compact` (backward compatible) or explicit typography profile object
+  function buildOxfordCellInnerXml(entry, startQNum, opts, isTeacher, docPrRef, profOrCompact) {
     const P = DocxXmlParts;
-    const szMain = compact ? 15 : 20;
-    const szSub = compact ? 14 : 18;
-    const szWord = compact ? 19 : 25;
-    const icoPt = compact ? 8.2 : 10.5;
-    const ln = compact ? 185 : 220;
+    const prof = (profOrCompact && typeof profOrCompact === 'object')
+      ? profOrCompact
+      : (profOrCompact
+        ? { szM: 16, szS: 15, szW: 20, ico: 8.5, ln: 192, twoPhon: false, compact: true }
+        : { szM: 21, szS: 19, szW: 26, ico: 10.8, ln: 230, twoPhon: true, compact: false });
+
+    const szMain = prof.szM;
+    const szSub = prof.szS;
+    const szWord = prof.szW;
+    const icoPt = prof.ico;
+    const ln = prof.ln;
     const blocks = [];
 
-    const promptTxt = `Look up the entry of “${entry.word.toUpperCase()}” in a dictionary. Complete the sentences with two or three words.`;
-    blocks.push(P.pXml(P.runXml(promptTxt, { bold: true, sz: szMain, color: '0F172A' }), { before: 8, after: compact ? 16 : 36, line: ln }));
+    const promptTxt = `Look up the entry of the word “${entry.word.toUpperCase()}” in a dictionary. Use what you can get from the entry to complete the sentences with two or three words.`;
+    blocks.push(P.pXml(P.runXml(promptTxt, { bold: true, sz: szMain, color: '0F172A' }), { before: prof.compact ? 8 : 14, after: prof.compact ? 18 : 34, line: ln }));
 
-    const viBadge = isTeacher ? P.runXml(`  [${entry.vi} · U${entry.unit} · M${entry.level}]`, { bold: true, sz: szSub - 1, color: '1D4ED8' }) : '';
+    const viBadge = isTeacher ? P.runXml(`   [${entry.vi} · Unit ${entry.unit} · Mức ${entry.level}]`, { bold: true, sz: Math.max(13, szSub - 1), color: '1D4ED8' }) : '';
     blocks.push(P.pXml(
-      tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt + 1.2) +
+      tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt + 1.4) +
       P.runXml(' ' + (entry.syl || entry.word) + ' ', { bold: true, sz: szWord, color: '334155' }) +
       P.runXml(entry.pos || '', { italic: true, sz: szMain, color: '334155' }) + viBadge,
-      { before: 6, after: compact ? 10 : 18, line: ln }
+      { before: prof.compact ? 6 : 12, after: prof.compact ? 12 : 20, line: ln }
     ));
 
-    if (compact) {
-      // 1 crisp line with BrE & NAmE to guarantee 100% fit on 1 A4 side for 5 entries
+    if (prof.twoPhon) {
+      blocks.push(
+        P.pXml(P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 4, after: 10, line: ln - 10, indentLeft: 50 }),
+        P.pXml(P.runXml(`NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 2, after: 22, line: ln - 10, indentLeft: 50 })
+      );
+    } else {
       blocks.push(P.pXml(
         P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) +
         tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt) +
         P.runXml(`    NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) +
         tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt),
-        { before: 2, after: 14, line: ln, indentLeft: 30 }
+        { before: 2, after: 14, line: ln - 6, indentLeft: 30 }
       ));
-    } else {
-      blocks.push(
-        P.pXml(P.runXml(`BrE ${entry.bre || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 4, after: 10, line: 205, indentLeft: 50 }),
-        P.pXml(P.runXml(`NAmE ${entry.name || ''} `, { sz: szSub, color: '475569' }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt), { before: 2, after: 22, line: 205, indentLeft: 50 })
-      );
     }
 
     (entry.senses || []).forEach((sn, si) => {
@@ -6880,29 +6914,29 @@ const OxDictDocx = (function () {
         P.runXml(`${si + 1} `, { bold: true, sz: szSub, color: '0F172A' }) +
         tinyInlineImgRun('rIdOxKey', docPrRef.next++, icoPt) +
         P.runXml(' ' + (sn.def || ''), { sz: szSub, color: '1F2937' }),
-        { before: compact ? 8 : 14, after: compact ? 8 : 14, line: ln, indentLeft: compact ? 25 : 50 }
+        { before: prof.compact ? 8 : 14, after: prof.compact ? 8 : 14, line: ln, indentLeft: prof.compact ? 25 : 50 }
       ));
       (sn.ex || []).forEach((exObj) => {
         let spkRuns = '';
         if (exObj.spk >= 1) spkRuns += P.runXml(' ', { sz: szSub }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt - 0.5);
         if (exObj.spk >= 2) spkRuns += P.runXml(' ', { sz: szSub }) + tinyInlineImgRun('rIdOxSpk', docPrRef.next++, icoPt - 0.5);
         blocks.push(P.pXml(
-          P.runXml('• ', { bold: true, sz: szSub, color: '64748B' }) +
+          P.runXml('•  ', { bold: true, sz: szSub, color: '64748B' }) +
           exampleRunsXml(exObj.t, szSub) + spkRuns,
-          { before: compact ? 3 : 6, after: compact ? 6 : 12, line: ln, indentLeft: compact ? 130 : 220 }
+          { before: prof.compact ? 4 : 7, after: prof.compact ? 6 : 12, line: ln, indentLeft: prof.compact ? 130 : 220 }
         ));
       });
     });
 
     if (entry.xref) {
       blocks.push(P.pXml(
-        P.runXml('→ ' + entry.xref, { bold: true, sz: szSub - 1, color: '475569' }),
-        { before: compact ? 6 : 12, after: compact ? 12 : 24, line: ln, indentLeft: compact ? 90 : 180 }
+        P.runXml('→ ' + entry.xref, { bold: true, sz: Math.max(13, szSub - 1), color: '475569' }),
+        { before: prof.compact ? 6 : 12, after: prof.compact ? 12 : 22, line: ln, indentLeft: prof.compact ? 90 : 180 }
       ));
     }
 
     (entry.q || []).forEach((qObj, qi) => {
-      blocks.push(sentenceParagraphXml(startQNum + qi, qObj, opts, isTeacher, szMain, compact));
+      blocks.push(sentenceParagraphXml(startQNum + qi, qObj, opts, isTeacher, szMain, prof));
     });
 
     return blocks.join('');
@@ -7580,11 +7614,10 @@ window.UiDictLib = UiDictLib;
 
 /* === 10h2_weekly_docx.js === */
 /**
- * 10h2_weekly_docx.js - Xuất Phiếu Tuần 1 Tờ A4 Hai Mặt CHUẨN KHÍT 2 TRANG cho Xoắn Ốc 4 Tầng (v5.0)
- * - Đúng 1 <w:sectPr> toàn văn bản + 1 dấu ngắt trang tường minh -> 100% đúng 2 trang (Pages 1 and 2 of 2)
- *   trên cả LibreOffice Writer & Microsoft Word cho cả Phiếu HS lẫn Bản GV!
- * - Mặt 1: Phần A (9 Biển 3x3) + Phần B (4–5 Biển theo Tầng Lớp 6/7/8/9) = 13–14 Biển FULL 6 nhóm.
- * - Mặt 2: 3–4 Mục Từ điển Oxford (2x2) + Khung Tự Chấm Zalo (HS) / Bảng Chấm Nhanh Đáp Án Đỏ (GV).
+ * 10h2_weekly_docx.js - Xuất Phiếu Tuần 1 Tờ A4 Hai Mặt TỰ CO GIÃN KÍN TRANG (v5.1)
+ * - Dùng WeeklyAutoFit chọn cỡ chữ + cỡ hình LỚN NHẤT kín 88–95% trang A4 mà 100% đúng 2 trang.
+ * - Mặt 1: Phần A (9 Biển 3x3) + Phần B (4–5 Biển Tầng 6/7/8/9) tự động phóng to hình (tới 2.3cm) & chữ (tới 9.5pt).
+ * - Mặt 2: 3 từ -> 1 cột Oxford chuẩn đề thi (10–11.5pt); 4 từ -> 2 cột 2x2 (9–10.5pt) + khung Tự chấm / Chấm nhanh giãn đều cuối trang.
  */
 
 const WeeklyDocx = (function () {
@@ -7596,7 +7629,7 @@ const WeeklyDocx = (function () {
     col2W: 5556
   };
 
-  function buildStudentMcqGrid(signs, mediaMap, docPrRef, startNum) {
+  function buildStudentMcqGrid(signs, mediaMap, docPrRef, startNum, prof) {
     const P = DocxXmlParts;
     const cw = SPEC.col3W;
     const rows = [];
@@ -7607,10 +7640,10 @@ const WeeklyDocx = (function () {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const m = mediaMap[s.code];
         const inner = [
-          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: 16, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: 16 }), { before: 4, after: 8, line: 188 }),
-          m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.55) : '',
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: prof.szStem }), { before: 6, after: 10, line: prof.ln }),
+          m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, prof.imgA) : '',
           ...['A', 'B', 'C', 'D'].map((k, oi) =>
-            P.pXml(P.runXml(`${k}. `, { bold: true, sz: 15 }) + P.runXml(s.opts[oi] || '', { sz: 15 }), { before: 2, after: 5, line: 182, indentLeft: 20 })
+            P.pXml(P.runXml(`${k}. `, { bold: true, sz: prof.szOpt }) + P.runXml(s.opts[oi] || '', { sz: prof.szOpt }), { before: 3, after: 6, line: prof.ln - 4, indentLeft: 24 })
           )
         ].join('');
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${inner}</w:tc>`;
@@ -7621,15 +7654,15 @@ const WeeklyDocx = (function () {
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="18" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:bottom w:w="22" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="44" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="44" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
       `<w:tblGrid><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
 
-  function buildTeacherMcqGrid(signs, mediaMap, docPrRef, startNum) {
+  function buildTeacherMcqGrid(signs, mediaMap, docPrRef, startNum, prof) {
     const P = DocxXmlParts;
     const cw = SPEC.col3W;
-    const imgW = 880;
+    const imgW = Math.round(prof.imgA * 567 + 160);
     const txtW = cw - imgW;
     const rows = [];
 
@@ -7639,7 +7672,7 @@ const WeeklyDocx = (function () {
       const rStem = grp.map(({ idx, s }) => {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
-          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: 14, color: '0F172A' }) + P.runXml(s.stem || '', { sz: 14 }), { before: 3, after: 3, line: 168 }) + '</w:tc>';
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || '', { sz: prof.szStem }), { before: 4, after: 4, line: prof.ln - 8 }) + '</w:tc>';
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rStem + '</w:tr>');
 
@@ -7647,11 +7680,11 @@ const WeeklyDocx = (function () {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${imgW}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc><w:tc><w:tcPr><w:tcW w:w="${txtW}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const m = mediaMap[s.code];
         const cImg = `<w:tc><w:tcPr><w:tcW w:w="${imgW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-          (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.2) : P.pXml('', { after: 0 })) + '</w:tc>';
+          (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, prof.imgA) : P.pXml('', { after: 0 })) + '</w:tc>';
         const cTxt = `<w:tc><w:tcPr><w:tcW w:w="${txtW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: 13, color: 'DC2626' }), { before: 1, after: 2, line: 158 }) +
-          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: 12, color: '0F172A' }), { before: 0, after: 2, line: 155 }) +
-          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: 12, color: '1D4ED8' }), { before: 0, after: 1, line: 155 }) + '</w:tc>';
+          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: prof.szNote, color: 'DC2626' }), { before: 2, after: 3, line: prof.ln - 14 }) +
+          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: Math.max(11, prof.szNote - 1), color: '0F172A' }), { before: 0, after: 2, line: prof.ln - 18 }) +
+          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: Math.max(11, prof.szNote - 1), color: '1D4ED8' }), { before: 0, after: 2, line: prof.ln - 18 }) + '</w:tc>';
         return cImg + cTxt;
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rMid + '</w:tr>');
@@ -7661,16 +7694,16 @@ const WeeklyDocx = (function () {
         const optPs = ['A', 'B', 'C', 'D'].map((k, oi) => {
           const ok = s.ans === k;
           return P.pXml(
-            P.runXml(`${k}. `, { bold: true, sz: 13, color: ok ? 'DC2626' : '0F172A' }) +
-            P.runXml(s.opts[oi] || '', { bold: ok, sz: 13, color: ok ? 'DC2626' : '0F172A' }),
-            { before: 1, after: 2, line: 160, indentLeft: 12 }
+            P.runXml(`${k}. `, { bold: true, sz: prof.szOpt, color: ok ? 'DC2626' : '0F172A' }) +
+            P.runXml(s.opts[oi] || '', { bold: ok, sz: prof.szOpt, color: ok ? 'DC2626' : '0F172A' }),
+            { before: 2, after: 3, line: prof.ln - 10, indentLeft: 14 }
           );
         }).join('');
         const synTxt = Array.isArray(s.syn) && s.syn.length ? s.syn.slice(0, 3).join(' · ') : '';
         const noteP = P.pXml(
-          (synTxt ? P.runXml('ĐN: ', { bold: true, sz: 12, color: '1E3A8A' }) + P.runXml(synTxt + ' | ', { italic: true, sz: 12, color: '334155' }) : '') +
-          (s.trap ? P.runXml('Mẹo: ', { bold: true, sz: 12, color: '92400E' }) + P.runXml(s.trap, { sz: 12, color: '1F2937' }) : ''),
-          { before: 3, after: 3, line: 154 }
+          (synTxt ? P.runXml('ĐN: ', { bold: true, sz: prof.szNote, color: '1E3A8A' }) + P.runXml(synTxt + ' | ', { italic: true, sz: prof.szNote, color: '334155' }) : '') +
+          (s.trap ? P.runXml('Mẹo: ', { bold: true, sz: prof.szNote, color: '92400E' }) + P.runXml(s.trap, { sz: prof.szNote, color: '1F2937' }) : ''),
+          { before: 3, after: 4, line: prof.ln - 16 }
         );
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${optPs}${noteP}</w:tc>`;
       }).join('');
@@ -7681,196 +7714,185 @@ const WeeklyDocx = (function () {
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:insideH w:val="single" w:sz="2" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="94A3B8"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="10" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="12" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="28" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
       `<w:tblGrid><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
 
-  // Renders Part B (4 or 5 signs) cleanly in 1 compact flat table for ALL 4 Spiral Tiers!
-  function buildPartBBlock(partB, mediaMap, docPrRef, isTeacher) {
+  function buildPartBBlock(partB, mediaMap, docPrRef, isTeacher, prof) {
     const P = DocxXmlParts;
     const n = (partB.signs || []).length;
     if (!n) return '';
     const colW = Math.floor(SPEC.fullW / n);
     const gridCols = Array.from({ length: n }, (_, i) => `<w:gridCol w:w="${i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW}"/>`).join('');
-    const bar = P.pXml('', { before: 0, after: 12, line: 40 }) +
+    const bar = P.pXml('', { before: 0, after: 16, line: 40 }) +
       QcvnDocx.blackBarXml(partB.title, isTeacher ? 'ĐÁP ÁN ĐỎ & CHÚ THÍCH FULL' : 'PHẦN NÂNG CẤP THEO KHỐI LỚP', SPEC.fullW);
+    const szB = prof.szB || 14;
+    const imgB = prof.imgB || 1.5;
 
     if (partB.mode === 'MATCH_EN' || partB.mode === 'MATCH_SYN') {
       const imgCells = partB.answers.map((ansObj, i) => {
         const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
         const m = mediaMap[ansObj.sign.code];
         const lbl = isTeacher
-          ? P.pXml(P.runXml(`Câu ${ansObj.qNum} → ${ansObj.answerLetter}`, { bold: true, sz: 14, color: 'DC2626' }), { align: 'center', before: 2, after: 4, line: 165 })
-          : P.pXml(P.runXml(`Câu ${ansObj.qNum}: _____`, { bold: true, sz: 14, color: '0F172A' }), { align: 'center', before: 2, after: 4, line: 165 });
+          ? P.pXml(P.runXml(`Câu ${ansObj.qNum} → ${ansObj.answerLetter}`, { bold: true, sz: szB, color: 'DC2626' }), { align: 'center', before: 4, after: 6, line: 175 })
+          : P.pXml(P.runXml(`Câu ${ansObj.qNum}: _____`, { bold: true, sz: szB, color: '0F172A' }), { align: 'center', before: 4, after: 6, line: 175 });
         const viNote = isTeacher
-          ? P.pXml(P.runXml(`[${ansObj.sign.code}] ${ansObj.sign.vi}`, { bold: true, sz: 12, color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 155 })
+          ? P.pXml(P.runXml(`[${ansObj.sign.code}] ${ansObj.sign.vi}`, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 3, after: 3, line: 160 })
           : '';
-        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${lbl}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.32) : ''}${viNote}</w:tc>`;
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${lbl}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${viNote}</w:tc>`;
       }).join('');
 
       const bankText = partB.bank.map((b) => `${b.letter}. ${b.text}`).join('     |     ');
       const bankRow = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
-        P.pXml(P.runXml('NGÂN HÀNG NỐI:  ', { bold: true, sz: 14, color: '1E3A8A' }) + P.runXml(bankText, { bold: true, sz: 14, color: '0F172A' }), { before: 8, after: 8, line: 185 }) +
-        (isTeacher ? P.pXml(P.runXml('Giải thích nhanh: ', { bold: true, sz: 12, color: '92400E' }) + P.runXml(partB.answers.map((a) => `C${a.qNum}(${a.answerLetter}): ${a.sign.vi}`).join(' · '), { sz: 12, color: '334155' }), { before: 2, after: 4, line: 160 }) : '') +
+        P.pXml(P.runXml('NGÂN HÀNG NỐI:  ', { bold: true, sz: szB, color: '1E3A8A' }) + P.runXml(bankText, { bold: true, sz: szB, color: '0F172A' }), { before: 10, after: 10, line: 195 }) +
+        (isTeacher ? P.pXml(P.runXml('Giải thích nhanh: ', { bold: true, sz: Math.max(12, szB - 1), color: '92400E' }) + P.runXml(partB.answers.map((a) => `C${a.qNum}(${a.answerLetter}): ${a.sign.vi}`).join(' · '), { sz: Math.max(12, szB - 1), color: '334155' }), { before: 2, after: 6, line: 170 }) : '') +
         '</w:tc></w:tr>';
 
       return bar +
         `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
         '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-        '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="14" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
-        `<w:tblGrid>${gridCols}</w:tblGrid>` +
-        `<w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>${bankRow}</w:tbl>`;
+        `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="32" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="32" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>${bankRow}</w:tbl>`;
     }
 
     if (partB.mode === 'REVERSE_IMG') {
       const imgCells = partB.bank.map((b, i) => {
         const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
         const m = mediaMap[b.sign.code];
-        const hdr = P.pXml(P.runXml(`HÌNH [${b.letter}]` + (isTeacher ? ` · ${b.sign.code}` : ''), { bold: true, sz: 14, color: '1E3A8A' }), { align: 'center', before: 2, after: 4, line: 165 });
-        const vi = isTeacher ? P.pXml(P.runXml(b.sign.vi, { bold: true, sz: 11, color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 150 }) : '';
-        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${hdr}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.25) : ''}${vi}</w:tc>`;
+        const hdr = P.pXml(P.runXml(`HÌNH [${b.letter}]` + (isTeacher ? ` · ${b.sign.code}` : ''), { bold: true, sz: szB, color: '1E3A8A' }), { align: 'center', before: 3, after: 5, line: 170 });
+        const vi = isTeacher ? P.pXml(P.runXml(b.sign.vi, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 155 }) : '';
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${hdr}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${vi}</w:tc>`;
       }).join('');
 
       const sitPs = partB.answers.map((a) => {
         const ansPart = isTeacher
-          ? P.runXml(` → HÌNH [${a.answerLetter}] (${a.sign.code}: ${a.sign.vi})`, { bold: true, sz: 13, color: 'DC2626' })
-          : P.runXml('  → Chọn Hình: [ ___ ]', { bold: true, sz: 13, color: '1E3A8A' });
-        return P.pXml(
-          P.runXml(`Câu ${a.qNum}. `, { bold: true, sz: 14, color: '0F172A' }) +
-          P.runXml(a.situation, { sz: 14, color: '1F2937' }) + ansPart,
-          { before: 4, after: 5, line: 172 }
-        );
+          ? P.runXml(` → HÌNH [${a.answerLetter}] (${a.sign.code}: ${a.sign.vi})`, { bold: true, sz: szB, color: 'DC2626' })
+          : P.runXml('  → Chọn Hình: [ ___ ]', { bold: true, sz: szB, color: '1E3A8A' });
+        return P.pXml(P.runXml(`Câu ${a.qNum}. `, { bold: true, sz: szB, color: '0F172A' }) + P.runXml(a.situation, { sz: szB, color: '1F2937' }) + ansPart, { before: 5, after: 6, line: prof.ln - 8 });
       }).join('');
 
       return bar +
         `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
         '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-        '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="30" w:type="dxa"/><w:bottom w:w="14" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
-        `<w:tblGrid>${gridCols}</w:tblGrid>` +
-        `<w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>` +
+        `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="32" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="32" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>` +
         `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${sitPs}</w:tc></w:tr></w:tbl>`;
     }
 
-    // RECALL_FILL (Grade 9 — Active Recall Keyword Completion)
+    // RECALL_FILL (Grade 9)
     const cells = partB.answers.map((a, i) => {
       const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
       const m = mediaMap[a.sign.code];
-      const top = P.pXml(P.runXml(`Câu ${a.qNum} (${a.wordCount} từ)` + (isTeacher ? ` · ${a.sign.code}` : ''), { bold: true, sz: 13, color: '0F172A' }), { align: 'center', before: 2, after: 4, line: 162 });
-      const mid = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.32) : '';
+      const top = P.pXml(P.runXml(`Câu ${a.qNum} (${a.wordCount} từ)` + (isTeacher ? ` · ${a.sign.code}` : ''), { bold: true, sz: szB, color: '0F172A' }), { align: 'center', before: 3, after: 5, line: 170 });
+      const mid = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : '';
       const bot = isTeacher
-        ? P.pXml(P.runXml(a.phrase, { bold: true, sz: 13, color: 'DC2626' }), { align: 'center', before: 4, after: 3, line: 160 }) +
-          P.pXml(P.runXml(a.sign.vi, { bold: true, sz: 11, color: '1D4ED8' }), { align: 'center', before: 1, after: 2, line: 152 }) +
-          P.pXml(P.runXml('ĐN: ' + (a.sign.syn || []).slice(0, 2).join(' · '), { italic: true, sz: 11, color: '334155' }), { align: 'center', before: 1, after: 2, line: 150 })
-        : P.pXml(P.runXml(a.cue, { bold: true, sz: 13, color: '1E3A8A' }), { align: 'center', before: 6, after: 6, line: 165 }) +
-          P.pXml(P.runXml('..............................', { sz: 13, color: '64748B' }), { align: 'center', before: 4, after: 4, line: 160 });
+        ? P.pXml(P.runXml(a.phrase, { bold: true, sz: szB, color: 'DC2626' }), { align: 'center', before: 5, after: 3, line: 165 }) +
+          P.pXml(P.runXml(a.sign.vi, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 1, after: 2, line: 158 }) +
+          P.pXml(P.runXml('ĐN: ' + (a.sign.syn || []).slice(0, 2).join(' · '), { italic: true, sz: Math.max(11, szB - 2), color: '334155' }), { align: 'center', before: 1, after: 2, line: 155 })
+        : P.pXml(P.runXml(a.cue, { bold: true, sz: szB, color: '1E3A8A' }), { align: 'center', before: 7, after: 7, line: 175 }) +
+          P.pXml(P.runXml('..............................', { sz: szB, color: '64748B' }), { align: 'center', before: 5, after: 5, line: 170 });
       return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${top}${mid}${bot}</w:tc>`;
     }).join('');
 
     return bar +
       `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="14" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="16" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
-      `<w:tblGrid>${gridCols}</w:tblGrid>` +
-      `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`;
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="28" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`;
   }
 
-  function buildSummaryBoxXml(packet, isTeacher, brandText) {
+  function buildSummaryBoxXml(packet, isTeacher, brandText, writeLines) {
     const P = DocxXmlParts;
     const totalS = packet.allSigns.length;
     const totalD = packet.dicts.length * 2;
+    const nLines = Math.max(3, Math.min(8, writeLines || 4));
     if (isTeacher) {
       const kA = packet.partA.map((s, i) => `${i + 1}-${s.ans}`).join(' · ');
       let kB = '';
-      if (packet.partB.mode === 'PLAIN_MCQ') {
-        kB = packet.partB.signs.map((s, i) => `${10 + i}-${s.ans}`).join(' · ');
-      } else if (packet.partB.mode === 'RECALL_FILL') {
-        kB = packet.partB.answers.map((a) => `${a.qNum}: ${a.phrase}`).join(' · ');
-      } else {
-        kB = packet.partB.answers.map((a) => `${a.qNum}-${a.answerLetter}`).join(' · ');
-      }
+      if (packet.partB.mode === 'PLAIN_MCQ') kB = packet.partB.signs.map((s, i) => `${10 + i}-${s.ans}`).join(' · ');
+      else if (packet.partB.mode === 'RECALL_FILL') kB = packet.partB.answers.map((a) => `${a.qNum}: ${a.phrase}`).join(' · ');
+      else kB = packet.partB.answers.map((a) => `${a.qNum}-${a.answerLetter}`).join(' · ');
       const dLines = [];
       let qn = 1;
       packet.dicts.forEach((e) => (e.q || []).forEach((q) => { dLines.push(`${qn}. ${q.a}`); qn++; }));
 
       return [
-        P.pXml(P.runXml(`BẢNG CHẤM NHANH SIÊU TỐC — LỚP ${packet.grade} (${packet.tierInfo.shortName})`, { bold: true, sz: 15, color: 'DC2626' }), { before: 8, after: 14, line: 190, bottomRule: true }),
-        P.pXml(P.runXml('Mặt 1 · Phần A (1–9): ', { bold: true, sz: 14 }) + P.runXml(kA, { bold: true, sz: 14, color: 'DC2626' }), { before: 6, after: 8, line: 185 }),
-        P.pXml(P.runXml(`Mặt 1 · Phần B (10–${totalS}): `, { bold: true, sz: 14 }) + P.runXml(kB, { bold: true, sz: 14, color: 'DC2626' }), { before: 4, after: 12, line: 185 }),
-        P.pXml(P.runXml(`Mặt 2 · Từ điển (${totalD} câu): `, { bold: true, sz: 14 }) + P.runXml(dLines.join('   |   '), { bold: true, sz: 14, color: 'DC2626' }), { before: 4, after: 12, line: 185 }),
-        P.pXml(P.runXml(brandText ? ('Nội bộ GV: ' + brandText) : 'Gửi 4 Ảnh Giải Zalo HD cho lớp tự chấm cuối tuần.', { italic: true, sz: 13, color: '64748B' }), { before: 6, after: 4, line: 175 })
+        P.pXml(P.runXml(`BẢNG CHẤM NHANH SIÊU TỐC — LỚP ${packet.grade} (${packet.tierInfo.shortName})`, { bold: true, sz: 17, color: 'DC2626' }), { before: 10, after: 16, line: 205, bottomRule: true }),
+        P.pXml(P.runXml('Mặt 1 · Phần A (1–9): ', { bold: true, sz: 16 }) + P.runXml(kA, { bold: true, sz: 16, color: 'DC2626' }), { before: 8, after: 10, line: 200 }),
+        P.pXml(P.runXml(`Mặt 1 · Phần B (10–${totalS}): `, { bold: true, sz: 16 }) + P.runXml(kB, { bold: true, sz: 16, color: 'DC2626' }), { before: 6, after: 14, line: 200 }),
+        P.pXml(P.runXml(`Mặt 2 · Từ điển (${totalD} câu): `, { bold: true, sz: 16 }) + P.runXml(dLines.join('   |   '), { bold: true, sz: 16, color: 'DC2626' }), { before: 6, after: 14, line: 200 }),
+        P.pXml(P.runXml(brandText ? ('Nội bộ GV: ' + brandText) : 'Giữ riêng trên bàn GV — Gửi 4 Ảnh Giải Zalo HD cho lớp cuối tuần.', { italic: true, sz: 14, color: '64748B' }), { before: 8, after: 6, line: 185 })
       ].join('');
     }
 
+    const lineStr = '.'.repeat(118);
+    const linesXml = [];
+    for (let i = 1; i <= nLines; i++) {
+      linesXml.push(P.pXml(P.runXml(`${i}. ${lineStr}`, { sz: 16, color: '64748B' }), { before: 12, after: 16, line: 215 }));
+    }
     return [
-      P.pXml(P.runXml('GÓC TỰ CHẤM ZALO & SỬA LỖI SAI', { bold: true, sz: 16, color: '1E3A8A' }), { before: 8, after: 14, line: 195, bottomRule: true }),
-      P.pXml(P.runXml(`• Điểm Mặt 1 (Biển báo): ____ / ${totalS}     |     Điểm Mặt 2 (Từ điển): ____ / ${totalD}`, { bold: true, sz: 15, color: '0F172A' }), { before: 6, after: 14, line: 195 }),
-      P.pXml(P.runXml('• Dùng bút đỏ đối chiếu 4 ảnh giải trên nhóm Zalo lớp, sau đó ghi lại Nghĩa Việt + 2 từ đồng nghĩa (hoặc cụm 2–3 từ điển) của ĐÚNG các câu làm sai:', { italic: true, sz: 14, color: '334155' }), { before: 4, after: 16, line: 185 }),
-      ...[1, 2, 3, 4].map((n) => P.pXml(P.runXml(`${n}. ..........................................................................................................`, { sz: 14, color: '64748B' }), { before: 10, after: 14, line: 200 }))
+      P.pXml(P.runXml('GÓC TỰ CHẤM ZALO & GHI CHÉP SỬA LỖI SAI', { bold: true, sz: 18, color: '1E3A8A' }), { before: 10, after: 16, line: 210, bottomRule: true }),
+      P.pXml(P.runXml(`• Điểm Mặt 1 (Biển báo): ____ / ${totalS}     |     Điểm Mặt 2 (Từ điển): ____ / ${totalD}     |     Chữ ký GV kiểm tra: _______________`, { bold: true, sz: 17, color: '0F172A' }), { before: 8, after: 14, line: 210 }),
+      P.pXml(P.runXml('• Hướng dẫn: Dùng bút đỏ đối chiếu 4 ảnh giải trên nhóm Zalo lớp, sau đó ghi lại Nghĩa Tiếng Việt + 2 từ đồng nghĩa (hoặc cụm 2–3 từ điển) của ĐÚNG các câu làm sai:', { italic: true, sz: 15, color: '334155' }), { before: 4, after: 14, line: 195 }),
+      ...linesXml
     ].join('');
   }
 
-  function buildPage2DictXml(packet, opts, isTeacher, docPrRef, mediaMap, brandText, overflowSigns) {
+  function buildPage2DictXml(packet, opts, isTeacher, docPrRef, mediaMap, brandText, overflowSigns, prof2, prof1) {
     const P = DocxXmlParts;
-    const halfW = SPEC.col2W;
     const dicts = packet.dicts;
     const rows = [];
     let qNum = 1;
 
-    if (dicts.length <= 3) {
-      // 2x2 grid: 3 Oxford entries + Slot 4 Summary Box
-      for (let r = 0; r < 2; r++) {
-        const iL = r * 2;
-        const iR = r * 2 + 1;
-        const xmlL = dicts[iL] ? OxDictDocx.buildOxfordCellInnerXml(dicts[iL], qNum, opts, isTeacher, docPrRef, true) : '';
-        if (dicts[iL]) qNum += (dicts[iL].q || []).length;
-        let xmlR = '';
-        let bgR = '';
-        if (iR < dicts.length) {
-          xmlR = OxDictDocx.buildOxfordCellInnerXml(dicts[iR], qNum, opts, isTeacher, docPrRef, true);
-          qNum += (dicts[iR].q || []).length;
-        } else {
-          xmlR = buildSummaryBoxXml(packet, isTeacher, brandText);
-          bgR = '<w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>';
-        }
-        rows.push(
-          '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
-          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
-          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/>${bgR}</w:tcPr>${xmlR}</w:tc></w:tr>`
-        );
-      }
-    } else {
-      // 4 Oxford entries in 2x2 grid + full-width bottom Summary Row
-      for (let r = 0; r < 2; r++) {
-        const iL = r * 2;
-        const iR = r * 2 + 1;
-        const xmlL = OxDictDocx.buildOxfordCellInnerXml(dicts[iL], qNum, opts, isTeacher, docPrRef, true);
-        qNum += (dicts[iL].q || []).length;
-        const xmlR = OxDictDocx.buildOxfordCellInnerXml(dicts[iR], qNum, opts, isTeacher, docPrRef, true);
-        qNum += (dicts[iR].q || []).length;
-        rows.push(
-          '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
-          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
-          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlR}</w:tc></w:tr>`
-        );
-      }
+    if (prof2.cols === 1) {
+      // 1-Column Classic Full-Width Oxford Layout (for 3-word weeks A & C -> fills 90-95% of Page 2!)
+      dicts.forEach((e) => {
+        const inner = OxDictDocx.buildOxfordCellInnerXml(e, qNum, opts, isTeacher, docPrRef, prof2);
+        qNum += (e.q || []).length;
+        rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/></w:tcPr>${inner}</w:tc></w:tr>`);
+      });
+      rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText, prof2.writeLines)}</w:tc></w:tr>`);
+
+      return `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+        '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
+        '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
+        '<w:insideH w:val="single" w:sz="6" w:color="94A3B8"/><w:insideV w:val="none"/></w:tblBorders>' +
+        `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="95" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="95" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid><w:gridCol w:w="${SPEC.fullW}"/></w:tblGrid>` +
+        rows.join('') + '</w:tbl>';
+    }
+
+    // 2-Column 2x2 Balanced Grid (for 4-word weeks B -> fills 90-95% of Page 2!)
+    const halfW = SPEC.col2W;
+    for (let r = 0; r < dicts.length; r += 2) {
+      const eL = dicts[r];
+      const eR = dicts[r + 1] || null;
+      const xmlL = OxDictDocx.buildOxfordCellInnerXml(eL, qNum, opts, isTeacher, docPrRef, prof2);
+      qNum += (eL.q || []).length;
+      const xmlR = eR ? OxDictDocx.buildOxfordCellInnerXml(eR, qNum, opts, isTeacher, docPrRef, prof2) : P.pXml('', { after: 0 });
+      if (eR) qNum += (eR.q || []).length;
       rows.push(
-        `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText)}</w:tc></w:tr>`
+        '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
+        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlR}</w:tc></w:tr>`
       );
     }
+    rows.push(
+      `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText, prof2.writeLines)}</w:tc></w:tr>`
+    );
 
     let out = `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="26" w:type="dxa"/><w:left w:w="56" w:type="dxa"/><w:bottom w:w="26" w:type="dxa"/><w:right w:w="56" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="62" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="62" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
       `<w:tblGrid><w:gridCol w:w="${halfW}"/><w:gridCol w:w="${halfW}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
 
-    // Only used when forcePlainMcq puts 12 MCQ on Page 1 and 1–2 extra MCQ signs neatly on Page 2
     if (overflowSigns && overflowSigns.length) {
       out += P.pXml('', { before: 0, after: 14, line: 40 }) +
-        (isTeacher ? buildTeacherMcqGrid(overflowSigns, mediaMap, docPrRef, 13) : buildStudentMcqGrid(overflowSigns, mediaMap, docPrRef, 13));
+        (isTeacher ? buildTeacherMcqGrid(overflowSigns, mediaMap, docPrRef, 13, prof1) : buildStudentMcqGrid(overflowSigns, mediaMap, docPrRef, 13, prof1));
     }
     return out;
   }
@@ -7884,7 +7906,15 @@ const WeeklyDocx = (function () {
     const copies = stamps.length ? stamps : [''];
     const wk = packet.weekInfo;
 
-    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(packet.allSigns, 240, onStep);
+    const isPlain = packet.partB.mode === 'PLAIN_MCQ';
+    const page1PlainSigns = isPlain ? packet.allSigns.slice(0, 12) : [];
+    const page2Overflow = isPlain ? packet.allSigns.slice(12) : [];
+
+    // Dynamically pick the LARGEST font & image profile that strictly fits 2 A4 sides!
+    const prof1 = WeeklyAutoFit.pickPage1Profile(packet, isTeacher);
+    const prof2 = WeeklyAutoFit.pickPage2Profile(packet, isTeacher, page2Overflow.length > 0);
+
+    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(packet.allSigns, 260, onStep);
     const oxIcons = await OxIcons.getDocxIconPngs();
     mediaList.push(
       { rId: 'rIdOxKey', fileName: 'ox_key.png', bytes: oxIcons.key.bytes, w: oxIcons.key.w, h: oxIcons.key.h },
@@ -7896,10 +7926,6 @@ const WeeklyDocx = (function () {
     const clsTxt = opts.classTag ? `LỚP ${String(opts.classTag).toUpperCase()}` : `KHỐI ${packet.grade}`;
     const tag = `TUẦN ${wk.weekInSem} (HK${wk.sem}) · UNIT ${wk.unit}${wk.part} — ${clsTxt}`;
 
-    const isPlain = packet.partB.mode === 'PLAIN_MCQ';
-    const page1PlainSigns = isPlain ? packet.allSigns.slice(0, 12) : [];
-    const page2Overflow = isPlain ? packet.allSigns.slice(12) : [];
-
     for (let ci = 0; ci < copies.length; ci++) {
       const seat = copies[ci];
       if (ci > 0) body.push(P.pageBreakXml());
@@ -7908,24 +7934,24 @@ const WeeklyDocx = (function () {
         ? `BẢN GIÁO VIÊN (MẶT 1/2) · ${tag} — ${packet.tierInfo.shortName.toUpperCase()}`
         : `PHIẾU ${tag} · MẶT 1: ${packet.allSigns.length} BIỂN BÁO (${packet.tierInfo.shortName.toUpperCase()})`;
       const info1 = isTeacher
-        ? `Đáp án IN ĐẬM MÀU ĐỎ · Chú thích FULL ngay kế bên · Khít đúng 2 mặt A4 (${packet.allSigns.length} biển + ${packet.dicts.length} từ)`
+        ? `Đáp án IN ĐẬM ĐỎ · Tự co giãn kín 2 mặt A4 (${packet.allSigns.length} biển + ${packet.dicts.length} từ · Unit ${wk.unit}: A 3 + B 4 + C 3 = 10 từ)`
         : (seat
           ? `Bản riêng: ${seat}   |   Lớp: ${opts.classTag || '.......'}   |   Tự chấm Mặt 1: ___/${packet.allSigns.length}`
           : `Họ và tên: .............................................   Lớp: ${opts.classTag || '.......'}   Tự chấm Mặt 1: ___/${packet.allSigns.length}`);
 
       body.push(
         QcvnDocx.blackBarXml(h1, brandText, SPEC.fullW),
-        P.pXml(P.runXml(info1, { bold: true, sz: 15, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 8, after: 12, line: 185 })
+        P.pXml(P.runXml(info1, { bold: true, sz: 15, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 10, after: 14, line: 190 })
       );
 
       if (isPlain) {
         body.push(isTeacher
-          ? buildTeacherMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1)
-          : buildStudentMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1));
+          ? buildTeacherMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1, prof1)
+          : buildStudentMcqGrid(page1PlainSigns, mediaMap, docPrRef, 1, prof1));
       } else {
         body.push(
-          isTeacher ? buildTeacherMcqGrid(packet.partA, mediaMap, docPrRef, 1) : buildStudentMcqGrid(packet.partA, mediaMap, docPrRef, 1),
-          buildPartBBlock(packet.partB, mediaMap, docPrRef, isTeacher)
+          isTeacher ? buildTeacherMcqGrid(packet.partA, mediaMap, docPrRef, 1, prof1) : buildStudentMcqGrid(packet.partA, mediaMap, docPrRef, 1, prof1),
+          buildPartBBlock(packet.partB, mediaMap, docPrRef, isTeacher, prof1)
         );
       }
 
@@ -7937,8 +7963,8 @@ const WeeklyDocx = (function () {
 
       body.push(
         QcvnDocx.blackBarXml(h2, brandText, SPEC.fullW),
-        P.pXml('', { before: 0, after: 14, line: 45 }),
-        buildPage2DictXml(packet, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, mediaMap, brandText, page2Overflow)
+        P.pXml('', { before: 0, after: 16, line: 45 }),
+        buildPage2DictXml(packet, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, mediaMap, brandText, page2Overflow, prof2, prof1)
       );
     }
 
@@ -7950,8 +7976,8 @@ const WeeklyDocx = (function () {
     const role = isTeacher ? 'BanGV_2MatA4' : 'PhieuHS_2MatA4';
     const fname = `Combo_Lop${packet.grade}_HK${wk.sem}_Tuan${wk.weekInSem}_U${wk.unit}${wk.part}_${role}_${stamp}.docx`;
     QcvnDocx.downloadBlob(blob, fname);
-    ObsLogger.logActivity('WEEKLY_COMBO_DOCX', `Đã xuất ${fname} (${formatBytes(blob.size)})`);
-    return { fileName: fname, bytes: blob.size };
+    ObsLogger.logActivity('WEEKLY_COMBO_DOCX', `Đã xuất ${fname} [AutoFit P1:${prof1.name}, P2:${prof2.name}/${prof2.cols}cot] (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size, p1: prof1.name, p2: prof2.name };
   }
 
   return { exportWeeklySheetDocx };
@@ -8199,6 +8225,174 @@ const WeeklyZalo = (function () {
 })();
 
 window.WeeklyZalo = WeeklyZalo;
+
+
+/* === 10h4_weekly_autofit.js === */
+/**
+ * 10h4_weekly_autofit.js - Động cơ Tự Co Giãn Chữ + Hình Tối Đa Kín Trang A4 (v5.1)
+ * Đo chiều cao từng câu theo mô hình hiệu chuẩn thực tế của LibreOffice Writer & MS Word:
+ * - Luôn chọn cỡ chữ + cỡ hình TO NHẤT mà vẫn đảm bảo <= 262mm / 281mm (không bao giờ tràn trang 3).
+ * - Mặt 2 (3 từ): dùng bố cục 1 cột Oxford chuẩn đề thi (10–11.5pt) kín trang.
+ * - Mặt 2 (4 từ): dùng bố cục 2 cột 2x2 cân đối (9–10.5pt) kín trang.
+ */
+
+const WeeklyAutoFit = (function () {
+  const TARGET_H = 262.0;
+
+  const P1_STU = [
+    { name: 'XL', imgA: 2.30, imgB: 1.98, szStem: 19, szOpt: 18, szB: 16, ln: 236, pad: 44 },
+    { name: 'LG', imgA: 2.12, imgB: 1.82, szStem: 18, szOpt: 17, szB: 15, ln: 224, pad: 36 },
+    { name: 'MD', imgA: 1.94, imgB: 1.66, szStem: 17, szOpt: 16, szB: 15, ln: 212, pad: 28 },
+    { name: 'SM', imgA: 1.76, imgB: 1.50, szStem: 16, szOpt: 15, szB: 14, ln: 200, pad: 22 },
+    { name: 'XS', imgA: 1.55, imgB: 1.35, szStem: 15, szOpt: 14, szB: 13, ln: 188, pad: 16 }
+  ];
+
+  const P1_TEA = [
+    { name: 'XL', imgA: 1.66, imgB: 1.66, szStem: 16, szOpt: 15, szNote: 14, szB: 14, ln: 208, pad: 24 },
+    { name: 'LG', imgA: 1.52, imgB: 1.52, szStem: 15, szOpt: 14, szNote: 13, szB: 14, ln: 196, pad: 18 },
+    { name: 'MD', imgA: 1.40, imgB: 1.40, szStem: 15, szOpt: 14, szNote: 12, szB: 13, ln: 184, pad: 14 },
+    { name: 'SM', imgA: 1.28, imgB: 1.30, szStem: 14, szOpt: 13, szNote: 12, szB: 13, ln: 172, pad: 12 },
+    { name: 'XS', imgA: 1.15, imgB: 1.20, szStem: 13, szOpt: 12, szNote: 11, szB: 12, ln: 164, pad: 10 }
+  ];
+
+  // 3-entry weeks -> 1-column full-width Oxford (192mm inner width)
+  const P2_1COL = [
+    { name: 'XL', cols: 1, szM: 23, szS: 21, szW: 29, ico: 11.5, ln: 252, pad: 58, twoPhon: true, compact: false },
+    { name: 'LG', cols: 1, szM: 22, szS: 20, szW: 27, ico: 11.0, ln: 240, pad: 46, twoPhon: true, compact: false },
+    { name: 'MD', cols: 1, szM: 20, szS: 18, szW: 25, ico: 10.2, ln: 226, pad: 36, twoPhon: true, compact: false },
+    { name: 'SM', cols: 1, szM: 19, szS: 17, szW: 23, ico: 9.6, ln: 212, pad: 28, twoPhon: false, compact: true },
+    { name: 'XS', cols: 1, szM: 17, szS: 16, szW: 21, ico: 9.0, ln: 198, pad: 22, twoPhon: false, compact: true }
+  ];
+
+  // 4-entry weeks -> 2-column 2x2 grid (93mm inner width)
+  const P2_2COL = [
+    { name: 'XXL', cols: 2, szM: 21, szS: 19, szW: 26, ico: 10.2, ln: 242, pad: 50, twoPhon: true, compact: false },
+    { name: 'XL', cols: 2, szM: 20, szS: 18, szW: 25, ico: 9.8, ln: 232, pad: 42, twoPhon: true, compact: true },
+    { name: 'LG', cols: 2, szM: 19, szS: 17, szW: 23, ico: 9.4, ln: 220, pad: 34, twoPhon: false, compact: true },
+    { name: 'MD', cols: 2, szM: 18, szS: 16, szW: 22, ico: 9.0, ln: 208, pad: 28, twoPhon: false, compact: true },
+    { name: 'SM', cols: 2, szM: 16, szS: 15, szW: 20, ico: 8.5, ln: 196, pad: 22, twoPhon: false, compact: true },
+    { name: 'XS', cols: 2, szM: 15, szS: 14, szW: 19, ico: 8.0, ln: 186, pad: 18, twoPhon: false, compact: true }
+  ];
+
+  function estParaMm(text, szHalfPt, colMm, lnTw, bef, aft) {
+    const pt = szHalfPt / 2;
+    const cpl = Math.max(10, Math.floor((colMm * 0.88) / (pt * 0.3528 * 0.48)));
+    const lines = Math.max(1, Math.ceil(String(text || '').length / cpl));
+    const mult = Math.max(1.02, lnTw / 240);
+    return lines * (pt * 0.3528 * 1.24 * mult) + ((bef || 0) + (aft || 0)) / 56.7 + 0.35;
+  }
+
+  function estPage1(packet, prof, isTeacher) {
+    let h = 14.0;
+    const partA = packet.partB.mode === 'PLAIN_MCQ' ? packet.allSigns.slice(0, 12) : packet.partA;
+    for (let r = 0; r < partA.length; r += 3) {
+      let rowMax = 0;
+      for (let c = 0; c < 3 && (r + c) < partA.length; c++) {
+        const s = partA[r + c];
+        let ch = 0;
+        if (!isTeacher) {
+          ch = estParaMm('Câu 9. ' + (s.stem || ''), prof.szStem, 62.5, prof.ln, 6, 10) + prof.imgA * 10 + 2.5;
+          (s.opts || []).forEach((o) => { ch += estParaMm('A. ' + o, prof.szOpt, 61.5, prof.ln, 3, 6); });
+          ch += (prof.pad * 2) / 56.7 + 1.6;
+        } else {
+          ch = estParaMm('Câu 9. ' + (s.stem || ''), prof.szStem, 62.5, prof.ln, 4, 4);
+          const ml = estParaMm(`[${s.code}] ĐÁP ÁN: A`, prof.szNote, 44, prof.ln, 2, 3) +
+            estParaMm(s.en || '', prof.szNote - 1, 44, prof.ln, 0, 2) +
+            estParaMm(s.vi || '', prof.szNote - 1, 44, prof.ln, 0, 2);
+          ch += Math.max(prof.imgA * 10 + 2.0, ml + 2.0);
+          (s.opts || []).forEach((o) => { ch += estParaMm('A. ' + o, prof.szOpt, 62, prof.ln, 2, 3); });
+          const syn = 'ĐN: ' + (s.syn || []).slice(0, 3).join(' · ') + ' | Mẹo: ' + (s.trap || '');
+          ch += estParaMm(syn, prof.szNote, 62.5, prof.ln, 3, 4) + (prof.pad * 2) / 56.7 + 1.6;
+        }
+        if (ch > rowMax) rowMax = ch;
+      }
+      h += rowMax;
+    }
+
+    const mode = packet.partB.mode;
+    if (mode !== 'PLAIN_MCQ') {
+      const nB = (packet.partB.answers || []).length;
+      if (mode === 'MATCH_EN' || mode === 'MATCH_SYN') {
+        h += 9.5 + prof.imgB * 10 + (isTeacher ? 42 : 33);
+      } else if (mode === 'REVERSE_IMG') {
+        const sitH = (packet.partB.answers || []).reduce((acc, a) => {
+          const txt = `Câu ${a.qNum}. ${a.situation || ''} ` + (isTeacher ? `→ HÌNH [A] (${a.sign.code}: ${a.sign.vi})` : '→ Chọn Hình: [ ___ ]');
+          return acc + estParaMm(txt, prof.szB, 192, prof.ln, 4, 5);
+        }, 0);
+        h += 9.5 + prof.imgB * 10 + (isTeacher ? 15 : 9) + sitH;
+      } else {
+        h += 9.5 + prof.imgB * 10 + (isTeacher ? 32 : 21);
+      }
+      if (nB === 0) h -= 9.5;
+    }
+    return h;
+  }
+
+  function estOxEntry(e, colMm, prof, isTeacher) {
+    let h = estParaMm(`Look up the entry of the word “${e.word.toUpperCase()}” in a dictionary. Use what you can get from the entry to complete the sentences with two or three words.`, prof.szM, colMm, prof.ln, 10, 20);
+    h += estParaMm((e.syl || e.word) + ' ' + (e.pos || '') + (isTeacher ? '  [' + e.vi + ']' : ''), prof.szW, colMm, prof.ln, 8, 14);
+    if (prof.twoPhon) {
+      h += estParaMm('BrE ' + (e.bre || ''), prof.szS, colMm, prof.ln, 4, 8) + estParaMm('NAmE ' + (e.name || ''), prof.szS, colMm, prof.ln, 2, 16);
+    } else {
+      h += estParaMm(`BrE ${e.bre || ''}    NAmE ${e.name || ''}`, prof.szS, colMm, prof.ln, 2, 14);
+    }
+    (e.senses || []).forEach((sn) => {
+      h += estParaMm('1 ' + (sn.def || ''), prof.szS, colMm - 2, prof.ln, 8, 8);
+      (sn.ex || []).forEach((ex) => { h += estParaMm('• ' + (ex.t || ''), prof.szS, colMm - 6, prof.ln, 4, 8); });
+    });
+    if (e.xref) h += estParaMm('→ ' + e.xref, prof.szS - 1, colMm - 4, prof.ln, 6, 14);
+    (e.q || []).forEach((q) => {
+      const txt = '8. ' + String(q.s || '').replace('___', isTeacher ? q.a : '___________ ___________');
+      h += estParaMm(txt, prof.szM, colMm - 1, prof.ln, 14, isTeacher ? 6 : 18);
+      if (isTeacher && q.n) h += estParaMm('↳ ' + q.n, Math.max(13, prof.szM - 2), colMm - 5, prof.ln - 16, 0, 12);
+    });
+    return h + (prof.pad * 2) / 56.7 + 2.0;
+  }
+
+  function pickPage1Profile(packet, isTeacher) {
+    const list = isTeacher ? P1_TEA : P1_STU;
+    for (let i = 0; i < list.length; i++) {
+      const h = estPage1(packet, list[i], isTeacher);
+      if (h <= TARGET_H) return Object.assign({ estMm: h }, list[i]);
+    }
+    const last = list[list.length - 1];
+    return Object.assign({ estMm: estPage1(packet, last, isTeacher) }, last);
+  }
+
+  function pickPage2Profile(packet, isTeacher, hasOverflow) {
+    const dicts = packet.dicts || [];
+    const use1Col = dicts.length <= 3 && !hasOverflow;
+    const list = use1Col ? P2_1COL : P2_2COL;
+    const colMm = use1Col ? 190 : 93;
+    const overflowReserve = hasOverflow ? 58 : 0;
+    const baseBoxH = 36;
+
+    for (let i = 0; i < list.length; i++) {
+      const prof = list[i];
+      let h = 10 + overflowReserve + baseBoxH;
+      if (use1Col) {
+        dicts.forEach((e) => { h += estOxEntry(e, colMm, prof, isTeacher); });
+      } else {
+        for (let r = 0; r < dicts.length; r += 2) {
+          const hL = estOxEntry(dicts[r], colMm, prof, isTeacher);
+          const hR = dicts[r + 1] ? estOxEntry(dicts[r + 1], colMm, prof, isTeacher) : 0;
+          h += Math.max(hL, hR);
+        }
+      }
+      if (h <= TARGET_H) {
+        const spareMm = Math.max(0, TARGET_H - h);
+        const extraLines = Math.min(5, Math.floor(spareMm / 7.5));
+        return Object.assign({ estMm: h, writeLines: 3 + extraLines }, prof);
+      }
+    }
+    const last = list[list.length - 1];
+    return Object.assign({ estMm: TARGET_H, writeLines: 3 }, last);
+  }
+
+  return { pickPage1Profile, pickPage2Profile };
+})();
+
+window.WeeklyAutoFit = WeeklyAutoFit;
 
 
 /* === 10h_weekly_engine.js === */
@@ -8658,7 +8852,7 @@ const UiWeeklyPlan = (function () {
           <div class="wk-step-badge">BƯỚC 1</div>
           <div style="flex:1">
             <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần (36 Tuần Liên Tục · 0 Tuần Review)</div>
-            <div class="kpi-sub">Phủ <strong>100% 485 Biển (gồm đủ 200 Nhóm 6)</strong> + <strong>120 Từ Oxford riêng khối</strong> trong 1 năm · Mỗi khối có Tầng Xoắn Ốc riêng để không nhàm!</div>
+            <div class="kpi-sub">Mỗi Unit chia 3 tuần (<strong>A: 3 từ M1 + B: 4 từ M2 + C: 3 từ M3 = ĐỦ 10/10 từ/Unit</strong> · <strong>60/60 từ HK2 · 120/120 từ/năm</strong>) + <strong>485/485 Biển báo (200 Nhóm 6)</strong> · Tự phóng to chữ &amp; hình kín khít 2 mặt A4!</div>
           </div>
           <div class="toolbar" style="margin:0;gap:6px">
             <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (18 Tuần · U7–U12)</button>

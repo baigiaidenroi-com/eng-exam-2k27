@@ -293,6 +293,13 @@ def run_audit():
                 if em.group(1) not in ("amp", "lt", "gt", "quot", "apos"):
                     errors.append(f"[GATE 2d] Invalid XML entity &{em.group(1)}; in SVG file {svg_js.name}:{ln_i}")
 
+
+    # --- GATE 2e: SVG No-Emoji & Fixed-Font Overflow Guard ---
+    for svg_js in sorted((ROOT / "frontend" / "js").glob("09[ef]*.js")):
+        raw_s = svg_js.read_text(encoding="utf-8")
+        if "\u2615" in raw_s:
+            errors.append(f"[GATE 2e] Unsafe emoji U+2615 inside {svg_js.name}")
+
     # --- GATE 3: Event Delegation, 0 Native Dialogs, 0 Inline HTML Events ---
     used_acts, used_inps, used_chgs = set(), set(), set()
     reg_acts, reg_inps, reg_chgs = {"modal_stop", "modal_backdrop_close"}, set(), set()

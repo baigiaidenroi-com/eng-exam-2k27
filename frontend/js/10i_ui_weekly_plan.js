@@ -141,7 +141,7 @@ const UiWeeklyPlan = (function () {
           <div class="wk-step-badge">BƯỚC 1</div>
           <div style="flex:1">
             <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần (36 Tuần Liên Tục · 0 Tuần Review)</div>
-            <div class="kpi-sub">Phủ <strong>100% 485 Biển (gồm đủ 200 Nhóm 6)</strong> + <strong>120 Từ Oxford riêng khối</strong> trong 1 năm · Mỗi khối có Tầng Xoắn Ốc riêng để không nhàm!</div>
+            <div class="kpi-sub">Mỗi Unit chia 3 tuần (<strong>A: 3 từ M1 + B: 4 từ M2 + C: 3 từ M3 = ĐỦ 10/10 từ/Unit</strong> · <strong>60/60 từ HK2 · 120/120 từ/năm</strong>) + <strong>485/485 Biển báo (200 Nhóm 6)</strong> · Tự phóng to chữ &amp; hình kín khít 2 mặt A4!</div>
           </div>
           <div class="toolbar" style="margin:0;gap:6px">
             <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (18 Tuần · U7–U12)</button>
