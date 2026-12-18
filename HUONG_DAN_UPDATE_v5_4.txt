@@ -1,0 +1,28 @@
+[APP: eng-exam-studio]
+[VERSION: 5.4.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v5.4.0 — PHÂN TÍCH TỪ ĐIỂN WORD-FORM & BIỂN BÁO LOẠI ĐÍCH DANH A/B/C/D
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+NÂNG CẤP CHUYÊN SÂU TRONG v5.4.0:
+1. PHÂN TÍCH TỪ ĐIỂN OXFORD CHUẨN WORD-FORM & KHÔNG NÓI CHUNG CHUNG (10c2_pedagogy_engine.js):
+   - ① Nhìn thấy & Dự đoán: Nêu rõ CÔNG THỨC Word-Form / Ngữ pháp cụ thể ngay quanh chỗ trống
+     (VD: [a/an + Adj + Cụm Danh từ số ít], [Sở hữu + Cụm Danh từ — KHÔNG chia thì],
+     [have to + V0], [S (số ít) + V(s/es)], [Quá khứ + V2/ed]) + chỉ rõ manh mối ngữ cảnh trong câu.
+   - ② Loại bỏ: Phân loại chính xác từ loại từng cụm trong khung (NP / VP / PP / AP) — KHÔNG báo sai
+     "khác từ loại" khi cùng là Cụm Danh từ; DỊCH NGHĨA TỪNG CỤM BỊ LOẠI để chứng minh vì sao lệch ngữ cảnh!
+   - ③ Chốt đáp án: Ngắn gọn, sắc bén, nêu rõ lý do khớp manh mối ngữ cảnh & công thức.
+   - ④ Dịch: Nâng cấp 1.410 cụm từ trong data/gloss_vi.json (vá dứt điểm "on the coach" -> trên xe khách,
+     "has quickly become" -> đã nhanh chóng trở thành, "after six hours" -> sau 6 tiếng,
+     giữ sở hữu đi liền danh từ đích không tách lẻ).
+2. PHÂN TÍCH BIỂN BÁO ZALO & BẢN GV ĐÍCH DANH TỪNG CÂU SAI A/B/C/D (10c3_sign_pedagogy.js):
+   - Xóa sạch câu chung chung ("loại câu suy diễn ngược chữ trên bảng").
+   - In nổi bật: ★ CÂU X → ĐÁP ÁN ĐÚNG: CÂU A/B/C/D (khớp dạng đề) +
+     ❌ Loại A / ❌ Loại B / ❌ Loại D súc tích: chỉ đích danh cụm sai + nghĩa + lý do sai cho từng đáp án còn lại!
+   - Tất cả các cụm ĐỒNG NGHĨA ngăn cách bằng dấu BẰNG (=) trực quan trên cả Zalo lẫn .DOCX
+     (VD: Catch a cab here = Official taxi pick-up = Taxi waiting area).

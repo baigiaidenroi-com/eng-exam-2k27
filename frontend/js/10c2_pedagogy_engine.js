@@ -1,12 +1,44 @@
 /**
- * 10c2_pedagogy_engine.js - Động Cơ Phân Tích Tư Duy & Dịch Chi Tiết Theo Cụm (v5.3)
- * - Biển báo: Công thức hình dáng/màu sắc -> Loại bẫy -> Dịch theo cụm -> Mẹo nhớ.
- * - Từ điển Oxford: Chuỗi 4 bước bắt chước được ngay:
- *     ① NHÌN THẤY & DỰ ĐOÁN -> ② LOẠI BỎ -> ③ CHỐT ĐÁP ÁN -> ④ DỊCH.
+ * 10c2_pedagogy_engine.js - Động Cơ Phân Tích Từ Điển Chuẩn Word-Form & Ngắt Cụm Dịch Tự Nhiên (v5.4)
+ * - ① Nhìn thấy & Dự đoán: Nêu rõ CÔNG THỨC Word-Form / Ngữ pháp cụ thể (từ loại, số ít/nhiều, chia thì hay KHÔNG chia thì) + manh mối ngữ cảnh.
+ * - ② Loại bỏ: Phân biệt chính xác KHÁC TỪ LOẠI vs CÙNG TỪ LOẠI NHƯNG SAI NGỮ CẢNH + DỊCH TỪNG CỤM BỊ LOẠI để chứng minh!
+ * - ③ Chốt đáp án: Ngắn gọn, sắc bén, nêu rõ lý do khớp ngữ cảnh & công thức.
+ * - ④ Dịch: Ngắt cụm tự nhiên (không tách rời Sở hữu / Trợ động từ) & dịch chuẩn xác 100%.
  */
 
 const PedagogyEngine = (function () {
   let glossData = null;
+
+  const VERB_HEADS = new Set([
+    'wear', 'do', 'does', 'did', 'done', 'make', 'made', 'give', 'gives', 'gave', 'take', 'takes', 'took',
+    'use', 'carry', 'share', 'shared', 'join', 'sweep', 'paint', 'painted', 'rent', 'ask', 'turn', 'cross',
+    'climb', 'climbed', 'celebrate', 'celebrated', 'decorate', 'decorated', 'visit', 'break', 'broke',
+    'change', 'keep', 'stay', 'compete', 'competed', 'score', 'scored', 'win', 'won', 'start', 'send',
+    'protect', 'pick', 'recycle', 'save', 'repair', 'guard', 'lift', 'lose', 'play', 'iron', 'collect',
+    'go', 'went', 'avoid', 'affect', 'affects', 'prevent', 'volunteer', 'donate', 'tutor', 'provide', 'provides',
+    'perform', 'performed', 'compose', 'composed', 'originate', 'originated', 'prefer', 'prefers', 'follow',
+    'wash', 'roast', 'pass', 'passed', 'obey', 'star', 'starred', 'attend', 'watch', 'carve', 'highlight',
+    'produce', 'burn', 'switch', 'pedal', 'appear', 'appears', 'build', 'fold', 'message', 'knit', 'knitted',
+    'herd', 'plough', 'surround', 'surrounded', 'upload', 'uploaded', 'browse', 'concentrate', 'weave',
+    'raise', 'raising', 'worship', 'chase', 'admire', 'maintain', 'greet', 'bow', 'interact', 'serve', 'served',
+    'endanger', 'release', 'released', 'absorb', 'bargain', 'display', 'refund', 'guarantee', 'rescue',
+    'translate', 'discover', 'discovered', 'develop', 'launch', 'trace', 'preserve', 'function', 'commute',
+    'delay', 'accomplish', 'promote', 'observe', 'recognize', 'recognized', 'explore', 'pursue', 'memorise',
+    'replace', 'replaced', 'promise', 'promised', 'hesitate', 'estimate', 'borrow', 'propose', 'proposed',
+    'establish', 'established', 'recommend', 'recommended', 'reserve', 'demand', 'demands', 'get', 'got',
+    'have', 'has', 'had', 'be', 'feel', 'flood', 'flooded', 'cause', 'caused', 'conduct', 'set', 'put',
+    'litter', 'overlook', 'feature', 'features', 'fasten', 'pack', 'live', 'drive', 'ride', 'walk', 'run'
+  ]);
+
+  const PREP_HEADS = new Set([
+    'in', 'on', 'at', 'with', 'without', 'by', 'for', 'from', 'to', 'under', 'across', 'into', 'during', 'of', 'through', 'over', 'about'
+  ]);
+
+  const ADJ_HEADS = new Set([
+    'confident', 'patient', 'kind', 'crowded', 'popular', 'unusual', 'proud', 'available', 'crazy', 'keen',
+    'hospitable', 'bustling', 'optimistic', 'dependent', 'financially', 'fluent', 'vital', 'shy', 'cross',
+    'friendly', 'careful', 'messy', 'smart', 'light', 'square', 'very', 'more', 'most', 'widely', 'highly', 'deeply'
+  ]);
 
   async function ensureGlossLoaded() {
     if (glossData) return glossData;
@@ -22,6 +54,28 @@ const PedagogyEngine = (function () {
 
   function normW(s) {
     return String(s || '').toLowerCase().replace(/[^a-z0-9\s'-]/g, '').trim();
+  }
+
+  function classifyPhrasePos(phrase) {
+    const words = normW(phrase).split(/\s+/).filter(Boolean);
+    if (!words.length) return 'NP';
+    const w0 = words[0];
+    const wLast = words[words.length - 1];
+    if (PREP_HEADS.has(w0)) return 'PP';
+    if (w0 === 'not' && words.length === 2 && /(ed|en)$/.test(wLast)) return 'AP';
+    if (ADJ_HEADS.has(w0) && (words.length <= 2 || PREP_HEADS.has(wLast))) return 'AP';
+    if (VERB_HEADS.has(w0)) return 'VP';
+    if (words.length === 2 && PREP_HEADS.has(wLast) && !/(tion|ment|ty|ity|ness|ce|er|or|ism|ship)$/.test(w0)) {
+      return /(ed|en)$/.test(w0) ? 'AP' : 'VP';
+    }
+    return 'NP';
+  }
+
+  function posLabelVi(code) {
+    if (code === 'VP') return 'Cụm Động từ';
+    if (code === 'PP') return 'Cụm Giới từ';
+    if (code === 'AP') return 'Cụm Tính từ / Bị động';
+    return 'Cụm Danh từ';
   }
 
   function lookupWord(tok) {
@@ -72,9 +126,14 @@ const PedagogyEngine = (function () {
       if (!matched) {
         const w = tokens[i];
         const lw = w.toLowerCase();
+        const nextW = (tokens[i + 1] || '').toLowerCase();
         if (lw === 'a' || lw === 'an') {
-          if (i === 0 || tokens.length <= 2) out.push('một');
-        } else if (lw !== 'the') {
+          if (i === 0 && tokens.length <= 2) out.push('một');
+        } else if (lw === 'the') {
+          // omit literal article for natural Vietnamese flow
+        } else if ((lw === 'has' || lw === 'have') && nextW && (/(ed|en|ly)$/.test(nextW) || nextW === 'become' || nextW === 'been' || nextW === 'always' || nextW === 'had' || nextW === 'made' || nextW === 'done' || nextW === 'built' || nextW === 'found')) {
+          out.push('đã');
+        } else {
           const vi = lookupWord(w);
           if (vi) out.push(vi);
           else if (/^[A-Z]/.test(w)) out.push(w);
@@ -105,12 +164,13 @@ const PedagogyEngine = (function () {
         let cur = [];
         words.forEach((w, idx) => {
           const lw = w.toLowerCase().replace(/[^a-z]/g, '');
-          if (cur.length >= 2 && BREAK_BEFORE.has(lw) && idx < words.length - 1) {
+          const isAuxNext = cur.length > 0 && /^(has|have|had|is|are|was|were|will|must|can|should)$/.test(cur[cur.length - 1].toLowerCase());
+          if (cur.length >= 2 && BREAK_BEFORE.has(lw) && !isAuxNext && idx < words.length - 1) {
             result.push(cur.join(' '));
             cur = [w];
           } else {
             cur.push(w);
-            if (cur.length >= 5 && idx < words.length - 1) {
+            if (cur.length >= 5 && !/^(a|an|the|my|our|his|her|their|your|has|have|very|quickly|finally)$/i.test(lw) && idx < words.length - 1) {
               result.push(cur.join(' '));
               cur = [];
             }
@@ -124,92 +184,75 @@ const PedagogyEngine = (function () {
     const pieces = [];
     if (targetPhrase && src.toLowerCase().includes(targetPhrase.toLowerCase())) {
       const pos = src.toLowerCase().indexOf(targetPhrase.toLowerCase());
-      splitIntoChunks(src.slice(0, pos).trim()).forEach((ch) => pieces.push({ en: ch, isAns: false }));
-      pieces.push({ en: src.slice(pos, pos + targetPhrase.length), isAns: true, viOverride: targetVi || '' });
-      splitIntoChunks(src.slice(pos + targetPhrase.length).trim()).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      let left = src.slice(0, pos).trim();
+      let mid = src.slice(pos, pos + targetPhrase.length);
+      const right = src.slice(pos + targetPhrase.length).trim();
+
+      // Keep trailing possessive/article glued cleanly with targetPhrase instead of orphan "at our" -> "(tại của chúng tôi)"!
+      let prefixDet = '';
+      const detM = left.match(/(?:^|\s)(my|our|his|her|their|your)$/i);
+      if (detM) {
+        prefixDet = detM[1];
+        left = left.slice(0, left.length - prefixDet.length).trim();
+      }
+      splitIntoChunks(left).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      const baseVi = targetVi || glossShortChunk(mid);
+      const detVi = prefixDet ? lookupWord(prefixDet) : '';
+      const fullMidVi = detVi && baseVi && !baseVi.includes(detVi) ? `${baseVi} ${detVi}` : baseVi;
+      pieces.push({ en: (prefixDet ? prefixDet + ' ' : '') + `【${mid}】`, isAns: true, viOverride: fullMidVi });
+      splitIntoChunks(right).forEach((ch) => { if (/[a-zA-Z0-9]/.test(ch)) pieces.push({ en: ch, isAns: false }); });
     } else {
-      splitIntoChunks(src).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      splitIntoChunks(src).forEach((ch) => { if (/[a-zA-Z0-9]/.test(ch)) pieces.push({ en: ch, isAns: false }); });
     }
 
     return pieces.map((pc) => {
       const vi = pc.viOverride || glossShortChunk(pc.en);
-      const tag = pc.isAns ? `【${pc.en}】` : pc.en;
-      return vi ? `${tag} (${vi})` : tag;
+      return vi ? `${pc.en} (${vi})` : pc.en;
     }).join('  /  ');
   }
 
   function extractViFromNote(noteStr) {
-    const m = String(noteStr || '').match(/\(([^()]{3,42})\)/);
-    if (m && !/^(last|yesterday|in \d|after|before|1|2|3|nghĩa)/i.test(m[1].trim())) {
-      return m[1].trim();
+    const ms = String(noteStr || '').match(/\(([^()]{3,48})\)/g) || [];
+    for (let i = ms.length - 1; i >= 0; i--) {
+      const cl = ms[i].slice(1, -1).trim();
+      if (!/^(last|yesterday|in \d|after|before|1|2|3|nghĩa|đổi|chia|cụm|tính|động|danh|bị|số|mốc|thì)/i.test(cl)) {
+        return cl;
+      }
     }
     return '';
   }
 
-  function analyzeSignPedagogy(sign) {
-    const tpl = sign.tpl || 'P_CIRCLE';
-    const g = sign.group || 'P';
-    let visualFormula = '';
-    let eliminationTip = '';
-
-    if (tpl === 'P_END' || tpl === 'R_CIRCLE_END' || tpl === 'R_RECT_END' || tpl === 'I_GREEN_END' || tpl === 'I_DIAMOND_END') {
-      visualFormula = 'Biển có GẠCH CHÉO HẾT HIỆU LỰC → Công thức: End of ... / restriction lifted / permitted again (Hết cấm / Hết hiệu lực).';
-      eliminationTip = '❌ LOẠI câu nói lệnh cấm mới bắt đầu; CHỌN câu có "end / ends / lifted / no longer applies".';
-    } else if (tpl === 'R_STOP') {
-      visualFormula = 'Hình BÁT GIÁC ĐỎ chữ STOP → Công thức: must come to a complete stop (bắt buộc DỪNG HẲN quan sát).';
-      eliminationTip = '❌ LOẠI câu chỉ nói "slow down" (giảm tốc); CHỌN câu có "complete stop / halt".';
-    } else if (tpl === 'W_YIELD') {
-      visualFormula = 'TAM GIÁC LỘN NGƯỢC viền đỏ → Công thức: Give way / Yield to priority road (NHƯỜNG ĐƯỜNG).';
-      eliminationTip = '❌ LOẠI đáp án "you have priority" hoặc "speed up"; CHỌN "give way / yield".';
-    } else if (g === 'P' || tpl === 'P_CIRCLE' || tpl === 'P_CIRCLE_NO_SLASH' || tpl === 'P_NO_ENTRY' || tpl === 'P_STOP_PARK' || tpl === 'ISO_PROHIBIT_TXT') {
-      visualFormula = 'TRÒN VIỀN ĐỎ (Nhóm CẤM) → Công thức: No + V-ing/N · mustn\'t / cannot · not allowed / permitted · prohibited / banned.';
-      eliminationTip = '❌ LOẠI đáp án khẳng định "allowed / permitted"; CHỌN đáp án mang nghĩa CẤM / KHÔNG ĐƯỢC PHÉP.';
-    } else if (g === 'W' || tpl === 'W_TRI' || tpl === 'ISO_CAUTION') {
-      visualFormula = 'TAM GIÁC VÀNG / DẢI VÀNG (CẢNH BÁO) → Công thức: Caution / Beware of / Watch out for / Slow down / ... ahead.';
-      eliminationTip = '❌ LOẠI đáp án chứa "prohibited / banned / forbidden" (biển vàng CHỈ CẢNH BÁO, KHÔNG CẤM).';
-    } else if (g === 'R' || tpl === 'R_CIRCLE' || tpl === 'R_RECT') {
-      visualFormula = 'NỀN XANH DƯƠNG (HIỆU LỆNH BẮT BUỘC) → Công thức: must / have to · ONLY · reserved / dedicated exclusively for.';
-      eliminationTip = '❌ LOẠI đáp án cấm đoán (prohibited/banned); CHỌN đáp án chỉ hướng BẮT BUỘC hoặc DÀNH RIÊNG.';
-    } else if (g === 'I' || tpl === 'I_RECT' || tpl === 'I_GREEN' || tpl === 'I_DIAMOND') {
-      visualFormula = 'VUÔNG/CHỮ NHẬT XANH (CHỈ DẪN / CAO TỐC) → Công thức: available / located nearby · permitted here · priority / one-way.';
-      eliminationTip = '❌ LOẠI đáp án mang nghĩa cấm (tròn đỏ); biển vuông xanh dùng để CHỈ DẪN tiện ích hoặc hướng đi được phép.';
-    } else if (g === 'S' || tpl === 'S_PANEL') {
-      visualFormula = 'BẢNG TRẮNG đặt dưới biển chính (BIỂN PHỤ) → applies ONLY to... · 2 mũi tên (↑↓) = FOR, không mũi tên = AHEAD.';
-      eliminationTip = '❌ LOẠI câu hiểu nhầm biển phụ thay thế biển chính; biển phụ CHỈ bổ sung phạm vi / loại xe / khung giờ.';
-    } else if (tpl === 'ISO_DANGER' || tpl === 'PUB_RED') {
-      visualFormula = 'KHUNG DẢI ĐỎ (NGUY HIỂM / CẤM VÀO) → Công thức: Danger / Keep out / Authorized staff only / Do not...';
-      eliminationTip = '❌ LOẠI câu cho phép khách tự do đi vào; đọc kỹ từ khóa IN HOA trên dải đỏ.';
-    } else if (tpl === 'ISO_SAFETY' || tpl === 'PUB_GREEN') {
-      visualFormula = 'KHUNG XANH LÁ (AN TOÀN / THOÁT HIỂM / MÔI TRƯỜNG) → Emergency exit / Recycle / Save energy / Safe area.';
-      eliminationTip = '❌ LOẠI câu cấm đoán; xanh lá luôn chỉ LỐI AN TOÀN, TIẾT KIỆM hoặc HÀNH ĐỘNG TÍCH CỰC.';
-    } else {
-      visualFormula = 'BẢNG THÔNG BÁO / NHÃN MÁC (ISO NOTICE / LABEL) → Đọc thẳng cụm từ khóa IN HOA + biểu tượng nhỏ bên trên.';
-      eliminationTip = '❌ LOẠI câu suy diễn ngược chữ trên bảng; đối chiếu sát nghĩa từ đồng nghĩa tiếng Anh.';
+  function extractContextAnchor(before, after) {
+    // Pick the most informative surrounding phrase (3-6 words) that proves WHY this meaning fits!
+    const aClean = after.replace(/^[.,;:!?\s]+|[.,;:!?\s]+$/g, '');
+    const bClean = before.replace(/^[.,;:!?\s]+|[.,;:!?\s]+$/g, '');
+    const aWords = aClean.split(/\s+/).filter(Boolean);
+    const bWords = bClean.split(/\s+/).filter(Boolean);
+    if (aWords.length >= 2 && aWords.length <= 7) return aClean;
+    if (bWords.length >= 3) {
+      const lead = bWords.slice(0, Math.min(6, bWords.length)).join(' ');
+      return lead;
     }
-
-    const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
-    const ansOpt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
-    const chunkGloss = ansOpt ? glossChunkSentence(ansOpt, '', '') : '';
-    const confNote = (Array.isArray(sign.confuse) && sign.confuse.length)
-      ? ` · Coi chừng nhầm với ${sign.confuse.join(', ')}.`
-      : '';
-
-    return { visualFormula, eliminationTip: eliminationTip + confNote, chunkGloss, memoryTip: sign.trap || '' };
+    return aClean || bClean;
   }
 
+  // === DICTIONARY 4-STEP MASTER PEDAGOGY ===
   function analyzeDictPedagogy(entry, qObj, hideKey) {
     const sent = String(qObj.s || '');
     const ans = String(qObj.a || '').trim();
     const wc = ans.split(/\s+/).filter(Boolean).length;
+    const ansPos = classifyPhrasePos(ans);
     const parts = sent.split('___');
     const before = (parts[0] || '').trim();
     const after = (parts[1] || '').trim();
-    const bTokens = before ? before.split(/\s+/) : [];
-    const aTokens = after ? after.split(/\s+/) : [];
-    const lastTok = bTokens.length ? bTokens[bTokens.length - 1].replace(/[^a-zA-Z0-9'-]/g, '') : '';
-    const prev2 = bTokens.slice(-2).join(' ').replace(/^[^a-zA-Z0-9']+/, '');
-    const nextTok = aTokens.length ? aTokens[0].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const bToks = before ? before.split(/\s+/) : [];
+    const aToks = after ? after.split(/\s+/) : [];
+    const last1 = bToks.length ? bToks[bToks.length - 1].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const last2 = bToks.length >= 2 ? bToks[bToks.length - 2].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const prev2 = bToks.slice(-2).join(' ').replace(/^[^a-zA-Z0-9']+/, '');
+    const next1 = aToks.length ? aToks[0].replace(/[^a-zA-Z0-9'-]/g, '') : '';
 
+    // Collect all bold collocations & classify their real POS
     const ansLow = normW(ans);
     const ansWords = ansLow.split(/\s+/).filter(Boolean);
     let bestSenseIdx = 0;
@@ -224,7 +267,8 @@ const PedagogyEngine = (function () {
         ms.forEach((raw) => {
           const cleanB = raw.slice(2, -2).trim();
           const bl = normW(cleanB);
-          allBolds.push({ text: cleanB, low: bl, senseIdx: si });
+          const bPos = classifyPhrasePos(cleanB);
+          allBolds.push({ text: cleanB, low: bl, senseIdx: si, pos: bPos, vi: glossShortChunk(cleanB) });
           if (bl === ansLow || (ansLow && bl.includes(ansLow))) {
             exactMatch = true;
             bestSenseIdx = si;
@@ -240,73 +284,115 @@ const PedagogyEngine = (function () {
       });
     });
 
-    const lt = lastTok.toLowerCase();
+    // === STEP 1: PRECISE WORD-FORM / GRAMMAR FORMULA ===
+    const l1 = last1.toLowerCase();
+    const l2 = last2.toLowerCase();
     const sLow = sent.toLowerCase();
-    let posPredict = '';
+    const isPastSent = /(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow);
+    const isPluralAns = ansWords.length > 0 && /s$/.test(ansWords[ansWords.length - 1]) && !/(ss|us|is|news|maths|physics|species)$/.test(ansWords[ansWords.length - 1]);
+    const anchorEn = extractContextAnchor(before, after);
+    const anchorVi = anchorEn ? glossShortChunk(anchorEn) : '';
+    const anchorTxt = anchorEn ? ` Manh mối ngữ cảnh: "${anchorEn}"` + (anchorVi ? ` (${anchorVi})` : '') + '.' : '';
+
+    let formulaDesc = '';
     if (!before) {
-      posPredict = 'Đứng ĐẦU CÂU (nhớ viết hoa chữ đầu) → cần cụm Trạng ngữ / Giới từ mở câu';
-    } else if (/^(a|an|the|my|your|his|her|our|their|this|that|these|those|some|many|every|each|several|three|five|twelve)$/.test(lt) || /'s$/.test(lastTok)) {
-      posPredict = `Trước chỗ trống có "${prev2 || lastTok}" → Dự đoán: cần CỤM DANH TỪ (${wc} từ)`;
-    } else if (/^(to|must|should|can|will|would|could|may|might|help|let|don't|never|not)$/.test(lt)) {
-      posPredict = `Trước chỗ trống có "${lastTok}" → Dự đoán: cần CỤM ĐỘNG TỪ nguyên mẫu (${wc} từ)`;
-    } else if (/^(is|are|was|were|be|been|feel|feels|felt|become|became|very|extremely|quite|more|most|truly|so)$/.test(lt)) {
-      posPredict = `Sau "${prev2 || lastTok}" → Dự đoán: cần TÍNH TỪ / BỊ ĐỘNG hoặc CỤM DANH TỪ (${wc} từ)`;
-    } else if (/^(in|on|at|for|of|with|from|by|about|into|through)$/.test(lt)) {
-      posPredict = `Sau giới từ "${lastTok}" → Dự đoán: dò cụm đi kèm giới từ "${lastTok}" (${wc} từ)`;
+      formulaDesc = `Đứng ĐẦU CÂU trước dấu phẩy → Công thức: [Cụm Trạng ngữ / Giới từ mở câu] (${wc} từ, nhớ VIẾT HOA chữ cái đầu, không chia thì).`;
+    } else if (ansPos === 'NP') {
+      if (/^(a|an)$/.test(l2)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [a/an + Tính từ (${last1}) + Cụm Danh từ số ít] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(a|an)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [a/an + Cụm Danh từ số ít] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(my|our|his|her|their|your)$/.test(l1) || /'s$/.test(last1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [Tính từ sở hữu (${last1}) + Cụm Danh từ] (${wc} từ, ${isPluralAns ? 'số nhiều' : 'số ít'}, KHÔNG chia thì).`;
+      } else if (/^(my|our|his|her|their|your|the)$/.test(l2)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [${last2} + Tính từ/Bổ ngữ (${last1}) + Cụm Danh từ] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(many|two|three|five|twelve|several|different|all|these|those|other)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Từ chỉ số nhiều (${last1}) + Cụm Danh từ SỐ NHIỀU (N-s/es)] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(the)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [the + Cụm Danh từ xác định] (${wc} từ, KHÔNG chia thì).`;
+      } else {
+        formulaDesc = `Nhìn sau "${prev2}"` + (next1 ? ` & trước "${next1}"` : '') + ` → Cần [Cụm Danh từ${isPluralAns ? ' số nhiều' : ''}] làm tân ngữ/bổ ngữ (${wc} từ, KHÔNG chia thì).`;
+      }
+    } else if (ansPos === 'VP') {
+      if (/^(to|must|should|can|will|would|could|may|might|help|let|don't|never|not)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [${last1} + Động từ nguyên mẫu (V0) + Tân ngữ] (${wc} từ, giữ nguyên mẫu V0).`;
+      } else if (/^(avoid|enjoy|prefer|delay|keep|by|for|of|without|about|and)$/.test(l1) && /ing$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Sau ${last1} + V-ing + Tân ngữ] (${wc} từ, nhớ chia V-ing).`;
+      } else if (isPastSent && !exactMatch) {
+        formulaDesc = `Thấy chủ ngữ "${prev2}" + mốc QUÁ KHỨ → Công thức: [S + V2/ed (Quá khứ đơn)] (${wc} từ, nhớ đổi động từ sang V2/ed!).`;
+      } else if (!exactMatch && /(s|es)$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" (Hiện tại đơn, ngôi 3 số ít) → Công thức: [S (số ít) + V(s/es) + Tân ngữ/Sở hữu] (${wc} từ, nhớ chia s/es & đổi sở hữu!).`;
+      } else {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Chủ ngữ + Cụm Động từ chia thì phù hợp] (${wc} từ).`;
+      }
+    } else if (ansPos === 'AP') {
+      if (/\b(is|are|was|were|be|been)\s+___/.test(sLow) && /(ed|en)$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Bị động / Tính từ: [be + V3/ed (+ Giới từ)] (${wc} từ).`;
+      } else {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [V-nối / Trạng từ + Cụm Tính từ (+ Giới từ)] (${wc} từ, KHÔNG chia thì).`;
+      }
     } else {
-      posPredict = `Nhìn sát sau "${prev2 || lastTok}"` + (nextTok ? ` & trước "${nextTok}"` : '') + ` → cần đúng ${wc} từ khớp ngữ pháp`;
+      formulaDesc = `Thấy "${prev2} ___"` + (next1 ? ` trước "${next1}"` : '') + ` → Công thức: [Cụm Giới từ (Prep + N)] chỉ vị trí / cách thức / trạng thái (${wc} từ, KHÔNG chia thì).`;
     }
 
-    let tenseCue = '';
-    if (/(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow)) {
-      tenseCue = ' · Có dấu hiệu QUÁ KHỨ → chuẩn bị đổi V2/ed!';
-    } else if (/(always|every |often|usually|regularly)/.test(sLow) && !exactMatch) {
-      tenseCue = ' · Hiện tại đơn → kiểm tra chia s/es & đổi sở hữu!';
-    }
-    const step1 = `${posPredict}${tenseCue}.`;
+    const step1 = formulaDesc + anchorTxt;
 
+    // === STEP 2: HONEST, PROVEN DISTRACTOR ELIMINATION (TRANSLATES EVERY ELIMINATED PHRASE!) ===
     const otherSenseBolds = allBolds.filter((b) => b.senseIdx !== bestSenseIdx);
-    const sameSenseOthers = allBolds.filter((b) => b.senseIdx === bestSenseIdx && b.low !== normW(bestBold) && b.low !== ansLow);
-    let step2 = '';
-    if ((entry.senses || []).length > 1) {
-      const elimSense = bestSenseIdx === 0 ? 2 : 1;
-      const exNames = otherSenseBolds.slice(0, 2).map((b) => `"${b.text}"`).join(', ');
-      step2 = `Loại Nghĩa ${elimSense}` + (exNames ? ` (${exNames})` : '') + ` vì lệch bối cảnh → Khoanh vùng Nghĩa ${bestSenseIdx + 1}!`;
-    } else if (sameSenseOthers.length) {
-      const elimNames = sameSenseOthers.slice(0, 2).map((b) => `"${b.text}"`).join(', ');
-      step2 = `Loại ${elimNames} (khác từ loại / ngữ cảnh) → Dò cụm khớp ý nhất trong khung.`;
-    } else {
-      step2 = 'Chỉ có 1 nét nghĩa → Dò thẳng các cụm IN ĐẬM NGHIÊNG đúng từ loại.';
-    }
+    const sameSenseDistractors = allBolds.filter((b) => b.senseIdx === bestSenseIdx && b.low !== normW(bestBold) && b.low !== ansLow);
+    const diffPosList = sameSenseDistractors.filter((b) => b.pos !== ansPos);
+    const samePosList = sameSenseDistractors.filter((b) => b.pos === ansPos);
 
-    let transformCue = '';
-    if (exactMatch) {
-      transformCue = 'Không đổi dạng — chép nguyên cụm in đậm trong khung.';
-    } else if (/(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow)) {
-      transformCue = 'Bẫy biến đổi: phải chia động từ về QUÁ KHỨ (V2/ed)!';
-    } else if (/\b(is|are|was|were|been)\s+___/.test(sLow)) {
-      transformCue = 'Bẫy biến đổi: kiểm tra dạng BỊ ĐỘNG (V3/ed) hoặc tính từ sau to be!';
-    } else {
-      transformCue = 'Bẫy biến đổi: kiểm tra chia s/es, số nhiều hoặc đổi sở hữu (his/her/their)!';
+    const fmtDist = (b) => `"${b.text}"` + (b.vi ? ` (${b.vi})` : '');
+    const elimParts = [];
+
+    if ((entry.senses || []).length > 1 && otherSenseBolds.length) {
+      const elimSense = bestSenseIdx === 0 ? 2 : 1;
+      elimParts.push(`Loại Nghĩa ${elimSense}: ${otherSenseBolds.slice(0, 2).map(fmtDist).join(', ')} — lệch hoàn toàn chủ đề câu → chỉ dò Nghĩa ${bestSenseIdx + 1}`);
     }
+    if (diffPosList.length) {
+      const dTxt = diffPosList.slice(0, 2).map((b) => `${fmtDist(b)} [${posLabelVi(b.pos)}]`).join(' & ');
+      elimParts.push(`Loại ${dTxt} vì sai từ loại (chỗ trống cần ${posLabelVi(ansPos)})`);
+    }
+    if (samePosList.length) {
+      const sTxt = samePosList.slice(0, 2).map(fmtDist).join(' & ');
+      elimParts.push(`Cùng là ${posLabelVi(ansPos)} nhưng sai ngữ cảnh: loại ${sTxt} — không khớp ý "${anchorEn || 'của câu'}"`);
+    }
+    const step2 = elimParts.length
+      ? elimParts.join('. ') + '.'
+      : `Chỉ có 1 nét nghĩa phù hợp → Dò thẳng cụm IN ĐẬM thuộc loại ${posLabelVi(ansPos)} khớp ý câu.`;
+
+    // Transform check (for NO-KEY 180° Guide)
+    let transformTip = exactMatch
+      ? 'Giữ nguyên cụm in đậm trong khung (không cần đổi dạng).'
+      : (ansPos === 'VP'
+        ? (isPastSent ? 'Nhớ đổi động từ sang QUÁ KHỨ (V2/ed)!' : 'Nhớ chia động từ (s/es / V-ing) hoặc đổi sở hữu (his/her/their) cho khớp chủ ngữ!')
+        : 'Kiểm tra số ít/nhiều hoặc dạng bị động (V3/ed) cho khớp câu.');
 
     if (hideKey) {
-      let safeHint = `① ${step1} ② ${step2} ③ ${transformCue}`;
+      let safeHint = `① ${formulaDesc} ② ${step2} ③ ${transformTip}`;
       if (ansLow && safeHint.toLowerCase().includes(ansLow)) {
-        safeHint = `① (${wc} từ) ${posPredict}. ② Dò Nghĩa ${bestSenseIdx + 1}. ③ ${transformCue}`;
+        safeHint = `① ${formulaDesc} ② Dò Nghĩa ${bestSenseIdx + 1}, loại các cụm lệch từ loại hoặc lệch ngữ cảnh. ③ ${transformTip}`;
       }
-      return { step1, step2, transformCue, compactHint: safeHint };
+      return { step1: formulaDesc, step2, transformTip, compactHint: safeHint };
     }
 
+    // === STEP 3: CONCISE, EVIDENCE-BACKED VERDICT ===
+    const ansVi = extractViFromNote(qObj.n) || glossShortChunk(ans);
+    const ansTag = `★ ${ans}` + (ansVi ? ` (${ansVi})` : '');
+    const whyFit = anchorEn ? `khớp sát "${anchorEn}"` : 'khớp sát ngữ cảnh câu';
     const step3 = exactMatch
-      ? `Trong khung thấy cụm in đậm "${bestBold || ans}" khớp ngữ cảnh & đủ ${wc} từ (giữ nguyên) ⇒ CHỐT: ★ ${ans}`
-      : `${bestBold ? `Từ cụm gốc "${bestBold}", ` : ''}${qObj.n || transformCue} ⇒ CHỐT: ★ ${ans}`;
+      ? `${ansTag} — ${whyFit}, đúng ${posLabelVi(ansPos)} (${wc} từ, giữ nguyên cụm in đậm).`
+      : `${ansTag} — từ cụm gốc "${bestBold}" đổi dạng (${qObj.n || transformTip}), ${whyFit} (${wc} từ).`;
+
+    // === STEP 4: NATURAL CHUNKED TRANSLATION (④ DỊCH) ===
     const fullSent = sent.replace('___', ans);
-    const step4 = glossChunkSentence(fullSent, ans, extractViFromNote(qObj.n));
-    return { step1, step2, step3, step4, transformCue };
+    const step4 = glossChunkSentence(fullSent, ans, ansVi);
+
+    return { step1, step2, step3, step4, transformTip };
   }
 
-  return { ensureGlossLoaded, glossChunkSentence, analyzeSignPedagogy, analyzeDictPedagogy };
+  return { ensureGlossLoaded, glossShortChunk, glossChunkSentence, lookupWord, analyzeDictPedagogy };
 })();
 
 window.PedagogyEngine = PedagogyEngine;

@@ -1,7 +1,7 @@
 {
   "app": "eng-exam-studio",
-  "version": "5.3.0",
-  "build_time": "18/12/2026 19:34",
+  "version": "5.4.0",
+  "build_time": "18/12/2026 19:57",
   "modules_css": [
     "01_base_layout.css",
     "02_components.css",
@@ -39,6 +39,7 @@
     "10_ui_dict.js",
     "10b_ui_dict_editor.js",
     "10c2_pedagogy_engine.js",
+    "10c3_sign_pedagogy.js",
     "10c_ui_dict_coverage.js",
     "10d_dict_ox_icons.js",
     "10e_dict_docx.js",

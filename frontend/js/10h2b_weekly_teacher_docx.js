@@ -31,7 +31,7 @@ const WeeklyTeacherDocx = (function () {
       }
       const s = it.sign;
       const m = mediaMap[s.code];
-      const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(s) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: s.trap || '' };
+      const ped = window.SignPedagogy ? SignPedagogy.analyzeSignFull(s) : { visualFormula: '', wrongReasons: [], chunkGloss: '', memoryTip: s.trap || '', synEq: '' };
 
       // Row 1: Question header bar
       let headTxt = `Câu ${it.qNum}. ` + (s.stem || 'What does this sign mean?');
@@ -96,16 +96,18 @@ const WeeklyTeacherDocx = (function () {
           { before: 16, after: 18, line: 258 }
         ));
       }
-      if (ped.eliminationTip) {
-        detailPs.push(P.pXml(
-          P.runXml(ped.eliminationTip, { bold: true, sz: 18, color: 'B45309' }),
-          { before: 14, after: 14, line: 256 }
-        ));
+      if (ped.wrongReasons && ped.wrongReasons.length) {
+        ped.wrongReasons.forEach((wr) => {
+          detailPs.push(P.pXml(
+            P.runXml(wr.line, { sz: 18, color: 'B45309' }),
+            { before: 10, after: 10, line: 254 }
+          ));
+        });
       }
       if (Array.isArray(s.syn) && s.syn.length) {
         detailPs.push(P.pXml(
           P.runXml('Đồng nghĩa: ', { bold: true, sz: 18, color: '1E3A8A' }) +
-          P.runXml(s.syn.join(' · '), { italic: true, sz: 18, color: '334155' }),
+          P.runXml(s.syn.join(' = '), { italic: true, sz: 18, color: '334155' }),
           { before: 12, after: 12, line: 254 }
         ));
       }

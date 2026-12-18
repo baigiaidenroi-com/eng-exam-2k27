@@ -444,7 +444,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v5.3.0</span>
+      <span class="brand-ver">v5.4.0</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyển chế độ Gọn/Full">Full</button>
@@ -500,8 +500,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '5.3.0',
-  BUILD_LABEL: 'v5.3.0 (Bản GV Thoáng Đẹp Không Dính Chữ + Đủ 180° · Zalo Tư Duy 4 Bước & ④ Dịch)',
+  VERSION: '5.4.0',
+  BUILD_LABEL: 'v5.4.0 (Word-Form Chi Tiết + Loại Cụm Dịch Rõ + Biển Báo Loại Đích Danh A/B/C/D & Đồng Nghĩa =)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -6472,14 +6472,46 @@ window.UiDictEditor = UiDictEditor;
 
 /* === 10c2_pedagogy_engine.js === */
 /**
- * 10c2_pedagogy_engine.js - Động Cơ Phân Tích Tư Duy & Dịch Chi Tiết Theo Cụm (v5.3)
- * - Biển báo: Công thức hình dáng/màu sắc -> Loại bẫy -> Dịch theo cụm -> Mẹo nhớ.
- * - Từ điển Oxford: Chuỗi 4 bước bắt chước được ngay:
- *     ① NHÌN THẤY & DỰ ĐOÁN -> ② LOẠI BỎ -> ③ CHỐT ĐÁP ÁN -> ④ DỊCH.
+ * 10c2_pedagogy_engine.js - Động Cơ Phân Tích Từ Điển Chuẩn Word-Form & Ngắt Cụm Dịch Tự Nhiên (v5.4)
+ * - ① Nhìn thấy & Dự đoán: Nêu rõ CÔNG THỨC Word-Form / Ngữ pháp cụ thể (từ loại, số ít/nhiều, chia thì hay KHÔNG chia thì) + manh mối ngữ cảnh.
+ * - ② Loại bỏ: Phân biệt chính xác KHÁC TỪ LOẠI vs CÙNG TỪ LOẠI NHƯNG SAI NGỮ CẢNH + DỊCH TỪNG CỤM BỊ LOẠI để chứng minh!
+ * - ③ Chốt đáp án: Ngắn gọn, sắc bén, nêu rõ lý do khớp ngữ cảnh & công thức.
+ * - ④ Dịch: Ngắt cụm tự nhiên (không tách rời Sở hữu / Trợ động từ) & dịch chuẩn xác 100%.
  */
 
 const PedagogyEngine = (function () {
   let glossData = null;
+
+  const VERB_HEADS = new Set([
+    'wear', 'do', 'does', 'did', 'done', 'make', 'made', 'give', 'gives', 'gave', 'take', 'takes', 'took',
+    'use', 'carry', 'share', 'shared', 'join', 'sweep', 'paint', 'painted', 'rent', 'ask', 'turn', 'cross',
+    'climb', 'climbed', 'celebrate', 'celebrated', 'decorate', 'decorated', 'visit', 'break', 'broke',
+    'change', 'keep', 'stay', 'compete', 'competed', 'score', 'scored', 'win', 'won', 'start', 'send',
+    'protect', 'pick', 'recycle', 'save', 'repair', 'guard', 'lift', 'lose', 'play', 'iron', 'collect',
+    'go', 'went', 'avoid', 'affect', 'affects', 'prevent', 'volunteer', 'donate', 'tutor', 'provide', 'provides',
+    'perform', 'performed', 'compose', 'composed', 'originate', 'originated', 'prefer', 'prefers', 'follow',
+    'wash', 'roast', 'pass', 'passed', 'obey', 'star', 'starred', 'attend', 'watch', 'carve', 'highlight',
+    'produce', 'burn', 'switch', 'pedal', 'appear', 'appears', 'build', 'fold', 'message', 'knit', 'knitted',
+    'herd', 'plough', 'surround', 'surrounded', 'upload', 'uploaded', 'browse', 'concentrate', 'weave',
+    'raise', 'raising', 'worship', 'chase', 'admire', 'maintain', 'greet', 'bow', 'interact', 'serve', 'served',
+    'endanger', 'release', 'released', 'absorb', 'bargain', 'display', 'refund', 'guarantee', 'rescue',
+    'translate', 'discover', 'discovered', 'develop', 'launch', 'trace', 'preserve', 'function', 'commute',
+    'delay', 'accomplish', 'promote', 'observe', 'recognize', 'recognized', 'explore', 'pursue', 'memorise',
+    'replace', 'replaced', 'promise', 'promised', 'hesitate', 'estimate', 'borrow', 'propose', 'proposed',
+    'establish', 'established', 'recommend', 'recommended', 'reserve', 'demand', 'demands', 'get', 'got',
+    'have', 'has', 'had', 'be', 'feel', 'flood', 'flooded', 'cause', 'caused', 'conduct', 'set', 'put',
+    'litter', 'overlook', 'feature', 'features', 'fasten', 'pack', 'live', 'drive', 'ride', 'walk', 'run'
+  ]);
+
+  const PREP_HEADS = new Set([
+    'in', 'on', 'at', 'with', 'without', 'by', 'for', 'from', 'to', 'under', 'across', 'into', 'during', 'of', 'through', 'over', 'about'
+  ]);
+
+  const ADJ_HEADS = new Set([
+    'confident', 'patient', 'kind', 'crowded', 'popular', 'unusual', 'proud', 'available', 'crazy', 'keen',
+    'hospitable', 'bustling', 'optimistic', 'dependent', 'financially', 'fluent', 'vital', 'shy', 'cross',
+    'friendly', 'careful', 'messy', 'smart', 'light', 'square', 'very', 'more', 'most', 'widely', 'highly', 'deeply'
+  ]);
 
   async function ensureGlossLoaded() {
     if (glossData) return glossData;
@@ -6495,6 +6527,28 @@ const PedagogyEngine = (function () {
 
   function normW(s) {
     return String(s || '').toLowerCase().replace(/[^a-z0-9\s'-]/g, '').trim();
+  }
+
+  function classifyPhrasePos(phrase) {
+    const words = normW(phrase).split(/\s+/).filter(Boolean);
+    if (!words.length) return 'NP';
+    const w0 = words[0];
+    const wLast = words[words.length - 1];
+    if (PREP_HEADS.has(w0)) return 'PP';
+    if (w0 === 'not' && words.length === 2 && /(ed|en)$/.test(wLast)) return 'AP';
+    if (ADJ_HEADS.has(w0) && (words.length <= 2 || PREP_HEADS.has(wLast))) return 'AP';
+    if (VERB_HEADS.has(w0)) return 'VP';
+    if (words.length === 2 && PREP_HEADS.has(wLast) && !/(tion|ment|ty|ity|ness|ce|er|or|ism|ship)$/.test(w0)) {
+      return /(ed|en)$/.test(w0) ? 'AP' : 'VP';
+    }
+    return 'NP';
+  }
+
+  function posLabelVi(code) {
+    if (code === 'VP') return 'Cụm Động từ';
+    if (code === 'PP') return 'Cụm Giới từ';
+    if (code === 'AP') return 'Cụm Tính từ / Bị động';
+    return 'Cụm Danh từ';
   }
 
   function lookupWord(tok) {
@@ -6545,9 +6599,14 @@ const PedagogyEngine = (function () {
       if (!matched) {
         const w = tokens[i];
         const lw = w.toLowerCase();
+        const nextW = (tokens[i + 1] || '').toLowerCase();
         if (lw === 'a' || lw === 'an') {
-          if (i === 0 || tokens.length <= 2) out.push('một');
-        } else if (lw !== 'the') {
+          if (i === 0 && tokens.length <= 2) out.push('một');
+        } else if (lw === 'the') {
+          // omit literal article for natural Vietnamese flow
+        } else if ((lw === 'has' || lw === 'have') && nextW && (/(ed|en|ly)$/.test(nextW) || nextW === 'become' || nextW === 'been' || nextW === 'always' || nextW === 'had' || nextW === 'made' || nextW === 'done' || nextW === 'built' || nextW === 'found')) {
+          out.push('đã');
+        } else {
           const vi = lookupWord(w);
           if (vi) out.push(vi);
           else if (/^[A-Z]/.test(w)) out.push(w);
@@ -6578,12 +6637,13 @@ const PedagogyEngine = (function () {
         let cur = [];
         words.forEach((w, idx) => {
           const lw = w.toLowerCase().replace(/[^a-z]/g, '');
-          if (cur.length >= 2 && BREAK_BEFORE.has(lw) && idx < words.length - 1) {
+          const isAuxNext = cur.length > 0 && /^(has|have|had|is|are|was|were|will|must|can|should)$/.test(cur[cur.length - 1].toLowerCase());
+          if (cur.length >= 2 && BREAK_BEFORE.has(lw) && !isAuxNext && idx < words.length - 1) {
             result.push(cur.join(' '));
             cur = [w];
           } else {
             cur.push(w);
-            if (cur.length >= 5 && idx < words.length - 1) {
+            if (cur.length >= 5 && !/^(a|an|the|my|our|his|her|their|your|has|have|very|quickly|finally)$/i.test(lw) && idx < words.length - 1) {
               result.push(cur.join(' '));
               cur = [];
             }
@@ -6597,92 +6657,75 @@ const PedagogyEngine = (function () {
     const pieces = [];
     if (targetPhrase && src.toLowerCase().includes(targetPhrase.toLowerCase())) {
       const pos = src.toLowerCase().indexOf(targetPhrase.toLowerCase());
-      splitIntoChunks(src.slice(0, pos).trim()).forEach((ch) => pieces.push({ en: ch, isAns: false }));
-      pieces.push({ en: src.slice(pos, pos + targetPhrase.length), isAns: true, viOverride: targetVi || '' });
-      splitIntoChunks(src.slice(pos + targetPhrase.length).trim()).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      let left = src.slice(0, pos).trim();
+      let mid = src.slice(pos, pos + targetPhrase.length);
+      const right = src.slice(pos + targetPhrase.length).trim();
+
+      // Keep trailing possessive/article glued cleanly with targetPhrase instead of orphan "at our" -> "(tại của chúng tôi)"!
+      let prefixDet = '';
+      const detM = left.match(/(?:^|\s)(my|our|his|her|their|your)$/i);
+      if (detM) {
+        prefixDet = detM[1];
+        left = left.slice(0, left.length - prefixDet.length).trim();
+      }
+      splitIntoChunks(left).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      const baseVi = targetVi || glossShortChunk(mid);
+      const detVi = prefixDet ? lookupWord(prefixDet) : '';
+      const fullMidVi = detVi && baseVi && !baseVi.includes(detVi) ? `${baseVi} ${detVi}` : baseVi;
+      pieces.push({ en: (prefixDet ? prefixDet + ' ' : '') + `【${mid}】`, isAns: true, viOverride: fullMidVi });
+      splitIntoChunks(right).forEach((ch) => { if (/[a-zA-Z0-9]/.test(ch)) pieces.push({ en: ch, isAns: false }); });
     } else {
-      splitIntoChunks(src).forEach((ch) => pieces.push({ en: ch, isAns: false }));
+      splitIntoChunks(src).forEach((ch) => { if (/[a-zA-Z0-9]/.test(ch)) pieces.push({ en: ch, isAns: false }); });
     }
 
     return pieces.map((pc) => {
       const vi = pc.viOverride || glossShortChunk(pc.en);
-      const tag = pc.isAns ? `【${pc.en}】` : pc.en;
-      return vi ? `${tag} (${vi})` : tag;
+      return vi ? `${pc.en} (${vi})` : pc.en;
     }).join('  /  ');
   }
 
   function extractViFromNote(noteStr) {
-    const m = String(noteStr || '').match(/\(([^()]{3,42})\)/);
-    if (m && !/^(last|yesterday|in \d|after|before|1|2|3|nghĩa)/i.test(m[1].trim())) {
-      return m[1].trim();
+    const ms = String(noteStr || '').match(/\(([^()]{3,48})\)/g) || [];
+    for (let i = ms.length - 1; i >= 0; i--) {
+      const cl = ms[i].slice(1, -1).trim();
+      if (!/^(last|yesterday|in \d|after|before|1|2|3|nghĩa|đổi|chia|cụm|tính|động|danh|bị|số|mốc|thì)/i.test(cl)) {
+        return cl;
+      }
     }
     return '';
   }
 
-  function analyzeSignPedagogy(sign) {
-    const tpl = sign.tpl || 'P_CIRCLE';
-    const g = sign.group || 'P';
-    let visualFormula = '';
-    let eliminationTip = '';
-
-    if (tpl === 'P_END' || tpl === 'R_CIRCLE_END' || tpl === 'R_RECT_END' || tpl === 'I_GREEN_END' || tpl === 'I_DIAMOND_END') {
-      visualFormula = 'Biển có GẠCH CHÉO HẾT HIỆU LỰC → Công thức: End of ... / restriction lifted / permitted again (Hết cấm / Hết hiệu lực).';
-      eliminationTip = '❌ LOẠI câu nói lệnh cấm mới bắt đầu; CHỌN câu có "end / ends / lifted / no longer applies".';
-    } else if (tpl === 'R_STOP') {
-      visualFormula = 'Hình BÁT GIÁC ĐỎ chữ STOP → Công thức: must come to a complete stop (bắt buộc DỪNG HẲN quan sát).';
-      eliminationTip = '❌ LOẠI câu chỉ nói "slow down" (giảm tốc); CHỌN câu có "complete stop / halt".';
-    } else if (tpl === 'W_YIELD') {
-      visualFormula = 'TAM GIÁC LỘN NGƯỢC viền đỏ → Công thức: Give way / Yield to priority road (NHƯỜNG ĐƯỜNG).';
-      eliminationTip = '❌ LOẠI đáp án "you have priority" hoặc "speed up"; CHỌN "give way / yield".';
-    } else if (g === 'P' || tpl === 'P_CIRCLE' || tpl === 'P_CIRCLE_NO_SLASH' || tpl === 'P_NO_ENTRY' || tpl === 'P_STOP_PARK' || tpl === 'ISO_PROHIBIT_TXT') {
-      visualFormula = 'TRÒN VIỀN ĐỎ (Nhóm CẤM) → Công thức: No + V-ing/N · mustn\'t / cannot · not allowed / permitted · prohibited / banned.';
-      eliminationTip = '❌ LOẠI đáp án khẳng định "allowed / permitted"; CHỌN đáp án mang nghĩa CẤM / KHÔNG ĐƯỢC PHÉP.';
-    } else if (g === 'W' || tpl === 'W_TRI' || tpl === 'ISO_CAUTION') {
-      visualFormula = 'TAM GIÁC VÀNG / DẢI VÀNG (CẢNH BÁO) → Công thức: Caution / Beware of / Watch out for / Slow down / ... ahead.';
-      eliminationTip = '❌ LOẠI đáp án chứa "prohibited / banned / forbidden" (biển vàng CHỈ CẢNH BÁO, KHÔNG CẤM).';
-    } else if (g === 'R' || tpl === 'R_CIRCLE' || tpl === 'R_RECT') {
-      visualFormula = 'NỀN XANH DƯƠNG (HIỆU LỆNH BẮT BUỘC) → Công thức: must / have to · ONLY · reserved / dedicated exclusively for.';
-      eliminationTip = '❌ LOẠI đáp án cấm đoán (prohibited/banned); CHỌN đáp án chỉ hướng BẮT BUỘC hoặc DÀNH RIÊNG.';
-    } else if (g === 'I' || tpl === 'I_RECT' || tpl === 'I_GREEN' || tpl === 'I_DIAMOND') {
-      visualFormula = 'VUÔNG/CHỮ NHẬT XANH (CHỈ DẪN / CAO TỐC) → Công thức: available / located nearby · permitted here · priority / one-way.';
-      eliminationTip = '❌ LOẠI đáp án mang nghĩa cấm (tròn đỏ); biển vuông xanh dùng để CHỈ DẪN tiện ích hoặc hướng đi được phép.';
-    } else if (g === 'S' || tpl === 'S_PANEL') {
-      visualFormula = 'BẢNG TRẮNG đặt dưới biển chính (BIỂN PHỤ) → applies ONLY to... · 2 mũi tên (↑↓) = FOR, không mũi tên = AHEAD.';
-      eliminationTip = '❌ LOẠI câu hiểu nhầm biển phụ thay thế biển chính; biển phụ CHỈ bổ sung phạm vi / loại xe / khung giờ.';
-    } else if (tpl === 'ISO_DANGER' || tpl === 'PUB_RED') {
-      visualFormula = 'KHUNG DẢI ĐỎ (NGUY HIỂM / CẤM VÀO) → Công thức: Danger / Keep out / Authorized staff only / Do not...';
-      eliminationTip = '❌ LOẠI câu cho phép khách tự do đi vào; đọc kỹ từ khóa IN HOA trên dải đỏ.';
-    } else if (tpl === 'ISO_SAFETY' || tpl === 'PUB_GREEN') {
-      visualFormula = 'KHUNG XANH LÁ (AN TOÀN / THOÁT HIỂM / MÔI TRƯỜNG) → Emergency exit / Recycle / Save energy / Safe area.';
-      eliminationTip = '❌ LOẠI câu cấm đoán; xanh lá luôn chỉ LỐI AN TOÀN, TIẾT KIỆM hoặc HÀNH ĐỘNG TÍCH CỰC.';
-    } else {
-      visualFormula = 'BẢNG THÔNG BÁO / NHÃN MÁC (ISO NOTICE / LABEL) → Đọc thẳng cụm từ khóa IN HOA + biểu tượng nhỏ bên trên.';
-      eliminationTip = '❌ LOẠI câu suy diễn ngược chữ trên bảng; đối chiếu sát nghĩa từ đồng nghĩa tiếng Anh.';
+  function extractContextAnchor(before, after) {
+    // Pick the most informative surrounding phrase (3-6 words) that proves WHY this meaning fits!
+    const aClean = after.replace(/^[.,;:!?\s]+|[.,;:!?\s]+$/g, '');
+    const bClean = before.replace(/^[.,;:!?\s]+|[.,;:!?\s]+$/g, '');
+    const aWords = aClean.split(/\s+/).filter(Boolean);
+    const bWords = bClean.split(/\s+/).filter(Boolean);
+    if (aWords.length >= 2 && aWords.length <= 7) return aClean;
+    if (bWords.length >= 3) {
+      const lead = bWords.slice(0, Math.min(6, bWords.length)).join(' ');
+      return lead;
     }
-
-    const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
-    const ansOpt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
-    const chunkGloss = ansOpt ? glossChunkSentence(ansOpt, '', '') : '';
-    const confNote = (Array.isArray(sign.confuse) && sign.confuse.length)
-      ? ` · Coi chừng nhầm với ${sign.confuse.join(', ')}.`
-      : '';
-
-    return { visualFormula, eliminationTip: eliminationTip + confNote, chunkGloss, memoryTip: sign.trap || '' };
+    return aClean || bClean;
   }
 
+  // === DICTIONARY 4-STEP MASTER PEDAGOGY ===
   function analyzeDictPedagogy(entry, qObj, hideKey) {
     const sent = String(qObj.s || '');
     const ans = String(qObj.a || '').trim();
     const wc = ans.split(/\s+/).filter(Boolean).length;
+    const ansPos = classifyPhrasePos(ans);
     const parts = sent.split('___');
     const before = (parts[0] || '').trim();
     const after = (parts[1] || '').trim();
-    const bTokens = before ? before.split(/\s+/) : [];
-    const aTokens = after ? after.split(/\s+/) : [];
-    const lastTok = bTokens.length ? bTokens[bTokens.length - 1].replace(/[^a-zA-Z0-9'-]/g, '') : '';
-    const prev2 = bTokens.slice(-2).join(' ').replace(/^[^a-zA-Z0-9']+/, '');
-    const nextTok = aTokens.length ? aTokens[0].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const bToks = before ? before.split(/\s+/) : [];
+    const aToks = after ? after.split(/\s+/) : [];
+    const last1 = bToks.length ? bToks[bToks.length - 1].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const last2 = bToks.length >= 2 ? bToks[bToks.length - 2].replace(/[^a-zA-Z0-9'-]/g, '') : '';
+    const prev2 = bToks.slice(-2).join(' ').replace(/^[^a-zA-Z0-9']+/, '');
+    const next1 = aToks.length ? aToks[0].replace(/[^a-zA-Z0-9'-]/g, '') : '';
 
+    // Collect all bold collocations & classify their real POS
     const ansLow = normW(ans);
     const ansWords = ansLow.split(/\s+/).filter(Boolean);
     let bestSenseIdx = 0;
@@ -6697,7 +6740,8 @@ const PedagogyEngine = (function () {
         ms.forEach((raw) => {
           const cleanB = raw.slice(2, -2).trim();
           const bl = normW(cleanB);
-          allBolds.push({ text: cleanB, low: bl, senseIdx: si });
+          const bPos = classifyPhrasePos(cleanB);
+          allBolds.push({ text: cleanB, low: bl, senseIdx: si, pos: bPos, vi: glossShortChunk(cleanB) });
           if (bl === ansLow || (ansLow && bl.includes(ansLow))) {
             exactMatch = true;
             bestSenseIdx = si;
@@ -6713,76 +6757,307 @@ const PedagogyEngine = (function () {
       });
     });
 
-    const lt = lastTok.toLowerCase();
+    // === STEP 1: PRECISE WORD-FORM / GRAMMAR FORMULA ===
+    const l1 = last1.toLowerCase();
+    const l2 = last2.toLowerCase();
     const sLow = sent.toLowerCase();
-    let posPredict = '';
+    const isPastSent = /(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow);
+    const isPluralAns = ansWords.length > 0 && /s$/.test(ansWords[ansWords.length - 1]) && !/(ss|us|is|news|maths|physics|species)$/.test(ansWords[ansWords.length - 1]);
+    const anchorEn = extractContextAnchor(before, after);
+    const anchorVi = anchorEn ? glossShortChunk(anchorEn) : '';
+    const anchorTxt = anchorEn ? ` Manh mối ngữ cảnh: "${anchorEn}"` + (anchorVi ? ` (${anchorVi})` : '') + '.' : '';
+
+    let formulaDesc = '';
     if (!before) {
-      posPredict = 'Đứng ĐẦU CÂU (nhớ viết hoa chữ đầu) → cần cụm Trạng ngữ / Giới từ mở câu';
-    } else if (/^(a|an|the|my|your|his|her|our|their|this|that|these|those|some|many|every|each|several|three|five|twelve)$/.test(lt) || /'s$/.test(lastTok)) {
-      posPredict = `Trước chỗ trống có "${prev2 || lastTok}" → Dự đoán: cần CỤM DANH TỪ (${wc} từ)`;
-    } else if (/^(to|must|should|can|will|would|could|may|might|help|let|don't|never|not)$/.test(lt)) {
-      posPredict = `Trước chỗ trống có "${lastTok}" → Dự đoán: cần CỤM ĐỘNG TỪ nguyên mẫu (${wc} từ)`;
-    } else if (/^(is|are|was|were|be|been|feel|feels|felt|become|became|very|extremely|quite|more|most|truly|so)$/.test(lt)) {
-      posPredict = `Sau "${prev2 || lastTok}" → Dự đoán: cần TÍNH TỪ / BỊ ĐỘNG hoặc CỤM DANH TỪ (${wc} từ)`;
-    } else if (/^(in|on|at|for|of|with|from|by|about|into|through)$/.test(lt)) {
-      posPredict = `Sau giới từ "${lastTok}" → Dự đoán: dò cụm đi kèm giới từ "${lastTok}" (${wc} từ)`;
+      formulaDesc = `Đứng ĐẦU CÂU trước dấu phẩy → Công thức: [Cụm Trạng ngữ / Giới từ mở câu] (${wc} từ, nhớ VIẾT HOA chữ cái đầu, không chia thì).`;
+    } else if (ansPos === 'NP') {
+      if (/^(a|an)$/.test(l2)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [a/an + Tính từ (${last1}) + Cụm Danh từ số ít] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(a|an)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [a/an + Cụm Danh từ số ít] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(my|our|his|her|their|your)$/.test(l1) || /'s$/.test(last1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [Tính từ sở hữu (${last1}) + Cụm Danh từ] (${wc} từ, ${isPluralAns ? 'số nhiều' : 'số ít'}, KHÔNG chia thì).`;
+      } else if (/^(my|our|his|her|their|your|the)$/.test(l2)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [${last2} + Tính từ/Bổ ngữ (${last1}) + Cụm Danh từ] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(many|two|three|five|twelve|several|different|all|these|those|other)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Từ chỉ số nhiều (${last1}) + Cụm Danh từ SỐ NHIỀU (N-s/es)] (${wc} từ, KHÔNG chia thì).`;
+      } else if (/^(the)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [the + Cụm Danh từ xác định] (${wc} từ, KHÔNG chia thì).`;
+      } else {
+        formulaDesc = `Nhìn sau "${prev2}"` + (next1 ? ` & trước "${next1}"` : '') + ` → Cần [Cụm Danh từ${isPluralAns ? ' số nhiều' : ''}] làm tân ngữ/bổ ngữ (${wc} từ, KHÔNG chia thì).`;
+      }
+    } else if (ansPos === 'VP') {
+      if (/^(to|must|should|can|will|would|could|may|might|help|let|don't|never|not)$/.test(l1)) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [${last1} + Động từ nguyên mẫu (V0) + Tân ngữ] (${wc} từ, giữ nguyên mẫu V0).`;
+      } else if (/^(avoid|enjoy|prefer|delay|keep|by|for|of|without|about|and)$/.test(l1) && /ing$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Sau ${last1} + V-ing + Tân ngữ] (${wc} từ, nhớ chia V-ing).`;
+      } else if (isPastSent && !exactMatch) {
+        formulaDesc = `Thấy chủ ngữ "${prev2}" + mốc QUÁ KHỨ → Công thức: [S + V2/ed (Quá khứ đơn)] (${wc} từ, nhớ đổi động từ sang V2/ed!).`;
+      } else if (!exactMatch && /(s|es)$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" (Hiện tại đơn, ngôi 3 số ít) → Công thức: [S (số ít) + V(s/es) + Tân ngữ/Sở hữu] (${wc} từ, nhớ chia s/es & đổi sở hữu!).`;
+      } else {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức: [Chủ ngữ + Cụm Động từ chia thì phù hợp] (${wc} từ).`;
+      }
+    } else if (ansPos === 'AP') {
+      if (/\b(is|are|was|were|be|been)\s+___/.test(sLow) && /(ed|en)$/.test(ansWords[0])) {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Bị động / Tính từ: [be + V3/ed (+ Giới từ)] (${wc} từ).`;
+      } else {
+        formulaDesc = `Thấy "${prev2} ___" → Công thức Word Form: [V-nối / Trạng từ + Cụm Tính từ (+ Giới từ)] (${wc} từ, KHÔNG chia thì).`;
+      }
     } else {
-      posPredict = `Nhìn sát sau "${prev2 || lastTok}"` + (nextTok ? ` & trước "${nextTok}"` : '') + ` → cần đúng ${wc} từ khớp ngữ pháp`;
+      formulaDesc = `Thấy "${prev2} ___"` + (next1 ? ` trước "${next1}"` : '') + ` → Công thức: [Cụm Giới từ (Prep + N)] chỉ vị trí / cách thức / trạng thái (${wc} từ, KHÔNG chia thì).`;
     }
 
-    let tenseCue = '';
-    if (/(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow)) {
-      tenseCue = ' · Có dấu hiệu QUÁ KHỨ → chuẩn bị đổi V2/ed!';
-    } else if (/(always|every |often|usually|regularly)/.test(sLow) && !exactMatch) {
-      tenseCue = ' · Hiện tại đơn → kiểm tra chia s/es & đổi sở hữu!';
-    }
-    const step1 = `${posPredict}${tenseCue}.`;
+    const step1 = formulaDesc + anchorTxt;
 
+    // === STEP 2: HONEST, PROVEN DISTRACTOR ELIMINATION (TRANSLATES EVERY ELIMINATED PHRASE!) ===
     const otherSenseBolds = allBolds.filter((b) => b.senseIdx !== bestSenseIdx);
-    const sameSenseOthers = allBolds.filter((b) => b.senseIdx === bestSenseIdx && b.low !== normW(bestBold) && b.low !== ansLow);
-    let step2 = '';
-    if ((entry.senses || []).length > 1) {
-      const elimSense = bestSenseIdx === 0 ? 2 : 1;
-      const exNames = otherSenseBolds.slice(0, 2).map((b) => `"${b.text}"`).join(', ');
-      step2 = `Loại Nghĩa ${elimSense}` + (exNames ? ` (${exNames})` : '') + ` vì lệch bối cảnh → Khoanh vùng Nghĩa ${bestSenseIdx + 1}!`;
-    } else if (sameSenseOthers.length) {
-      const elimNames = sameSenseOthers.slice(0, 2).map((b) => `"${b.text}"`).join(', ');
-      step2 = `Loại ${elimNames} (khác từ loại / ngữ cảnh) → Dò cụm khớp ý nhất trong khung.`;
-    } else {
-      step2 = 'Chỉ có 1 nét nghĩa → Dò thẳng các cụm IN ĐẬM NGHIÊNG đúng từ loại.';
-    }
+    const sameSenseDistractors = allBolds.filter((b) => b.senseIdx === bestSenseIdx && b.low !== normW(bestBold) && b.low !== ansLow);
+    const diffPosList = sameSenseDistractors.filter((b) => b.pos !== ansPos);
+    const samePosList = sameSenseDistractors.filter((b) => b.pos === ansPos);
 
-    let transformCue = '';
-    if (exactMatch) {
-      transformCue = 'Không đổi dạng — chép nguyên cụm in đậm trong khung.';
-    } else if (/(yesterday|last |ago|in 19|in 20|arrived|praised|procrastinated|forgot|decided|closed)/.test(sLow)) {
-      transformCue = 'Bẫy biến đổi: phải chia động từ về QUÁ KHỨ (V2/ed)!';
-    } else if (/\b(is|are|was|were|been)\s+___/.test(sLow)) {
-      transformCue = 'Bẫy biến đổi: kiểm tra dạng BỊ ĐỘNG (V3/ed) hoặc tính từ sau to be!';
-    } else {
-      transformCue = 'Bẫy biến đổi: kiểm tra chia s/es, số nhiều hoặc đổi sở hữu (his/her/their)!';
+    const fmtDist = (b) => `"${b.text}"` + (b.vi ? ` (${b.vi})` : '');
+    const elimParts = [];
+
+    if ((entry.senses || []).length > 1 && otherSenseBolds.length) {
+      const elimSense = bestSenseIdx === 0 ? 2 : 1;
+      elimParts.push(`Loại Nghĩa ${elimSense}: ${otherSenseBolds.slice(0, 2).map(fmtDist).join(', ')} — lệch hoàn toàn chủ đề câu → chỉ dò Nghĩa ${bestSenseIdx + 1}`);
     }
+    if (diffPosList.length) {
+      const dTxt = diffPosList.slice(0, 2).map((b) => `${fmtDist(b)} [${posLabelVi(b.pos)}]`).join(' & ');
+      elimParts.push(`Loại ${dTxt} vì sai từ loại (chỗ trống cần ${posLabelVi(ansPos)})`);
+    }
+    if (samePosList.length) {
+      const sTxt = samePosList.slice(0, 2).map(fmtDist).join(' & ');
+      elimParts.push(`Cùng là ${posLabelVi(ansPos)} nhưng sai ngữ cảnh: loại ${sTxt} — không khớp ý "${anchorEn || 'của câu'}"`);
+    }
+    const step2 = elimParts.length
+      ? elimParts.join('. ') + '.'
+      : `Chỉ có 1 nét nghĩa phù hợp → Dò thẳng cụm IN ĐẬM thuộc loại ${posLabelVi(ansPos)} khớp ý câu.`;
+
+    // Transform check (for NO-KEY 180° Guide)
+    let transformTip = exactMatch
+      ? 'Giữ nguyên cụm in đậm trong khung (không cần đổi dạng).'
+      : (ansPos === 'VP'
+        ? (isPastSent ? 'Nhớ đổi động từ sang QUÁ KHỨ (V2/ed)!' : 'Nhớ chia động từ (s/es / V-ing) hoặc đổi sở hữu (his/her/their) cho khớp chủ ngữ!')
+        : 'Kiểm tra số ít/nhiều hoặc dạng bị động (V3/ed) cho khớp câu.');
 
     if (hideKey) {
-      let safeHint = `① ${step1} ② ${step2} ③ ${transformCue}`;
+      let safeHint = `① ${formulaDesc} ② ${step2} ③ ${transformTip}`;
       if (ansLow && safeHint.toLowerCase().includes(ansLow)) {
-        safeHint = `① (${wc} từ) ${posPredict}. ② Dò Nghĩa ${bestSenseIdx + 1}. ③ ${transformCue}`;
+        safeHint = `① ${formulaDesc} ② Dò Nghĩa ${bestSenseIdx + 1}, loại các cụm lệch từ loại hoặc lệch ngữ cảnh. ③ ${transformTip}`;
       }
-      return { step1, step2, transformCue, compactHint: safeHint };
+      return { step1: formulaDesc, step2, transformTip, compactHint: safeHint };
     }
 
+    // === STEP 3: CONCISE, EVIDENCE-BACKED VERDICT ===
+    const ansVi = extractViFromNote(qObj.n) || glossShortChunk(ans);
+    const ansTag = `★ ${ans}` + (ansVi ? ` (${ansVi})` : '');
+    const whyFit = anchorEn ? `khớp sát "${anchorEn}"` : 'khớp sát ngữ cảnh câu';
     const step3 = exactMatch
-      ? `Trong khung thấy cụm in đậm "${bestBold || ans}" khớp ngữ cảnh & đủ ${wc} từ (giữ nguyên) ⇒ CHỐT: ★ ${ans}`
-      : `${bestBold ? `Từ cụm gốc "${bestBold}", ` : ''}${qObj.n || transformCue} ⇒ CHỐT: ★ ${ans}`;
+      ? `${ansTag} — ${whyFit}, đúng ${posLabelVi(ansPos)} (${wc} từ, giữ nguyên cụm in đậm).`
+      : `${ansTag} — từ cụm gốc "${bestBold}" đổi dạng (${qObj.n || transformTip}), ${whyFit} (${wc} từ).`;
+
+    // === STEP 4: NATURAL CHUNKED TRANSLATION (④ DỊCH) ===
     const fullSent = sent.replace('___', ans);
-    const step4 = glossChunkSentence(fullSent, ans, extractViFromNote(qObj.n));
-    return { step1, step2, step3, step4, transformCue };
+    const step4 = glossChunkSentence(fullSent, ans, ansVi);
+
+    return { step1, step2, step3, step4, transformTip };
   }
 
-  return { ensureGlossLoaded, glossChunkSentence, analyzeSignPedagogy, analyzeDictPedagogy };
+  return { ensureGlossLoaded, glossShortChunk, glossChunkSentence, lookupWord, analyzeDictPedagogy };
 })();
 
 window.PedagogyEngine = PedagogyEngine;
+
+
+/* === 10c3_sign_pedagogy.js === */
+/**
+ * 10c3_sign_pedagogy.js - Phân Tích Biển Báo Súc Tích & Loại Trừ Đích Danh Từng Câu Sai A/B/C/D (v5.4)
+ * - Xóa sạch câu chung chung ("loại câu suy diễn ngược").
+ * - Phân tích cụ thể từng đáp án sai (Loại A vì..., Loại B vì..., Loại D vì...) ngắn gọn, súc tích, không lộ nguyên đề.
+ * - Các cụm ĐỒNG NGHĨA ngăn cách bằng dấu BẰNG (=) trực quan.
+ */
+
+const SignPedagogy = (function () {
+  const STOP_W = new Set([
+    'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'to', 'of', 'in', 'on', 'at', 'for', 'with', 'by',
+    'this', 'that', 'here', 'there', 'it', 'they', 'you', 'your', 'their', 'all', 'drivers', 'vehicles', 'cars',
+    'people', 'visitors', 'students', 'passengers', 'road', 'street', 'ahead', 'sign', 'must', 'can', 'may',
+    'should', 'from', 'into', 'or', 'and', 'only', 'when', 'where', 'while', 'which', 'who'
+  ]);
+
+  const WEAK_EDGE = new Set([
+    'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'is', 'are', 'was', 'were',
+    'this', 'that', 'their', 'your', 'its', 'strictly', 'completely', 'very', 'inside', 'outside',
+    'around', 'next', 'one', 'where', 'with', 'from', 'into', 'only', 'any', 'first-aid', 'more', 'most'
+  ]);
+
+  const TRAP_BOOST = new Set([
+    'prohibited', 'banned', 'forbidden', 'allowed', 'permitted', 'free', 'discount', 'half', 'double',
+    'stop', 'park', 'parking', 'speed', 'faster', 'slower', 'lowered', 'increase', 'left', 'right',
+    'straight', 'u-turn', 'reverse', 'overtake', 'overtaking', 'merge', 'closed', 'open', 'broken',
+    'repair', 'workshop', 'hospital', 'school', 'shop', 'market', 'museum', 'airport', 'railway', 'train',
+    'bus', 'buses', 'taxi', 'taxis', 'truck', 'trucks', 'bicycle', 'bicycles', 'motorbike', 'motorbikes',
+    'pedestrians', 'children', 'dogs', 'pets', 'swim', 'swimming', 'fish', 'fishing', 'camp', 'camping',
+    'fire', 'smoke', 'smoking', 'phone', 'photo', 'photos', 'flash', 'flashlight', 'flashlights', 'food',
+    'drink', 'water', 'pay', 'fee', 'cash', 'card', 'credit', 'night', 'morning', 'sunday', 'winter',
+    'summer', 'bridge', 'tunnel', 'narrow', 'wide', 'steep', 'flat', 'zigzag', 'racing', 'priority',
+    'yield', 'give', 'horn', 'honk', 'loud', 'quiet', 'silent', 'never', 'always', 'throw', 'leave',
+    'buy', 'sell', 'sold', 'departures', 'arrivals', 'security', 'runway', 'stand', 'sweep', 'wrappers',
+    'decorate', 'markers', 'compulsory', 'triangle', 'island', 'emergency'
+  ]);
+
+  function getVisualFormula(sign) {
+    const tpl = sign.tpl || 'P_CIRCLE';
+    const g = sign.group || 'P';
+    if (tpl === 'P_END' || tpl === 'R_CIRCLE_END' || tpl === 'R_RECT_END' || tpl === 'I_GREEN_END' || tpl === 'I_DIAMOND_END') {
+      return 'Gạch chéo HẾT HIỆU LỰC → Công thức: End of ... / lifted / permitted again (Hết cấm / Hết hạn chế).';
+    }
+    if (tpl === 'R_STOP') return 'Bát giác ĐỎ chữ STOP → Công thức: must come to a complete stop (Bắt buộc DỪNG HẲN).';
+    if (tpl === 'W_YIELD') return 'Tam giác LỘN NGƯỢC → Công thức: Give way / Yield (NHƯỜNG ĐƯỜNG cho tuyến ưu tiên).';
+    if (g === 'P' || tpl === 'P_CIRCLE' || tpl === 'P_CIRCLE_NO_SLASH' || tpl === 'P_NO_ENTRY' || tpl === 'P_STOP_PARK' || tpl === 'ISO_PROHIBIT_TXT') {
+      return 'Tròn viền ĐỎ (Biển CẤM) → Công thức: No + V-ing/N · mustn\'t / cannot · not allowed · prohibited / banned.';
+    }
+    if (g === 'W' || tpl === 'W_TRI' || tpl === 'ISO_CAUTION') {
+      return 'Tam giác / Dải VÀNG (CẢNH BÁO) → Công thức: Caution / Beware / Watch out / Slow down / ... ahead (CHỈ cảnh báo, KHÔNG cấm).';
+    }
+    if (g === 'R' || tpl === 'R_CIRCLE' || tpl === 'R_RECT') {
+      return 'Nền XANH DƯƠNG (HIỆU LỆNH) → Công thức: must / have to · ONLY · reserved / dedicated exclusively for.';
+    }
+    if (g === 'I' || tpl === 'I_RECT' || tpl === 'I_GREEN' || tpl === 'I_DIAMOND') {
+      return 'Vuông / Chữ nhật XANH (CHỈ DẪN / CAO TỐC) → Công thức: available nearby · permitted here · priority / one-way / dead end.';
+    }
+    if (g === 'S' || tpl === 'S_PANEL') {
+      return 'Bảng TRẮNG (BIỂN PHỤ) → applies ONLY to... · 2 mũi tên (↑↓) = kéo dài FOR, không mũi tên = cách AHEAD.';
+    }
+    if (tpl === 'ISO_DANGER' || tpl === 'PUB_RED') {
+      return 'Khung dải ĐỎ (NGUY HIỂM / CẤM VÀO) → Danger / Keep out / Staff only / Do not...';
+    }
+    if (tpl === 'ISO_SAFETY' || tpl === 'PUB_GREEN') {
+      return 'Khung XANH LÁ (AN TOÀN / MÔI TRƯỜNG) → Emergency exit / Recycle / Save energy / Safe area.';
+    }
+    return 'Khung THÔNG BÁO / NHÃN MÁC (ISO) → Đọc thẳng từ khóa IN HOA + biểu tượng nhỏ để suy nghĩa chuẩn.';
+  }
+
+  function extractCleanSnippet(opt, correctOpt) {
+    const clean = String(opt || '').replace(/[.!?]+$/g, '').trim();
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length <= 5) return clean;
+    const corrSet = new Set((String(correctOpt || '').toLowerCase().match(/[a-z-]+/g) || []));
+
+    let bestStart = 0;
+    let bestLen = 4;
+    let bestScore = -1;
+
+    for (let ln = 4; ln >= 2; ln--) {
+      for (let i = 0; i <= words.length - ln; i++) {
+        const seg = words.slice(i, i + ln);
+        const lows = seg.map((w) => w.toLowerCase().replace(/[^a-z0-9-]/g, ''));
+        if (WEAK_EDGE.has(lows[0]) || WEAK_EDGE.has(lows[lows.length - 1])) continue;
+        let sc = 0;
+        lows.forEach((lw) => {
+          if (TRAP_BOOST.has(lw)) sc += 3;
+          if (!STOP_W.has(lw) && !corrSet.has(lw)) sc += 4;
+          else if (!STOP_W.has(lw)) sc += 1;
+        });
+        if (sc > bestScore) { bestScore = sc; bestStart = i; bestLen = ln; }
+      }
+    }
+
+    // Extend 1 word right if ending on a weak modifier/preposition/article
+    let end = bestStart + bestLen;
+    while (end < words.length && end - bestStart < 5) {
+      const tail = words[end - 1].toLowerCase().replace(/[^a-z0-9-]/g, '');
+      if (WEAK_EDGE.has(tail)) end++;
+      else break;
+    }
+    return words.slice(bestStart, end).join(' ').replace(/^[,;:]+|[,;:]+$/g, '');
+  }
+
+  function classifyWhyWrong(opt, sign) {
+    const low = String(opt || '').toLowerCase();
+    const g = sign.group || 'P';
+    const tpl = sign.tpl || '';
+    const isBanSign = g === 'P' && tpl !== 'P_END' || tpl === 'ISO_PROHIBIT_TXT';
+    const isWarnSign = g === 'W' || tpl === 'ISO_CAUTION';
+    const isEndSign = tpl === 'P_END' || tpl === 'R_CIRCLE_END' || tpl === 'R_RECT_END' || tpl === 'I_GREEN_END' || tpl === 'I_DIAMOND_END';
+
+    if (isWarnSign && /\b(prohibited|banned|forbidden|not allowed|cannot enter)\b/.test(low)) {
+      return 'biển vàng chỉ cảnh báo, KHÔNG cấm';
+    }
+    if (isBanSign && /\b(free|allowed|permitted|welcome|must turn|must go|must drive|must speed)\b/.test(low) && !/\bnot (allowed|permitted)\b/.test(low)) {
+      return 'ngược nghĩa biển cấm';
+    }
+    if (isEndSign && /\b(lowered|prohibited|banned|stop|merge)\b/.test(low)) {
+      return 'sai vì biển gạch chéo là HẾT hạn chế';
+    }
+    if ((g === 'I' || g === 'R' || tpl === 'ISO_NOTICE' || tpl === 'ISO_SAFETY') && /\b(forbidden|banned|prohibited)\b/.test(low)) {
+      return 'ngược nghĩa biển xanh chỉ dẫn/hiệu lệnh';
+    }
+    if (/\b(speed up|increase speed|faster)\b/.test(low)) return 'ngược nguyên tắc an toàn';
+    if (/\b(left|right|straight|u-turn|reverse)\b/.test(low) && /\b(left|right|straight|u-turn|turn)\b/.test(String(sign.en || '').toLowerCase())) {
+      return 'sai hướng đi';
+    }
+    if (/\d/.test(low) && sign.param && !low.includes(String(sign.param).toLowerCase().split('|')[0])) {
+      return 'sai con số / mức quy định';
+    }
+    if (/\b(repair|workshop|shop|store|museum|hospital|school|playground|market|hotel|cinema|zoo|restaurant)\b/.test(low)) {
+      return 'lạc sang địa điểm/dịch vụ khác';
+    }
+    return 'sai nghĩa của biển báo';
+  }
+
+  function analyzeWrongOptions(sign) {
+    const keys = ['A', 'B', 'C', 'D'];
+    const ansIdx = keys.indexOf(sign.ans);
+    const correctOpt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
+    const out = [];
+
+    keys.forEach((k, idx) => {
+      if (k === sign.ans) return;
+      const opt = (sign.opts && sign.opts[idx]) || '';
+      if (!opt) return;
+      const snip = extractCleanSnippet(opt, correctOpt);
+      const vi = window.PedagogyEngine ? PedagogyEngine.glossShortChunk(snip) : '';
+      const why = classifyWhyWrong(opt, sign);
+      out.push({
+        letter: k,
+        snippet: snip,
+        vi,
+        why,
+        line: `❌ Loại ${k}: nói "${snip}"` + (vi ? ` (${vi})` : '') + ` → ${why}.`
+      });
+    });
+    return out;
+  }
+
+  function formatSynonymsEq(sign) {
+    const arr = Array.isArray(sign.syn) ? sign.syn.filter(Boolean) : [];
+    if (!arr.length) return '';
+    return arr.join(' = ');
+  }
+
+  function analyzeSignFull(sign) {
+    const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
+    const ansOpt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
+    const chunkGloss = (ansOpt && window.PedagogyEngine) ? PedagogyEngine.glossChunkSentence(ansOpt, '', '') : '';
+    const confNote = (Array.isArray(sign.confuse) && sign.confuse.length)
+      ? ` (Coi chừng nhầm: ${sign.confuse.join(', ')})`
+      : '';
+    return {
+      visualFormula: getVisualFormula(sign),
+      chunkGloss,
+      wrongReasons: analyzeWrongOptions(sign),
+      memoryTip: (sign.trap || '') + confNote,
+      synEq: formatSynonymsEq(sign)
+    };
+  }
+
+  return { getVisualFormula, analyzeWrongOptions, formatSynonymsEq, analyzeSignFull };
+})();
+
+window.SignPedagogy = SignPedagogy;
 
 
 /* === 10c_ui_dict_coverage.js === */
@@ -8398,7 +8673,7 @@ const WeeklyTeacherDocx = (function () {
       }
       const s = it.sign;
       const m = mediaMap[s.code];
-      const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(s) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: s.trap || '' };
+      const ped = window.SignPedagogy ? SignPedagogy.analyzeSignFull(s) : { visualFormula: '', wrongReasons: [], chunkGloss: '', memoryTip: s.trap || '', synEq: '' };
 
       // Row 1: Question header bar
       let headTxt = `Câu ${it.qNum}. ` + (s.stem || 'What does this sign mean?');
@@ -8463,16 +8738,18 @@ const WeeklyTeacherDocx = (function () {
           { before: 16, after: 18, line: 258 }
         ));
       }
-      if (ped.eliminationTip) {
-        detailPs.push(P.pXml(
-          P.runXml(ped.eliminationTip, { bold: true, sz: 18, color: 'B45309' }),
-          { before: 14, after: 14, line: 256 }
-        ));
+      if (ped.wrongReasons && ped.wrongReasons.length) {
+        ped.wrongReasons.forEach((wr) => {
+          detailPs.push(P.pXml(
+            P.runXml(wr.line, { sz: 18, color: 'B45309' }),
+            { before: 10, after: 10, line: 254 }
+          ));
+        });
       }
       if (Array.isArray(s.syn) && s.syn.length) {
         detailPs.push(P.pXml(
           P.runXml('Đồng nghĩa: ', { bold: true, sz: 18, color: '1E3A8A' }) +
-          P.runXml(s.syn.join(' · '), { italic: true, sz: 18, color: '334155' }),
+          P.runXml(s.syn.join(' = '), { italic: true, sz: 18, color: '334155' }),
           { before: 12, after: 12, line: 254 }
         ));
       }
@@ -8649,10 +8926,10 @@ window.WeeklyTeacherDocx = WeeklyTeacherDocx;
 
 /* === 10h3_weekly_zalo.js === */
 /**
- * 10h3_weekly_zalo.js - Gói Ảnh Giải Zalo Tuần Chuẩn Sư Phạm (v5.3)
- * - Ảnh 1–2: Giải Biển báo Phần A (6 câu -> 3 câu/ảnh: Công thức + Đáp án Đỏ + ✂️ Dịch + Loại bẫy).
- * - Ảnh 3–4: Giải Biển báo Phần B (7–8 câu đúng Tầng Lớp 6/7/8/9: Công thức + ✂️ Dịch + Mẹo nhớ).
- * - Ảnh 5–6: Giải Từ điển Oxford (2 mục/ảnh: ① Nhìn thấy -> ② Loại bỏ -> ③ Chốt -> ④ Dịch).
+ * 10h3_weekly_zalo.js - Gói Ảnh Giải Zalo Tuần Súc Tích & Đích Danh Từng Câu Sai (v5.4)
+ * - Phần A (6 câu MCQ): ★ ĐÁP ÁN ĐÚNG: CÂU A/B/C/D + Loại đích danh 3 câu sai + ✂️ Dịch + Đồng nghĩa (=).
+ * - Phần B (7–8 câu theo Tầng Lớp 6/7/8/9): Khớp đúng định dạng phiếu HS + phân tích cụ thể 3 bẫy sai + Đồng nghĩa (=).
+ * - Từ điển Oxford (2 mục/ảnh): ① Công thức Word-Form -> ② Loại bỏ (dịch rõ cụm sai!) -> ③ Chốt -> ④ Dịch.
  */
 
 const WeeklyZalo = (function () {
@@ -8682,28 +8959,36 @@ const WeeklyZalo = (function () {
   }
 
   function buildPartBHeadline(partB, ansObj) {
-    if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}]: ${ansObj.answerText}`;
-    if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}] (ĐỒNG NGHĨA): ${ansObj.answerText}`;
-    if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → CHỌN HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
-    return `★ CÂU ${ansObj.qNum} → TỪ KHÓA ĐÚNG: ${ansObj.phrase}`;
+    if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
+    if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
+    if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
+    return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐIỀN: ${ansObj.phrase} (Câu hỏi A/B/C/D: CÂU ${ansObj.sign.ans})`;
   }
 
   function buildPartBData(partB, a) {
-    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(a.sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: a.sign.trap || '' };
-    let glossLine = ped.chunkGloss;
+    const info = window.SignPedagogy
+      ? SignPedagogy.analyzeSignFull(a.sign)
+      : { visualFormula: '', chunkGloss: '', wrongReasons: [], memoryTip: a.sign.trap || '', synEq: (a.sign.syn || []).join(' = ') };
+    let glossLine = info.chunkGloss;
     if (partB.mode === 'REVERSE_IMG' && a.situation && window.PedagogyEngine) {
       glossLine = PedagogyEngine.glossChunkSentence(a.situation, '', '');
     } else if (partB.mode === 'RECALL_FILL' && window.PedagogyEngine) {
-      glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, a.sign.vi.toLowerCase());
+      glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, String(a.sign.vi || '').toLowerCase());
     }
-    const synLine = Array.isArray(a.sign.syn) && a.sign.syn.length ? ('Đồng nghĩa hay thi: ' + a.sign.syn.join(' · ')) : '';
-    return { ped, glossLine, synLine };
+    const synLine = info.synEq ? ('Đồng nghĩa: ' + info.synEq) : '';
+    // For RECALL_FILL, show the 3 specific traps cleanly as bullet reasons without confusing paper letters
+    const trapLines = (info.wrongReasons || []).map((w) =>
+      partB.mode === 'RECALL_FILL'
+        ? `❌ Bẫy sai hay gặp: nói "${w.snippet}"` + (w.vi ? ` (${w.vi})` : '') + ` → ${w.why}.`
+        : w.line
+    );
+    return { info, glossLine, synLine, trapLines };
   }
 
   function measureCardH(ctx, partB, a) {
     const topW = IMG_W - 256;
     const fullW = IMG_W - 104;
-    const { ped, glossLine, synLine } = buildPartBData(partB, a);
+    const { info, glossLine, synLine, trapLines } = buildPartBData(partB, a);
 
     let rH = 26;
     ctx.font = 'bold 22px Arial, sans-serif';
@@ -8713,21 +8998,22 @@ const WeeklyZalo = (function () {
     const topBlockH = Math.max(198, rH + 10);
 
     let bH = 14;
-    if (ped.visualFormula) {
+    if (info.visualFormula) {
       ctx.font = 'bold 19px Arial, sans-serif';
-      bH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
+      bH += wrapLines(ctx, '📐 ' + info.visualFormula, fullW).length * 26 + 10;
     }
     if (glossLine) {
       ctx.font = '20px Arial, sans-serif';
       bH += wrapLines(ctx, '✂️ DỊCH: ' + glossLine, fullW).length * 27 + 12;
     }
-    if (ped.eliminationTip) {
-      ctx.font = 'bold 19px Arial, sans-serif';
-      bH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
-    }
-    if (ped.memoryTip) {
+    if (trapLines.length) {
       ctx.font = '19px Arial, sans-serif';
-      bH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+      trapLines.forEach((tl) => { bH += wrapLines(ctx, tl, fullW).length * 25 + 5; });
+      bH += 8;
+    }
+    if (info.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      bH += wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).length * 25 + 8;
     }
     if (synLine) {
       ctx.font = 'italic 19px Arial, sans-serif';
@@ -8794,7 +9080,7 @@ const WeeklyZalo = (function () {
       const a = answersSlice[i];
       const ch = metrics[i].total;
       const topBlockH = metrics[i].topBlockH;
-      const { ped, glossLine, synLine } = buildPartBData(partB, a);
+      const { info, glossLine, synLine, trapLines } = buildPartBData(partB, a);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
@@ -8836,8 +9122,8 @@ const WeeklyZalo = (function () {
       ctx.stroke();
 
       const bx = 50;
-      if (ped.visualFormula) {
-        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+      if (info.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + info.visualFormula, fullW);
         ctx.fillStyle = '#eff6ff';
         ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
         ctx.fillStyle = '#1e3a8a';
@@ -8854,20 +9140,23 @@ const WeeklyZalo = (function () {
         gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
         by += 12;
       }
-      if (ped.eliminationTip) {
+      if (trapLines.length) {
         ctx.fillStyle = '#b45309';
-        ctx.font = 'bold 19px Arial, sans-serif';
-        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        ctx.font = '19px Arial, sans-serif';
+        trapLines.forEach((tl) => {
+          wrapLines(ctx, tl, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+          by += 5;
+        });
         by += 8;
       }
-      if (ped.memoryTip) {
+      if (info.memoryTip) {
         ctx.fillStyle = '#334155';
         ctx.font = '19px Arial, sans-serif';
-        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
         by += 8;
       }
       if (synLine) {
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#1e40af';
         ctx.font = 'italic 19px Arial, sans-serif';
         wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
       }
@@ -11276,9 +11565,9 @@ const QcvnHandbook = (function () {
     if (guidedBlank && arr.length >= 2) {
       const cp = arr.slice();
       cp[cp.length - 1] = '______________';
-      return 'Đồng nghĩa: ' + cp.join(' · ');
+      return 'Đồng nghĩa: ' + cp.join(' = ');
     }
-    return 'Đồng nghĩa: ' + arr.join(' · ');
+    return 'Đồng nghĩa: ' + arr.join(' = ');
   }
 
   async function exportHandbookDocx(signs, opts, onStep) {
@@ -11456,9 +11745,12 @@ window.QcvnHandbook = QcvnHandbook;
 
 /* === 11e3_zalo_exporter.js === */
 /**
- * 11e3_zalo_exporter.js - Xuất Ảnh Giải Biển Báo Zalo HD 1080px (v5.3)
- * - 3 câu/ảnh dọc siêu nét: Công thức -> ★ Đáp án Đậm Đỏ -> ✂️ Dịch -> ❌ Loại bẫy & Mẹo nhớ -> 🔄 Đồng nghĩa.
- * - Tách đôi chống lộ đề (không in 3 phương án nhiễu) + nướng Brand-Lock & Watermark vào điểm ảnh PNG.
+ * 11e3_zalo_exporter.js - Xuất Ảnh Giải Biển Báo Zalo HD 1080px Súc Tích & Đích Danh Từng Câu Sai (v5.4)
+ * - 3 câu/ảnh dọc siêu nét:
+ *   ★ CÂU X → ĐÁP ÁN ĐÚNG: A/B/C/D + nội dung câu đúng
+ *   📐 Công thức nhận diện · ✂️ Dịch (theo cụm)
+ *   ❌ Loại 3 câu sai đích danh (Loại A vì..., Loại B vì..., Loại D vì...) — súc tích, không chung chung!
+ *   💡 Mẹo nhớ · 🔄 Đồng nghĩa (cách nhau bằng dấu =)
  */
 
 const ZaloExporter = (function () {
@@ -11488,44 +11780,49 @@ const ZaloExporter = (function () {
     return lines;
   }
 
-  function buildSignBlocks(sign) {
-    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: sign.trap || '' };
+  function buildSignData(sign) {
+    const info = window.SignPedagogy
+      ? SignPedagogy.analyzeSignFull(sign)
+      : { visualFormula: '', chunkGloss: '', wrongReasons: [], memoryTip: sign.trap || '', synEq: (sign.syn || []).join(' = ') };
     const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
     const ansTxt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
-    const synLine = Array.isArray(sign.syn) && sign.syn.length ? ('Đồng nghĩa hay thi: ' + sign.syn.join(' · ')) : '';
-    return { ped, ansTxt, synLine };
+    const synLine = info.synEq ? ('Đồng nghĩa: ' + info.synEq) : '';
+    return { info, ansTxt, synLine };
   }
 
   function measureCardHeight(ctx, sign) {
     const topW = IMG_W - 256;
     const fullW = IMG_W - 104;
-    const { ped, ansTxt, synLine } = buildSignBlocks(sign);
+    const { info, ansTxt, synLine } = buildSignData(sign);
 
     let rightH = 26;
     ctx.font = 'bold 23px Arial, sans-serif';
-    rightH += wrapLines(ctx, String(sign.en || '').toUpperCase(), topW).length * 29;
-    ctx.font = 'bold 20px Arial, sans-serif';
-    rightH += wrapLines(ctx, String(sign.vi || '').toUpperCase(), topW).length * 26 + 8;
+    rightH += wrapLines(ctx, `★ ĐÁP ÁN ĐÚNG: CÂU ${sign.ans}`, topW).length * 29;
     ctx.font = 'bold 21px Arial, sans-serif';
-    rightH += wrapLines(ctx, `★ ĐÁP ÁN ${sign.ans}: ${ansTxt}`, topW).length * 28 + 8;
+    rightH += wrapLines(ctx, `${sign.ans}. ${ansTxt}`, topW).length * 27 + 6;
+    ctx.font = 'bold 19px Arial, sans-serif';
+    rightH += wrapLines(ctx, `${String(sign.en || '').toUpperCase()} — ${String(sign.vi || '').toUpperCase()}`, topW).length * 25 + 6;
     const topBlockH = Math.max(198, rightH + 10);
 
     let botH = 14;
-    if (ped.visualFormula) {
+    if (info.visualFormula) {
       ctx.font = 'bold 19px Arial, sans-serif';
-      botH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
+      botH += wrapLines(ctx, '📐 ' + info.visualFormula, fullW).length * 26 + 10;
     }
-    if (ped.chunkGloss) {
+    if (info.chunkGloss) {
       ctx.font = '20px Arial, sans-serif';
-      botH += wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW).length * 27 + 12;
+      botH += wrapLines(ctx, '✂️ DỊCH: ' + info.chunkGloss, fullW).length * 27 + 12;
     }
-    if (ped.eliminationTip) {
-      ctx.font = 'bold 19px Arial, sans-serif';
-      botH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
-    }
-    if (ped.memoryTip) {
+    if (info.wrongReasons && info.wrongReasons.length) {
       ctx.font = '19px Arial, sans-serif';
-      botH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+      info.wrongReasons.forEach((w) => {
+        botH += wrapLines(ctx, w.line, fullW).length * 25 + 5;
+      });
+      botH += 8;
+    }
+    if (info.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      botH += wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).length * 25 + 8;
     }
     if (synLine) {
       ctx.font = 'italic 19px Arial, sans-serif';
@@ -11580,7 +11877,7 @@ const ZaloExporter = (function () {
     ctx.fillText(headerTitle, 30, 46);
     ctx.fillStyle = '#93c5fd';
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText(`Công thức → Dịch chi tiết → Loại bẫy · Biên soạn: ${brand}`, 30, 86);
+    ctx.fillText(`Chốt A/B/C/D · Dịch chi tiết · Loại đích danh từng câu sai · ${brand}`, 30, 86);
 
     let y = topH + 18;
     const topW = IMG_W - 256;
@@ -11591,7 +11888,7 @@ const ZaloExporter = (function () {
       const ch = metrics[i].total;
       const topBlockH = metrics[i].topBlockH;
       const qNum = startNum + i;
-      const { ped, ansTxt, synLine } = buildSignBlocks(s);
+      const { info, ansTxt, synLine } = buildSignData(s);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
@@ -11615,18 +11912,18 @@ const ZaloExporter = (function () {
 
       let ty = y + 36;
       const tx = 220;
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#dc2626';
       ctx.font = 'bold 23px Arial, sans-serif';
-      wrapLines(ctx, String(s.en || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
+      wrapLines(ctx, `★ CÂU ${qNum} → ĐÁP ÁN ĐÚNG: CÂU ${s.ans}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
 
-      ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 20px Arial, sans-serif';
-      wrapLines(ctx, String(s.vi || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 21px Arial, sans-serif';
+      wrapLines(ctx, `${s.ans}. ${ansTxt}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 27; });
 
       ty += 6;
-      ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      wrapLines(ctx, `★ ĐÁP ÁN ${s.ans}: ${ansTxt}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 28; });
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = 'bold 19px Arial, sans-serif';
+      wrapLines(ctx, `${String(s.en || '').toUpperCase()} — ${String(s.vi || '').toUpperCase()}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 25; });
 
       let by = y + topBlockH + 8;
       ctx.strokeStyle = '#e2e8f0';
@@ -11637,8 +11934,8 @@ const ZaloExporter = (function () {
       ctx.stroke();
 
       const bx = 50;
-      if (ped.visualFormula) {
-        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+      if (info.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + info.visualFormula, fullW);
         ctx.fillStyle = '#eff6ff';
         ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
         ctx.fillStyle = '#1e3a8a';
@@ -11646,8 +11943,8 @@ const ZaloExporter = (function () {
         fLines.forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
         by += 10;
       }
-      if (ped.chunkGloss) {
-        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW);
+      if (info.chunkGloss) {
+        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + info.chunkGloss, fullW);
         ctx.fillStyle = '#ecfdf5';
         ctx.fillRect(44, by - 4, IMG_W - 88, gLines.length * 27 + 10);
         ctx.fillStyle = '#065f46';
@@ -11655,20 +11952,23 @@ const ZaloExporter = (function () {
         gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
         by += 12;
       }
-      if (ped.eliminationTip) {
+      if (info.wrongReasons && info.wrongReasons.length) {
         ctx.fillStyle = '#b45309';
-        ctx.font = 'bold 19px Arial, sans-serif';
-        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        ctx.font = '19px Arial, sans-serif';
+        info.wrongReasons.forEach((w) => {
+          wrapLines(ctx, w.line, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+          by += 5;
+        });
         by += 8;
       }
-      if (ped.memoryTip) {
+      if (info.memoryTip) {
         ctx.fillStyle = '#334155';
         ctx.font = '19px Arial, sans-serif';
-        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
         by += 8;
       }
       if (synLine) {
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#1e40af';
         ctx.font = 'italic 19px Arial, sans-serif';
         wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
       }
@@ -11938,7 +12238,7 @@ const QcvnDocx = (function () {
     }).join('');
     const r3 = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${sp.colW}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${optPs}</w:tc></w:tr>`;
 
-    const synStr = Array.isArray(s.syn) && s.syn.length ? s.syn.join(' · ') : '';
+    const synStr = Array.isArray(s.syn) && s.syn.length ? s.syn.join(' = ') : '';
     const notePs = [
       synStr ? P.pXml(P.runXml('Đồng nghĩa: ', { bold: true, sz: noteSz, color: '1E3A8A' }) + P.runXml(synStr, { italic: true, sz: noteSz, color: '334155' }), { before: 4, after: 6, line: 252 }) : '',
       s.trap ? P.pXml(P.runXml('Giải thích: ', { bold: true, sz: noteSz, color: '92400E' }) + P.runXml(s.trap, { sz: noteSz, color: '1F2937' }), { before: 4, after: 6, line: 252 }) : ''

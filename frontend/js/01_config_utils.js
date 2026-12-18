@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '5.3.0',
-  BUILD_LABEL: 'v5.3.0 (Bản GV Thoáng Đẹp Không Dính Chữ + Đủ 180° · Zalo Tư Duy 4 Bước & ④ Dịch)',
+  VERSION: '5.4.0',
+  BUILD_LABEL: 'v5.4.0 (Word-Form Chi Tiết + Loại Cụm Dịch Rõ + Biển Báo Loại Đích Danh A/B/C/D & Đồng Nghĩa =)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

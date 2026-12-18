@@ -11,9 +11,9 @@ const QcvnHandbook = (function () {
     if (guidedBlank && arr.length >= 2) {
       const cp = arr.slice();
       cp[cp.length - 1] = '______________';
-      return 'Đồng nghĩa: ' + cp.join(' · ');
+      return 'Đồng nghĩa: ' + cp.join(' = ');
     }
-    return 'Đồng nghĩa: ' + arr.join(' · ');
+    return 'Đồng nghĩa: ' + arr.join(' = ');
   }
 
   async function exportHandbookDocx(signs, opts, onStep) {

@@ -213,7 +213,7 @@ const QcvnDocx = (function () {
     }).join('');
     const r3 = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${sp.colW}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${optPs}</w:tc></w:tr>`;
 
-    const synStr = Array.isArray(s.syn) && s.syn.length ? s.syn.join(' · ') : '';
+    const synStr = Array.isArray(s.syn) && s.syn.length ? s.syn.join(' = ') : '';
     const notePs = [
       synStr ? P.pXml(P.runXml('Đồng nghĩa: ', { bold: true, sz: noteSz, color: '1E3A8A' }) + P.runXml(synStr, { italic: true, sz: noteSz, color: '334155' }), { before: 4, after: 6, line: 252 }) : '',
       s.trap ? P.pXml(P.runXml('Giải thích: ', { bold: true, sz: noteSz, color: '92400E' }) + P.runXml(s.trap, { sz: noteSz, color: '1F2937' }), { before: 4, after: 6, line: 252 }) : ''

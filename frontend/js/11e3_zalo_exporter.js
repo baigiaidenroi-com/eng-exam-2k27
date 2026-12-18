@@ -1,7 +1,10 @@
 /**
- * 11e3_zalo_exporter.js - Xuất Ảnh Giải Biển Báo Zalo HD 1080px (v5.3)
- * - 3 câu/ảnh dọc siêu nét: Công thức -> ★ Đáp án Đậm Đỏ -> ✂️ Dịch -> ❌ Loại bẫy & Mẹo nhớ -> 🔄 Đồng nghĩa.
- * - Tách đôi chống lộ đề (không in 3 phương án nhiễu) + nướng Brand-Lock & Watermark vào điểm ảnh PNG.
+ * 11e3_zalo_exporter.js - Xuất Ảnh Giải Biển Báo Zalo HD 1080px Súc Tích & Đích Danh Từng Câu Sai (v5.4)
+ * - 3 câu/ảnh dọc siêu nét:
+ *   ★ CÂU X → ĐÁP ÁN ĐÚNG: A/B/C/D + nội dung câu đúng
+ *   📐 Công thức nhận diện · ✂️ Dịch (theo cụm)
+ *   ❌ Loại 3 câu sai đích danh (Loại A vì..., Loại B vì..., Loại D vì...) — súc tích, không chung chung!
+ *   💡 Mẹo nhớ · 🔄 Đồng nghĩa (cách nhau bằng dấu =)
  */
 
 const ZaloExporter = (function () {
@@ -31,44 +34,49 @@ const ZaloExporter = (function () {
     return lines;
   }
 
-  function buildSignBlocks(sign) {
-    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: sign.trap || '' };
+  function buildSignData(sign) {
+    const info = window.SignPedagogy
+      ? SignPedagogy.analyzeSignFull(sign)
+      : { visualFormula: '', chunkGloss: '', wrongReasons: [], memoryTip: sign.trap || '', synEq: (sign.syn || []).join(' = ') };
     const ansIdx = ['A', 'B', 'C', 'D'].indexOf(sign.ans);
     const ansTxt = ansIdx >= 0 ? (sign.opts[ansIdx] || '') : '';
-    const synLine = Array.isArray(sign.syn) && sign.syn.length ? ('Đồng nghĩa hay thi: ' + sign.syn.join(' · ')) : '';
-    return { ped, ansTxt, synLine };
+    const synLine = info.synEq ? ('Đồng nghĩa: ' + info.synEq) : '';
+    return { info, ansTxt, synLine };
   }
 
   function measureCardHeight(ctx, sign) {
     const topW = IMG_W - 256;
     const fullW = IMG_W - 104;
-    const { ped, ansTxt, synLine } = buildSignBlocks(sign);
+    const { info, ansTxt, synLine } = buildSignData(sign);
 
     let rightH = 26;
     ctx.font = 'bold 23px Arial, sans-serif';
-    rightH += wrapLines(ctx, String(sign.en || '').toUpperCase(), topW).length * 29;
-    ctx.font = 'bold 20px Arial, sans-serif';
-    rightH += wrapLines(ctx, String(sign.vi || '').toUpperCase(), topW).length * 26 + 8;
+    rightH += wrapLines(ctx, `★ ĐÁP ÁN ĐÚNG: CÂU ${sign.ans}`, topW).length * 29;
     ctx.font = 'bold 21px Arial, sans-serif';
-    rightH += wrapLines(ctx, `★ ĐÁP ÁN ${sign.ans}: ${ansTxt}`, topW).length * 28 + 8;
+    rightH += wrapLines(ctx, `${sign.ans}. ${ansTxt}`, topW).length * 27 + 6;
+    ctx.font = 'bold 19px Arial, sans-serif';
+    rightH += wrapLines(ctx, `${String(sign.en || '').toUpperCase()} — ${String(sign.vi || '').toUpperCase()}`, topW).length * 25 + 6;
     const topBlockH = Math.max(198, rightH + 10);
 
     let botH = 14;
-    if (ped.visualFormula) {
+    if (info.visualFormula) {
       ctx.font = 'bold 19px Arial, sans-serif';
-      botH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
+      botH += wrapLines(ctx, '📐 ' + info.visualFormula, fullW).length * 26 + 10;
     }
-    if (ped.chunkGloss) {
+    if (info.chunkGloss) {
       ctx.font = '20px Arial, sans-serif';
-      botH += wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW).length * 27 + 12;
+      botH += wrapLines(ctx, '✂️ DỊCH: ' + info.chunkGloss, fullW).length * 27 + 12;
     }
-    if (ped.eliminationTip) {
-      ctx.font = 'bold 19px Arial, sans-serif';
-      botH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
-    }
-    if (ped.memoryTip) {
+    if (info.wrongReasons && info.wrongReasons.length) {
       ctx.font = '19px Arial, sans-serif';
-      botH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+      info.wrongReasons.forEach((w) => {
+        botH += wrapLines(ctx, w.line, fullW).length * 25 + 5;
+      });
+      botH += 8;
+    }
+    if (info.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      botH += wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).length * 25 + 8;
     }
     if (synLine) {
       ctx.font = 'italic 19px Arial, sans-serif';
@@ -123,7 +131,7 @@ const ZaloExporter = (function () {
     ctx.fillText(headerTitle, 30, 46);
     ctx.fillStyle = '#93c5fd';
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText(`Công thức → Dịch chi tiết → Loại bẫy · Biên soạn: ${brand}`, 30, 86);
+    ctx.fillText(`Chốt A/B/C/D · Dịch chi tiết · Loại đích danh từng câu sai · ${brand}`, 30, 86);
 
     let y = topH + 18;
     const topW = IMG_W - 256;
@@ -134,7 +142,7 @@ const ZaloExporter = (function () {
       const ch = metrics[i].total;
       const topBlockH = metrics[i].topBlockH;
       const qNum = startNum + i;
-      const { ped, ansTxt, synLine } = buildSignBlocks(s);
+      const { info, ansTxt, synLine } = buildSignData(s);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
@@ -158,18 +166,18 @@ const ZaloExporter = (function () {
 
       let ty = y + 36;
       const tx = 220;
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#dc2626';
       ctx.font = 'bold 23px Arial, sans-serif';
-      wrapLines(ctx, String(s.en || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
+      wrapLines(ctx, `★ CÂU ${qNum} → ĐÁP ÁN ĐÚNG: CÂU ${s.ans}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 29; });
 
-      ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 20px Arial, sans-serif';
-      wrapLines(ctx, String(s.vi || '').toUpperCase(), topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 26; });
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 21px Arial, sans-serif';
+      wrapLines(ctx, `${s.ans}. ${ansTxt}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 27; });
 
       ty += 6;
-      ctx.fillStyle = '#dc2626';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      wrapLines(ctx, `★ ĐÁP ÁN ${s.ans}: ${ansTxt}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 28; });
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = 'bold 19px Arial, sans-serif';
+      wrapLines(ctx, `${String(s.en || '').toUpperCase()} — ${String(s.vi || '').toUpperCase()}`, topW).forEach((ln) => { ctx.fillText(ln, tx, ty); ty += 25; });
 
       let by = y + topBlockH + 8;
       ctx.strokeStyle = '#e2e8f0';
@@ -180,8 +188,8 @@ const ZaloExporter = (function () {
       ctx.stroke();
 
       const bx = 50;
-      if (ped.visualFormula) {
-        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+      if (info.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + info.visualFormula, fullW);
         ctx.fillStyle = '#eff6ff';
         ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
         ctx.fillStyle = '#1e3a8a';
@@ -189,8 +197,8 @@ const ZaloExporter = (function () {
         fLines.forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
         by += 10;
       }
-      if (ped.chunkGloss) {
-        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + ped.chunkGloss, fullW);
+      if (info.chunkGloss) {
+        const gLines = wrapLines(ctx, '✂️ DỊCH: ' + info.chunkGloss, fullW);
         ctx.fillStyle = '#ecfdf5';
         ctx.fillRect(44, by - 4, IMG_W - 88, gLines.length * 27 + 10);
         ctx.fillStyle = '#065f46';
@@ -198,20 +206,23 @@ const ZaloExporter = (function () {
         gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
         by += 12;
       }
-      if (ped.eliminationTip) {
+      if (info.wrongReasons && info.wrongReasons.length) {
         ctx.fillStyle = '#b45309';
-        ctx.font = 'bold 19px Arial, sans-serif';
-        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        ctx.font = '19px Arial, sans-serif';
+        info.wrongReasons.forEach((w) => {
+          wrapLines(ctx, w.line, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+          by += 5;
+        });
         by += 8;
       }
-      if (ped.memoryTip) {
+      if (info.memoryTip) {
         ctx.fillStyle = '#334155';
         ctx.font = '19px Arial, sans-serif';
-        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
         by += 8;
       }
       if (synLine) {
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#1e40af';
         ctx.font = 'italic 19px Arial, sans-serif';
         wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
       }

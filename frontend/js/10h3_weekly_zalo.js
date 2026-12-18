@@ -1,8 +1,8 @@
 /**
- * 10h3_weekly_zalo.js - Gói Ảnh Giải Zalo Tuần Chuẩn Sư Phạm (v5.3)
- * - Ảnh 1–2: Giải Biển báo Phần A (6 câu -> 3 câu/ảnh: Công thức + Đáp án Đỏ + ✂️ Dịch + Loại bẫy).
- * - Ảnh 3–4: Giải Biển báo Phần B (7–8 câu đúng Tầng Lớp 6/7/8/9: Công thức + ✂️ Dịch + Mẹo nhớ).
- * - Ảnh 5–6: Giải Từ điển Oxford (2 mục/ảnh: ① Nhìn thấy -> ② Loại bỏ -> ③ Chốt -> ④ Dịch).
+ * 10h3_weekly_zalo.js - Gói Ảnh Giải Zalo Tuần Súc Tích & Đích Danh Từng Câu Sai (v5.4)
+ * - Phần A (6 câu MCQ): ★ ĐÁP ÁN ĐÚNG: CÂU A/B/C/D + Loại đích danh 3 câu sai + ✂️ Dịch + Đồng nghĩa (=).
+ * - Phần B (7–8 câu theo Tầng Lớp 6/7/8/9): Khớp đúng định dạng phiếu HS + phân tích cụ thể 3 bẫy sai + Đồng nghĩa (=).
+ * - Từ điển Oxford (2 mục/ảnh): ① Công thức Word-Form -> ② Loại bỏ (dịch rõ cụm sai!) -> ③ Chốt -> ④ Dịch.
  */
 
 const WeeklyZalo = (function () {
@@ -32,28 +32,36 @@ const WeeklyZalo = (function () {
   }
 
   function buildPartBHeadline(partB, ansObj) {
-    if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}]: ${ansObj.answerText}`;
-    if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → NỐI [${ansObj.answerLetter}] (ĐỒNG NGHĨA): ${ansObj.answerText}`;
-    if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → CHỌN HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
-    return `★ CÂU ${ansObj.qNum} → TỪ KHÓA ĐÚNG: ${ansObj.phrase}`;
+    if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
+    if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
+    if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
+    return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐIỀN: ${ansObj.phrase} (Câu hỏi A/B/C/D: CÂU ${ansObj.sign.ans})`;
   }
 
   function buildPartBData(partB, a) {
-    const ped = window.PedagogyEngine ? PedagogyEngine.analyzeSignPedagogy(a.sign) : { visualFormula: '', eliminationTip: '', chunkGloss: '', memoryTip: a.sign.trap || '' };
-    let glossLine = ped.chunkGloss;
+    const info = window.SignPedagogy
+      ? SignPedagogy.analyzeSignFull(a.sign)
+      : { visualFormula: '', chunkGloss: '', wrongReasons: [], memoryTip: a.sign.trap || '', synEq: (a.sign.syn || []).join(' = ') };
+    let glossLine = info.chunkGloss;
     if (partB.mode === 'REVERSE_IMG' && a.situation && window.PedagogyEngine) {
       glossLine = PedagogyEngine.glossChunkSentence(a.situation, '', '');
     } else if (partB.mode === 'RECALL_FILL' && window.PedagogyEngine) {
-      glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, a.sign.vi.toLowerCase());
+      glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, String(a.sign.vi || '').toLowerCase());
     }
-    const synLine = Array.isArray(a.sign.syn) && a.sign.syn.length ? ('Đồng nghĩa hay thi: ' + a.sign.syn.join(' · ')) : '';
-    return { ped, glossLine, synLine };
+    const synLine = info.synEq ? ('Đồng nghĩa: ' + info.synEq) : '';
+    // For RECALL_FILL, show the 3 specific traps cleanly as bullet reasons without confusing paper letters
+    const trapLines = (info.wrongReasons || []).map((w) =>
+      partB.mode === 'RECALL_FILL'
+        ? `❌ Bẫy sai hay gặp: nói "${w.snippet}"` + (w.vi ? ` (${w.vi})` : '') + ` → ${w.why}.`
+        : w.line
+    );
+    return { info, glossLine, synLine, trapLines };
   }
 
   function measureCardH(ctx, partB, a) {
     const topW = IMG_W - 256;
     const fullW = IMG_W - 104;
-    const { ped, glossLine, synLine } = buildPartBData(partB, a);
+    const { info, glossLine, synLine, trapLines } = buildPartBData(partB, a);
 
     let rH = 26;
     ctx.font = 'bold 22px Arial, sans-serif';
@@ -63,21 +71,22 @@ const WeeklyZalo = (function () {
     const topBlockH = Math.max(198, rH + 10);
 
     let bH = 14;
-    if (ped.visualFormula) {
+    if (info.visualFormula) {
       ctx.font = 'bold 19px Arial, sans-serif';
-      bH += wrapLines(ctx, '📐 ' + ped.visualFormula, fullW).length * 26 + 10;
+      bH += wrapLines(ctx, '📐 ' + info.visualFormula, fullW).length * 26 + 10;
     }
     if (glossLine) {
       ctx.font = '20px Arial, sans-serif';
       bH += wrapLines(ctx, '✂️ DỊCH: ' + glossLine, fullW).length * 27 + 12;
     }
-    if (ped.eliminationTip) {
-      ctx.font = 'bold 19px Arial, sans-serif';
-      bH += wrapLines(ctx, ped.eliminationTip, fullW).length * 26 + 8;
-    }
-    if (ped.memoryTip) {
+    if (trapLines.length) {
       ctx.font = '19px Arial, sans-serif';
-      bH += wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).length * 25 + 8;
+      trapLines.forEach((tl) => { bH += wrapLines(ctx, tl, fullW).length * 25 + 5; });
+      bH += 8;
+    }
+    if (info.memoryTip) {
+      ctx.font = '19px Arial, sans-serif';
+      bH += wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).length * 25 + 8;
     }
     if (synLine) {
       ctx.font = 'italic 19px Arial, sans-serif';
@@ -144,7 +153,7 @@ const WeeklyZalo = (function () {
       const a = answersSlice[i];
       const ch = metrics[i].total;
       const topBlockH = metrics[i].topBlockH;
-      const { ped, glossLine, synLine } = buildPartBData(partB, a);
+      const { info, glossLine, synLine, trapLines } = buildPartBData(partB, a);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(24, y, IMG_W - 48, ch);
@@ -186,8 +195,8 @@ const WeeklyZalo = (function () {
       ctx.stroke();
 
       const bx = 50;
-      if (ped.visualFormula) {
-        const fLines = wrapLines(ctx, '📐 ' + ped.visualFormula, fullW);
+      if (info.visualFormula) {
+        const fLines = wrapLines(ctx, '📐 ' + info.visualFormula, fullW);
         ctx.fillStyle = '#eff6ff';
         ctx.fillRect(44, by - 4, IMG_W - 88, fLines.length * 26 + 10);
         ctx.fillStyle = '#1e3a8a';
@@ -204,20 +213,23 @@ const WeeklyZalo = (function () {
         gLines.forEach((ln) => { ctx.fillText(ln, bx, by + 19); by += 27; });
         by += 12;
       }
-      if (ped.eliminationTip) {
+      if (trapLines.length) {
         ctx.fillStyle = '#b45309';
-        ctx.font = 'bold 19px Arial, sans-serif';
-        wrapLines(ctx, ped.eliminationTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 26; });
+        ctx.font = '19px Arial, sans-serif';
+        trapLines.forEach((tl) => {
+          wrapLines(ctx, tl, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+          by += 5;
+        });
         by += 8;
       }
-      if (ped.memoryTip) {
+      if (info.memoryTip) {
         ctx.fillStyle = '#334155';
         ctx.font = '19px Arial, sans-serif';
-        wrapLines(ctx, '💡 Mẹo nhớ: ' + ped.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
+        wrapLines(ctx, '💡 Mẹo nhớ: ' + info.memoryTip, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
         by += 8;
       }
       if (synLine) {
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#1e40af';
         ctx.font = 'italic 19px Arial, sans-serif';
         wrapLines(ctx, '🔄 ' + synLine, fullW).forEach((ln) => { ctx.fillText(ln, bx, by + 18); by += 25; });
       }
