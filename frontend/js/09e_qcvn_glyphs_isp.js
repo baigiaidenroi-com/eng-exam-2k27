@@ -74,9 +74,9 @@ const QcvnGlyphsISP = (function () {
 
       /* === GROUP S: SUPPLEMENTARY PANELS === */
       case 's_scope':
-        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '500m'}</text>`;
+        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="20" fill="${ink}">${p || '500m'}</text>`;
       case 's_dist':
-        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${ink}">${p || '200m'}</text>`;
+        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="${ink}">${p || '200m'}</text>`;
       case 's_arr_right':
         return `<line x1="22" y1="50" x2="66" y2="50" stroke="${ink}" stroke-width="9"/><polygon points="80,50 61,36 61,64" fill="${ink}"/>`;
       case 's_arr_both':

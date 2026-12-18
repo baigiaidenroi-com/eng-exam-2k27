@@ -100,7 +100,7 @@ const UiWeeklyPlan = (function () {
     return `
       <div style="margin-top:8px;padding-top:8px;border-top:1.5px dashed #2563eb">
         <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">${escHtml(partB.title)}</div>
-        <div style="display:grid;grid-template-columns:repeat(${partB.answers.length},minmax(0,1fr));gap:5px">
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px">
           ${partB.answers.map((a) => `
             <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:5px;text-align:center">
               <div class="wk-sign-svg" style="width:46px;height:46px">${QcvnSvg.renderSvg(a.sign)}</div>
@@ -199,7 +199,7 @@ const UiWeeklyPlan = (function () {
             <div class="wk-big-ico">&#x2B07;</div>
             <div>
               <strong>1. Tải Phiếu Học Sinh (Khít 2 Mặt A4)</strong>
-              <span>Mặt 1: ${packet.allSigns.length} Biển (A+B) · Mặt 2: ${packet.dicts.length} Từ Oxford</span>
+              <span>Chữ >= 10pt · Mặt 2 kèm Hướng Dẫn Tư Duy in ngược 180°</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
@@ -213,7 +213,7 @@ const UiWeeklyPlan = (function () {
             <div class="wk-big-ico">&#x1F4F1;</div>
             <div>
               <strong>3. Tải 4 Ảnh Giải Zalo (Đúng Tầng ${packet.tierInfo.tier || 'Thường'})</strong>
-              <span>2 ảnh Phần A + 1 ảnh Phần B + 1 ảnh Từ điển HD</span>
+              <span>1 ảnh Phần A + 2 ảnh Phần B + 1 ảnh Từ điển HD</span>
             </div>
           </button>
         </div>
@@ -236,7 +236,7 @@ const UiWeeklyPlan = (function () {
       <div class="form-grid cols-2">
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · Phần A (9 Trắc nghiệm) + Phần B (${packet.partB.signs.length} Biển Tầng ${packet.tierInfo.tier || 'Thường'})</h4>
+            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · Phần A (6 Trắc nghiệm) + Phần B (${packet.partB.signs.length} Biển Tầng ${packet.tierInfo.tier || 'Thường'})</h4>
             <span class="chip chip-blue">Gồm ${pubCnt} biển Nhóm 6</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
@@ -266,6 +266,13 @@ const UiWeeklyPlan = (function () {
                 ${(e.q || []).map((qObj, qi) => `<div style="font-size:12.5px;margin-top:3px"><strong>${idx * 2 + qi + 1}.</strong> ${OxIcons.renderWebSentence(qObj, st.wordCountBlanks, false)}</div>`).join('')}
               </div>`).join('')}
           </div>
+          ${window.DictGuidePng ? `
+            <div style="margin-top:8px;padding:7px 9px;background:#eff6ff;border:1px dashed #3b82f6;border-radius:6px;font-size:11.5px">
+              <strong style="color:#1e3a8a">&#x1F504; Section Hướng Dẫn Tư Duy (Sẽ in chữ ngược 180° ở đáy Mặt 2 — Không có đáp án):</strong>
+              ${packet.dicts.map((e, ei) => (e.q || []).map((qObj, qi) =>
+                `<div style="margin-top:2px;color:#1e293b"><strong>Câu ${ei * 2 + qi + 1}:</strong> ${escHtml(DictGuidePng.buildQuestionHint(e, qObj))}</div>`
+              ).join('')).join('')}
+            </div>` : ''}
         </div>
       </div>`;
   }

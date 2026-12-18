@@ -74,7 +74,8 @@ const QcvnSvg = (function () {
       body = `<circle cx="50" cy="50" r="43" fill="${pal.blue}" stroke="${pal.red}" stroke-width="8.8"/>${marks}${slash1}${slash2}`;
     } else if (tpl === 'P_END') {
       body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="#111827" stroke-width="3.5"/>` +
-        inner + `<g stroke="#111827" stroke-width="3"><line x1="20" y1="73" x2="73" y2="20"/><line x1="25" y1="78" x2="78" y2="25"/><line x1="30" y1="83" x2="83" y2="30"/></g>`;
+        `<g stroke="#111827" stroke-width="2.2" opacity="0.55"><line x1="18" y1="74" x2="74" y2="18"/><line x1="23" y1="79" x2="79" y2="23"/><line x1="28" y1="84" x2="84" y2="28"/></g>` +
+        inner;
     } else if (tpl === 'R_STOP') {
       body = `<polygon points="31,7 69,7 93,31 93,69 69,93 31,93 7,69 7,31" fill="${pal.red}"/>` +
         `<polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#fff" stroke-width="2.6"/>` + inner;

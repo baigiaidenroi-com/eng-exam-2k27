@@ -63,7 +63,7 @@ const QcvnGlyphsExt2 = (function () {
       case 'p2_zone_nopark':
         return `<circle cx="50" cy="44" r="24" fill="${blue}" stroke="${red}" stroke-width="5.5"/><line x1="34" y1="28" x2="66" y2="60" stroke="${red}" stroke-width="5"/><text x="50" y="84" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || 'ZONE'}</text>`;
       case 'p2_zone_30':
-        return `<circle cx="50" cy="44" r="24" fill="#fff" stroke="${red}" stroke-width="5.5"/><text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${ink}">${p || '30'}</text><text x="50" y="84" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">ZONE</text>`;
+        return `<circle cx="50" cy="44" r="24" fill="#fff" stroke="${red}" stroke-width="5.5"/><text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="${ink}">${p || '30'}</text><text x="50" y="84" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">ZONE</text>`;
 
       /* === W EXTRA === */
       case 'w2_minor_right':
@@ -109,7 +109,7 @@ const QcvnGlyphsExt2 = (function () {
       case 'r2_lane_truck_bus':
         return miniTruck(white, 34, 42, 0.45) + `<rect x="52" y="32" width="28" height="18" rx="3" fill="${white}"/><line x1="50" y1="78" x2="50" y2="62" stroke="${white}" stroke-width="5"/><polygon points="50,55 42,65 58,65" fill="${white}"/>`;
       case 'r2_reg_zone':
-        return `<circle cx="50" cy="44" r="22" fill="none" stroke="${white}" stroke-width="4"/><text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${white}">${p || '50'}</text><text x="50" y="80" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">ZONE</text>`;
+        return `<circle cx="50" cy="44" r="22" fill="none" stroke="${white}" stroke-width="4"/><text x="50" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="${white}">${p || '50'}</text><text x="50" y="80" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">ZONE</text>`;
 
       /* === I EXTRA === */
       case 'i2_dead_left':
@@ -137,16 +137,16 @@ const QcvnGlyphsExt2 = (function () {
       case 'i2_bridge_name':
         const tBN = p || 'CẦU SÀI GÒN'; const szBN = fitF(tBN, 66, 10.5, 7.5); return `<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${white}">TÊN CẦU</text><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBN}" fill="${white}">${tBN}</text>`;
       case 'i2_work_500':
-        return `<polygon points="50,20 74,56 26,56" fill="#ffde00" stroke="${red}" stroke-width="4"/><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${white}">${p || '500m'}</text>`;
+        return `<polygon points="50,20 74,56 26,56" fill="#ffde00" stroke="${red}" stroke-width="4"/><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">${p || '500m'}</text>`;
       case 'i2_park_disabled':
         return `<text x="34" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="${white}">P</text><circle cx="62" cy="40" r="5" fill="${white}"/><path d="M62,46 V58 H73 L77,70" fill="none" stroke="${white}" stroke-width="4.5" stroke-linecap="round"/><path d="M55,54 A10,10 0 1 0 69,66" fill="none" stroke="${white}" stroke-width="4"/>`;
       case 'i2_hwy_spd': {
         const parts = (p || '120|60').split('|');
-        return `<circle cx="50" cy="34" r="16" fill="#fff" stroke="${red}" stroke-width="4.5"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '120'}</text>
-          <circle cx="50" cy="69" r="15" fill="${blue}" stroke="#fff" stroke-width="2"/><text x="50" y="74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">${parts[1] || '60'}</text>`;
+        return `<circle cx="50" cy="33" r="18" fill="#fff" stroke="${red}" stroke-width="4"/><text x="50" y="39" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14.5" fill="${ink}">${parts[0] || '120'}</text>
+          <circle cx="50" cy="69" r="17" fill="${blue}" stroke="#fff" stroke-width="2"/><text x="50" y="75" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff">${parts[1] || '60'}</text>`;
       }
       case 'i2_hwy_gap':
-        return `${miniCar(white, 30, 38, 0.34)}${miniCar(white, 70, 38, 0.34)}<line x1="34" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="4"/><text x="50" y="79" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${white}">${p || '100m'}</text>`;
+        return `${miniCar(white, 30, 38, 0.34)}${miniCar(white, 70, 38, 0.34)}<line x1="34" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="4"/><text x="50" y="79" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${white}">${p || '100m'}</text>`;
       case 'i2_hwy_merge':
         return `<line x1="40" y1="78" x2="40" y2="28" stroke="${white}" stroke-width="8"/><polygon points="40,18 30,32 50,32" fill="${white}"/><path d="M70,78 L46,48" stroke="${white}" stroke-width="6.5" stroke-linecap="round"/>`;
 

@@ -10,7 +10,7 @@ import pathlib
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_VERSION = "5.1.0"
+APP_VERSION = "5.2.0"
 APP_NAME = "ENG-EXAM STUDIO"
 APP_SHORT = "EngExam"
 

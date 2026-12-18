@@ -50,16 +50,16 @@ const QcvnGlyphsExt = (function () {
       case 'p_lane_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="30" cy="40" r="17" fill="#fff" stroke="${red}" stroke-width="3.8"/><text x="30" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="17" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="70" cy="40" r="17" fill="#fff" stroke="${red}" stroke-width="3.8"/><text x="70" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="17" fill="${ink}">${parts[1] || '60'}</text>
           <line x1="31" y1="78" x2="31" y2="62" stroke="${white}" stroke-width="4"/><polygon points="31,56 25,64 37,64" fill="${white}"/>
           <line x1="69" y1="78" x2="69" y2="62" stroke="${white}" stroke-width="4"/><polygon points="69,56 63,64 75,64" fill="${white}"/>`;
       }
       case 'p_veh_speed': {
         const parts = (p || '80|60').split('|');
         return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
-          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[0] || '80'}</text>
-          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11.5" fill="${ink}">${parts[1] || '60'}</text>
+          <circle cx="30" cy="37" r="16.5" fill="#fff" stroke="${red}" stroke-width="3.6"/><text x="30" y="43" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="70" cy="37" r="16.5" fill="#fff" stroke="${red}" stroke-width="3.6"/><text x="70" y="43" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${parts[1] || '60'}</text>
           ${miniCar(white, 31, 68, 0.36)}${miniTruck(white, 69, 68, 0.36)}`;
       }
       case 'p_no_straight':
@@ -87,7 +87,7 @@ const QcvnGlyphsExt = (function () {
       case 'w_expr_ahead':
         return `<polygon points="36,78 44,44 47,44 43,78" fill="${ink}"/><polygon points="64,78 56,44 53,44 57,78" fill="${ink}"/><rect x="30" y="54" width="40" height="6" fill="${ink}"/>`;
       case 'w_clearance':
-        const tC = p || '4.2m'; const szC = fitF(tC, 36, 14, 9); return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szC}" fill="${ink}">${tC}</text>`;
+        const tC = p || '4.2m'; const szC = fitF(tC, 46, 18, 12); return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szC}" fill="${ink}">${tC}</text>`;
       case 'w_rail_bars':
         return `<g fill="${red}"><polygon points="30,18 70,32 70,42 30,28"/><polygon points="30,42 70,56 70,66 30,52"/><polygon points="30,66 70,80 70,90 30,76"/></g>`;
       case 'w_slow_bi':
@@ -159,9 +159,9 @@ const QcvnGlyphsExt = (function () {
 
       /* === EXTENDED S === */
       case 's_bridge_wt':
-        const tBW = p || '10t / 15t'; const szBW = fitF(tBW, 68, 13, 8); return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBW}" fill="${ink}">${tBW}</text>`;
+        const tBW = p || '10t / 15t'; const szBW = fitF(tBW, 74, 16, 11); return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szBW}" fill="${ink}">${tBW}</text>`;
       case 's_axle_sub':
-        const tAX = (p || '6t/trục').replace('truc', 'trục'); const szAX = fitF(tAX, 68, 13.5, 8); return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAX}" fill="${ink}">${tAX}</text>`;
+        const tAX = (p || '6t/trục').replace('truc', 'trục'); const szAX = fitF(tAX, 74, 16.5, 11); return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szAX}" fill="${ink}">${tAX}</text>`;
       case 's_except':
         const tEX = p || 'EXCEPT BUSES'; const szEX = fitF(tEX, 68, 10.5, 7.5); return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10.5" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${szEX}" fill="${ink}">${tEX}</text>`;
       case 's_ice_fog':

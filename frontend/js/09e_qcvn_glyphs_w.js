@@ -36,9 +36,9 @@ const QcvnGlyphsW = (function () {
       case 'w_two_way_cross':
         return `<line x1="35" y1="54" x2="67" y2="54" stroke="${ink}" stroke-width="5"/><polygon points="75,54 64,47 64,61" fill="${ink}"/><line x1="65" y1="70" x2="33" y2="70" stroke="${ink}" stroke-width="5"/><polygon points="25,70 36,63 36,77" fill="${ink}"/>`;
       case 'w_slope_down':
-        return `<polygon points="24,80 76,80 24,54" fill="${ink}"/><text x="56" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10%'}</text>`;
+        return `<polygon points="24,80 76,80 24,54" fill="${ink}"/><text x="56" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="17" fill="${ink}">${p || '10%'}</text>`;
       case 'w_slope_up':
-        return `<polygon points="24,80 76,80 76,54" fill="${ink}"/><text x="44" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10%'}</text>`;
+        return `<polygon points="24,80 76,80 76,54" fill="${ink}"/><text x="44" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="17" fill="${ink}">${p || '10%'}</text>`;
       case 'w_bumpy':
         return `<path d="M22,76 H30 Q39,58 48,76 Q57,58 66,76 H78 V80 H22 Z" fill="${ink}"/>`;
       case 'w_hump':

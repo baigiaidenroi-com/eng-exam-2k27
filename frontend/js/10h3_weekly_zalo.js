@@ -61,19 +61,19 @@ const WeeklyZalo = (function () {
     return Math.max(202, h + 26);
   }
 
-  async function renderPartBZaloPng(packet, opts) {
+  async function renderPartBZaloPng(packet, answersSlice, partPageIdx, partTotalPages, opts) {
     const partB = packet.partB;
     const wk = packet.weekInfo;
     const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
     const cls = String(opts.classTag || '').trim();
-    const hdrTitle = `ĐÁP ÁN PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''}`;
+    const hdrTitle = `ĐÁP ÁN PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (${partPageIdx}/${partTotalPages})`;
     const hdrSub = `Khối ${packet.grade} · HK${wk.sem} · Tuần ${wk.weekInSem} (Unit ${wk.unit}${wk.part}) · ${brand}`;
 
     const probe = document.createElement('canvas');
     probe.width = IMG_W;
     probe.height = 100;
     const pCtx = probe.getContext('2d');
-    const heights = partB.answers.map((a) => measureCardH(pCtx, partB, a));
+    const heights = answersSlice.map((a) => measureCardH(pCtx, partB, a));
     probe.width = 0;
 
     const topH = 112;
@@ -115,8 +115,8 @@ const WeeklyZalo = (function () {
 
     let y = topH + 18;
     const maxW = IMG_W - 252;
-    for (let i = 0; i < partB.answers.length; i++) {
-      const a = partB.answers[i];
+    for (let i = 0; i < answersSlice.length; i++) {
+      const a = answersSlice[i];
       const ch = heights[i];
 
       ctx.fillStyle = '#ffffff';
@@ -204,20 +204,21 @@ const WeeklyZalo = (function () {
         files.push({ path: `1_Zalo_BienBao_${tag}_${p + 1}of${pages}_${stamp}.png`, bytes: r.bytes });
       }
     } else {
-      // Image 1: Part A (Câu 1–5)
-      if (onStep) onStep(1, 4, 'Ảnh 1/4: Biển báo Phần A (Câu 1–5)');
-      const r1 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(0, 5), 1, 1, 2, opts);
-      files.push({ path: `1_Zalo_BienBao_PhanA_1of2_${tag}_${stamp}.png`, bytes: r1.bytes });
+      // Image 1: Part A (6 MCQ: Câu 1–6)
+      if (onStep) onStep(1, 4, 'Ảnh 1/4: Biển báo Phần A (Câu 1–6)');
+      const r1 = await ZaloExporter.renderSinglePagePng(packet.partA, 1, 1, 1, opts);
+      files.push({ path: `1_Zalo_BienBao_PhanA_${tag}_${stamp}.png`, bytes: r1.bytes });
 
-      // Image 2: Part A (Câu 6–9)
-      if (onStep) onStep(2, 4, 'Ảnh 2/4: Biển báo Phần A (Câu 6–9)');
-      const r2 = await ZaloExporter.renderSinglePagePng(packet.partA.slice(5, 9), 6, 2, 2, opts);
-      files.push({ path: `2_Zalo_BienBao_PhanA_2of2_${tag}_${stamp}.png`, bytes: r2.bytes });
+      // Image 2 & 3: Part B (7–8 Tier-specific items split cleanly 4 + 3/4)
+      const ansB = packet.partB.answers || [];
+      const midB = Math.ceil(ansB.length / 2);
+      if (onStep) onStep(2, 4, `Ảnh 2/4: Phần B (${packet.tierInfo.shortName} · 1/2)`);
+      const r2 = await renderPartBZaloPng(packet, ansB.slice(0, midB), 1, 2, opts);
+      files.push({ path: `2_Zalo_BienBao_PhanB_1of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r2.bytes });
 
-      // Image 3: Part B (Tier-specific Câu 10–13/14)
-      if (onStep) onStep(3, 4, `Ảnh 3/4: Biển báo Phần B (${packet.tierInfo.shortName})`);
-      const r3 = await renderPartBZaloPng(packet, opts);
-      files.push({ path: `3_Zalo_BienBao_PhanB_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r3.bytes });
+      if (onStep) onStep(3, 4, `Ảnh 3/4: Phần B (${packet.tierInfo.shortName} · 2/2)`);
+      const r3 = await renderPartBZaloPng(packet, ansB.slice(midB), 2, 2, opts);
+      files.push({ path: `3_Zalo_BienBao_PhanB_2of2_Tang${packet.tierInfo.tier}_${tag}_${stamp}.png`, bytes: r3.bytes });
     }
 
     // Image 4: Oxford Dictionary (3 or 4 entries)

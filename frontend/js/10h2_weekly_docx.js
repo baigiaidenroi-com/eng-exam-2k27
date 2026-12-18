@@ -1,16 +1,18 @@
 /**
- * 10h2_weekly_docx.js - Xuất Phiếu Tuần 1 Tờ A4 Hai Mặt TỰ CO GIÃN KÍN TRANG (v5.1)
- * - Dùng WeeklyAutoFit chọn cỡ chữ + cỡ hình LỚN NHẤT kín 88–95% trang A4 mà 100% đúng 2 trang.
- * - Mặt 1: Phần A (9 Biển 3x3) + Phần B (4–5 Biển Tầng 6/7/8/9) tự động phóng to hình (tới 2.3cm) & chữ (tới 9.5pt).
- * - Mặt 2: 3 từ -> 1 cột Oxford chuẩn đề thi (10–11.5pt); 4 từ -> 2 cột 2x2 (9–10.5pt) + khung Tự chấm / Chấm nhanh giãn đều cuối trang.
+ * 10h2_weekly_docx.js - Xuất Phiếu Tuần 2 Mặt A4 (Min 10pt HS · 2x3 + 2x4 · HD Tư Duy Chữ Ngược 180°) (v5.2)
+ * - Mặt 1: 6 Trắc nghiệm (2x3) + 7–8 Biển Phần B (2x4 rộng rãi 49mm/ô), hình to tới 2.2cm, chữ HS >= 10pt.
+ *   * Lớp 9 (Tự điền từ khóa): Bỏ hoàn toàn dòng chấm ..... thừa; chia 1–2 dòng cách rộng rãi (line 360) để viết tay thoải mái.
+ * - Mặt 2: 3–4 Mục Từ điển Oxford (>= 10pt) + dải điểm tự chấm +
+ *   SECTION RIÊNG bên dưới in ảnh 300 DPI xoay ngược 180° "HƯỚNG DẪN TƯ DUY SUY LUẬN (KHÔNG ĐÁP ÁN)" cỡ chữ TO 10–10.5pt!
  */
 
 const WeeklyDocx = (function () {
   const SPEC = {
     pgSz: '<w:pgSz w:w="11906" w:h="16838"/>',
-    pgMar: '<w:pgMar w:top="340" w:right="397" w:bottom="340" w:left="397" w:header="140" w:footer="170" w:gutter="0"/>',
+    pgMar: '<w:pgMar w:top="310" w:right="397" w:bottom="310" w:left="397" w:header="130" w:footer="160" w:gutter="0"/>',
     fullW: 11112,
     col3W: 3704,
+    col4W: 2778,
     col2W: 5556
   };
 
@@ -25,10 +27,10 @@ const WeeklyDocx = (function () {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         const m = mediaMap[s.code];
         const inner = [
-          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: prof.szStem }), { before: 6, after: 10, line: prof.ln }),
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || 'What does this sign mean?', { sz: prof.szStem }), { before: 4, after: 8, line: prof.ln }),
           m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, prof.imgA) : '',
           ...['A', 'B', 'C', 'D'].map((k, oi) =>
-            P.pXml(P.runXml(`${k}. `, { bold: true, sz: prof.szOpt }) + P.runXml(s.opts[oi] || '', { sz: prof.szOpt }), { before: 3, after: 6, line: prof.ln - 4, indentLeft: 24 })
+            P.pXml(P.runXml(`${k}. `, { bold: true, sz: prof.szOpt }) + P.runXml(s.opts[oi] || '', { sz: prof.szOpt }), { before: 2, after: 4, line: prof.ln - 4, indentLeft: 20 })
           )
         ].join('');
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${inner}</w:tc>`;
@@ -39,7 +41,7 @@ const WeeklyDocx = (function () {
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
       '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="44" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="44" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="42" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="42" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
       `<w:tblGrid><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
@@ -47,7 +49,7 @@ const WeeklyDocx = (function () {
   function buildTeacherMcqGrid(signs, mediaMap, docPrRef, startNum, prof) {
     const P = DocxXmlParts;
     const cw = SPEC.col3W;
-    const imgW = Math.round(prof.imgA * 567 + 160);
+    const imgW = Math.round(prof.imgA * 567 + 150);
     const txtW = cw - imgW;
     const rows = [];
 
@@ -57,7 +59,7 @@ const WeeklyDocx = (function () {
       const rStem = grp.map(({ idx, s }) => {
         if (!s) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
-          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || '', { sz: prof.szStem }), { before: 4, after: 4, line: prof.ln - 8 }) + '</w:tc>';
+          P.pXml(P.runXml(`Câu ${startNum + idx}. `, { bold: true, sz: prof.szStem, color: '0F172A' }) + P.runXml(s.stem || '', { sz: prof.szStem }), { before: 3, after: 3, line: prof.ln - 8 }) + '</w:tc>';
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rStem + '</w:tr>');
 
@@ -67,9 +69,9 @@ const WeeklyDocx = (function () {
         const cImg = `<w:tc><w:tcPr><w:tcW w:w="${imgW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
           (m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, prof.imgA) : P.pXml('', { after: 0 })) + '</w:tc>';
         const cTxt = `<w:tc><w:tcPr><w:tcW w:w="${txtW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>` +
-          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: prof.szNote, color: 'DC2626' }), { before: 2, after: 3, line: prof.ln - 14 }) +
-          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: Math.max(11, prof.szNote - 1), color: '0F172A' }), { before: 0, after: 2, line: prof.ln - 18 }) +
-          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: Math.max(11, prof.szNote - 1), color: '1D4ED8' }), { before: 0, after: 2, line: prof.ln - 18 }) + '</w:tc>';
+          P.pXml(P.runXml(`[${s.code}] ĐÁP ÁN: ${s.ans}`, { bold: true, sz: prof.szNote, color: 'DC2626' }), { before: 2, after: 2, line: prof.ln - 14 }) +
+          P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: Math.max(12, prof.szNote - 1), color: '0F172A' }), { before: 0, after: 2, line: prof.ln - 18 }) +
+          P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { bold: true, sz: Math.max(12, prof.szNote - 1), color: '1D4ED8' }), { before: 0, after: 2, line: prof.ln - 18 }) + '</w:tc>';
         return cImg + cTxt;
       }).join('');
       rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + rMid + '</w:tr>');
@@ -81,14 +83,14 @@ const WeeklyDocx = (function () {
           return P.pXml(
             P.runXml(`${k}. `, { bold: true, sz: prof.szOpt, color: ok ? 'DC2626' : '0F172A' }) +
             P.runXml(s.opts[oi] || '', { bold: ok, sz: prof.szOpt, color: ok ? 'DC2626' : '0F172A' }),
-            { before: 2, after: 3, line: prof.ln - 10, indentLeft: 14 }
+            { before: 1, after: 2, line: prof.ln - 10, indentLeft: 12 }
           );
         }).join('');
-        const synTxt = Array.isArray(s.syn) && s.syn.length ? s.syn.slice(0, 3).join(' · ') : '';
+        const synTxt = Array.isArray(s.syn) && s.syn.length ? s.syn.slice(0, 2).join(' · ') : '';
         const noteP = P.pXml(
           (synTxt ? P.runXml('ĐN: ', { bold: true, sz: prof.szNote, color: '1E3A8A' }) + P.runXml(synTxt + ' | ', { italic: true, sz: prof.szNote, color: '334155' }) : '') +
           (s.trap ? P.runXml('Mẹo: ', { bold: true, sz: prof.szNote, color: '92400E' }) + P.runXml(s.trap, { sz: prof.szNote, color: '1F2937' }) : ''),
-          { before: 3, after: 4, line: prof.ln - 16 }
+          { before: 2, after: 3, line: prof.ln - 16 }
         );
         return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>${optPs}${noteP}</w:tc>`;
       }).join('');
@@ -99,187 +101,212 @@ const WeeklyDocx = (function () {
       '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:bottom w:val="single" w:sz="4" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:color="94A3B8"/>' +
       '<w:insideH w:val="single" w:sz="2" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="94A3B8"/></w:tblBorders>' +
-      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="28" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
       `<w:tblGrid><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/><w:gridCol w:w="${imgW}"/><w:gridCol w:w="${txtW}"/></w:tblGrid>` +
       rows.join('') + '</w:tbl>';
   }
 
+  // Part B: 7–8 signs cleanly arranged in a spacious 2 rows x 4 columns grid (49mm per cell!)
   function buildPartBBlock(partB, mediaMap, docPrRef, isTeacher, prof) {
     const P = DocxXmlParts;
     const n = (partB.signs || []).length;
     if (!n) return '';
-    const colW = Math.floor(SPEC.fullW / n);
-    const gridCols = Array.from({ length: n }, (_, i) => `<w:gridCol w:w="${i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW}"/>`).join('');
-    const bar = P.pXml('', { before: 0, after: 16, line: 40 }) +
+    const cw = SPEC.col4W;
+    const grid4 = `<w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/><w:gridCol w:w="${cw}"/>`;
+    const wrap4 = (rXml, lr) => `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders><w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="${lr}" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="${lr}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid4}</w:tblGrid>${rXml}</w:tbl>`;
+    const bar = P.pXml('', { before: 0, after: 14, line: 40 }) +
       QcvnDocx.blackBarXml(partB.title, isTeacher ? 'ĐÁP ÁN ĐỎ & CHÚ THÍCH FULL' : 'PHẦN NÂNG CẤP THEO KHỐI LỚP', SPEC.fullW);
-    const szB = prof.szB || 14;
-    const imgB = prof.imgB || 1.5;
+    const szB = prof.szB || 20;
+    const imgB = prof.imgB || 1.75;
 
     if (partB.mode === 'MATCH_EN' || partB.mode === 'MATCH_SYN') {
-      const imgCells = partB.answers.map((ansObj, i) => {
-        const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
-        const m = mediaMap[ansObj.sign.code];
-        const lbl = isTeacher
-          ? P.pXml(P.runXml(`Câu ${ansObj.qNum} → ${ansObj.answerLetter}`, { bold: true, sz: szB, color: 'DC2626' }), { align: 'center', before: 4, after: 6, line: 175 })
-          : P.pXml(P.runXml(`Câu ${ansObj.qNum}: _____`, { bold: true, sz: szB, color: '0F172A' }), { align: 'center', before: 4, after: 6, line: 175 });
-        const viNote = isTeacher
-          ? P.pXml(P.runXml(`[${ansObj.sign.code}] ${ansObj.sign.vi}`, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 3, after: 3, line: 160 })
-          : '';
-        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${lbl}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${viNote}</w:tc>`;
-      }).join('');
+      const rows = [];
+      for (let r = 0; r < partB.answers.length; r += 4) {
+        const cells = [0, 1, 2, 3].map((c) => {
+          const a = partB.answers[r + c];
+          if (!a) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+          const m = mediaMap[a.sign.code];
+          const lbl = isTeacher
+            ? P.pXml(P.runXml(`Câu ${a.qNum} → ${a.answerLetter}`, { bold: true, sz: szB, color: 'DC2626' }), { align: 'center', before: 3, after: 4, line: 190 })
+            : P.pXml(P.runXml(`Câu ${a.qNum}: _____`, { bold: true, sz: szB, color: '0F172A' }), { align: 'center', before: 3, after: 4, line: 190 });
+          const vi = isTeacher ? P.pXml(P.runXml(`[${a.sign.code}] ${a.sign.vi}`, { bold: true, sz: Math.max(12, szB - 3), color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 165 }) : '';
+          return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${lbl}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${vi}</w:tc>`;
+        }).join('');
+        rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`);
+      }
 
-      const bankText = partB.bank.map((b) => `${b.letter}. ${b.text}`).join('     |     ');
-      const bankRow = `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>` +
-        P.pXml(P.runXml('NGÂN HÀNG NỐI:  ', { bold: true, sz: szB, color: '1E3A8A' }) + P.runXml(bankText, { bold: true, sz: szB, color: '0F172A' }), { before: 10, after: 10, line: 195 }) +
-        (isTeacher ? P.pXml(P.runXml('Giải thích nhanh: ', { bold: true, sz: Math.max(12, szB - 1), color: '92400E' }) + P.runXml(partB.answers.map((a) => `C${a.qNum}(${a.answerLetter}): ${a.sign.vi}`).join(' · '), { sz: Math.max(12, szB - 1), color: '334155' }), { before: 2, after: 6, line: 170 }) : '') +
-        '</w:tc></w:tr>';
+      const half = Math.ceil(partB.bank.length / 2);
+      const colL = partB.bank.slice(0, half).map((b) => P.pXml(P.runXml(`${b.letter}. `, { bold: true, sz: szB, color: '1E3A8A' }) + P.runXml(b.text, { bold: true, sz: szB, color: '0F172A' }), { before: 3, after: 4, line: prof.ln - 8 })).join('');
+      const colR = partB.bank.slice(half).map((b) => P.pXml(P.runXml(`${b.letter}. `, { bold: true, sz: szB, color: '1E3A8A' }) + P.runXml(b.text, { bold: true, sz: szB, color: '0F172A' }), { before: 3, after: 4, line: prof.ln - 8 })).join('');
+      rows.push(
+        '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+        `<w:tc><w:tcPr><w:tcW w:w="${SPEC.col2W}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${colL}</w:tc>` +
+        `<w:tc><w:tcPr><w:tcW w:w="${SPEC.col2W}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${colR}</w:tc></w:tr>`
+      );
 
-      return bar +
-        `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
-        '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-        `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="32" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="32" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
-        `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>${bankRow}</w:tbl>`;
+      return bar + wrap4(rows.join(''), 30);
     }
 
     if (partB.mode === 'REVERSE_IMG') {
-      const imgCells = partB.bank.map((b, i) => {
-        const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
-        const m = mediaMap[b.sign.code];
-        const hdr = P.pXml(P.runXml(`HÌNH [${b.letter}]` + (isTeacher ? ` · ${b.sign.code}` : ''), { bold: true, sz: szB, color: '1E3A8A' }), { align: 'center', before: 3, after: 5, line: 170 });
-        const vi = isTeacher ? P.pXml(P.runXml(b.sign.vi, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 155 }) : '';
-        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${hdr}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${vi}</w:tc>`;
-      }).join('');
+      const rows = [];
+      for (let r = 0; r < partB.bank.length; r += 4) {
+        const cells = [0, 1, 2, 3].map((c) => {
+          const b = partB.bank[r + c];
+          if (!b) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+          const m = mediaMap[b.sign.code];
+          const hdr = P.pXml(P.runXml(`HÌNH [${b.letter}]` + (isTeacher ? ` · ${b.sign.code}` : ''), { bold: true, sz: szB, color: '1E3A8A' }), { align: 'center', before: 2, after: 4, line: 185 });
+          const vi = isTeacher ? P.pXml(P.runXml(b.sign.vi, { bold: true, sz: Math.max(12, szB - 3), color: '1D4ED8' }), { align: 'center', before: 2, after: 2, line: 160 }) : '';
+          return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${hdr}${m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : ''}${vi}</w:tc>`;
+        }).join('');
+        rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`);
+      }
 
-      const sitPs = partB.answers.map((a) => {
-        const ansPart = isTeacher
-          ? P.runXml(` → HÌNH [${a.answerLetter}] (${a.sign.code}: ${a.sign.vi})`, { bold: true, sz: szB, color: 'DC2626' })
-          : P.runXml('  → Chọn Hình: [ ___ ]', { bold: true, sz: szB, color: '1E3A8A' });
-        return P.pXml(P.runXml(`Câu ${a.qNum}. `, { bold: true, sz: szB, color: '0F172A' }) + P.runXml(a.situation, { sz: szB, color: '1F2937' }) + ansPart, { before: 5, after: 6, line: prof.ln - 8 });
-      }).join('');
+      const half = Math.ceil(partB.answers.length / 2);
+      const mkSit = (a) => {
+        const tail = isTeacher
+          ? P.runXml(` → [${a.answerLetter}] (${a.sign.code})`, { bold: true, sz: szB - 1, color: 'DC2626' })
+          : P.runXml(' → [ ___ ]', { bold: true, sz: szB - 1, color: '1E3A8A' });
+        return P.pXml(P.runXml(`C${a.qNum}. `, { bold: true, sz: szB - 1, color: '0F172A' }) + P.runXml(a.situation, { sz: szB - 1, color: '1F2937' }) + tail, { before: 3, after: 4, line: prof.ln - 10 });
+      };
+      const sL = partB.answers.slice(0, half).map(mkSit).join('');
+      const sR = partB.answers.slice(half).map(mkSit).join('');
+      rows.push(
+        '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+        `<w:tc><w:tcPr><w:tcW w:w="${SPEC.col2W}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${sL}</w:tc>` +
+        `<w:tc><w:tcPr><w:tcW w:w="${SPEC.col2W}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${sR}</w:tc></w:tr>`
+      );
 
-      return bar +
-        `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
-        '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-        `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="32" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="32" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
-        `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${imgCells}</w:tr>` +
-        `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="${n}"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${sitPs}</w:tc></w:tr></w:tbl>`;
+      return bar + wrap4(rows.join(''), 30);
     }
 
-    // RECALL_FILL (Grade 9)
-    const cells = partB.answers.map((a, i) => {
-      const w = i === n - 1 ? (SPEC.fullW - colW * (n - 1)) : colW;
-      const m = mediaMap[a.sign.code];
-      const top = P.pXml(P.runXml(`Câu ${a.qNum} (${a.wordCount} từ)` + (isTeacher ? ` · ${a.sign.code}` : ''), { bold: true, sz: szB, color: '0F172A' }), { align: 'center', before: 3, after: 5, line: 170 });
-      const mid = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : '';
-      const bot = isTeacher
-        ? P.pXml(P.runXml(a.phrase, { bold: true, sz: szB, color: 'DC2626' }), { align: 'center', before: 5, after: 3, line: 165 }) +
-          P.pXml(P.runXml(a.sign.vi, { bold: true, sz: Math.max(11, szB - 2), color: '1D4ED8' }), { align: 'center', before: 1, after: 2, line: 158 }) +
-          P.pXml(P.runXml('ĐN: ' + (a.sign.syn || []).slice(0, 2).join(' · '), { italic: true, sz: Math.max(11, szB - 2), color: '334155' }), { align: 'center', before: 1, after: 2, line: 155 })
-        : P.pXml(P.runXml(a.cue, { bold: true, sz: szB, color: '1E3A8A' }), { align: 'center', before: 7, after: 7, line: 175 }) +
-          P.pXml(P.runXml('..............................', { sz: szB, color: '64748B' }), { align: 'center', before: 5, after: 5, line: 170 });
-      return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${top}${mid}${bot}</w:tc>`;
-    }).join('');
+    // RECALL_FILL (Grade 9 — 2 rows x 4 spacious cols, ZERO redundant dots, generous 2-line spacing!)
+    const rows = [];
+    for (let r = 0; r < partB.answers.length; r += 4) {
+      const cells = [0, 1, 2, 3].map((c) => {
+        const a = partB.answers[r + c];
+        if (!a) return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+        const m = mediaMap[a.sign.code];
+        const top = P.pXml(P.runXml(`Câu ${a.qNum} (${a.wordCount} từ)` + (isTeacher ? ` · ${a.sign.code}` : ''), { bold: true, sz: szB - 1, color: '0F172A' }), { align: 'center', before: 2, after: 4, line: 185 });
+        const mid = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, imgB) : '';
+        let bot = '';
+        if (isTeacher) {
+          bot = P.pXml(P.runXml(a.phrase, { bold: true, sz: szB - 1, color: 'DC2626' }), { align: 'center', before: 5, after: 3, line: 175 }) +
+            P.pXml(P.runXml(a.sign.vi, { bold: true, sz: Math.max(12, szB - 3), color: '1D4ED8' }), { align: 'center', before: 1, after: 2, line: 160 }) +
+            P.pXml(P.runXml('ĐN: ' + (a.sign.syn || []).slice(0, 2).join(' · '), { italic: true, sz: Math.max(12, szB - 3), color: '334155' }), { align: 'center', before: 1, after: 2, line: 155 });
+        } else {
+          // Generous 2-line handwriting space directly on the first-letter blanks — NO redundant dots!
+          const lines = (a.cueLines && a.cueLines.length) ? a.cueLines : [a.cue];
+          bot = lines.map((ln, li) =>
+            P.pXml(P.runXml(ln, { bold: true, sz: szB, color: '1E3A8A' }), {
+              align: 'center',
+              before: li === 0 ? 75 : 95,
+              after: li === lines.length - 1 ? 45 : 35,
+              line: 260
+            })
+          ).join('');
+        }
+        return `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${top}${mid}${bot}</w:tc>`;
+      }).join('');
+      rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`);
+    }
 
     return bar +
       `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
       '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="0F172A"/><w:bottom w:val="single" w:sz="4" w:color="0F172A"/><w:right w:val="single" w:sz="4" w:color="0F172A"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="28" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
-      `<w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`;
+      `<w:tblCellMar><w:top w:w="${prof.pad}" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:bottom w:w="${prof.pad}" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblGrid>${grid4}</w:tblGrid>${rows.join('')}</w:tbl>`;
   }
 
-  function buildSummaryBoxXml(packet, isTeacher, brandText, writeLines) {
+  function buildTeacherQuickKeyXml(packet, brandText) {
     const P = DocxXmlParts;
     const totalS = packet.allSigns.length;
     const totalD = packet.dicts.length * 2;
-    const nLines = Math.max(3, Math.min(8, writeLines || 4));
-    if (isTeacher) {
-      const kA = packet.partA.map((s, i) => `${i + 1}-${s.ans}`).join(' · ');
-      let kB = '';
-      if (packet.partB.mode === 'PLAIN_MCQ') kB = packet.partB.signs.map((s, i) => `${10 + i}-${s.ans}`).join(' · ');
-      else if (packet.partB.mode === 'RECALL_FILL') kB = packet.partB.answers.map((a) => `${a.qNum}: ${a.phrase}`).join(' · ');
-      else kB = packet.partB.answers.map((a) => `${a.qNum}-${a.answerLetter}`).join(' · ');
-      const dLines = [];
-      let qn = 1;
-      packet.dicts.forEach((e) => (e.q || []).forEach((q) => { dLines.push(`${qn}. ${q.a}`); qn++; }));
+    const kA = packet.partA.map((s, i) => `${i + 1}-${s.ans}`).join(' · ');
+    let kB = '';
+    if (packet.partB.mode === 'PLAIN_MCQ') kB = packet.partB.signs.map((s, i) => `${packet.partA.length + 1 + i}-${s.ans}`).join(' · ');
+    else if (packet.partB.mode === 'RECALL_FILL') kB = packet.partB.answers.map((a) => `${a.qNum}: ${a.phrase}`).join(' · ');
+    else kB = packet.partB.answers.map((a) => `${a.qNum}-${a.answerLetter}`).join(' · ');
+    const dLines = [];
+    let qn = 1;
+    packet.dicts.forEach((e) => (e.q || []).forEach((q) => { dLines.push(`${qn}. ${q.a}`); qn++; }));
 
-      return [
-        P.pXml(P.runXml(`BẢNG CHẤM NHANH SIÊU TỐC — LỚP ${packet.grade} (${packet.tierInfo.shortName})`, { bold: true, sz: 17, color: 'DC2626' }), { before: 10, after: 16, line: 205, bottomRule: true }),
-        P.pXml(P.runXml('Mặt 1 · Phần A (1–9): ', { bold: true, sz: 16 }) + P.runXml(kA, { bold: true, sz: 16, color: 'DC2626' }), { before: 8, after: 10, line: 200 }),
-        P.pXml(P.runXml(`Mặt 1 · Phần B (10–${totalS}): `, { bold: true, sz: 16 }) + P.runXml(kB, { bold: true, sz: 16, color: 'DC2626' }), { before: 6, after: 14, line: 200 }),
-        P.pXml(P.runXml(`Mặt 2 · Từ điển (${totalD} câu): `, { bold: true, sz: 16 }) + P.runXml(dLines.join('   |   '), { bold: true, sz: 16, color: 'DC2626' }), { before: 6, after: 14, line: 200 }),
-        P.pXml(P.runXml(brandText ? ('Nội bộ GV: ' + brandText) : 'Giữ riêng trên bàn GV — Gửi 4 Ảnh Giải Zalo HD cho lớp cuối tuần.', { italic: true, sz: 14, color: '64748B' }), { before: 8, after: 6, line: 185 })
-      ].join('');
-    }
-
-    const lineStr = '.'.repeat(118);
-    const linesXml = [];
-    for (let i = 1; i <= nLines; i++) {
-      linesXml.push(P.pXml(P.runXml(`${i}. ${lineStr}`, { sz: 16, color: '64748B' }), { before: 12, after: 16, line: 215 }));
-    }
-    return [
-      P.pXml(P.runXml('GÓC TỰ CHẤM ZALO & GHI CHÉP SỬA LỖI SAI', { bold: true, sz: 18, color: '1E3A8A' }), { before: 10, after: 16, line: 210, bottomRule: true }),
-      P.pXml(P.runXml(`• Điểm Mặt 1 (Biển báo): ____ / ${totalS}     |     Điểm Mặt 2 (Từ điển): ____ / ${totalD}     |     Chữ ký GV kiểm tra: _______________`, { bold: true, sz: 17, color: '0F172A' }), { before: 8, after: 14, line: 210 }),
-      P.pXml(P.runXml('• Hướng dẫn: Dùng bút đỏ đối chiếu 4 ảnh giải trên nhóm Zalo lớp, sau đó ghi lại Nghĩa Tiếng Việt + 2 từ đồng nghĩa (hoặc cụm 2–3 từ điển) của ĐÚNG các câu làm sai:', { italic: true, sz: 15, color: '334155' }), { before: 4, after: 14, line: 195 }),
-      ...linesXml
+    const inner = [
+      P.pXml(P.runXml(`BẢNG CHẤM NHANH SIÊU TỐC — LỚP ${packet.grade} (${packet.tierInfo.shortName})`, { bold: true, sz: 19, color: 'DC2626' }), { before: 8, after: 14, line: 215, bottomRule: true }),
+      P.pXml(P.runXml(`Mặt 1 · Phần A (1–${packet.partA.length}): `, { bold: true, sz: 18 }) + P.runXml(kA, { bold: true, sz: 18, color: 'DC2626' }), { before: 8, after: 10, line: 210 }),
+      P.pXml(P.runXml(`Mặt 1 · Phần B (${packet.partA.length + 1}–${totalS}): `, { bold: true, sz: 18 }) + P.runXml(kB, { bold: true, sz: 18, color: 'DC2626' }), { before: 6, after: 12, line: 210 }),
+      P.pXml(P.runXml(`Mặt 2 · Từ điển (${totalD} câu): `, { bold: true, sz: 18 }) + P.runXml(dLines.join('   |   '), { bold: true, sz: 18, color: 'DC2626' }), { before: 6, after: 12, line: 210 }),
+      P.pXml(P.runXml(brandText ? ('Nội bộ GV: ' + brandText) : 'Gửi 4 Ảnh Giải Zalo HD cho lớp tự chấm cuối tuần.', { italic: true, sz: 15, color: '64748B' }), { before: 6, after: 4, line: 190 })
     ].join('');
+
+    return P.pXml('', { before: 0, after: 18, line: 45 }) +
+      `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+      '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="DC2626"/><w:left w:val="single" w:sz="6" w:color="DC2626"/><w:bottom w:val="single" w:sz="6" w:color="DC2626"/><w:right w:val="single" w:sz="6" w:color="DC2626"/></w:tblBorders>' +
+      '<w:tblCellMar><w:top w:w="36" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="36" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblGrid><w:gridCol w:w="${SPEC.fullW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="FEF2F2"/></w:tcPr>${inner}</w:tc></w:tr></w:tbl>`;
   }
 
-  function buildPage2DictXml(packet, opts, isTeacher, docPrRef, mediaMap, brandText, overflowSigns, prof2, prof1) {
+  function buildPage2DictXml(packet, opts, isTeacher, docPrRef, mediaMap, brandText, overflowSigns, prof2, prof1, guidePngInfo) {
     const P = DocxXmlParts;
     const dicts = packet.dicts;
     const rows = [];
     let qNum = 1;
+    let dictTbl = '';
 
     if (prof2.cols === 1) {
-      // 1-Column Classic Full-Width Oxford Layout (for 3-word weeks A & C -> fills 90-95% of Page 2!)
       dicts.forEach((e) => {
         const inner = OxDictDocx.buildOxfordCellInnerXml(e, qNum, opts, isTeacher, docPrRef, prof2);
         qNum += (e.q || []).length;
         rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/></w:tcPr>${inner}</w:tc></w:tr>`);
       });
-      rows.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText, prof2.writeLines)}</w:tc></w:tr>`);
-
-      return `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+      dictTbl = `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
         '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
         '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
         '<w:insideH w:val="single" w:sz="6" w:color="94A3B8"/><w:insideV w:val="none"/></w:tblBorders>' +
-        `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="95" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="95" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
-        `<w:tblGrid><w:gridCol w:w="${SPEC.fullW}"/></w:tblGrid>` +
-        rows.join('') + '</w:tbl>';
+        `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid><w:gridCol w:w="${SPEC.fullW}"/></w:tblGrid>${rows.join('')}</w:tbl>`;
+    } else {
+      const halfW = SPEC.col2W;
+      for (let r = 0; r < dicts.length; r += 2) {
+        const eL = dicts[r];
+        const eR = dicts[r + 1] || null;
+        const xmlL = OxDictDocx.buildOxfordCellInnerXml(eL, qNum, opts, isTeacher, docPrRef, prof2);
+        qNum += (eL.q || []).length;
+        const xmlR = eR ? OxDictDocx.buildOxfordCellInnerXml(eR, qNum, opts, isTeacher, docPrRef, prof2) : P.pXml('', { after: 0 });
+        if (eR) qNum += (eR.q || []).length;
+        rows.push(
+          '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
+          `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlR}</w:tc></w:tr>`
+        );
+      }
+      dictTbl = `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+        '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
+        '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
+        '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
+        `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="58" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="58" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid><w:gridCol w:w="${halfW}"/><w:gridCol w:w="${halfW}"/></w:tblGrid>${rows.join('')}</w:tbl>`;
     }
 
-    // 2-Column 2x2 Balanced Grid (for 4-word weeks B -> fills 90-95% of Page 2!)
-    const halfW = SPEC.col2W;
-    for (let r = 0; r < dicts.length; r += 2) {
-      const eL = dicts[r];
-      const eR = dicts[r + 1] || null;
-      const xmlL = OxDictDocx.buildOxfordCellInnerXml(eL, qNum, opts, isTeacher, docPrRef, prof2);
-      qNum += (eL.q || []).length;
-      const xmlR = eR ? OxDictDocx.buildOxfordCellInnerXml(eR, qNum, opts, isTeacher, docPrRef, prof2) : P.pXml('', { after: 0 });
-      if (eR) qNum += (eR.q || []).length;
-      rows.push(
-        '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
-        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlL}</w:tc>` +
-        `<w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${xmlR}</w:tc></w:tr>`
-      );
-    }
-    rows.push(
-      `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${SPEC.fullW}" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/></w:tcPr>${buildSummaryBoxXml(packet, isTeacher, brandText, prof2.writeLines)}</w:tc></w:tr>`
-    );
-
-    let out = `<w:tbl><w:tblPr><w:tblW w:w="${SPEC.fullW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
-      '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:color="CBD5E1"/>' +
-      '<w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>' +
-      '<w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders>' +
-      `<w:tblCellMar><w:top w:w="${prof2.pad}" w:type="dxa"/><w:left w:w="62" w:type="dxa"/><w:bottom w:w="${prof2.pad}" w:type="dxa"/><w:right w:w="62" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
-      `<w:tblGrid><w:gridCol w:w="${halfW}"/><w:gridCol w:w="${halfW}"/></w:tblGrid>` +
-      rows.join('') + '</w:tbl>';
-
+    let extra = '';
     if (overflowSigns && overflowSigns.length) {
-      out += P.pXml('', { before: 0, after: 14, line: 40 }) +
+      extra += P.pXml('', { before: 0, after: 14, line: 40 }) +
         (isTeacher ? buildTeacherMcqGrid(overflowSigns, mediaMap, docPrRef, 13, prof1) : buildStudentMcqGrid(overflowSigns, mediaMap, docPrRef, 13, prof1));
     }
-    return out;
+
+    if (isTeacher) {
+      return dictTbl + extra + buildTeacherQuickKeyXml(packet, brandText);
+    }
+
+    // STUDENT PAGE 2: Slim Score Strip + SEPARATE Upside-Down 180° Thinking Guide Section (NO KEY!)
+    const scoreStrip = P.pXml(
+      P.runXml(`TỰ CHẤM ZALO · Mặt 1: ___/${packet.allSigns.length}   |   Mặt 2: ___/${dicts.length * 2}   |   Chữ ký GV: ______________   `, { bold: true, sz: 18, color: '0F172A' }) +
+      P.runXml('▼ Lật ngược 180° xem Gợi ý Tư duy bên dưới (không đáp án)', { italic: true, sz: 17, color: '1D4ED8' }),
+      { align: 'center', before: 45, after: 20, line: 210, bottomRule: true }
+    );
+    const guideImg = guidePngInfo
+      ? DictGuidePng.exactBannerImageParagraphXml(guidePngInfo.rId, docPrRef.next++, guidePngInfo.printWcm, guidePngInfo.printHcm)
+      : '';
+    return dictTbl + extra + scoreStrip + guideImg;
   }
 
   async function exportWeeklySheetDocx(packet, opts, isTeacher, onStep) {
@@ -295,16 +322,26 @@ const WeeklyDocx = (function () {
     const page1PlainSigns = isPlain ? packet.allSigns.slice(0, 12) : [];
     const page2Overflow = isPlain ? packet.allSigns.slice(12) : [];
 
-    // Dynamically pick the LARGEST font & image profile that strictly fits 2 A4 sides!
-    const prof1 = WeeklyAutoFit.pickPage1Profile(packet, isTeacher);
-    const prof2 = WeeklyAutoFit.pickPage2Profile(packet, isTeacher, page2Overflow.length > 0);
+    // Pre-render the 180° Upside-Down Thinking Guide PNG for Student Edition so AutoFit knows its exact height in mm!
+    let guidePngInfo = null;
+    if (!isTeacher && window.DictGuidePng) {
+      const gp = DictGuidePng.renderUpsideDownGuidePng(packet.dicts, { brandText });
+      guidePngInfo = Object.assign({ rId: 'rIdOxGuide180', fileName: 'ox_guide_180.png' }, gp);
+    }
 
-    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(packet.allSigns, 260, onStep);
+    const prof1 = WeeklyAutoFit.pickPage1Profile(packet, isTeacher);
+    const guideMm = guidePngInfo ? (guidePngInfo.printHcm * 10) : 48;
+    const prof2 = WeeklyAutoFit.pickPage2Profile(packet, isTeacher, guideMm, page2Overflow.length > 0);
+
+    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(packet.allSigns, 280, onStep);
     const oxIcons = await OxIcons.getDocxIconPngs();
     mediaList.push(
       { rId: 'rIdOxKey', fileName: 'ox_key.png', bytes: oxIcons.key.bytes, w: oxIcons.key.w, h: oxIcons.key.h },
       { rId: 'rIdOxSpk', fileName: 'ox_spk.png', bytes: oxIcons.spk.bytes, w: oxIcons.spk.w, h: oxIcons.spk.h }
     );
+    if (guidePngInfo) {
+      mediaList.push({ rId: guidePngInfo.rId, fileName: guidePngInfo.fileName, bytes: guidePngInfo.bytes, w: guidePngInfo.w, h: guidePngInfo.h });
+    }
 
     const docPrRef = { next: 1 };
     const body = [];
@@ -319,14 +356,14 @@ const WeeklyDocx = (function () {
         ? `BẢN GIÁO VIÊN (MẶT 1/2) · ${tag} — ${packet.tierInfo.shortName.toUpperCase()}`
         : `PHIẾU ${tag} · MẶT 1: ${packet.allSigns.length} BIỂN BÁO (${packet.tierInfo.shortName.toUpperCase()})`;
       const info1 = isTeacher
-        ? `Đáp án IN ĐẬM ĐỎ · Tự co giãn kín 2 mặt A4 (${packet.allSigns.length} biển + ${packet.dicts.length} từ · Unit ${wk.unit}: A 3 + B 4 + C 3 = 10 từ)`
+        ? `Đáp án IN ĐẬM ĐỎ · Chú thích FULL · Khít đúng 2 mặt A4 (${packet.allSigns.length} biển + ${packet.dicts.length} từ)`
         : (seat
           ? `Bản riêng: ${seat}   |   Lớp: ${opts.classTag || '.......'}   |   Tự chấm Mặt 1: ___/${packet.allSigns.length}`
           : `Họ và tên: .............................................   Lớp: ${opts.classTag || '.......'}   Tự chấm Mặt 1: ___/${packet.allSigns.length}`);
 
       body.push(
         QcvnDocx.blackBarXml(h1, brandText, SPEC.fullW),
-        P.pXml(P.runXml(info1, { bold: true, sz: 15, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 10, after: 14, line: 190 })
+        P.pXml(P.runXml(info1, { bold: true, sz: 18, color: isTeacher ? 'DC2626' : '0F172A' }), { before: 8, after: 12, line: 205 })
       );
 
       if (isPlain) {
@@ -348,8 +385,8 @@ const WeeklyDocx = (function () {
 
       body.push(
         QcvnDocx.blackBarXml(h2, brandText, SPEC.fullW),
-        P.pXml('', { before: 0, after: 16, line: 45 }),
-        buildPage2DictXml(packet, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, mediaMap, brandText, page2Overflow, prof2, prof1)
+        P.pXml('', { before: 0, after: 14, line: 45 }),
+        buildPage2DictXml(packet, { wordCountBlanks: opts.wordCountBlanks !== false }, isTeacher, docPrRef, mediaMap, brandText, page2Overflow, prof2, prof1, guidePngInfo)
       );
     }
 
@@ -361,8 +398,8 @@ const WeeklyDocx = (function () {
     const role = isTeacher ? 'BanGV_2MatA4' : 'PhieuHS_2MatA4';
     const fname = `Combo_Lop${packet.grade}_HK${wk.sem}_Tuan${wk.weekInSem}_U${wk.unit}${wk.part}_${role}_${stamp}.docx`;
     QcvnDocx.downloadBlob(blob, fname);
-    ObsLogger.logActivity('WEEKLY_COMBO_DOCX', `Đã xuất ${fname} [AutoFit P1:${prof1.name}, P2:${prof2.name}/${prof2.cols}cot] (${formatBytes(blob.size)})`);
-    return { fileName: fname, bytes: blob.size, p1: prof1.name, p2: prof2.name };
+    ObsLogger.logActivity('WEEKLY_COMBO_DOCX', `Đã xuất ${fname} [P1:${prof1.name} >=10pt, P2:${prof2.name}/${prof2.cols}cot + Guide180] (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size };
   }
 
   return { exportWeeklySheetDocx };

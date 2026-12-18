@@ -1,10 +1,8 @@
 /**
- * 10h_weekly_engine.js - Động cơ Lộ Trình 36 Tuần Liên Tục (0 Tuần Review) & Xoắn Ốc 4 Tầng (v5.0)
- * - Phủ 100.0% toàn bộ 485 Biển báo (285 QCVN + 200 Nhóm 6 PUB) trong 36 tuần liên tục (13–14 biển/tuần),
- *   KHÔNG trùng lặp giữa các tuần trong cùng 1 năm học.
- * - Phủ 100.0% toàn bộ 120 Từ điển Oxford của mỗi khối (12 Unit x 3 tuần: A=3 M1, B=4 M2, C=3 M3).
- * - Xoắn Ốc 4 Tầng: Mỗi khối học trọn 485 biển với thứ tự hoán vị riêng (song ánh trên 36 tuần)
- *   và dạng bài Phần B nâng cấp theo từng khối lớp để KHÔNG nhàm, KHÔNG khoanh vẹt!
+ * 10h_weekly_engine.js - Lộ Trình 36 Tuần Liên Tục (0 Review) & Xoắn Ốc 4 Tầng (v5.2)
+ * - Phân bổ Mặt 1: Phần A (6 Trắc nghiệm 2x3) + Phần B (7–8 Biển 2x4 theo Tầng Lớp 6/7/8/9)
+ *   -> Giúp CHỮ ĐỀ HỌC SINH ĐẠT TỐI THIỂU 10pt MỌI TUẦN, hình to tới 2.2cm, ô điền chữ rộng rãi 2 dòng!
+ * - Vẫn phủ 100% 485/485 Biển báo (285 QCVN + 200 Nhóm 6) + 120/120 Từ Oxford/khối trong 36 tuần liên tục.
  */
 
 const WeeklyEngine = (function () {
@@ -12,26 +10,25 @@ const WeeklyEngine = (function () {
     6: {
       tier: 1, mode: 'MATCH_EN',
       shortName: 'Tầng 1 · Nhận diện Nghĩa gốc',
-      desc: '9 câu Trắc nghiệm A/B/C/D + Nối Hình với Nghĩa Tiếng Anh gốc (làm quen trực quan).'
+      desc: '6 câu Trắc nghiệm A/B/C/D + Nối 7–8 Hình với Nghĩa Tiếng Anh gốc (A–H).'
     },
     7: {
       tier: 2, mode: 'MATCH_SYN',
       shortName: 'Tầng 2 · Phản xạ Từ Đồng Nghĩa',
-      desc: '9 câu Trắc nghiệm đảo vị trí + Nối Hình với Cụm Từ Đồng Nghĩa (Synonyms).'
+      desc: '6 câu Trắc nghiệm đảo vị trí + Nối 7–8 Hình với Cụm Từ Đồng Nghĩa — Synonyms (A–H).'
     },
     8: {
       tier: 3, mode: 'REVERSE_IMG',
       shortName: 'Tầng 3 · Tư Duy Ngược (Tình huống → Hình)',
-      desc: '9 câu Trắc nghiệm đảo vị trí + Đọc Tình Huống thực tế chọn đúng Hình biển báo [A–E].'
+      desc: '6 câu Trắc nghiệm đảo vị trí + Đọc 7–8 Tình Huống thực tế chọn đúng Hình biển báo [A–H].'
     },
     9: {
       tier: 4, mode: 'RECALL_FILL',
       shortName: 'Tầng 4 · Tự Điền Từ Khóa (Thực chiến Thi 10)',
-      desc: '9 câu Trắc nghiệm đảo vị trí + Nhìn Hình tự viết Cụm Từ Khóa Tiếng Anh (gợi ý chữ cái đầu).'
+      desc: '6 câu Trắc nghiệm đảo vị trí + Nhìn 7–8 Hình tự viết Cụm Từ Khóa Tiếng Anh (gợi ý chữ cái đầu, 2 dòng rộng).'
     }
   };
 
-  // Bijective weekly mappings on {0..35}: gcd(k, 36) = 1 -> guarantees 100% 485/485 signs per grade!
   const GRADE_WEEK_PERM = {
     6: (w) => w,
     7: (w) => (w * 5 + 7) % 36,
@@ -39,7 +36,6 @@ const WeeklyEngine = (function () {
     9: (w) => (w * 17 + 23) % 36
   };
 
-  // Deterministic PRNG (Mulberry32) so every grade+week always produces identical Student/Teacher/Zalo keys!
   function mulberry32(seed) {
     let a = seed >>> 0;
     return function () {
@@ -81,19 +77,23 @@ const WeeklyEngine = (function () {
       s = String(sign.syn[0]).toUpperCase().trim();
     }
     const words = s.split(/\s+/).filter(Boolean);
-    const trimmed = words.length > 4 && s.length > 28 ? words.slice(0, 4) : words.slice(0, 5);
+    const trimmed = words.length > 4 && s.length > 26 ? words.slice(0, 4) : words.slice(0, 4);
     return trimmed.join(' ');
   }
 
-  function makeFirstLetterCue(phrase) {
-    return String(phrase || '').split(/\s+/).filter(Boolean).map((w) => {
+  // Split first-letter cues into 1 or 2 crisp balanced lines so handwriting NEVER collides!
+  function buildCueLines(phrase) {
+    const tokens = String(phrase || '').split(/\s+/).filter(Boolean).map((w) => {
       const clean = w.replace(/[^A-Z0-9-]/gi, '');
       if (clean.length <= 1) return clean;
-      return clean[0] + '_'.repeat(clean.length - 1);
-    }).join('  ');
+      const blanks = '_'.repeat(Math.min(8, Math.max(3, clean.length - 1)));
+      return clean[0] + blanks;
+    });
+    if (tokens.length <= 2) return [tokens.join('   ')];
+    const mid = Math.ceil(tokens.length / 2);
+    return [tokens.slice(0, mid).join('   '), tokens.slice(mid).join('   ')];
   }
 
-  // Exact 36-bucket partition of all 485 signs: 17 weeks x 14 + 19 weeks x 13 = 485/485 (5-6 PUB/week, 7-8 QCVN/week)
   function buildBalanced36Buckets(signCacheByGroup) {
     const pubBySub = {};
     (signCacheByGroup.PUB || []).forEach((s) => {
@@ -115,10 +115,8 @@ const WeeklyEngine = (function () {
       ordered.forEach((s) => {
         let best = 0;
         for (let w = 1; w < 36; w++) {
-          const curLen = buckets[w].length;
-          const bestLen = buckets[best].length;
-          if (curLen < bestLen) { best = w; continue; }
-          if (curLen === bestLen) {
+          if (buckets[w].length < buckets[best].length) { best = w; continue; }
+          if (buckets[w].length === buckets[best].length) {
             const cG = buckets[w].filter((x) => x.group === gid).length;
             const bG = buckets[best].filter((x) => x.group === gid).length;
             if (cG < bG) best = w;
@@ -131,10 +129,8 @@ const WeeklyEngine = (function () {
     pubStream.forEach((s) => {
       let best = 0;
       for (let w = 1; w < 36; w++) {
-        const curLen = buckets[w].length;
-        const bestLen = buckets[best].length;
-        if (curLen < bestLen) { best = w; continue; }
-        if (curLen === bestLen) {
+        if (buckets[w].length < buckets[best].length) { best = w; continue; }
+        if (buckets[w].length === buckets[best].length) {
           const cP = buckets[w].filter((x) => x.group === 'PUB').length;
           const bP = buckets[best].filter((x) => x.group === 'PUB').length;
           if (cP < bP) best = w;
@@ -148,7 +144,6 @@ const WeeklyEngine = (function () {
     return buckets;
   }
 
-  // 18 continuous weeks per semester (6 Units x 3 weeks: A=3 L1, B=4 L2, C=3 L3) — ZERO Review weeks!
   function buildSemesterPlan(sem) {
     const startUnit = sem === 2 ? 7 : 1;
     const plan = [];
@@ -179,14 +174,15 @@ const WeeklyEngine = (function () {
     const unitArr = (gradeEntries || [])
       .filter((e) => Number(e.unit) === Number(unit))
       .sort((a, b) => (a.level - b.level) || a.id.localeCompare(b.id));
-    if (part === 'A') return unitArr.slice(0, 3);  // 3 Level-1 entries
-    if (part === 'B') return unitArr.slice(3, 7);  // 4 Level-2 entries
-    return unitArr.slice(7, 10);                   // 3 Level-3 entries
+    if (part === 'A') return unitArr.slice(0, 3);
+    if (part === 'B') return unitArr.slice(3, 7);
+    return unitArr.slice(7, 10);
   }
 
-  function buildPartBChallenge(rawPartB, tierInfo, seed) {
-    const letters = ['A', 'B', 'C', 'D', 'E'];
+  function buildPartBChallenge(rawPartB, tierInfo, seed, startNum) {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
     const n = rawPartB.length;
+    const endNum = startNum + n - 1;
     const mode = tierInfo.mode;
 
     if (mode === 'MATCH_EN' || mode === 'MATCH_SYN') {
@@ -207,18 +203,17 @@ const WeeklyEngine = (function () {
       return {
         mode,
         title: mode === 'MATCH_EN'
-          ? `PHẦN B (Câu 10–${9 + n}): NỐI HÌNH BIỂN BÁO VỚI NGHĨA TIẾNG ANH GỐC (A–${letters[n - 1]})`
-          : `PHẦN B (Câu 10–${9 + n}): NỐI HÌNH BIỂN BÁO VỚI CỤM TỪ ĐỒNG NGHĨA — SYNONYMS (A–${letters[n - 1]})`,
+          ? `PHẦN B (Câu ${startNum}–${endNum}): NỐI HÌNH BIỂN BÁO VỚI NGHĨA TIẾNG ANH GỐC (A–${letters[n - 1]})`
+          : `PHẦN B (Câu ${startNum}–${endNum}): NỐI HÌNH BIỂN BÁO VỚI CỤM TỪ ĐỒNG NGHĨA — SYNONYMS (A–${letters[n - 1]})`,
         signs: rawPartB,
         bank,
         answers: rawPartB.map((s, idx) => ({
-          qNum: 10 + idx, sign: s, answerLetter: keyBySignIdx[idx], answerText: items[idx].cue
+          qNum: startNum + idx, sign: s, answerLetter: keyBySignIdx[idx], answerText: items[idx].cue
         }))
       };
     }
 
     if (mode === 'REVERSE_IMG') {
-      // Images are labelled [A]..[E]; Situations are shuffled so students read Situation -> pick Image Letter!
       const bank = rawPartB.map((s, idx) => ({ letter: letters[idx], sign: s }));
       const sitOrder = seededShuffle(rawPartB.map((_, i) => i), seed + 99);
       const answers = sitOrder.map((origIdx, pos) => {
@@ -226,31 +221,32 @@ const WeeklyEngine = (function () {
         const okIdx = ['A', 'B', 'C', 'D'].indexOf(s.ans);
         const sitText = okIdx >= 0 ? (s.opts[okIdx] || s.en) : s.en;
         return {
-          qNum: 10 + pos, sign: s, answerLetter: letters[origIdx],
+          qNum: startNum + pos, sign: s, answerLetter: letters[origIdx],
           situation: sitText, answerText: `Hình [${letters[origIdx]}] (${s.code})`
         };
       });
       return {
         mode,
-        title: `PHẦN B (Câu 10–${9 + n}): TƯ DUY NGƯỢC — ĐỌC TÌNH HUỐNG & CHỌN ĐÚNG HÌNH BIỂN BÁO [A–${letters[n - 1]}]`,
+        title: `PHẦN B (Câu ${startNum}–${endNum}): TƯ DUY NGƯỢC — ĐỌC TÌNH HUỐNG & CHỌN HÌNH [A–${letters[n - 1]}]`,
         signs: rawPartB,
         bank,
         answers
       };
     }
 
-    // RECALL_FILL (Grade 9 — Active Recall Keyword Completion)
+    // RECALL_FILL (Grade 9)
     const answers = rawPartB.map((s, idx) => {
       const phrase = extractPrimaryPhrase(s);
       const wc = phrase.split(/\s+/).filter(Boolean).length;
+      const cueLines = buildCueLines(phrase);
       return {
-        qNum: 10 + idx, sign: s, phrase, wordCount: wc,
-        cue: makeFirstLetterCue(phrase), answerText: phrase
+        qNum: startNum + idx, sign: s, phrase, wordCount: wc,
+        cueLines, cue: cueLines.join('  '), answerText: phrase
       };
     });
     return {
       mode: 'RECALL_FILL',
-      title: `PHẦN B (Câu 10–${9 + n}): TỰ NHỚ CHỦ ĐỘNG THI 10 — NHÌN HÌNH VIẾT CỤM TỪ KHÓA TIẾNG ANH`,
+      title: `PHẦN B (Câu ${startNum}–${endNum}): TỰ NHỚ CHỦ ĐỘNG THI 10 — ĐIỀN CỤM TỪ KHÓA VÀO CHỖ TRỐNG`,
       signs: rawPartB,
       bank: [],
       answers
@@ -266,16 +262,12 @@ const WeeklyEngine = (function () {
     const mappedIdx = (GRADE_WEEK_PERM[g] || GRADE_WEEK_PERM[6])(weekInfo.globalWeekIdx);
     const rawWeekSigns = (buckets[mappedIdx] || []).slice();
 
-    // Split rawWeekSigns (13 or 14) into Part A (9 MCQ) & Part B (4 or 5 Tier Challenge) with balanced QCVN + PUB!
-    const needB = rawWeekSigns.length - 9; // 4 or 5
+    // Split into Part A (6 MCQ: 4 QCVN + 2 PUB) & Part B (7-8 Tier Challenge: 3-4 QCVN + 3-4 PUB)
     const qcvnPool = rawWeekSigns.filter((x) => x.group !== 'PUB');
     const pubPool = rawWeekSigns.filter((x) => x.group === 'PUB');
-    const takePubB = Math.min(pubPool.length, needB >= 5 ? 3 : 2);
-    const takeQcvnB = Math.min(qcvnPool.length, needB - takePubB);
-
-    const rawPartB = qcvnPool.slice(qcvnPool.length - takeQcvnB).concat(pubPool.slice(pubPool.length - takePubB));
-    const bSet = new Set(rawPartB.map((x) => x.code));
-    const rawPartA = rawWeekSigns.filter((x) => !bSet.has(x.code));
+    const rawPartA = qcvnPool.slice(0, 4).concat(pubPool.slice(0, 2));
+    const aSet = new Set(rawPartA.map((x) => x.code));
+    const rawPartB = rawWeekSigns.filter((x) => !aSet.has(x.code));
 
     const baseSeed = g * 10007 + weekInfo.globalWeekIdx * 97 + 31;
     const partA = rawPartA.map((sg, idx) => (g === 6 ? sg : shuffleSignOptions(sg, baseSeed + idx * 17)));
@@ -283,14 +275,15 @@ const WeeklyEngine = (function () {
       ? { tier: 0, mode: 'PLAIN_MCQ', shortName: 'Chế độ Trắc nghiệm thường', desc: 'Tất cả biển báo dạng Trắc nghiệm A/B/C/D.' }
       : (TIERS[g] || TIERS[6]);
 
+    const startB = partA.length + 1; // 7
     const partB = forcePlainMcq
       ? {
         mode: 'PLAIN_MCQ',
-        title: `PHẦN B (Câu 10–${9 + rawPartB.length}): TRẮC NGHIỆM MỞ RỘNG`,
+        title: `PHẦN B (Câu ${startB}–${partA.length + rawPartB.length}): TRẮC NGHIỆM MỞ RỘNG`,
         signs: rawPartB.map((sg, idx) => shuffleSignOptions(sg, baseSeed + 500 + idx * 19)),
         bank: [], answers: []
       }
-      : buildPartBChallenge(rawPartB, tierInfo, baseSeed + 333);
+      : buildPartBChallenge(rawPartB, tierInfo, baseSeed + 333, startB);
 
     const dicts = pickWeeklyDictEntries(dictEntries, weekInfo.unit, weekInfo.part);
     return {
@@ -304,7 +297,7 @@ const WeeklyEngine = (function () {
     };
   }
 
-  return { TIERS, buildBalanced36Buckets, buildSemesterPlan, pickWeeklyDictEntries, getWeeklyPacket, extractPrimaryPhrase, makeFirstLetterCue };
+  return { TIERS, buildBalanced36Buckets, buildSemesterPlan, pickWeeklyDictEntries, getWeeklyPacket, extractPrimaryPhrase, buildCueLines };
 })();
 
 window.WeeklyEngine = WeeklyEngine;

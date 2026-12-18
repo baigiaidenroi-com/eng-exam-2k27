@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ees-cache-v5.1.0';
+const CACHE_NAME = 'ees-cache-v5.2.0';
 const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json', './data/qcvn_formulas.json', './data/dict_manifest.json'];
 
 self.addEventListener('install', (ev) => {

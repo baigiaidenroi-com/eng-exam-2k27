@@ -1,0 +1,26 @@
+[APP: eng-exam-studio]
+[VERSION: 5.2.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v5.2.0 — CHỮ MIN 10PT · BIỂN SỐ TO RÕ · HD TƯ DUY NGƯỢC 180°
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+NÂNG CẤP TRỌNG TÂM TRONG v5.2.0:
+1. PHÓNG TO TỐI ĐA BIỂN CÓ CON SỐ (P.127d 80/60, P.127b/c, P.115–P.121, W.219/220, IE.455, S.501/502):
+   - Biển P.127d ("80/60") được vẽ lại dạng 2 số lớn xếp chéo cỡ 27 (đặt đường gạch chéo mờ phía sau),
+     to rõ gấp 1.6 lần, đọc phát thấy ngay khi in nhỏ.
+   - Đồng loạt phóng to toàn bộ 35 biển QCVN chứa con số (20–42 đơn vị SVG đậm 900).
+2. KHÓA CỨNG CỠ CHỮ HỌC SINH TỐI THIỂU 10PT (TRÊN CẢ 2 MẶT A4):
+   - Tối ưu Mặt 1 thành: Phần A = 6 câu Trắc nghiệm (2 hàng x 3 cột, hình to tới 2.22cm) +
+     Phần B = 7–8 Biển Tầng Xoắn Ốc (2 hàng x 4 cột rộng 49mm/ô).
+   - Xóa bỏ hoàn toàn dòng chấm (......) thừa ở Phần B Lớp 9; chỉ giữ chỗ trống gợi ý chữ cái đầu
+     chia 1–2 dòng cách rộng rãi để học sinh viết tay thoải mái, tuyệt đối không dính chữ.
+3. SECTION RIÊNG "HƯỚNG DẪN TƯ DUY & SUY LUẬN TỪ ĐIỂN" IN CHỮ NGƯỢC 180° Ở ĐÁY MẶT 2:
+   - Tách riêng bên dưới phần đề Từ điển bằng đường kẻ lật giấy.
+   - KHÔNG lộ đáp án (kiểm định 0 rò rỉ trên 960/960 câu), chỉ hướng dẫn chi tiết từng câu:
+     cần mấy từ, dò Nghĩa số mấy, dấu hiệu ngữ pháp ngay cạnh chỗ trống, và có cần chia thì/sở hữu không.
+   - Kết xuất PNG 300 DPI xoay ngược 180° đúng cỡ chữ LỚN 10–10.5pt sắc nét trên LibreOffice Writer & Word.

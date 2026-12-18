@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '5.1.0',
-  BUILD_LABEL: 'v5.1.0 (Tự Co Giãn Chữ+Hình Kín Trang A4 · 1 Cột Oxford To Rõ · Vá Tràn Chữ Biển 80/60 & 485 Biển)',
+  VERSION: '5.2.0',
+  BUILD_LABEL: 'v5.2.0 (Chữ HS >= 10pt · Biển Số To Rõ 80/60 · Ô Điền 2 Dòng Rộng · HD Tư Duy Từ Điển In Ngược 180°)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
