@@ -1,0 +1,9 @@
+{
+  "name": "ENG-EXAM STUDIO - Global Success 6-9",
+  "short_name": "EngExam",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f172a",
+  "description": "Kho bai tap Bien bao & Tu dien Tieng Anh THCS Global Success 6-9"
+}

@@ -1,0 +1,105 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #d5dce6;
+  --border-strong: #94a3b8;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --err: #b91c1c;
+  --err-soft: #fee2e2;
+  --radius: 8px;
+  --topbar-h: 52px;
+  --bnav-h: 58px;
+  --max-w: 1180px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 14px; line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+body.full-width { --max-w: 100%; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40; height: var(--topbar-h);
+  background: #0f172a; color: #fff; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 12px; gap: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+.brand-logo {
+  width: 28px; height: 28px; border-radius: 6px; background: #2563eb; color: #fff;
+  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.brand-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-ver {
+  font-size: 11px; padding: 1px 6px; border-radius: 99px;
+  background: #1e293b; color: #93c5fd; border: 1px solid #334155; flex-shrink: 0;
+}
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  position: relative; border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+  height: 34px; min-width: 34px; padding: 0 8px; border-radius: 7px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600;
+}
+.icon-btn:hover { background: #334155; }
+.icon-btn .badge {
+  position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 99px; font-size: 10px; font-weight: 700; display: inline-flex;
+  align-items: center; justify-content: center; background: #2563eb; color: #fff;
+}
+.icon-btn .badge.err { background: #dc2626; }
+.icon-btn .badge.hidden { display: none; }
+.pc-only { display: none; }
+
+.update-banner {
+  background: #fef3c7; color: #78350f; border-bottom: 1px solid #f59e0b;
+  padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+}
+.update-banner.hidden { display: none; }
+
+.pc-nav { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 12px; }
+.pc-nav-inner { max-width: var(--max-w); margin: 0 auto; display: flex; gap: 4px; }
+.pc-tab {
+  border: none; background: transparent; color: var(--ink-muted); font-weight: 600; font-size: 13.5px;
+  padding: 11px 14px; cursor: pointer; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px;
+}
+.pc-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.pc-tab:hover { color: var(--ink); }
+
+.app-main { max-width: var(--max-w); margin: 0 auto; padding: 12px 12px calc(var(--bnav-h) + 20px); }
+
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--bnav-h);
+  background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.bnav-btn {
+  border: none; background: transparent; color: var(--ink-muted); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 2px;
+}
+.bnav-btn .ico { font-size: 17px; line-height: 1; }
+.bnav-btn.active { color: var(--primary); }
+
+@media (max-width: 380px) {
+  .brand-title { font-size: 13.5px; }
+  .brand-ver { display: none; }
+  .icon-btn { min-width: 32px; height: 32px; padding: 0 6px; }
+}
+@media (min-width: 820px) {
+  .pc-only { display: inline-flex; }
+  .pc-nav { display: block; }
+  .bottom-nav { display: none; }
+  .app-main { padding: 16px 18px 36px; }
+}
+.hidden { display: none !important; }

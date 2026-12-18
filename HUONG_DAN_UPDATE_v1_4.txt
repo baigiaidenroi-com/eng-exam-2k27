@@ -1,0 +1,55 @@
+[APP: eng-exam-studio]
+[VERSION: 1.4.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE_SINCE_v1_0]
+
+========================================================================
+HUONG DAN CAI DAT FULL A -> Z TU SO 0 - ENG-EXAM STUDIO v1.4 (FINAL)
+========================================================================
+(Neu ban da cai Backend GAS o v1.0: KHONG can dung lai GAS, chi can cap nhat Frontend 1-Click!)
+(Neu ban CAI LAN DAU TU SO 0: Lam lan luot 4 buoc A -> B -> C -> D duoi day, mat ~10 phut)
+
+BUOC A: DUNG BACKEND GOOGLE APPS SCRIPT (0 DONG - CHI LAM 1 LAN DUY NHAT)
+1. Mo Google Drive -> Tao 1 Google Sheet moi dat ten: ENG_EXAM_STUDIO_DB
+2. Vao menu: Tien ich mo rong (Extensions) -> Apps Script.
+3. Xoa tep Code.gs mac dinh (hoac doi ten), tao va dan lan luot 5 tep trong thu muc backend/:
+   - 00_Config_Schema.gs
+   - 01_Router_Auth.gs
+   - 02_Sync_CRUD.gs
+   - 03_Drive_Media.gs
+   - 04_Radar_Logs.gs
+4. Bam Banh rang (Project Settings) -> Script Properties -> Add script property:
+   - Property: APP_KEY
+   - Value: <mat khau bao ve tu dat, toi thieu 4 ky tu, VD: EngExam2026!>
+5. Quay lai trinh soan thao -> Chon ham setupDatabase o thanh tren cung -> Bam Run -> Cap quyen Sheet & Drive.
+   -> Tu dong tao 7 bang COL_MAP + thu muc Drive ENG_EXAM_STUDIO_VAULT (Sign_Vault & Raw_Crop).
+6. (Tuy chon Radar RSS tu dong): Vao bieu tuong Dong ho (Triggers) -> Add Trigger:
+   - Function: runRssRadarCron | Event source: Time-driven | Week timer (Moi tuan 1 lan).
+7. Bam Deploy -> New deployment -> Chon Web app:
+   - Execute as: Me (Toi)
+   - Who has access: Anyone (Bat ky ai)
+   -> Bam Deploy -> Copy duong link Web App URL (ket thuc bang /exec).
+
+BUOC B: DAY CODE LEN GITHUB (PC 1-CLICK - KHONG CAN CAI GIT)
+1. Vao github.com -> Tao 1 Repository moi ten: eng-exam-studio (tich "Add a README file" de co nhanh main).
+2. Vao github.com/settings/tokens -> Tao Fine-grained Token (hoac Classic Token) cap quyen Contents: Read & Write.
+3. Giai nen eng-exam-studio-v1.4.zip vao 1 thu muc tren PC Windows.
+4. Bam dup tep 1_CLICK_DAY_LEN_GITHUB.bat -> Lan dau nhap Owner, Repo (eng-exam-studio), Branch (main), Token.
+   -> Cau hinh luu ngoai thu muc code tai %USERPROFILE%\.eng_exam_studio_github_cfg.txt (0 lo bi mat).
+
+BUOC C: TRIEN KHAI LEN VERCEL (0 DONG + BAT MOBILE 1-CLICK UPDATE)
+1. Vao vercel.com (dang nhap bang GitHub) -> Add New Project -> Import Repo eng-exam-studio -> Bam Deploy.
+2. Vao Vercel Project -> Settings -> Environment Variables -> Them 5 bien sau de dung Mobile 1-Click ZIP Update:
+   - GH_DEPLOY_TOKEN : <GitHub Token quyen Contents: Read & Write>
+   - GH_DEPLOY_PIN   : <Ma PIN bi mat tu dat, VD: 889922>
+   - GH_REPO_OWNER   : <Ten tai khoan GitHub cua ban>
+   - GH_REPO_NAME    : eng-exam-studio
+   - GH_BRANCH       : main
+3. Vao tab Deployments -> Bam dau 3 cham o ban deploy moi nhat -> Redeploy (de ap dung 5 bien moi truong).
+
+BUOC D: KET NOI TREN APP (PC & DIEN THOAI)
+1. Mo link Vercel cua ban (co the chon "Add to Home Screen" de cai nhu App PWA).
+2. Vao tab He Thong -> Muc 1: Dan GAS Web App URL + APP_KEY -> Bam Luu ket noi -> Bam Kiem tra Ping.
+3. Vao Muc 2 (AI Key Hub): Dan 1 den 3 Gemini API Key mien phi (lay tai aistudio.google.com) -> Bam + Them Key -> Bam Do Model song.
+4. Sang tab Tu dien -> Chuyen "Ban do Phu song 6-9 (48 Unit)" -> Bam "Nap 240 tu khung Global Success 6-9".
+5. San sang su dung FULL 5 GIAI DOAN!
