@@ -1,0 +1,1421 @@
+[
+  {
+    "code": "PUB.001",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "GIỮ IM LẶNG — ĐANG CÓ KỲ THI",
+    "en": "SILENCE — EXAM IN PROGRESS",
+    "syn": [
+      "Keep quiet during exams",
+      "No talking — Test taking place",
+      "Be silent — Examination underway"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_mute",
+    "param": "SILENCE|EXAM IN|PROGRESS",
+    "stem": "What does this notice outside a classroom tell students?",
+    "opts": [
+      "Students must keep quiet because an exam is taking place inside.",
+      "The examination has already finished and students may leave.",
+      "Anyone can enter the room to ask the teacher a question.",
+      "Students should read the exam questions aloud together."
+    ],
+    "ans": "A",
+    "trap": "in progress = đang diễn ra; silence = giữ im lặng tuyệt đối.",
+    "confuse": [
+      "PUB.002"
+    ]
+  },
+  {
+    "code": "PUB.002",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "XIN GIỮ YÊN LẶNG TRONG THƯ VIỆN",
+    "en": "PLEASE KEEP QUIET IN THE LIBRARY",
+    "syn": [
+      "Silence please",
+      "Keep noise down",
+      "Quiet study zone",
+      "Do not talk loudly"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_book",
+    "param": "LIBRARY|PLEASE KEEP|QUIET",
+    "stem": "What does this library sign ask visitors to do?",
+    "opts": [
+      "Discuss group projects loudly at the reading tables.",
+      "Avoid making noise while reading or studying in the library.",
+      "Leave all library books on the floor before exiting.",
+      "Only borrow magazines during the afternoon."
+    ],
+    "ans": "B",
+    "trap": "Keep quiet / Quiet zone = Giữ yên lặng.",
+    "confuse": [
+      "PUB.001"
+    ]
+  },
+  {
+    "code": "PUB.003",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "CẤM SỬ DỤNG MÁY TÍNH BỎ TÚI",
+    "en": "NO CALCULATORS ALLOWED",
+    "syn": [
+      "Calculators prohibited",
+      "Do not use calculators",
+      "Mental math only"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_calc",
+    "param": "NO CALCULATORS",
+    "stem": "What does this exam room sign mean?",
+    "opts": [
+      "Students must buy a new calculator before the test.",
+      "Calculators are provided free on every desk.",
+      "Students are not permitted to use calculators during the test.",
+      "Only scientific calculators can be shared with friends."
+    ],
+    "ans": "C",
+    "trap": "No calculators allowed = Không được dùng máy tính bỏ túi.",
+    "confuse": [
+      "PUB.004"
+    ]
+  },
+  {
+    "code": "PUB.004",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "CẤM MANG ĐIỆN THOẠI VÀO PHÒNG THI",
+    "en": "NO MOBILE PHONES IN EXAM ROOM",
+    "syn": [
+      "Phones strictly banned",
+      "Switch off and leave phones outside",
+      "Cell phones prohibited"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "pub_no_phone",
+    "param": "NO PHONES IN EXAM",
+    "stem": "What rule must candidates follow according to this sign?",
+    "opts": [
+      "Keep your mobile phone on the desk to check the time.",
+      "You may text your parents once you finish early.",
+      "Only teachers must leave their phones outside.",
+      "Mobile phones are strictly forbidden inside the exam room."
+    ],
+    "ans": "D",
+    "trap": "No mobile phones = Cấm mang/dùng điện thoại di động.",
+    "confuse": [
+      "PUB.022"
+    ]
+  },
+  {
+    "code": "PUB.005",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "GIƠ TAY TRƯỚC KHI PHÁT BIỂU",
+    "en": "RAISE YOUR HAND TO SPEAK",
+    "syn": [
+      "Put your hand up",
+      "Wait to be called on",
+      "Do not shout out answers"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_hand",
+    "param": "CLASSROOM|RAISE YOUR|HAND TO SPEAK",
+    "stem": "What classroom rule does this sign remind students of?",
+    "opts": [
+      "Put your hand up and wait for permission before speaking.",
+      "Stand up immediately whenever you know the answer.",
+      "Clap your hands loudly after every lesson.",
+      "Never ask questions during class time."
+    ],
+    "ans": "A",
+    "trap": "Raise your hand = Put your hand up = Giơ tay xin phát biểu.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.006",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "KHÔNG CHẠY NHẢY TRÊN HÀNH LANG",
+    "en": "NO RUNNING IN CORRIDORS",
+    "syn": [
+      "Walk, do not run",
+      "Running in hallways prohibited",
+      "Slow down in hallways"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_run",
+    "param": "NO RUNNING",
+    "stem": "What does this school hallway sign tell students?",
+    "opts": [
+      "Students should run quickly so they are not late for class.",
+      "Students must walk and are not allowed to run in the hallway.",
+      "Corridors are closed for a running competition today.",
+      "Only sports team members may run along this corridor."
+    ],
+    "ans": "B",
+    "trap": "corridor / hallway = hành lang; No running = Cấm chạy nhảy.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.007",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "TRẢ SÁCH THƯ VIỆN ĐÚNG HẠN",
+    "en": "RETURN BOOKS ON TIME",
+    "syn": [
+      "Avoid late return fines",
+      "Bring borrowed books back before due date",
+      "Return books promptly"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_book",
+    "param": "LIBRARY|RETURN BOOKS|ON TIME",
+    "stem": "What does this notice remind library members to do?",
+    "opts": [
+      "Keep borrowed books at home for as long as you want.",
+      "Pay a fee every time you borrow a textbook.",
+      "Bring borrowed books back by the due date to avoid fines.",
+      "Donate your old notebooks to the librarian."
+    ],
+    "ans": "C",
+    "trap": "on time = before due date = đúng hạn.",
+    "confuse": [
+      "PUB.008"
+    ]
+  },
+  {
+    "code": "PUB.008",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "KHÔNG VIẾT VẼ VÀO SÁCH THƯ VIỆN",
+    "en": "DO NOT WRITE IN LIBRARY BOOKS",
+    "syn": [
+      "Keep books clean",
+      "No marking or highlighting",
+      "Do not damage books"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_book",
+    "param": "DO NOT WRITE",
+    "stem": "What are students forbidden to do with school library books?",
+    "opts": [
+      "Read library books in the school yard.",
+      "Take notes in their own personal notebooks.",
+      "Borrow more than two storybooks at once.",
+      "Write, draw, or make marks inside library books."
+    ],
+    "ans": "D",
+    "trap": "Do not write/mark in books = Không viết vẽ bậy vào sách.",
+    "confuse": [
+      "PUB.007"
+    ]
+  },
+  {
+    "code": "PUB.009",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "NGHIÊM CẤM GIAN LẬN, QUAY CÓP",
+    "en": "NO CHEATING OR COPYING",
+    "syn": [
+      "Do your own work",
+      "Cheating strictly forbidden",
+      "Academic honesty required"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_exam",
+    "param": "EXAM RULE|NO CHEATING|OR COPYING",
+    "stem": "What does this exam notice warn students about?",
+    "opts": [
+      "Copying from others or cheating is strictly prohibited.",
+      "Students should work in pairs to finish faster.",
+      "You may share your answer sheet after 30 minutes.",
+      "Photocopying machines are out of order today."
+    ],
+    "ans": "A",
+    "trap": "cheating / copying = gian lận, quay cóp bài thi.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.010",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "ĐỂ CẶP SÁCH BÊN NGOÀI PHÒNG THÍ NGHIỆM",
+    "en": "LEAVE BAGS OUTSIDE THE LAB",
+    "syn": [
+      "No backpacks inside",
+      "Bags prohibited in lab",
+      "Store bags at entrance"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_bag",
+    "param": "SCIENCE LAB|LEAVE BAGS|OUTSIDE",
+    "stem": "What must students do before entering the science lab?",
+    "opts": [
+      "Place their heavy backpacks directly on the lab tables.",
+      "Put their bags outside and bring only essential items inside.",
+      "Lock all lab equipment inside their school bags.",
+      "Carry all books in their hands while running."
+    ],
+    "ans": "B",
+    "trap": "Leave bags outside = Để cặp/ba lô ở ngoài trước khi vào.",
+    "confuse": [
+      "PUB.016"
+    ]
+  },
+  {
+    "code": "PUB.011",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "TẮT ĐÈN VÀ QUẠT KHI RA KHỎI PHÒNG",
+    "en": "SWITCH OFF LIGHTS AND FANS WHEN LEAVING",
+    "syn": [
+      "Save electricity",
+      "Turn off power before exiting",
+      "Conserve energy"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "pub_power_off",
+    "param": "SAVE ENERGY|SWITCH OFF|LIGHTS & FANS",
+    "stem": "What does this classroom sign remind students to do?",
+    "opts": [
+      "Leave all fans running to keep the room cool overnight.",
+      "Ask the janitor to repair broken light bulbs.",
+      "Turn off lights and fans before leaving the classroom to save energy.",
+      "Never turn on the lights on rainy mornings."
+    ],
+    "ans": "C",
+    "trap": "switch off = turn off = tắt thiết bị điện để tiết kiệm năng lượng.",
+    "confuse": [
+      "PUB.053"
+    ]
+  },
+  {
+    "code": "PUB.012",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "GIỮ GÌN LỚP HỌC SẠCH SẼ, NGĂN NẮP",
+    "en": "KEEP CLASSROOM CLEAN AND TIDY",
+    "syn": [
+      "Put trash in the bin",
+      "Maintain a neat classroom",
+      "Do not leave mess behind"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_trash",
+    "param": "SCHOOL RULE|KEEP CLASSROOM|CLEAN & TIDY",
+    "stem": "What does this poster encourage students to do?",
+    "opts": [
+      "Leave snack wrappers inside desk drawers.",
+      "Decorate the walls with permanent markers.",
+      "Sweep the playground only on Sundays.",
+      "Keep their classroom neat, clean, and free of rubbish."
+    ],
+    "ans": "D",
+    "trap": "clean and tidy = neat = sạch sẽ gọn gàng.",
+    "confuse": [
+      "PUB.028"
+    ]
+  },
+  {
+    "code": "PUB.013",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "HỌC SINH PHẢI MẶC ĐỒNG PHỤC",
+    "en": "STUDENTS MUST WEAR SCHOOL UNIFORMS",
+    "syn": [
+      "School uniform required",
+      "Uniform compulsory",
+      "Proper dress code mandatory"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "DRESS CODE|UNIFORMS|REQUIRED",
+    "stem": "What does this school entrance notice mean?",
+    "opts": [
+      "Wearing the official school uniform is mandatory for students.",
+      "Students may wear casual jeans on every school day.",
+      "Teachers must buy uniforms from the school gate.",
+      "Uniforms are only worn during physical education."
+    ],
+    "ans": "A",
+    "trap": "must wear / required / compulsory = bắt buộc mặc đồng phục.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.014",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "XUẤT TRÌNH THẺ HỌC SINH KHI VÀO",
+    "en": "SHOW YOUR STUDENT ID CARD",
+    "syn": [
+      "Student ID required",
+      "Present ID card at gate",
+      "ID badge compulsory"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_ticket",
+    "param": "SECURITY|SHOW STUDENT|ID CARD",
+    "stem": "What must students do when entering the school or library?",
+    "opts": [
+      "Leave their student ID cards at home for safety.",
+      "Present their student identification card for verification.",
+      "Borrow a friend's ID card if they forget theirs.",
+      "Buy a new entrance ticket every morning."
+    ],
+    "ans": "B",
+    "trap": "show / present ID card = xuất trình thẻ học sinh.",
+    "confuse": [
+      "PUB.015"
+    ]
+  },
+  {
+    "code": "PUB.015",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "KHÁCH ĐẾN TRƯỜNG VUI LÒNG LIÊN HỆ LỄ TÂN",
+    "en": "ALL VISITORS MUST REPORT TO RECEPTION",
+    "syn": [
+      "Visitors sign in at office",
+      "Check in at front desk",
+      "Register at school gate"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "VISITORS|REPORT TO|RECEPTION",
+    "stem": "What must parents or guests do upon arriving at the school?",
+    "opts": [
+      "Walk straight into any classroom to find their child.",
+      "Wait outside the school fence until 5:00 PM.",
+      "Go to the reception office first to sign in.",
+      "Call the school principal on a loudspeaker."
+    ],
+    "ans": "C",
+    "trap": "report to reception = sign in / check in at front desk = liên hệ lễ tân.",
+    "confuse": [
+      "PUB.014"
+    ]
+  },
+  {
+    "code": "PUB.016",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "PHÒNG THÍ NGHIỆM — CHỈ HỌC SINH CÓ TIẾT ĐƯỢC VÀO",
+    "en": "LABORATORY — AUTHORIZED STUDENTS ONLY",
+    "syn": [
+      "No unauthorized entry",
+      "Lab access restricted",
+      "Enter only with a teacher"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "LABORATORY|AUTHORIZED|STUDENTS ONLY",
+    "stem": "Who is allowed to enter this science laboratory?",
+    "opts": [
+      "Any student who wants to eat lunch inside.",
+      "Visitors looking for the school library.",
+      "Students playing hide-and-seek during break time.",
+      "Only permitted students accompanied or authorized for lab class."
+    ],
+    "ans": "D",
+    "trap": "Authorized only = Chỉ người được phép/có nhiệm vụ mới được vào.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.017",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "KHÔNG MANG ĐỒ ĂN THỨC UỐNG VÀO PHÒNG TIN HỌC",
+    "en": "NO FOOD OR DRINK IN COMPUTER ROOM",
+    "syn": [
+      "Keep liquids away from PCs",
+      "Eating & drinking banned",
+      "No snacks in IT lab"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "pub_no_food",
+    "param": "NO FOOD IN IT LAB",
+    "stem": "Why is this sign placed on the computer room door?",
+    "opts": [
+      "Food and drinks are forbidden inside to protect the computers.",
+      "Students can buy cold drinks next to the keyboards.",
+      "Computers are turned off during lunch break.",
+      "Only teachers are allowed to use laptops here."
+    ],
+    "ans": "A",
+    "trap": "No food or drink in computer room = Cấm ăn uống trong phòng máy tính.",
+    "confuse": [
+      "PUB.023"
+    ]
+  },
+  {
+    "code": "PUB.018",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "HỘI TRƯỜNG — ĐI VÀO GIỮ TRẬT TỰ",
+    "en": "ASSEMBLY HALL — ENTER QUIETLY",
+    "syn": [
+      "Walk in silently",
+      "Keep order in hall",
+      "Quiet entry please"
+    ],
+    "freq": 1,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_mute",
+    "param": "ASSEMBLY HALL|ENTER|QUIETLY",
+    "stem": "How should students enter the school assembly hall?",
+    "opts": [
+      "Push their friends to get the front seats.",
+      "Walk in calmly and quietly without making noise.",
+      "Sing loudly while opening the doors.",
+      "Wait outside until the event is over."
+    ],
+    "ans": "B",
+    "trap": "enter quietly = đi vào trật tự, yên lặng.",
+    "confuse": [
+      "PUB.002"
+    ]
+  },
+  {
+    "code": "PUB.019",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "KHU ĐỂ XE ĐẠP CHỈ DÀNH CHO HỌC SINH",
+    "en": "BICYCLE PARKING FOR STUDENTS ONLY",
+    "syn": [
+      "Student bike rack only",
+      "No motorbikes in bike area",
+      "Reserved for student bikes"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "PARKING|STUDENT BIKES|ONLY",
+    "stem": "Who can park their vehicles in this designated area?",
+    "opts": [
+      "Teachers driving cars and delivery vans.",
+      "Local residents parking motorbikes overnight.",
+      "Only students riding bicycles to school.",
+      "School buses picking up children."
+    ],
+    "ans": "C",
+    "trap": "for students only = reserved exclusively for students.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.020",
+    "group": "PUB",
+    "sub": "school_exam",
+    "vi": "CỔNG TRƯỜNG ĐÓNG LÚC 7:15 SÁNG",
+    "en": "SCHOOL GATES CLOSE AT 7:15 AM",
+    "syn": [
+      "Arrive before 7:15 AM",
+      "Do not be late",
+      "Gates locked after 7:15 AM"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_clock",
+    "param": "SCHOOL GATE|CLOSES AT|7:15 AM",
+    "stem": "What does this notice tell students?",
+    "opts": [
+      "Classes finish every morning at 7:15 AM.",
+      "Students may arrive anytime before 8:00 AM.",
+      "The school opens its gates only after 7:15 AM.",
+      "Students must arrive before 7:15 AM or the gates will be shut."
+    ],
+    "ans": "D",
+    "trap": "close at 7:15 AM = arrive before 7:15 AM = đến trước 7h15 để không bị trễ.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.021",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM HÚT THUỐC LÁ",
+    "en": "NO SMOKING",
+    "syn": [
+      "Smoking prohibited",
+      "Do not smoke",
+      "Smoke-free zone",
+      "Smoking is banned"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_smoke",
+    "param": "",
+    "stem": "What does this sign say?",
+    "opts": [
+      "Smoking is strictly prohibited in this area.",
+      "You can smoke only near the main entrance.",
+      "Cigarettes are sold inside this building.",
+      "Smoke alarms are currently being tested."
+    ],
+    "ans": "A",
+    "trap": "No smoking = Smoke-free zone = Cấm hút thuốc.",
+    "confuse": [
+      "PUB.026"
+    ]
+  },
+  {
+    "code": "PUB.022",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM SỬ DỤNG ĐIỆN THOẠI DI ĐỘNG",
+    "en": "NO MOBILE PHONES",
+    "syn": [
+      "Switch off cell phones",
+      "Phones prohibited",
+      "Do not make calls here",
+      "No cell phones"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_phone",
+    "param": "",
+    "stem": "What does this sign tell visitors?",
+    "opts": [
+      "Free mobile phone charging is offered here.",
+      "You must not use mobile phones in this area.",
+      "A phone repair shop is open right ahead.",
+      "Speak loudly when answering phone calls."
+    ],
+    "ans": "B",
+    "trap": "No mobile phones / cell phones = Cấm sử dụng điện thoại.",
+    "confuse": [
+      "I.430",
+      "PUB.004"
+    ]
+  },
+  {
+    "code": "PUB.023",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM MANG ĐỒ ĂN VÀ THỨC UỐNG",
+    "en": "NO FOOD OR DRINK ALLOWED",
+    "syn": [
+      "Do not eat or drink",
+      "No eating or drinking",
+      "Food & beverages banned"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_food",
+    "param": "",
+    "stem": "What does this sign mean inside a shop or museum?",
+    "opts": [
+      "Free snacks and coffee are served at the counter.",
+      "Only hot meals are allowed inside this room.",
+      "Visitors are not allowed to eat or drink inside.",
+      "Lunch is served from 11:30 AM to 1:00 PM."
+    ],
+    "ans": "C",
+    "trap": "No food or drink = Không được ăn uống tại đây.",
+    "confuse": [
+      "I.431",
+      "PUB.017"
+    ]
+  },
+  {
+    "code": "PUB.024",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM CHỤP ẢNH / QUAY PHIM",
+    "en": "NO PHOTOGRAPHY / NO CAMERAS",
+    "syn": [
+      "Do not take photos",
+      "Taking pictures prohibited",
+      "No filming allowed"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_cam",
+    "param": "",
+    "stem": "What does this sign prohibit?",
+    "opts": [
+      "You should buy a camera before entering.",
+      "Security cameras are turned off today.",
+      "Photos may be taken if you pay a small fee.",
+      "Taking photographs or videos is not permitted here."
+    ],
+    "ans": "D",
+    "trap": "No photography / cameras = Cấm chụp ảnh, quay phim.",
+    "confuse": [
+      "PUB.025"
+    ]
+  },
+  {
+    "code": "PUB.025",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM CHỤP ẢNH CÓ ĐÈN FLASH",
+    "en": "NO FLASH PHOTOGRAPHY",
+    "syn": [
+      "Turn off camera flash",
+      "Flash prohibited",
+      "Photos allowed without flash"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_flash",
+    "param": "NO FLASH PHOTOS",
+    "stem": "What rule applies to visitors in this art gallery?",
+    "opts": [
+      "You may take photos, but you must turn off your camera flash.",
+      "Taking any kind of photograph is completely banned.",
+      "Visitors must use a bright flash to see the paintings.",
+      "Flashlights are provided free at the entrance."
+    ],
+    "ans": "A",
+    "trap": "Bẫy hay thi: No FLASH photography = vẫn được chụp ảnh NHƯNG phải TẮT ĐÈN FLASH.",
+    "confuse": [
+      "PUB.024"
+    ]
+  },
+  {
+    "code": "PUB.026",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM HÚT THUỐC LÁ ĐIỆN TỬ",
+    "en": "NO VAPING / NO E-CIGARETTES",
+    "syn": [
+      "E-cigarettes banned",
+      "Vaping prohibited",
+      "Smoke- & vape-free zone"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_vape",
+    "param": "NO VAPING",
+    "stem": "What does this modern public sign prohibit?",
+    "opts": [
+      "Charging laptops in public spaces.",
+      "Using electronic cigarettes or vaping devices in this area.",
+      "Bringing reusable water bottles indoors.",
+      "Playing music through wireless earphones."
+    ],
+    "ans": "B",
+    "trap": "No vaping / e-cigarettes = Cấm hút thuốc lá điện tử.",
+    "confuse": [
+      "PUB.021"
+    ]
+  },
+  {
+    "code": "PUB.027",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM MANG THÚ CƯNG / VẬT NUÔI",
+    "en": "NO PETS / NO DOGS ALLOWED",
+    "syn": [
+      "Pets prohibited",
+      "No animals permitted",
+      "Dogs not allowed (except guide dogs)"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_pets",
+    "param": "",
+    "stem": "What does this sign on a store door mean?",
+    "opts": [
+      "A pet grooming salon is open inside.",
+      "Dogs must bark before entering the shop.",
+      "Customers are not allowed to bring pets or dogs inside.",
+      "Pet food is sold at half price today."
+    ],
+    "ans": "C",
+    "trap": "No pets / No dogs allowed = Cấm mang thú cưng.",
+    "confuse": [
+      "PUB.054"
+    ]
+  },
+  {
+    "code": "PUB.028",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM XẢ RÁC BỪA BÃI",
+    "en": "DO NOT LITTER / NO LITTERING",
+    "syn": [
+      "Do not drop rubbish",
+      "Put waste in the bin",
+      "Keep the area clean"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_litter",
+    "param": "",
+    "stem": "What does this sign tell people?",
+    "opts": [
+      "Leave your trash on the sidewalk for cleaners.",
+      "Rubbish bins are out of service today.",
+      "Bring extra plastic bags from home.",
+      "Do not throw trash or litter on the ground."
+    ],
+    "ans": "D",
+    "trap": "Do not litter = Không xả rác bừa bãi.",
+    "confuse": [
+      "PUB.050"
+    ]
+  },
+  {
+    "code": "PUB.029",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "KHÔNG CHẠM VÀO HIỆN VẬT / MÁY MÓC",
+    "en": "DO NOT TOUCH",
+    "syn": [
+      "Hands off",
+      "Touching prohibited",
+      "Keep hands away"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_touch",
+    "param": "",
+    "stem": "What does this sign instruct visitors?",
+    "opts": [
+      "Do not touch the exhibits, glass, or equipment.",
+      "Press the surface firmly to activate the screen.",
+      "Wash your hands before holding the objects.",
+      "Wave your hand to call a museum guide."
+    ],
+    "ans": "A",
+    "trap": "Do not touch / Hands off = Không được chạm tay vào.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.030",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM TRƯỢT VÁN VÀ TRƯỢT PATIN",
+    "en": "NO SKATEBOARDING OR ROLLERBLADING",
+    "syn": [
+      "Skateboards prohibited",
+      "Do not skate here",
+      "Skating banned"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_skate",
+    "param": "NO SKATEBOARDING",
+    "stem": "What activity is prohibited in this plaza?",
+    "opts": [
+      "Walking slowly with friends in the evening.",
+      "Riding skateboards or rollerblades in this area.",
+      "Sitting on park benches to read books.",
+      "Buying sports shoes at the nearby store."
+    ],
+    "ans": "B",
+    "trap": "No skateboarding = Cấm trượt ván.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.031",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM KHẠC NHỔ NƠI CÔNG CỘNG",
+    "en": "NO SPITTING",
+    "syn": [
+      "Do not spit",
+      "Spitting prohibited",
+      "Keep public places hygienic"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_spit",
+    "param": "NO SPITTING",
+    "stem": "What does this public hygiene sign forbid?",
+    "opts": [
+      "Drinking bottled water while walking.",
+      "Speaking to strangers in the park.",
+      "Spitting on the ground or floor in public places.",
+      "Wearing face masks indoors."
+    ],
+    "ans": "C",
+    "trap": "No spitting = Cấm khạc nhổ bừa bãi.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.032",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "KHÔNG ĐI CHÂN TRẦN — PHẢI MANG GIÀY DÉP",
+    "en": "NO BARE FEET — FOOTWEAR REQUIRED",
+    "syn": [
+      "Shoes must be worn",
+      "Do not walk barefoot",
+      "Keep shoes on"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_shoe",
+    "param": "NO BARE FEET",
+    "stem": "What must visitors do in an area with this sign?",
+    "opts": [
+      "Take off their shoes before walking inside.",
+      "Walk barefoot to keep the floor clean.",
+      "Buy new sandals at the front desk.",
+      "Wear shoes or sandals; walking barefoot is not allowed."
+    ],
+    "ans": "D",
+    "trap": "No bare feet = Footwear required = Không đi chân trần (phải mang giày dép).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.033",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM MỞ NHẠC LỚN / GÂY ỒN ÀO",
+    "en": "NO LOUD MUSIC OR NOISE",
+    "syn": [
+      "Keep volume down",
+      "No speakers allowed",
+      "Avoid disturbing others"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_mute",
+    "param": "NO LOUD MUSIC",
+    "stem": "What does this sign prohibit in a residential park or hotel?",
+    "opts": [
+      "Playing loud music or making excessive noise.",
+      "Listening quietly with personal headphones.",
+      "Attending an official school concert.",
+      "Talking softly with your family."
+    ],
+    "ans": "A",
+    "trap": "No loud music / noise = Cấm mở loa/nhạc lớn gây ồn.",
+    "confuse": [
+      "PUB.002"
+    ]
+  },
+  {
+    "code": "PUB.034",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM MANG VÀ UỐNG RƯỢU BIA",
+    "en": "NO ALCOHOL ALLOWED",
+    "syn": [
+      "Alcohol-free zone",
+      "No drinking alcohol",
+      "Alcoholic beverages banned"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_cup",
+    "param": "NO ALCOHOL",
+    "stem": "What does this sign mean in a park or stadium?",
+    "opts": [
+      "Free soft drinks are given to all guests.",
+      "Bringing or drinking alcoholic beverages is prohibited.",
+      "Drinking water is forbidden during sports events.",
+      "Only adults over 18 may enter the park."
+    ],
+    "ans": "B",
+    "trap": "No alcohol = Alcohol-free zone = Cấm rượu bia.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.035",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM LEO TRÈO LÊN HÀNG RÀO / TƯỢNG ĐÀI",
+    "en": "NO CLIMBING",
+    "syn": [
+      "Do not climb on fences",
+      "Climbing prohibited",
+      "Stay off structures"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_stop_hand",
+    "param": "NO CLIMBING",
+    "stem": "What warning does this sign give visitors?",
+    "opts": [
+      "Use the stairs slowly to reach the second floor.",
+      "Rock climbing lessons start at 9:00 AM.",
+      "Climbing on fences, railings, or statues is forbidden.",
+      "Hiking trails are open to all beginners."
+    ],
+    "ans": "C",
+    "trap": "No climbing = Cấm leo trèo.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.036",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "KHÔNG TỰA VÀO CỬA KÍNH / LAN CAN",
+    "en": "DO NOT LEAN ON THE GLASS",
+    "syn": [
+      "Keep away from glass",
+      "Glass may break",
+      "Do not push against door"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_stop_hand",
+    "param": "DO NOT LEAN",
+    "stem": "What does this sign on a train door or balcony warn?",
+    "opts": [
+      "Push the glass door hard to open it.",
+      "Clean the window before leaving the train.",
+      "Stand right against the door for safety.",
+      "Do not lean against the glass or door because it is dangerous."
+    ],
+    "ans": "D",
+    "trap": "Do not lean on = Không tựa/tì người vào cửa kính.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.037",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "KHÔNG CHẮN LỐI RA VÀO",
+    "en": "DO NOT BLOCK THE ENTRANCE / EXIT",
+    "syn": [
+      "Keep entrance clear",
+      "No obstruction",
+      "Keep doorway free at all times"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "KEEP CLEAR|DO NOT BLOCK|ENTRANCE",
+    "stem": "What must people avoid doing near a door with this sign?",
+    "opts": [
+      "Standing, parking, or leaving objects that block the doorway.",
+      "Opening the door when leaving the building.",
+      "Walking through the entrance during business hours.",
+      "Closing the door gently behind them."
+    ],
+    "ans": "A",
+    "trap": "Do not block = Keep clear = Không chắn lối đi / cửa thoát.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.038",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM BÁN HÀNG RONG / CHÈO KÉO",
+    "en": "NO SOLICITING OR STREET VENDING",
+    "syn": [
+      "No hawkers allowed",
+      "No peddling",
+      "Selling goods prohibited"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_stop_hand",
+    "param": "NO SOLICITING",
+    "stem": "What is forbidden in an area displaying 'NO SOLICITING'?",
+    "opts": [
+      "Asking a security guard for directions.",
+      "Selling goods, begging, or handing out flyers without permission.",
+      "Shopping inside licensed retail stores.",
+      "Meeting friends in front of the building."
+    ],
+    "ans": "B",
+    "trap": "No soliciting / vending = Cấm bán hàng rong, phát tờ rơi, chèo kéo khách.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.039",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM BAY THIẾT BỊ KHÔNG NGƯỜI LÁI (FLYCAM / DRONE)",
+    "en": "NO DRONES ALLOWED",
+    "syn": [
+      "No-fly zone for drones",
+      "UAVs prohibited",
+      "Do not fly drones here"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_plane_out",
+    "param": "NO DRONES",
+    "stem": "What does this sign mean near an airport or historic landmark?",
+    "opts": [
+      "Commercial airplanes cannot land at the airport.",
+      "Drone rentals are available at the ticket counter.",
+      "Flying drones or remote-controlled aircraft is prohibited here.",
+      "Kites must be flown above 100 meters."
+    ],
+    "ans": "C",
+    "trap": "No drones / No-fly zone = Cấm bay flycam / thiết bị không người lái.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.040",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "CẤM TỤ TẬP GÂY MẤT TRẬT TỰ",
+    "en": "NO LOITERING",
+    "syn": [
+      "Do not hang around",
+      "No gathering idly",
+      "Move along — Private area"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_stop_hand",
+    "param": "NO LOITERING",
+    "stem": "What does 'NO LOITERING' outside a shop or building mean?",
+    "opts": [
+      "Do not throw rubbish on the pavement.",
+      "Customers cannot enter the store alone.",
+      "Running fast past the building is forbidden.",
+      "Do not stand or hang around here without a specific purpose."
+    ],
+    "ans": "D",
+    "trap": "Loitering = lảng vảng, tụ tập không mục đích (rất hay gặp đề đọc biển nâng cao).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.041",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "KHÔNG GIẪM LÊN CỎ",
+    "en": "KEEP OFF THE GRASS",
+    "syn": [
+      "Do not walk on the grass",
+      "Stay off the lawn",
+      "No stepping on grass"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_grass",
+    "param": "",
+    "stem": "What does this park sign mean?",
+    "opts": [
+      "You must not walk, sit, or step on the grass.",
+      "Picnics are welcome anywhere on the green lawn.",
+      "Gardeners are selling fresh grass here.",
+      "Dogs can run freely across the lawn."
+    ],
+    "ans": "A",
+    "trap": "Keep off the grass = Không giẫm lên cỏ (cực hay thi Global Success).",
+    "confuse": [
+      "PUB.042"
+    ]
+  },
+  {
+    "code": "PUB.042",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "KHÔNG NGẮT HOA BẺ CÀNH",
+    "en": "DO NOT PICK THE FLOWERS",
+    "syn": [
+      "No picking flowers",
+      "Leave plants untouched",
+      "Protect park flowers"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_leaf",
+    "param": "DO NOT PICK FLOWERS",
+    "stem": "What are visitors told not to do in this botanical garden?",
+    "opts": [
+      "Take photographs of the colorful flowers.",
+      "Pluck or pick any flowers or branches from the plants.",
+      "Water the flowers with a watering can.",
+      "Walk along the paved garden paths."
+    ],
+    "ans": "B",
+    "trap": "Do not pick the flowers = Không ngắt hoa.",
+    "confuse": [
+      "PUB.041"
+    ]
+  },
+  {
+    "code": "PUB.043",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "KHÔNG CHO ĐỘNG VẬT ĂN",
+    "en": "DO NOT FEED THE ANIMALS",
+    "syn": [
+      "No feeding wildlife",
+      "Do not give food to animals",
+      "Keep human food away"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_animal",
+    "param": "DO NOT FEED ANIMALS",
+    "stem": "What does this zoo or park sign warn visitors?",
+    "opts": [
+      "The animals are hungry and need snacks from guests.",
+      "You can buy animal food at every cage.",
+      "Visitors must not give food to the animals.",
+      "Pets are welcome to play with zoo animals."
+    ],
+    "ans": "C",
+    "trap": "Do not feed the animals = Không tự ý cho động vật ăn.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.044",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CẤM BƠI LỘI",
+    "en": "NO SWIMMING",
+    "syn": [
+      "Swimming prohibited",
+      "Do not swim here",
+      "Swimming is forbidden"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_swim",
+    "param": "",
+    "stem": "What does this sign near a lake or river tell people?",
+    "opts": [
+      "Swimming lessons are offered here every morning.",
+      "Only strong swimmers may swim without a life jacket.",
+      "The water is warm and safe for children.",
+      "Swimming is strictly forbidden in this water."
+    ],
+    "ans": "D",
+    "trap": "No swimming = Cấm bơi lội.",
+    "confuse": [
+      "PUB.045",
+      "PUB.046"
+    ]
+  },
+  {
+    "code": "PUB.045",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "NƯỚC NÔNG — CẤM NHẢY CẮM ĐẦU",
+    "en": "SHALLOW WATER — NO DIVING",
+    "syn": [
+      "Do not dive",
+      "Diving prohibited — Shallow pool",
+      "Enter water feet first"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_dive",
+    "param": "NO DIVING (SHALLOW)",
+    "stem": "Why is diving prohibited at this end of the swimming pool?",
+    "opts": [
+      "The water is too shallow, so diving headfirst could cause serious injury.",
+      "The water is over 5 meters deep and too cold.",
+      "Only professional divers may jump in here.",
+      "The swimming pool is closed for cleaning."
+    ],
+    "ans": "A",
+    "trap": "Shallow water = nước nông -> No diving = Cấm nhảy cắm đầu (dễ chấn thương).",
+    "confuse": [
+      "PUB.044",
+      "PUB.046"
+    ]
+  },
+  {
+    "code": "PUB.046",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CẢNH BÁO: VÙNG NƯỚC SÂU NGUY HIỂM",
+    "en": "CAUTION: DEEP WATER",
+    "syn": [
+      "Danger — Deep water",
+      "Non-swimmers keep away",
+      "Sudden drop-off in water"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_water",
+    "param": "CAUTION|DEEP WATER|KEEP BACK",
+    "stem": "What hazard does this yellow sign near a pond warn about?",
+    "opts": [
+      "The water is completely dry and safe to walk across.",
+      "The water is very deep and dangerous, especially for non-swimmers.",
+      "Drinking water is pumped from this lake.",
+      "Fishing boats can dock right here."
+    ],
+    "ans": "B",
+    "trap": "Deep water = Nước sâu nguy hiểm (ngược shallow water = nước nông).",
+    "confuse": [
+      "PUB.045"
+    ]
+  },
+  {
+    "code": "PUB.047",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CẤM CÂU CÁ",
+    "en": "NO FISHING ALLOWED",
+    "syn": [
+      "Fishing prohibited",
+      "Do not fish here",
+      "Protected fish habitat"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_fish",
+    "param": "NO FISHING",
+    "stem": "What does this riverside sign indicate?",
+    "opts": [
+      "Fresh fish are sold at the lakeside market.",
+      "You may fish here if you have a small rod.",
+      "Catching fish in this lake or river is prohibited.",
+      "Swimmers should watch out for big fish."
+    ],
+    "ans": "C",
+    "trap": "No fishing = Cấm câu cá.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.048",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CẤM CẮM TRẠI QUA ĐÊM",
+    "en": "NO CAMPING OVERNIGHT",
+    "syn": [
+      "Camping prohibited",
+      "No tents allowed",
+      "Day visitors only"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_camp",
+    "param": "NO CAMPING",
+    "stem": "What does this sign in a national park mean?",
+    "opts": [
+      "Free camping tents are lent at the gate.",
+      "Visitors must sleep inside the park overnight.",
+      "A new campsite is open 200 meters ahead.",
+      "Setting up tents or camping here is not allowed."
+    ],
+    "ans": "D",
+    "trap": "No camping = Cấm cắm trại (ngược I.433 biển xanh khu cắm trại).",
+    "confuse": [
+      "I.433",
+      "PUB.049"
+    ]
+  },
+  {
+    "code": "PUB.049",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CẤM ĐỐT LỬA TRẠI / NƯỚNG ĐỒ ĂN",
+    "en": "NO OPEN FIRES OR BARBECUES",
+    "syn": [
+      "No campfires",
+      "Fire hazard — No BBQ",
+      "Do not light fires"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "pub_fire",
+    "param": "NO OPEN FIRES",
+    "stem": "What does this forest sign forbid to prevent wildfires?",
+    "opts": [
+      "Lighting campfires, barbecues, or any open flames.",
+      "Bringing cold sandwiches for a picnic.",
+      "Using a flashlight on walking paths at night.",
+      "Wearing red jackets in the woods."
+    ],
+    "ans": "A",
+    "trap": "No open fires / barbecues = Cấm đốt lửa trại, nướng BBQ (phòng cháy rừng).",
+    "confuse": [
+      "PUB.048"
+    ]
+  },
+  {
+    "code": "PUB.050",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "HÃY TÁI CHẾ — PHÂN LOẠI RÁC THẢI",
+    "en": "RECYCLE — SORT YOUR WASTE",
+    "syn": [
+      "Recyclable items here",
+      "Put recyclables in this bin",
+      "Green recycling symbol"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_GREEN",
+    "glyph": "pub_recycle",
+    "param": "",
+    "stem": "What does this green three-arrow symbol encourage people to do?",
+    "opts": [
+      "Burn all plastic bottles and old paper.",
+      "Sort and place recyclable materials into this bin.",
+      "Throw food leftovers and liquids into this box.",
+      "Take all rubbish home without sorting."
+    ],
+    "ans": "B",
+    "trap": "Recycle = Tái chế rác thải (Unit 11 Global Success 6).",
+    "confuse": [
+      "PUB.051",
+      "PUB.052"
+    ]
+  }
+]

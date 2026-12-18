@@ -1,25 +1,19 @@
-# HANDOFF CONTINUITY - ENG-EXAM STUDIO v2.2.0 (FINAL - FULL 6-GROUP QCVN 41:2024 + FULL EXAM STUDIO)
+# HANDOFF CONTINUITY - ENG-EXAM STUDIO v3.3.0 FINAL (FULL 428 SIGNS + ANTI-LEAK + FULL EXAM SUITE)
 
-## 1. Trang thai hien tai
+## 1. Trang thai Hien tai (HOAN TAT 100% TOAN BO LO TRINH v1.x -> v3.3.0 FINAL)
 - **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tai `eng-exam-2k27.vercel.app`).
-- **Phien ban:** `2.2.0` (Hoan tat 100% ca 5 Giai doan nen tang v1.x + ca 3 Dot Thu vien Bien bao v2.x).
-- **Backend GAS:** 5 tep `backend/00..04*.gs` (7 bang `COL_MAP` + `Meta_Json`) giu nguyen 100% tu v1.0.
+- **Phien ban:** `3.3.0` | **Zero-Setup First:** Dung ngay 100% Thu vien 428 bien bao, Xuat .DOCX Pro, Lich su in cuc bo & Seat Stamp khong can cai GAS hay API Key.
+- **Backend GAS:** 5 tep `backend/00..04*.gs` giu nguyen 100% (chi can neu muon dong bo Kho rieng/PDF AI).
 
-## 2. Tron bo 194 Bien bao Chuan QCVN 41:2024 + Cong cong (Tai luoi JSON, 0 lag / 0 tran RAM)
-- `data/qcvn_manifest.json`: Danh muc 6 nhom (`ready: true` toan bo) + **22 Cap bien de nham**.
-- `data/qcvn_p.json`: 48 bien Nhom 1 Cam & Het Cam (`P.101`-`P.140`, `DP.133`-`DP.135`).
-- `data/qcvn_w.json`: 57 bien Nhom 2 Nguy hiem & Canh bao (`W.201`-`W.247`).
-- `data/qcvn_r.json`: 27 bien Nhom 3 Hieu Lenh (`R.122`, `R.301`-`R.310`, `R.403`-`R.421`).
-- `data/qcvn_i.json`: 26 bien Nhom 4 Chi dan & Duong Cao toc (`I.401`-`I.443`, `IE.452`-`IE.465`).
-- `data/qcvn_s.json`: 10 bien Nhom 5 Bien phu & Thuyet minh (`S.501`-`S.509a`).
-- `data/qcvn_pub.json`: 26 bien Nhom 6 Cong cong, Truong hoc & An toan Quoc te hay thi THCS (`PUB.01`-`PUB.26`).
-- **Dong co Vector SVG & DOCX:**
-  - `09e_qcvn_glyphs.js` (P & R), `09e_qcvn_glyphs_w.js` (W), `09e_qcvn_glyphs_isp.js` (I, S & PUB), `09f_qcvn_svg.js` (Khuon mau QCVN <-> Den-Trang + 1-Canvas PNG tuan tu).
-  - `09g_ui_qcvn_lib.js`: Giao dien Thu vien mac dinh tai Tab 1 (phan trang 20 bien/trang, An dap an chieu lop, So sanh 22 cap de nham, Chon nhanh 24 bien ★★★ hon hop du 6 nhom, Luu Kho rieng).
-  - `11e_qcvn_docx.js`: Xuat 1-Click 2 loai `.DOCX`: De Trac Nghiem A/B/C/D & Bang Tra Cuu Song Ngu (Hinh + Ma + Anh + Viet) co cong tac In Den-Trang / In Mau.
+## 2. Kien truc Kho 428 Bien Bao (Tai luoi 11 tep JSON trong `data/`, 0 lag / 0 tran RAM)
+- `data/qcvn_manifest.json` (6 nhom + 36 Cap de nham) & `data/qcvn_formulas.json` (Bang Tong + 6 Cong thuc dau nhom).
+- 228 FULL QCVN 41:2024: `qcvn_p.json` (60), `qcvn_w.json` (68), `qcvn_r.json` (42), `qcvn_i.json` (44), `qcvn_s.json` (14).
+- 200 FULL PUB (10 tieu nhom x 20 bien): `qcvn_pub_1.json` (001-050), `qcvn_pub_2.json` (051-100), `qcvn_pub_3.json` (101-150), `qcvn_pub_4.json` (151-200).
+- Dong co Vector SVG + ISO/OSHA (`09e_qcvn_glyphs.js`, `09e_qcvn_glyphs_w.js`, `09e_qcvn_glyphs_isp.js`, `09e_qcvn_glyphs_ext.js`, `09e_pub_renderer.js`, `09f_qcvn_svg.js`).
+- Dong co Xuat `.DOCX` Pro & Chong Photo (`11c_docx_xml_parts.js`, `11e_qcvn_docx.js`, `11e2_qcvn_handbook.js`, `09i_qcvn_history.js`):
+  * De Trac Nghiem (2 cot, 2x2 dap an ngan, 1-4 ma de, 3 che do Dap an gom ca anh 180°, Dinh danh HS-01..HS-40).
+  * So Tay Sieu Toc (10-12 bien/mat, ☐☐☐, Khuyet tu khoa chong photo) & Cheat Sheet 36 Bien (1 to A4 2 mat).
+  * Brand-Lock tu do + Watermark VML cheo `#E2E8F0` trong `word/header1.xml` + Lich su in cuc bo theo lop (`ees_qcvn_print_hist_v1`, sao luu trong Backup `.ZIP`).
 
-## 3. Cac he thong song song da hoan thien
-- **Kho Suu tam & De cua toi (Tab 1 - che do 2):** CRUD, Master Vault, Phan xu trung LSH O(N), Quick Re-Crop 2s, Sinh bien the AI, Duyet nhanh phim tat.
-- **Kho Tu dien 2-3 tu TP.HCM (Tab 2):** 240 tu khung Global Success 6-9 (48 Unit), Ban do Phu song 4x12 Unit + Tu sinh bu + Kiem duyet cung 4 lop + Bo loc phan cap 3 truc.
-- **Nhap & Radar 0d (Tab 3):** Bulk Drop-Zone PDF/DOCX/Anh/ZIP, Loc trang PDF tiet kiem >80% quota AI, Checkpoint/Auto-Resume, Khu Cach Ly Loi, Web Clipper Bookmarklet, Google Dorks, RSS Radar.
-- **Xuat In 2 Cot (Tab 4) & He Thong (Tab 5):** OpenXML `.DOCX` 3-in-1, Presets 1-Click, AI Key Hub, Mobile 1-Click ZIP Update (`/api/deploy.js`), Health Check Dashboard, Backup & Restore `.ZIP`.
+## 3. Cac phan khu song song van hoat dong 100%
+- Kho Suu tam & De cua toi (Tab 1 che do 2), Kho Tu dien 2-3 tu TP.HCM (Tab 2 - 240 tu Global Success 6-9), Nhap & Radar PDF/DOCX/AI (Tab 3), Xuat In 2 Cot Kho rieng (Tab 4), He Thong / Mobile 1-Click ZIP / Health Check / Backup-Restore (Tab 5).

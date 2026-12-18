@@ -1,0 +1,1441 @@
+[
+  {
+    "code": "PUB.101",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "NGUY HIỂM: ĐIỆN CAO ÁP CHẾT NGƯỜI",
+    "en": "DANGER: HIGH VOLTAGE",
+    "syn": [
+      "Risk of electric shock",
+      "Electrical hazard",
+      "Keep away — Live wires"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_high_volt",
+    "param": "",
+    "stem": "What does this yellow lightning-bolt warning sign mean?",
+    "opts": [
+      "Stay away because there is a serious risk of electric shock.",
+      "You can charge your phone or laptop free of charge here.",
+      "The electrical power has been completely disconnected.",
+      "A thunderstorm is forecast for later this afternoon."
+    ],
+    "ans": "A",
+    "trap": "High voltage / Risk of electric shock = Nguy hiểm điện cao thế.",
+    "confuse": [
+      "W.239a",
+      "PUB.102"
+    ]
+  },
+  {
+    "code": "PUB.102",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẨN THẬN SÀN ƯỚT TRƠN TRƯỢT",
+    "en": "CAUTION: WET FLOOR",
+    "syn": [
+      "Slippery surface",
+      "Watch your step — Floor is wet",
+      "Cleaning in progress"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_wet_floor",
+    "param": "",
+    "stem": "What does this yellow A-frame sign tell pedestrians?",
+    "opts": [
+      "Run quickly across the corridor before it dries.",
+      "Walk carefully because the floor is wet and slippery.",
+      "Help the cleaners mop the hallway floor.",
+      "Remove your shoes before stepping into the lobby."
+    ],
+    "ans": "B",
+    "trap": "Wet floor / Slippery surface = Sàn ướt trơn trượt (cực hay thi lớp 6–9).",
+    "confuse": [
+      "W.222a"
+    ]
+  },
+  {
+    "code": "PUB.103",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO CHẤT DỄ CHÁY",
+    "en": "DANGER: FLAMMABLE MATERIALS",
+    "syn": [
+      "Inflammable substance",
+      "Fire hazard",
+      "Keep away from open flames"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_fire",
+    "param": "",
+    "stem": "What does this flame symbol warn people about?",
+    "opts": [
+      "Campfires and barbecues are allowed right here.",
+      "Heating lamps are turned on to warm the room.",
+      "The materials here catch fire easily; keep sparks and flames away.",
+      "Fireworks are sold at a discount inside."
+    ],
+    "ans": "C",
+    "trap": "Flammable = Inflammable = Dễ cháy nổ (chú ý 'inflammable' cũng là DỄ CHÁY, không phải chống cháy!).",
+    "confuse": [
+      "PUB.104",
+      "PUB.105"
+    ]
+  },
+  {
+    "code": "PUB.104",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO CHẤT DỄ NỔ",
+    "en": "DANGER: EXPLOSIVE MATERIALS",
+    "syn": [
+      "Risk of explosion",
+      "Explosives stored here",
+      "Keep heat and shock away"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "ico_boom",
+    "param": "",
+    "stem": "What hazard does this exploding-bomb triangle warn about?",
+    "opts": [
+      "A fireworks festival starts at 8:00 PM tonight.",
+      "Loud music is played inside this studio.",
+      "Old electronics can be recycled in this container.",
+      "There is a danger of explosion; keep flames and sparks far away."
+    ],
+    "ans": "D",
+    "trap": "Explosive / Risk of explosion = Chất dễ nổ.",
+    "confuse": [
+      "PUB.103"
+    ]
+  },
+  {
+    "code": "PUB.105",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO CHẤT ĐỘC HẠI NGUY HIỂM TÍNH MẠNG",
+    "en": "DANGER: TOXIC / POISONOUS SUBSTANCE",
+    "syn": [
+      "Poison — Deadly if swallowed",
+      "Hazardous chemical",
+      "Keep out of reach"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_toxic",
+    "param": "",
+    "stem": "What does this skull-and-crossbones sign warn you about?",
+    "opts": [
+      "The substance is poisonous or toxic and can be deadly.",
+      "A pirate adventure movie is playing in this theater.",
+      "The liquid inside is safe drinking water for hikers.",
+      "Medical vitamins are stored inside this cabinet."
+    ],
+    "ans": "A",
+    "trap": "Toxic / Poisonous = Độc hại nguy hiểm.",
+    "confuse": [
+      "PUB.106",
+      "PUB.172"
+    ]
+  },
+  {
+    "code": "PUB.106",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO HÓA CHẤT ĂN MÒN",
+    "en": "DANGER: CORROSIVE SUBSTANCE",
+    "syn": [
+      "Acid burn hazard",
+      "Damages skin and metal",
+      "Wear protective gloves"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "ico_corrosive",
+    "param": "",
+    "stem": "What danger does this sign showing liquid dripping onto a hand and metal warn of?",
+    "opts": [
+      "Warm water is available for washing hands here.",
+      "Corrosive chemicals that can burn skin and eat through metal.",
+      "Liquid soap is dispensed automatically.",
+      "Rainwater leaks from the ceiling."
+    ],
+    "ans": "B",
+    "trap": "Corrosive = Hóa chất ăn mòn da tay và kim loại (axit/kiềm mạnh).",
+    "confuse": [
+      "PUB.105"
+    ]
+  },
+  {
+    "code": "PUB.107",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "NGUY HIỂM SINH HỌC (CHẤT THẢI Y TẾ LÂY NHIỄM)",
+    "en": "WARNING: BIOHAZARD",
+    "syn": [
+      "Biological hazard",
+      "Infectious medical waste",
+      "Authorized lab staff only"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "ico_bio",
+    "param": "",
+    "stem": "Where is this biohazard symbol typically found and what does it mean?",
+    "opts": [
+      "At a botanical garden showing rare green plants.",
+      "At a recycling bin for clean plastic bottles.",
+      "On infectious medical waste or biological labs requiring strict precautions.",
+      "On a swimming pool entrance for children."
+    ],
+    "ans": "C",
+    "trap": "Biohazard = Nguy hại sinh học / chất thải lây nhiễm.",
+    "confuse": [
+      "PUB.108"
+    ]
+  },
+  {
+    "code": "PUB.108",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO PHÓNG XẠ / TIA X",
+    "en": "CAUTION: RADIOACTIVE / X-RAY RADIATION",
+    "syn": [
+      "Radiation hazard",
+      "X-ray room in use",
+      "Do not enter when light is on"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "ico_rad",
+    "param": "",
+    "stem": "What does this trefoil radiation symbol warn about in a hospital?",
+    "opts": [
+      "A rotating electric fan is cooling the room.",
+      "A windmill energy museum is open ahead.",
+      "Wi-Fi signals are stronger inside this hallway.",
+      "Radioactive materials or X-ray radiation are present here."
+    ],
+    "ans": "D",
+    "trap": "Radioactive / Radiation = Phóng xạ / Tia X (phòng chụp X-quang).",
+    "confuse": [
+      "PUB.107"
+    ]
+  },
+  {
+    "code": "PUB.109",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO BỀ MẶT NÓNG — CẨN THẬN BỎNG",
+    "en": "CAUTION: HOT SURFACE",
+    "syn": [
+      "Burn hazard",
+      "Do not touch — Very hot",
+      "High temperature surface"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "ico_hot",
+    "param": "",
+    "stem": "What warning does this wavy-heat sign on a machine or pipe give?",
+    "opts": [
+      "The surface is extremely hot and could burn your skin if touched.",
+      "Free hot coffee is brewed inside this machine.",
+      "The room air conditioner is set to warm mode.",
+      "Dry your wet gloves directly on this metal pipe."
+    ],
+    "ans": "A",
+    "trap": "Hot surface = Bề mặt nóng gây bỏng.",
+    "confuse": [
+      "PUB.029"
+    ]
+  },
+  {
+    "code": "PUB.110",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "LỐI THOÁT HIỂM KHẨN CẤP",
+    "en": "EMERGENCY EXIT",
+    "syn": [
+      "Fire exit",
+      "Escape route",
+      "Way out in an emergency"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_GREEN",
+    "glyph": "pub_exit",
+    "param": "EXIT",
+    "stem": "What does this green running-person sign show?",
+    "opts": [
+      "An indoor running track for PE classes.",
+      "The emergency exit route to leave the building safely in a fire.",
+      "A restricted doorway where running is prohibited.",
+      "The ticket counter for exiting the parking garage."
+    ],
+    "ans": "B",
+    "trap": "Emergency exit / Fire exit = Lối thoát hiểm khẩn cấp.",
+    "confuse": [
+      "PUB.111",
+      "PUB.114"
+    ]
+  },
+  {
+    "code": "PUB.111",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "ĐIỂM TẬP KẾT AN TOÀN KHI CÓ HỎA HOẠN",
+    "en": "FIRE ASSEMBLY POINT",
+    "syn": [
+      "Emergency gathering area",
+      "Evacuation meeting point",
+      "Safe muster point"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_queue",
+    "param": "EMERGENCY|FIRE ASSEMBLY|POINT",
+    "stem": "Where should students and staff gather after evacuating a building during a fire drill?",
+    "opts": [
+      "Inside the basement elevator lobby.",
+      "Back inside their classrooms to collect backpacks.",
+      "At the marked Fire Assembly Point outdoors for headcount.",
+      "Right next to the flammable storage room."
+    ],
+    "ans": "C",
+    "trap": "Fire assembly point = Điểm tập kết an toàn ngoài trời khi sơ tán cháy.",
+    "confuse": [
+      "PUB.110"
+    ]
+  },
+  {
+    "code": "PUB.112",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "BÌNH CHỮA CHÁY ĐẶT TẠI ĐÂY",
+    "en": "FIRE EXTINGUISHER",
+    "syn": [
+      "Fire-fighting equipment",
+      "Use for small fires",
+      "Extinguisher location"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_RED",
+    "glyph": "pub_extinguisher",
+    "param": "",
+    "stem": "What equipment is located where you see this red sign?",
+    "opts": [
+      "A cold drinking water dispenser.",
+      "A red mailbox for posting urgent letters.",
+      "A spray-paint cabinet for art students.",
+      "A fire extinguisher for putting out small fires."
+    ],
+    "ans": "D",
+    "trap": "Fire extinguisher = Bình chữa cháy.",
+    "confuse": [
+      "PUB.113"
+    ]
+  },
+  {
+    "code": "PUB.113",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CHUÔNG BÁO CHÁY — ĐẬP VỠ KÍNH KHI CÓ CHÁY",
+    "en": "FIRE ALARM — BREAK GLASS IN CASE OF FIRE",
+    "syn": [
+      "Fire alarm call point",
+      "Sound alarm in emergency",
+      "Push button if fire breaks out"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_bell",
+    "param": "FIRE ALARM|BREAK GLASS|IN EMERGENCY",
+    "stem": "When should someone break the glass and press this red alarm box?",
+    "opts": [
+      "Only when there is a real fire or emergency to alert everyone.",
+      "Whenever they want to test how loud the school bell is.",
+      "At the end of every class period.",
+      "To ask the janitor to open a locked door."
+    ],
+    "ans": "A",
+    "trap": "Fire alarm / Break glass = Nút báo cháy khẩn cấp.",
+    "confuse": [
+      "PUB.112"
+    ]
+  },
+  {
+    "code": "PUB.114",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CỬA CHỐNG CHÁY — LUÔN ĐÓNG KÍN",
+    "en": "FIRE DOOR — KEEP SHUT",
+    "syn": [
+      "Keep fire door closed",
+      "Do not prop open",
+      "Close door to stop smoke"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_door",
+    "param": "FIRE DOOR|KEEP SHUT|AT ALL TIMES",
+    "stem": "Why must a 'FIRE DOOR — KEEP SHUT' never be wedged open?",
+    "opts": [
+      "To keep cool air inside the hallway only.",
+      "Because keeping it closed stops fire and smoke from spreading quickly.",
+      "Because the door hinges are broken and cannot stay open.",
+      "To prevent anyone from leaving during an emergency."
+    ],
+    "ans": "B",
+    "trap": "Fire door — Keep shut = Cửa chống cháy luôn phải đóng kín để ngăn khói lửa lan.",
+    "confuse": [
+      "PUB.110"
+    ]
+  },
+  {
+    "code": "PUB.115",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "KHÔNG DÙNG THANG MÁY KHI CÓ HỎA HOẠN",
+    "en": "DO NOT USE LIFT IN CASE OF FIRE",
+    "syn": [
+      "Use stairs during fire",
+      "Elevators unsafe in fire",
+      "Take fire stairs instead"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stairs",
+    "param": "IN CASE OF FIRE|DO NOT USE|ELEVATOR",
+    "stem": "What must people do if a fire breaks out in a tall building?",
+    "opts": [
+      "Take the elevator quickly to reach the ground floor.",
+      "Wait inside the lift until firefighters arrive.",
+      "Use the stairs instead of the elevator to escape safely.",
+      "Climb out through the elevator roof."
+    ],
+    "ans": "C",
+    "trap": "Do not use lift/elevator in case of fire = Cấm đi thang máy khi cháy (phải đi cầu thang bộ).",
+    "confuse": [
+      "PUB.110"
+    ]
+  },
+  {
+    "code": "PUB.116",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "HỌNG NƯỚC CHỮA CHÁY — CẤM ĐẬU XE CHẮN LỐI",
+    "en": "FIRE HYDRANT — KEEP CLEAR",
+    "syn": [
+      "No parking by fire hydrant",
+      "Fire water point",
+      "Do not block hydrant"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_drop",
+    "param": "FIRE HYDRANT|KEEP CLEAR|NO PARKING",
+    "stem": "Why is parking forbidden in front of a fire hydrant?",
+    "opts": [
+      "Water sprays out of it every ten minutes.",
+      "It is a private parking space for building managers.",
+      "Only electric cars may recharge water there.",
+      "Firefighters need immediate unobstructed access to water during a fire."
+    ],
+    "ans": "D",
+    "trap": "Fire hydrant = Trụ/họng nước chữa cháy (cấm chắn lối).",
+    "confuse": [
+      "PUB.037"
+    ]
+  },
+  {
+    "code": "PUB.117",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẨN THẬN KHÍ GAS DỄ CHÁY — CẤM LỬA",
+    "en": "DANGER: FLAMMABLE GAS — NO NAKED FLAMES",
+    "syn": [
+      "Gas cylinder storage",
+      "No smoking or sparks",
+      "Explosive gas hazard"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "pub_fire",
+    "param": "DANGER|FLAMMABLE GAS|NO FLAMES",
+    "stem": "What is strictly prohibited near this gas storage area?",
+    "opts": [
+      "Smoking, lighters, matches, or any open flames.",
+      "Checking the gas pipes with a checklist.",
+      "Walking quietly past the outside fence.",
+      "Delivering gas cylinders in authorized trucks."
+    ],
+    "ans": "A",
+    "trap": "No naked flames = Cấm lửa trần / bật lửa / hút thuốc.",
+    "confuse": [
+      "PUB.103"
+    ]
+  },
+  {
+    "code": "PUB.118",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẨN THẬN KẸT TAY VÀO KHE CỬA / MÁY",
+    "en": "WARNING: CRUSH / PINCH HAZARD — MIND YOUR FINGERS",
+    "syn": [
+      "Watch your hands",
+      "Keep fingers clear",
+      "Moving machinery parts"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_hand",
+    "param": "CAUTION|MIND YOUR|FINGERS",
+    "stem": "What does this warning sticker on an automatic door or machine mean?",
+    "opts": [
+      "Put your hand between the rollers to stop the machine.",
+      "Keep your hands and fingers clear so they do not get trapped or crushed.",
+      "Shake hands with the operator before starting.",
+      "Touch the door hinges to check if they are warm."
+    ],
+    "ans": "B",
+    "trap": "Mind your fingers / Pinch hazard = Cẩn thận kẹt tay.",
+    "confuse": [
+      "PUB.029"
+    ]
+  },
+  {
+    "code": "PUB.119",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "CẢNH BÁO TIA LASER NGUY HIỂM CHO MẮT",
+    "en": "CAUTION: LASER BEAM — DO NOT STARE",
+    "syn": [
+      "Laser radiation hazard",
+      "Eye damage risk",
+      "Avoid direct eye exposure"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "ico_laser",
+    "param": "",
+    "stem": "What does this laser warning sign in a physics lab mean?",
+    "opts": [
+      "Bright sunshine enters through the lab window.",
+      "Students should look straight into the beam to measure light.",
+      "A strong laser beam is active; do not look directly into it.",
+      "A light show is being rehearsed inside."
+    ],
+    "ans": "C",
+    "trap": "Laser beam = Tia laser (không nhìn trực tiếp gây hỏng mắt).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.120",
+    "group": "PUB",
+    "sub": "safety_hazard",
+    "vi": "NÚT NGẮT KHẨN CẤP",
+    "en": "EMERGENCY STOP BUTTON",
+    "syn": [
+      "Press to cut power immediately",
+      "Shut down machine in danger",
+      "Emergency cut-off"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "EMERGENCY|STOP|BUTTON",
+    "stem": "When should you press the red 'EMERGENCY STOP' button?",
+    "opts": [
+      "Every time you finish your lunch break.",
+      "To turn on the escalator faster.",
+      "Just to see if the red light blinks.",
+      "Immediately if someone is trapped or a dangerous malfunction occurs."
+    ],
+    "ans": "D",
+    "trap": "Emergency stop = Nút dừng khẩn cấp khi có sự cố.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.121",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC ĐỘI MŨ BẢO HỘ LAO ĐỘNG",
+    "en": "SAFETY HELMET / HARD HAT MUST BE WORN",
+    "syn": [
+      "Hard hat area",
+      "Head protection required",
+      "Wear safety helmet"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "pub_helmet",
+    "param": "",
+    "stem": "What must everyone wear before entering this construction site?",
+    "opts": [
+      "A safety helmet (hard hat) to protect their head from falling objects.",
+      "A baseball cap to block the afternoon sun.",
+      "No hats of any kind inside the fence.",
+      "Only a bicycle helmet when riding out."
+    ],
+    "ans": "A",
+    "trap": "Hard hat / Safety helmet must be worn = Bắt buộc đội mũ bảo hộ.",
+    "confuse": [
+      "PUB.122"
+    ]
+  },
+  {
+    "code": "PUB.122",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC ĐEO KÍNH BẢO HỘ MẮT",
+    "en": "EYE PROTECTION / SAFETY GOGGLES MUST BE WORN",
+    "syn": [
+      "Wear safety glasses",
+      "Goggles required",
+      "Protect your eyes"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_goggles",
+    "param": "MANDATORY|WEAR SAFETY|GOGGLES",
+    "stem": "What protective gear is required in this chemistry lab or workshop?",
+    "opts": [
+      "Dark sunglasses for fashion.",
+      "Safety goggles to shield your eyes from splashes or flying sparks.",
+      "Reading glasses only when taking notes.",
+      "No eyewear is permitted near the workbench."
+    ],
+    "ans": "B",
+    "trap": "Safety goggles / Eye protection = Kính bảo hộ mắt.",
+    "confuse": [
+      "PUB.121"
+    ]
+  },
+  {
+    "code": "PUB.123",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC ĐEO CHỤP TAI CHỐNG ỒN",
+    "en": "EAR PROTECTION MUST BE WORN",
+    "syn": [
+      "High noise area",
+      "Wear earmuffs / earplugs",
+      "Hearing protection required"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_ear",
+    "param": "HIGH NOISE|WEAR EAR|PROTECTION",
+    "stem": "Why is this blue ear-protection sign displayed in a factory?",
+    "opts": [
+      "To let workers listen to music while operating machines.",
+      "Because talking is completely prohibited inside.",
+      "To protect workers' ears from loud, harmful machinery noise.",
+      "To show where headphones are manufactured."
+    ],
+    "ans": "C",
+    "trap": "Ear protection / Earmuffs = Chụp tai chống ồn ở khu vực tiếng ồn cao.",
+    "confuse": [
+      "PUB.122"
+    ]
+  },
+  {
+    "code": "PUB.124",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC MANG GIÀY BẢO HỘ LAO ĐỘNG",
+    "en": "SAFETY FOOTWEAR / BOOTS MUST BE WORN",
+    "syn": [
+      "Wear steel-toe boots",
+      "Protective shoes required",
+      "Foot protection mandatory"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_shoe",
+    "param": "MANDATORY|WEAR SAFETY|BOOTS",
+    "stem": "What footwear rule applies in this warehouse?",
+    "opts": [
+      "Workers may wear flip-flops or sandals for comfort.",
+      "Shoes must be removed at the entrance door.",
+      "Only white running sneakers are allowed.",
+      "Sturdy protective boots must be worn to prevent foot injuries."
+    ],
+    "ans": "D",
+    "trap": "Safety boots / footwear = Giày bảo hộ chống đinh, chống vật nặng rơi.",
+    "confuse": [
+      "PUB.032"
+    ]
+  },
+  {
+    "code": "PUB.125",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC ĐEO GĂNG TAY BẢO HỘ",
+    "en": "PROTECTIVE GLOVES MUST BE WORN",
+    "syn": [
+      "Wear safety gloves",
+      "Hand protection required",
+      "Gloves compulsory"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_hand",
+    "param": "MANDATORY|WEAR SAFETY|GLOVES",
+    "stem": "What must workers or lab students wear on their hands here?",
+    "opts": [
+      "Protective gloves to guard against chemicals, heat, or sharp edges.",
+      "No gloves so they can feel the machines directly.",
+      "Wool winter mittens only in December.",
+      "Plastic rings on every finger."
+    ],
+    "ans": "A",
+    "trap": "Protective gloves = Găng tay bảo hộ.",
+    "confuse": [
+      "PUB.106"
+    ]
+  },
+  {
+    "code": "PUB.126",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC MẶC ÁO PHẢN QUANG BẢO HỘ",
+    "en": "HIGH-VISIBILITY VEST MUST BE WORN",
+    "syn": [
+      "Wear hi-vis jacket",
+      "Reflective vest required",
+      "Stay visible on site"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_vest",
+    "param": "SITE RULE|HIGH-VIS VEST|REQUIRED",
+    "stem": "Why must staff wear a bright reflective vest in this loading yard?",
+    "opts": [
+      "To stay warm during hot summer days.",
+      "So drivers of trucks and forklifts can see them clearly at all times.",
+      "To match the color of the warehouse walls.",
+      "Because normal T-shirts are too expensive."
+    ],
+    "ans": "B",
+    "trap": "High-visibility (hi-vis) vest = Áo gile phản quang bảo hộ.",
+    "confuse": [
+      "PUB.129"
+    ]
+  },
+  {
+    "code": "PUB.127",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẨN THẬN ĐỤNG ĐẦU (TRẦN / CỬA THẤP)",
+    "en": "CAUTION: MIND YOUR HEAD / LOW CEILING",
+    "syn": [
+      "Watch your head",
+      "Low clearance overhead",
+      "Duck when passing"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_head",
+    "param": "CAUTION|MIND YOUR|HEAD",
+    "stem": "What does this yellow warning sign above a low doorway tell you?",
+    "opts": [
+      "Stand up as tall as possible when walking through.",
+      "Remove your safety helmet before entering.",
+      "Watch out for the low ceiling or beam so you do not hit your head.",
+      "Look down at your phone while crossing the doorway."
+    ],
+    "ans": "C",
+    "trap": "Mind your head = Watch your head = Cẩn thận đụng đầu (cực hay thi!).",
+    "confuse": [
+      "PUB.128"
+    ]
+  },
+  {
+    "code": "PUB.128",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẨN THẬN BẬC THỀM — KẺO VẤP NGÃ",
+    "en": "CAUTION: MIND THE STEP",
+    "syn": [
+      "Watch your step",
+      "Step down / up carefully",
+      "Trip hazard ahead"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_stairs",
+    "param": "CAUTION|MIND THE|STEP",
+    "stem": "What does 'MIND THE STEP' at a doorway warn people about?",
+    "opts": [
+      "Dance carefully while walking into the shop.",
+      "Count every step in the building.",
+      "Do not use the stairs during lunch hour.",
+      "Pay attention to a change in floor level so you do not trip or fall."
+    ],
+    "ans": "D",
+    "trap": "Mind the step = Watch your step = Cẩn thận bậc thềm kẻo vấp té.",
+    "confuse": [
+      "PUB.127",
+      "PUB.090"
+    ]
+  },
+  {
+    "code": "PUB.129",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "COI CHỪNG XE NÂNG HÀNG HOẠT ĐỘNG",
+    "en": "CAUTION: FORKLIFT TRUCKS OPERATING",
+    "syn": [
+      "Watch out for forklifts",
+      "Forklift traffic area",
+      "Keep clear of moving forklifts"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_forklift",
+    "param": "CAUTION|FORKLIFT|OPERATING",
+    "stem": "What hazard should pedestrians watch out for in this warehouse?",
+    "opts": [
+      "Forklift trucks carrying heavy loads may be moving around.",
+      "Fast racing cars are practicing indoors.",
+      "Bicycles are riding down the storage aisles.",
+      "The floor is being polished with wax."
+    ],
+    "ans": "A",
+    "trap": "Forklift = Xe nâng hàng trong kho/siêu thị lớn.",
+    "confuse": [
+      "PUB.126"
+    ]
+  },
+  {
+    "code": "PUB.130",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẢNH BÁO VẬT RƠI TỪ TRÊN CAO",
+    "en": "DANGER: FALLING OBJECTS OVERHEAD",
+    "syn": [
+      "Overhead work in progress",
+      "Watch for falling debris",
+      "Hard hat area"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_head",
+    "param": "DANGER|FALLING|OBJECTS",
+    "stem": "Why should people keep away from an area with this sign?",
+    "opts": [
+      "Apples are falling from park trees.",
+      "Tools or building materials could fall from work happening above.",
+      "Raindrops are leaking through a tent.",
+      "Paper airplanes are thrown from windows."
+    ],
+    "ans": "B",
+    "trap": "Falling objects / Overhead work = Nguy hiểm vật rơi từ trên cao.",
+    "confuse": [
+      "PUB.121"
+    ]
+  },
+  {
+    "code": "PUB.131",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẢNH BÁO HỐ SÂU ĐANG ĐÀO",
+    "en": "DANGER: DEEP EXCAVATION / OPEN PIT",
+    "syn": [
+      "Deep hole ahead",
+      "Keep away from trench",
+      "Construction pit danger"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "DANGER|DEEP|EXCAVATION",
+    "stem": "What hazard does 'DEEP EXCAVATION' warn passersby about?",
+    "opts": [
+      "A shallow puddle on the footpath.",
+      "A new underground subway entrance.",
+      "A deep construction trench or hole where people could fall in.",
+      "A museum displaying ancient fossils."
+    ],
+    "ans": "C",
+    "trap": "Deep excavation = Hố đào sâu nguy hiểm ở công trường.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.132",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CÔNG TRƯỜNG ĐANG XÂY DỰNG — CẤM NGƯỜI LẠ VÀO",
+    "en": "CONSTRUCTION SITE — KEEP OUT",
+    "syn": [
+      "No unauthorized access",
+      "Building site — Stay out",
+      "Danger: Work in progress"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "CONSTRUCTION|KEEP OUT|NO ENTRY",
+    "stem": "What does this red sign on a building fence mean?",
+    "opts": [
+      "Visitors are welcome to tour the unfinished rooms.",
+      "Children can play safely next to the cranes.",
+      "New apartments are open for immediate moving in.",
+      "Unauthorized people must stay out because it is an active building site."
+    ],
+    "ans": "D",
+    "trap": "Keep out = Cấm vào (khu vực công trường nguy hiểm).",
+    "confuse": [
+      "PUB.185"
+    ]
+  },
+  {
+    "code": "PUB.133",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẢNH BÁO CÓ CẦN CẨU HOẠT ĐỘNG PHÍA TRÊN",
+    "en": "WARNING: OVERHEAD CRANE",
+    "syn": [
+      "Heavy loads lifted above",
+      "Do not walk under crane",
+      "Crane operating zone"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_forklift",
+    "param": "WARNING|OVERHEAD|CRANE",
+    "stem": "What must workers avoid doing when seeing an 'OVERHEAD CRANE' sign?",
+    "opts": [
+      "Standing or walking directly underneath heavy loads being lifted.",
+      "Wearing bright vests and hard hats.",
+      "Looking up to check where the crane is.",
+      "Using the marked pedestrian walkway."
+    ],
+    "ans": "A",
+    "trap": "Overhead crane = Cần cẩu đang cẩu vật nặng phía trên.",
+    "confuse": [
+      "PUB.130"
+    ]
+  },
+  {
+    "code": "PUB.134",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẨN THẬN VẤP NGÃ — CÓ DÂY CÁP TRÊN SÀN",
+    "en": "CAUTION: TRIP HAZARD / CABLES ON FLOOR",
+    "syn": [
+      "Watch for loose cables",
+      "Mind your step — Wires",
+      "Floor cable warning"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_stairs",
+    "param": "CAUTION|TRIP HAZARD|CABLES",
+    "stem": "Why is this yellow warning sign placed across an event hall floor?",
+    "opts": [
+      "Free travel trips are advertised at the booth.",
+      "Cables or uneven objects on the floor could make people trip.",
+      "The electricity has been turned off permanently.",
+      "People should jump over the chairs."
+    ],
+    "ans": "B",
+    "trap": "Trip hazard = Nguy cơ vấp ngã (chú ý 'trip' ở đây là VẤP TÉ, không phải chuyến đi!).",
+    "confuse": [
+      "PUB.128"
+    ]
+  },
+  {
+    "code": "PUB.135",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẢNH BÁO GIÀN GIÁO CHƯA HOÀN THIỆN — KHÔNG SỬ DỤNG",
+    "en": "DANGER: INCOMPLETE SCAFFOLD — DO NOT USE",
+    "syn": [
+      "Unsafe scaffolding",
+      "Do not climb scaffold",
+      "Under assembly"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "DANGER|INCOMPLETE|SCAFFOLD",
+    "stem": "What does this red tag on construction scaffolding warn workers?",
+    "opts": [
+      "The scaffold is ready for ten workers to stand on.",
+      "Only painters may climb to the top level.",
+      "The scaffold is unfinished and unsafe; do not climb or use it.",
+      "The building has been completely painted."
+    ],
+    "ans": "C",
+    "trap": "Incomplete scaffold = Giàn giáo chưa lắp xong, cấm leo lên.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.136",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "ĐANG BẢO TRÌ THIẾT BỊ — KHÔNG BẬT NGUỒN",
+    "en": "CAUTION: MAINTENANCE IN PROGRESS — DO NOT SWITCH ON",
+    "syn": [
+      "Do not operate",
+      "Men working on machine",
+      "Lockout / Tagout"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "pub_power_off",
+    "param": "MAINTENANCE|DO NOT|SWITCH ON",
+    "stem": "What must you NEVER do when this tag is attached to an electrical switch?",
+    "opts": [
+      "Read the warning label carefully.",
+      "Inform the supervisor before approaching.",
+      "Wait until the technician removes the tag.",
+      "Turn the power switch on while someone is repairing the equipment."
+    ],
+    "ans": "D",
+    "trap": "Do not switch on / Maintenance in progress = Đang sửa chữa, cấm đóng điện.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.137",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "BẮT BUỘC ĐEO DÂY ĐAI AN TOÀN TRÊN CAO",
+    "en": "SAFETY HARNESS MUST BE WORN",
+    "syn": [
+      "Fall protection required",
+      "Wear safety belt at height",
+      "Prevent falls"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_vest",
+    "param": "WORK AT HEIGHT|SAFETY HARNESS|REQUIRED",
+    "stem": "When is wearing a safety harness compulsory according to this sign?",
+    "opts": [
+      "Whenever working at high elevations where there is a risk of falling.",
+      "Only while sitting at a ground-floor office desk.",
+      "When riding a bicycle in the school yard.",
+      "During lunch breaks in the cafeteria."
+    ],
+    "ans": "A",
+    "trap": "Safety harness = Dây đai an toàn chống rơi ngã khi làm việc trên cao.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.138",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "KHU VỰC DÀNH RIÊNG CHO NGƯỜI ĐI BỘ TRONG NHÀ XƯỞNG",
+    "en": "PEDESTRIAN WALKWAY — KEEP TO MARKED PATH",
+    "syn": [
+      "Marked safe walkway",
+      "Walk inside green lines",
+      "Stay clear of vehicles"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_queue",
+    "param": "SAFE ZONE|PEDESTRIAN|WALKWAY",
+    "stem": "Where should visitors walk inside a busy warehouse or factory?",
+    "opts": [
+      "Directly down the center of the forklift road.",
+      "Strictly along the marked green pedestrian walkway.",
+      "Anywhere behind parked delivery trucks.",
+      "Across the stacked wooden pallets."
+    ],
+    "ans": "B",
+    "trap": "Pedestrian walkway = Lối đi bộ an toàn riêng biệt.",
+    "confuse": [
+      "PUB.129"
+    ]
+  },
+  {
+    "code": "PUB.139",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "CẢNH BÁO CÓ NGƯỜI LÀM VIỆC TRÊN CAO",
+    "en": "CAUTION: MEN WORKING OVERHEAD",
+    "syn": [
+      "Overhead maintenance",
+      "Workers above — Keep clear",
+      "Look out above"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_head",
+    "param": "CAUTION|MEN WORKING|OVERHEAD",
+    "stem": "What does this sign placed on a city sidewalk warn pedestrians?",
+    "opts": [
+      "A restaurant is open on the rooftop.",
+      "Workers are digging tunnels far underground.",
+      "Technicians are working above (e.g., on ladders/trees); walk around safely.",
+      "The sidewalk is reserved for tall people."
+    ],
+    "ans": "C",
+    "trap": "Men working overhead = Có người đang làm việc ở phía trên cao.",
+    "confuse": [
+      "PUB.130"
+    ]
+  },
+  {
+    "code": "PUB.140",
+    "group": "PUB",
+    "sub": "workplace_ppe",
+    "vi": "ĐỘI MŨ BẢO HIỂM KHI ĐI XE MÁY / XE ĐẠP ĐIỆN",
+    "en": "WEAR A HELMET FOR YOUR SAFETY",
+    "syn": [
+      "Helmet required",
+      "Protect your head on bikes",
+      "Buckle helmet strap"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "pub_helmet",
+    "param": "ROAD SAFETY|WEAR A|HELMET",
+    "stem": "What road safety rule does this sign remind students of?",
+    "opts": [
+      "Hang your helmet on the handlebars while riding.",
+      "Only wear a helmet when it is raining heavily.",
+      "Carry a helmet only on national highways.",
+      "Always wear a properly fastened helmet when riding a motorbike or e-bike."
+    ],
+    "ans": "D",
+    "trap": "Wear a helmet = Đội mũ bảo hiểm khi đi xe máy/xe đạp điện.",
+    "confuse": [
+      "PUB.121"
+    ]
+  },
+  {
+    "code": "PUB.141",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "VUI LÒNG RỬA TAY SẠCH SẼ BẰNG XÀ PHÒNG",
+    "en": "PLEASE WASH YOUR HANDS",
+    "syn": [
+      "Wash hands thoroughly",
+      "Use soap and water",
+      "Keep hands clean"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_wash",
+    "param": "",
+    "stem": "What hygiene habit does this restroom sign remind people of?",
+    "opts": [
+      "Wash your hands well with soap and water to prevent germs.",
+      "Leave the water faucet running after washing.",
+      "Dry your shoes under the hand dryer.",
+      "Do not use soap in this washroom."
+    ],
+    "ans": "A",
+    "trap": "Wash your hands = Rửa tay sạch sẽ (Global Success Unit Healthy Living).",
+    "confuse": [
+      "PUB.143"
+    ]
+  },
+  {
+    "code": "PUB.142",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "VUI LÒNG ĐEO KHẨU TRANG Y TẾ",
+    "en": "PLEASE WEAR A FACE MASK",
+    "syn": [
+      "Face mask required",
+      "Cover nose and mouth",
+      "Masks compulsory indoors"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_mask",
+    "param": "HEALTH RULE|WEAR A|FACE MASK",
+    "stem": "What must visitors do before entering a clinic with this sign?",
+    "opts": [
+      "Take off their mask at the reception desk.",
+      "Put on a face mask covering their nose and mouth.",
+      "Buy medicine before seeing the doctor.",
+      "Wait outside without speaking."
+    ],
+    "ans": "B",
+    "trap": "Wear a face mask = Đeo khẩu trang.",
+    "confuse": [
+      "PUB.144"
+    ]
+  },
+  {
+    "code": "PUB.143",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "SÁT KHUẨN TAY NHANH TẠI ĐÂY",
+    "en": "USE HAND SANITIZER HERE",
+    "syn": [
+      "Sanitize your hands",
+      "Alcohol hand rub station",
+      "Disinfect hands"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_drop",
+    "param": "HYGIENE|USE HAND|SANITIZER",
+    "stem": "What is provided at a station marked with this sign?",
+    "opts": [
+      "Free drinking water for hospital guests.",
+      "Liquid glue for school art projects.",
+      "Hand sanitizer gel to clean and disinfect your hands.",
+      "Sunscreen lotion for outdoor sports."
+    ],
+    "ans": "C",
+    "trap": "Hand sanitizer = Dung dịch sát khuẩn tay nhanh.",
+    "confuse": [
+      "PUB.141"
+    ]
+  },
+  {
+    "code": "PUB.144",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "GIỮ KHOẢNG CÁCH AN TOÀN 2 MÉT",
+    "en": "KEEP A SAFE DISTANCE (2M)",
+    "syn": [
+      "Social distancing",
+      "Stay 2 meters apart",
+      "Maintain safe spacing"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_queue",
+    "param": "HEALTH|KEEP 2M|DISTANCE",
+    "stem": "What does this health notice ask people in a waiting area to do?",
+    "opts": [
+      "Sit as close together as possible on one bench.",
+      "Run 2 meters back and forth for exercise.",
+      "Leave all bags 2 meters outside the clinic.",
+      "Stand or sit at least 2 meters away from other people."
+    ],
+    "ans": "D",
+    "trap": "Keep a safe distance / Social distancing = Giữ khoảng cách an toàn.",
+    "confuse": [
+      "PUB.142"
+    ]
+  },
+  {
+    "code": "PUB.145",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "KHU VỰC BỆNH VIỆN — XIN GIỮ TRẬT TỰ TUYỆT ĐỐI",
+    "en": "HOSPITAL ZONE — QUIET PLEASE",
+    "syn": [
+      "Silence for patients",
+      "No noise near wards",
+      "Keep voices low"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_quiet",
+    "param": "QUIET",
+    "stem": "Why must visitors keep quiet in an area with this sign?",
+    "opts": [
+      "So sick patients can rest and recover peacefully.",
+      "Because the hospital is completely empty today.",
+      "Because nurses cannot hear the telephone.",
+      "To help the ambulance drive faster."
+    ],
+    "ans": "A",
+    "trap": "Quiet please / Silence = Giữ im lặng cho bệnh nhân nghỉ ngơi.",
+    "confuse": [
+      "PUB.002"
+    ]
+  },
+  {
+    "code": "PUB.146",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "HỘP SƠ CỨU Y TẾ TẠI ĐÂY",
+    "en": "FIRST-AID KIT LOCATED HERE",
+    "syn": [
+      "Emergency medical box",
+      "Bandages & first aid",
+      "First-aid station"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_med",
+    "param": "FIRST AID|KIT LOCATED|HERE",
+    "stem": "What does this green-and-white cross sign show in a school or office?",
+    "opts": [
+      "A pharmacy selling prescription drugs.",
+      "Where the first-aid kit is kept to treat minor cuts or injuries.",
+      "The exit door to the school garden.",
+      "A dangerous chemical storage cupboard."
+    ],
+    "ans": "B",
+    "trap": "Chữ thập trắng nền XANH LÁ = First-aid kit (Hộp sơ cứu y tế chuẩn ISO).",
+    "confuse": [
+      "I.426"
+    ]
+  },
+  {
+    "code": "PUB.147",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "MÁY KHỬ RUNG TIM KHẨN CẤP (AED)",
+    "en": "AED — AUTOMATED EXTERNAL DEFIBRILLATOR",
+    "syn": [
+      "Heart emergency device",
+      "Cardiac arrest aid",
+      "Emergency defibrillator"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_heart",
+    "param": "EMERGENCY|AED HEART|DEVICE",
+    "stem": "What is the green heart-and-lightning 'AED' device mounted on public walls used for?",
+    "opts": [
+      "Checking your body weight and height.",
+      "Charging electric wheelchairs at the airport.",
+      "Helping restart a person's heart during a sudden cardiac emergency.",
+      "Measuring room temperature automatically."
+    ],
+    "ans": "C",
+    "trap": "AED = Máy sốc điện / khử rung tim cấp cứu nơi công cộng.",
+    "confuse": [
+      "PUB.146"
+    ]
+  },
+  {
+    "code": "PUB.148",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "LỐI ĐI VÀ CHỖ ƯU TIÊN NGƯỜI KHUYẾT TẬT",
+    "en": "WHEELCHAIR ACCESSIBLE / DISABLED ACCESS",
+    "syn": [
+      "Disabled priority",
+      "Step-free ramp access",
+      "Accessible facilities"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_disabled",
+    "param": "",
+    "stem": "What does this blue wheelchair symbol indicate?",
+    "opts": [
+      "Wheelchairs are prohibited from entering this door.",
+      "A shop selling medical wheelchairs is open.",
+      "Only elderly patients may use the stairs.",
+      "The ramp, lift, toilet, or space is designed for people with disabilities."
+    ],
+    "ans": "D",
+    "trap": "Wheelchair accessible / Disabled access = Lối đi/tiện ích dành cho người khuyết tật.",
+    "confuse": [
+      "PUB.089"
+    ]
+  },
+  {
+    "code": "PUB.149",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "GIỜ THĂM BỆNH: 14:00 – 20:00 (HẾT GIỜ KHÔNG VÀO)",
+    "en": "VISITING HOURS: 2 PM – 8 PM (NO VISITORS AFTER 8 PM)",
+    "syn": [
+      "Hospital visiting times",
+      "Visitors leave by 8 PM",
+      "Restricted visiting hours"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_clock",
+    "param": "VISITING HOURS|2:00 PM –|8:00 PM",
+    "stem": "According to this hospital notice, when can family members visit patients?",
+    "opts": [
+      "Between 2:00 PM and 8:00 PM only; no visits are allowed after 8:00 PM.",
+      "At any time of day or night, 24 hours a day.",
+      "Only in the early morning before 8:00 AM.",
+      "Only for 2 hours every Sunday afternoon."
+    ],
+    "ans": "A",
+    "trap": "Visiting hours = Giờ thăm bệnh (bẫy rất hay ra dạng thông báo giờ giấc).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.150",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "KHU VỰC CÁCH LY Y TẾ — KHÔNG PHẬN SỰ MIỄN VÀO",
+    "en": "ISOLATION AREA — NO UNAUTHORIZED VISITORS",
+    "syn": [
+      "Quarantine zone",
+      "Infection control area",
+      "Medical staff only"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_mask",
+    "param": "ISOLATION AREA|NO VISITORS|ALLOWED",
+    "stem": "Who may enter a hospital room marked 'ISOLATION AREA'?",
+    "opts": [
+      "Friends bringing fresh flowers and snacks.",
+      "Only authorized medical staff wearing proper protective gear.",
+      "Any patient walking down the corridor.",
+      "School students visiting for a field trip."
+    ],
+    "ans": "B",
+    "trap": "Isolation / Quarantine area = Khu cách ly y tế, cấm khách vào.",
+    "confuse": []
+  }
+]

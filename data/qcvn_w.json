@@ -3,8 +3,8 @@
     "code": "W.201a",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
-    "en": "Dangerous bend to the left",
+    "vi": "CHỖ NGOẶT NGUY HIỂM VÒNG BÊN TRÁI",
+    "en": "DANGEROUS BEND TO THE LEFT",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -22,14 +22,19 @@
     "confuse": [
       "P.123a",
       "W.201b"
+    ],
+    "syn": [
+      "Sharp left curve ahead",
+      "Left bend warning",
+      "Slow down for left curve"
     ]
   },
   {
     "code": "W.201b",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Chỗ ngoặt nguy hiểm vòng bên phải",
-    "en": "Dangerous bend to the right",
+    "vi": "CHỖ NGOẶT NGUY HIỂM VÒNG BÊN PHẢI",
+    "en": "DANGEROUS BEND TO THE RIGHT",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -47,14 +52,19 @@
     "confuse": [
       "P.123b",
       "W.201a"
+    ],
+    "syn": [
+      "Sharp right curve ahead",
+      "Right bend warning",
+      "Slow down for right curve"
     ]
   },
   {
     "code": "W.202a",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Nhiều chỗ ngoặt nguy hiểm liên tiếp (đầu tiên sang trái)",
-    "en": "Double bend / Winding road (first to the left)",
+    "vi": "NHIỀU CHỖ NGOẶT NGUY HIỂM LIÊN TIẾP (ĐẦU TIÊN SANG TRÁI)",
+    "en": "DOUBLE BEND / WINDING ROAD (FIRST TO THE LEFT)",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -72,14 +82,19 @@
     "confuse": [
       "W.202b",
       "W.222a"
+    ],
+    "syn": [
+      "Winding road ahead",
+      "Series of curves (left first)",
+      "S-bend ahead"
     ]
   },
   {
     "code": "W.202b",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Nhiều chỗ ngoặt nguy hiểm liên tiếp (đầu tiên sang phải)",
-    "en": "Double bend / Winding road (first to the right)",
+    "vi": "NHIỀU CHỖ NGOẶT NGUY HIỂM LIÊN TIẾP (ĐẦU TIÊN SANG PHẢI)",
+    "en": "DOUBLE BEND / WINDING ROAD (FIRST TO THE RIGHT)",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -96,14 +111,19 @@
     "trap": "Double bend first to the right = Ngoặt liên tiếp, khúc đầu vòng sang phải.",
     "confuse": [
       "W.202a"
+    ],
+    "syn": [
+      "Winding road ahead",
+      "Series of curves (right first)",
+      "Zigzag curves ahead"
     ]
   },
   {
     "code": "W.203a",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường bị thu hẹp cả hai bên",
-    "en": "Road narrows on both sides",
+    "vi": "ĐƯỜNG BỊ THU HẸP CẢ HAI BÊN",
+    "en": "ROAD NARROWS ON BOTH SIDES",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -122,14 +142,19 @@
       "W.203b",
       "W.203c",
       "W.212"
+    ],
+    "syn": [
+      "Road gets narrower",
+      "Narrow road ahead",
+      "Bottleneck both sides"
     ]
   },
   {
     "code": "W.203b",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường bị thu hẹp về phía trái",
-    "en": "Road narrows on the left",
+    "vi": "ĐƯỜNG BỊ THU HẸP VỀ PHÍA TRÁI",
+    "en": "ROAD NARROWS ON THE LEFT",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -147,14 +172,19 @@
     "confuse": [
       "W.203a",
       "W.203c"
+    ],
+    "syn": [
+      "Left lane narrows",
+      "Road narrows on left side",
+      "Merge from left"
     ]
   },
   {
     "code": "W.203c",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường bị thu hẹp về phía phải",
-    "en": "Road narrows on the right",
+    "vi": "ĐƯỜNG BỊ THU HẸP VỀ PHÍA PHẢI",
+    "en": "ROAD NARROWS ON THE RIGHT",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -172,14 +202,19 @@
     "confuse": [
       "W.203a",
       "W.203b"
+    ],
+    "syn": [
+      "Right lane narrows",
+      "Road narrows on right side",
+      "Merge from right"
     ]
   },
   {
     "code": "W.204",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường hai chiều",
-    "en": "Two-way traffic ahead",
+    "vi": "ĐƯỜNG HAI CHIỀU",
+    "en": "TWO-WAY TRAFFIC AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -197,14 +232,19 @@
     "confuse": [
       "W.234",
       "P.102"
+    ],
+    "syn": [
+      "Oncoming traffic ahead",
+      "Opposing traffic",
+      "Road carries two-way traffic"
     ]
   },
   {
     "code": "W.219",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Dốc xuống nguy hiểm (VD: 10%)",
-    "en": "Steep hill downwards (e.g., 10%)",
+    "vi": "DỐC XUỐNG NGUY HIỂM (VD: 10%)",
+    "en": "STEEP HILL DOWNWARDS (E.G., 10%)",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -221,14 +261,19 @@
     "trap": "Dốc nghiêng xuống về bên phải = Steep hill downwards (Dốc xuống nguy hiểm).",
     "confuse": [
       "W.220"
+    ],
+    "syn": [
+      "Steep descent 10%",
+      "Steep downhill ahead",
+      "Downward slope — use low gear"
     ]
   },
   {
     "code": "W.220",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Dốc lên nguy hiểm (VD: 10%)",
-    "en": "Steep hill upwards (e.g., 10%)",
+    "vi": "DỐC LÊN NGUY HIỂM (VD: 10%)",
+    "en": "STEEP HILL UPWARDS (E.G., 10%)",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -245,14 +290,19 @@
     "trap": "Dốc nghiêng lên về bên phải = Steep hill upwards (Dốc lên nguy hiểm).",
     "confuse": [
       "W.219"
+    ],
+    "syn": [
+      "Steep ascent 10%",
+      "Steep uphill ahead",
+      "Upward climb ahead"
     ]
   },
   {
     "code": "W.221a",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường lồi lõm (mấp mô)",
-    "en": "Uneven road / Bumpy surface",
+    "vi": "ĐƯỜNG LỒI LÕM (MẤP MÔ)",
+    "en": "UNEVEN ROAD / BUMPY SURFACE",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -269,14 +319,19 @@
     "trap": "2 u sóng liên tiếp = Uneven / Bumpy road (Đường lồi lõm).",
     "confuse": [
       "W.221b"
+    ],
+    "syn": [
+      "Rough road ahead",
+      "Bumpy road",
+      "Dip or uneven surface"
     ]
   },
   {
     "code": "W.221b",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường có gờ giảm tốc",
-    "en": "Speed bump / Hump ahead",
+    "vi": "ĐƯỜNG CÓ GỜ GIẢM TỐC",
+    "en": "SPEED BUMP / HUMP AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -293,14 +348,19 @@
     "trap": "1 u lồi đơn = Speed bump / Road hump (Gờ giảm tốc).",
     "confuse": [
       "W.221a"
+    ],
+    "syn": [
+      "Road hump ahead",
+      "Speed breaker ahead",
+      "Slow down for bump"
     ]
   },
   {
     "code": "W.222a",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường trơn trượt",
-    "en": "Slippery road",
+    "vi": "ĐƯỜNG TRƠN TRƯỢT",
+    "en": "SLIPPERY ROAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -317,14 +377,20 @@
     "trap": "Slippery road (ô tô có vệt bánh ngoằn ngoèo) = Đường trơn trượt.",
     "confuse": [
       "W.202a"
+    ],
+    "syn": [
+      "Slippery when wet",
+      "Skid hazard",
+      "Caution: slippery surface",
+      "Avoid sudden braking"
     ]
   },
   {
     "code": "W.222b",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Lề đường nguy hiểm",
-    "en": "Dangerous road shoulder / Soft verge",
+    "vi": "LỀ ĐƯỜNG NGUY HIỂM",
+    "en": "DANGEROUS ROAD SHOULDER / SOFT VERGE",
     "freq": 2,
     "level": 3,
     "tpl": "W_TRI",
@@ -342,14 +408,19 @@
     "confuse": [
       "W.222a",
       "W.215b"
+    ],
+    "syn": [
+      "Soft shoulder",
+      "Unstable road edge",
+      "Drop-off verge danger"
     ]
   },
   {
     "code": "W.235",
     "group": "W",
     "sub": "curve_slope",
-    "vi": "Đường đôi (bắt đầu có dải phân cách)",
-    "en": "Dual carriageway / Divided highway begins",
+    "vi": "ĐƯỜNG ĐÔI (BẮT ĐẦU CÓ DẢI PHÂN CÁCH)",
+    "en": "DUAL CARRIAGEWAY / DIVIDED HIGHWAY BEGINS",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -366,14 +437,19 @@
     "trap": "Vật phân cách ở phía TRÊN = Bắt đầu đường đôi (Dual carriageway begins).",
     "confuse": [
       "W.236"
+    ],
+    "syn": [
+      "Divided road starts",
+      "Central median begins",
+      "Dual carriageway starts"
     ]
   },
   {
     "code": "W.205a",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Đường giao nhau (Ngã tư đồng cấp)",
-    "en": "Crossroads ahead (equal priority)",
+    "vi": "ĐƯỜNG GIAO NHAU (NGÃ TƯ ĐỒNG CẤP)",
+    "en": "CROSSROADS AHEAD (EQUAL PRIORITY)",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -391,14 +467,19 @@
     "confuse": [
       "W.207a",
       "W.209"
+    ],
+    "syn": [
+      "Four-way intersection",
+      "Junction ahead",
+      "Crossroads warning"
     ]
   },
   {
     "code": "W.205b",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Đường giao nhau (Ngã ba bên phải)",
-    "en": "Side road on the right",
+    "vi": "ĐƯỜNG GIAO NHAU (NGÃ BA BÊN PHẢI)",
+    "en": "SIDE ROAD ON THE RIGHT",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -416,14 +497,19 @@
     "confuse": [
       "W.205c",
       "W.205d"
+    ],
+    "syn": [
+      "Right side-road junction",
+      "Road joins from right",
+      "Intersection on right"
     ]
   },
   {
     "code": "W.205c",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Đường giao nhau (Ngã ba bên trái)",
-    "en": "Side road on the left",
+    "vi": "ĐƯỜNG GIAO NHAU (NGÃ BA BÊN TRÁI)",
+    "en": "SIDE ROAD ON THE LEFT",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -441,14 +527,19 @@
     "confuse": [
       "W.205b",
       "W.205d"
+    ],
+    "syn": [
+      "Left side-road junction",
+      "Road joins from left",
+      "Intersection on left"
     ]
   },
   {
     "code": "W.205d",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Đường giao nhau (Hình chữ T)",
-    "en": "T-junction ahead",
+    "vi": "ĐƯỜNG GIAO NHAU (HÌNH CHỮ T)",
+    "en": "T-JUNCTION AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -466,14 +557,19 @@
     "confuse": [
       "R.301h",
       "W.205e"
+    ],
+    "syn": [
+      "T-intersection ahead",
+      "Road ends at T-junction",
+      "Prepare to turn left or right"
     ]
   },
   {
     "code": "W.205e",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Đường giao nhau (Hình chữ Y)",
-    "en": "Y-junction / Road forks ahead",
+    "vi": "ĐƯỜNG GIAO NHAU (HÌNH CHỮ Y)",
+    "en": "Y-JUNCTION / ROAD FORKS AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -490,14 +586,19 @@
     "trap": "Y-junction / Road forks = Đường rẽ nhánh hình chữ Y.",
     "confuse": [
       "W.205d"
+    ],
+    "syn": [
+      "Road splits ahead",
+      "Fork in the road",
+      "Y-intersection ahead"
     ]
   },
   {
     "code": "W.206",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau chạy theo vòng xuyến",
-    "en": "Roundabout ahead (Warning)",
+    "vi": "GIAO NHAU CHẠY THEO VÒNG XUYẾN",
+    "en": "ROUNDABOUT AHEAD (WARNING)",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -514,14 +615,19 @@
     "trap": "Tam giác vàng = Cảnh báo sắp tới vòng xuyến (W.206), khác R.303 hiệu lệnh đi vòng.",
     "confuse": [
       "R.303"
+    ],
+    "syn": [
+      "Traffic circle ahead",
+      "Rotary intersection ahead",
+      "Approaching roundabout"
     ]
   },
   {
     "code": "W.207a",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau với đường không ưu tiên (W.207a–l)",
-    "en": "Intersection with a minor road (You have priority)",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG KHÔNG ƯU TIÊN (W.207A–L)",
+    "en": "INTERSECTION WITH A MINOR ROAD (YOU HAVE PRIORITY)",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -539,14 +645,19 @@
     "confuse": [
       "W.208",
       "W.205a"
+    ],
+    "syn": [
+      "Minor side road crosses",
+      "Priority over cross road",
+      "Side road intersection"
     ]
   },
   {
     "code": "W.208",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau với đường ưu tiên (Nhường đường)",
-    "en": "Give way / Yield to priority road",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG ƯU TIÊN (NHƯỜNG ĐƯỜNG)",
+    "en": "GIVE WAY / YIELD TO PRIORITY ROAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_YIELD",
@@ -564,14 +675,20 @@
     "confuse": [
       "W.207a",
       "R.122"
+    ],
+    "syn": [
+      "Yield",
+      "Give way ahead",
+      "Priority road crosses — slow down",
+      "Let main-road traffic pass"
     ]
   },
   {
     "code": "W.209",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau có tín hiệu đèn",
-    "en": "Traffic lights ahead",
+    "vi": "GIAO NHAU CÓ TÍN HIỆU ĐÈN",
+    "en": "TRAFFIC LIGHTS AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -588,14 +705,19 @@
     "trap": "Traffic lights / signals ahead = Giao nhau có đèn tín hiệu giao thông.",
     "confuse": [
       "W.205a"
+    ],
+    "syn": [
+      "Traffic signals ahead",
+      "Signalized intersection",
+      "Be ready for red light"
     ]
   },
   {
     "code": "W.210",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau với đường sắt có rào chắn",
-    "en": "Railway crossing with barrier / gate ahead",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG SẮT CÓ RÀO CHẮN",
+    "en": "RAILWAY CROSSING WITH BARRIER / GATE AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -613,14 +735,19 @@
     "confuse": [
       "W.211a",
       "W.242a"
+    ],
+    "syn": [
+      "Guarded level crossing",
+      "Railroad crossing with gates",
+      "Train crossing with barrier"
     ]
   },
   {
     "code": "W.211a",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau với đường sắt không có rào chắn",
-    "en": "Unguarded railway crossing (no barrier)",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG SẮT KHÔNG CÓ RÀO CHẮN",
+    "en": "UNGUARDED RAILWAY CROSSING (NO BARRIER)",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -638,14 +765,19 @@
     "confuse": [
       "W.210",
       "W.242a"
+    ],
+    "syn": [
+      "Railway crossing without gate",
+      "Unprotected train crossing",
+      "Look both ways for trains"
     ]
   },
   {
     "code": "W.211b",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Giao nhau với đường tàu điện",
-    "en": "Tramway crossing ahead",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG TÀU ĐIỆN",
+    "en": "TRAMWAY CROSSING AHEAD",
     "freq": 1,
     "level": 2,
     "tpl": "W_TRI",
@@ -662,14 +794,19 @@
     "trap": "Tram / Tramway = Tàu điện (có cần tiếp điện trên nóc).",
     "confuse": [
       "W.211a"
+    ],
+    "syn": [
+      "Tram crossing ahead",
+      "Watch out for trams",
+      "Streetcar tracks cross road"
     ]
   },
   {
     "code": "W.242a",
     "group": "W",
     "sub": "junction_rail",
-    "vi": "Nơi đường sắt giao vuông góc với đường bộ",
-    "en": "Railway level crossing immediately here",
+    "vi": "NƠI ĐƯỜNG SẮT GIAO VUÔNG GÓC VỚI ĐƯỜNG BỘ",
+    "en": "RAILWAY LEVEL CROSSING IMMEDIATELY HERE",
     "freq": 2,
     "level": 2,
     "tpl": "W_CROSS",
@@ -687,14 +824,19 @@
     "confuse": [
       "W.210",
       "W.211a"
+    ],
+    "syn": [
+      "Railroad crossbuck",
+      "Single-track train crossing here",
+      "Immediate railway crossing"
     ]
   },
   {
     "code": "W.224",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Đường người đi bộ cắt ngang",
-    "en": "Pedestrian crossing ahead",
+    "vi": "ĐƯỜNG NGƯỜI ĐI BỘ CẮT NGANG",
+    "en": "PEDESTRIAN CROSSING AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -713,14 +855,20 @@
       "R.305",
       "P.112",
       "W.225"
+    ],
+    "syn": [
+      "Crosswalk ahead",
+      "Watch for pedestrians",
+      "Zebra crossing warning",
+      "Yield to walkers"
     ]
   },
   {
     "code": "W.225",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Trẻ em (Gần trường học / sân chơi)",
-    "en": "Children crossing / School zone ahead",
+    "vi": "TRẺ EM (GẦN TRƯỜNG HỌC / SÂN CHƠI)",
+    "en": "CHILDREN CROSSING / SCHOOL ZONE AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -737,14 +885,20 @@
     "trap": "Children / School zone (2 bạn nhỏ chạy) = Cẩn thận trẻ em gần trường học.",
     "confuse": [
       "W.224"
+    ],
+    "syn": [
+      "School zone ahead",
+      "Watch out for kids",
+      "Slow down — children crossing",
+      "Playground nearby"
     ]
   },
   {
     "code": "W.226",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Đường người đi xe đạp cắt ngang",
-    "en": "Cyclists crossing ahead",
+    "vi": "ĐƯỜNG NGƯỜI ĐI XE ĐẠP CẮT NGANG",
+    "en": "CYCLISTS CROSSING AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -762,14 +916,19 @@
     "confuse": [
       "P.110a",
       "R.304"
+    ],
+    "syn": [
+      "Bicycle crossing ahead",
+      "Watch out for bikes",
+      "Cyclists entering road"
     ]
   },
   {
     "code": "W.230",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Gia súc",
-    "en": "Cattle / Domestic animals crossing",
+    "vi": "GIA SÚC",
+    "en": "CATTLE / DOMESTIC ANIMALS CROSSING",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -786,14 +945,19 @@
     "trap": "Hình CON BÒ = Gia súc (cattle / farm animals) có thể đi qua đường.",
     "confuse": [
       "W.231"
+    ],
+    "syn": [
+      "Farm animals ahead",
+      "Cows crossing",
+      "Beware of livestock"
     ]
   },
   {
     "code": "W.231",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Thú rừng vượt qua đường",
-    "en": "Wild animals crossing",
+    "vi": "THÚ RỪNG VƯỢT QUA ĐƯỜNG",
+    "en": "WILD ANIMALS CROSSING",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -810,14 +974,19 @@
     "trap": "Hình CON HƯƠU = Thú rừng (wild animals / deer) vượt qua đường.",
     "confuse": [
       "W.230"
+    ],
+    "syn": [
+      "Deer crossing",
+      "Beware of wildlife",
+      "Wild animals on road"
     ]
   },
   {
     "code": "W.234",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Giao nhau với đường hai chiều",
-    "en": "Two-way traffic crosses ahead",
+    "vi": "GIAO NHAU VỚI ĐƯỜNG HAI CHIỀU",
+    "en": "TWO-WAY TRAFFIC CROSSES AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -834,14 +1003,19 @@
     "trap": "2 mũi tên NGANG ngược chiều = Giao nhau với đường hai chiều phía trước.",
     "confuse": [
       "W.204"
+    ],
+    "syn": [
+      "Cross two-way road ahead",
+      "Two-way traffic crossing",
+      "Watch both left and right"
     ]
   },
   {
     "code": "W.236",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Hết đường đôi",
-    "en": "End of dual carriageway",
+    "vi": "HẾT ĐƯỜNG ĐÔI",
+    "en": "END OF DUAL CARRIAGEWAY",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -858,14 +1032,19 @@
     "trap": "Vật phân cách ở phía DƯỚI = Hết đường đôi (End of dual carriageway).",
     "confuse": [
       "W.235"
+    ],
+    "syn": [
+      "Divided highway ends",
+      "Central divider ends",
+      "Two-way traffic resumes"
     ]
   },
   {
     "code": "W.247",
     "group": "W",
     "sub": "people_animal",
-    "vi": "Chú ý xe đỗ",
-    "en": "Beware of parked vehicles ahead",
+    "vi": "CHÚ Ý XE ĐỖ",
+    "en": "BEWARE OF PARKED VEHICLES AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -882,14 +1061,19 @@
     "trap": "Tam giác vàng có chữ P và hình xe = Chú ý phía trước có xe đỗ (không phải cấm đỗ).",
     "confuse": [
       "P.131a"
+    ],
+    "syn": [
+      "Parked cars ahead",
+      "Watch for roadside parking",
+      "Vehicles parked near lane"
     ]
   },
   {
     "code": "W.212",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Cầu hẹp",
-    "en": "Narrow bridge ahead",
+    "vi": "CẦU HẸP",
+    "en": "NARROW BRIDGE AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -907,14 +1091,19 @@
     "confuse": [
       "W.203a",
       "W.213"
+    ],
+    "syn": [
+      "Narrow bridge",
+      "Single-lane bridge ahead",
+      "Yield on narrow bridge"
     ]
   },
   {
     "code": "W.213",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Cầu tạm",
-    "en": "Temporary bridge ahead",
+    "vi": "CẦU TẠM",
+    "en": "TEMPORARY BRIDGE AHEAD",
     "freq": 1,
     "level": 2,
     "tpl": "W_TRI",
@@ -932,14 +1121,19 @@
     "confuse": [
       "W.212",
       "W.214"
+    ],
+    "syn": [
+      "Makeshift bridge ahead",
+      "Bailey / temporary bridge",
+      "Drive slowly across bridge"
     ]
   },
   {
     "code": "W.214",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Cầu quay - cầu cất",
-    "en": "Opening / Swing / Drawbridge ahead",
+    "vi": "CẦU QUAY - CẦU CẤT",
+    "en": "OPENING / SWING / DRAWBRIDGE AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -956,14 +1150,19 @@
     "trap": "Opening bridge / Drawbridge = Cầu quay, cầu cất cho tàu thuyền qua.",
     "confuse": [
       "W.215a"
+    ],
+    "syn": [
+      "Swing bridge ahead",
+      "Drawbridge warning",
+      "Bridge opens for boats"
     ]
   },
   {
     "code": "W.215a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Kè, vực sâu phía trước",
-    "en": "Quayside or river bank ahead (Drop-off)",
+    "vi": "KÈ, VỰC SÂU PHÍA TRƯỚC",
+    "en": "QUAYSIDE OR RIVER BANK AHEAD (DROP-OFF)",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -981,14 +1180,19 @@
     "confuse": [
       "W.215b",
       "W.217"
+    ],
+    "syn": [
+      "River bank ahead",
+      "Unprotected quay",
+      "Deep water drop-off ahead"
     ]
   },
   {
     "code": "W.215b",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Kè, vực sâu bên đường phía bên phải",
-    "en": "Deep drop-off / Embankment on the right",
+    "vi": "KÈ, VỰC SÂU BÊN ĐƯỜNG PHÍA BÊN PHẢI",
+    "en": "DEEP DROP-OFF / EMBANKMENT ON THE RIGHT",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -1006,14 +1210,19 @@
     "confuse": [
       "W.215a",
       "W.222b"
+    ],
+    "syn": [
+      "Steep drop on right",
+      "Deep ditch on right",
+      "Embankment danger right"
     ]
   },
   {
     "code": "W.216a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đường ngầm (có nước tràn qua)",
-    "en": "Ford / Flooded road crossing ahead",
+    "vi": "ĐƯỜNG NGẦM (CÓ NƯỚC TRÀN QUA)",
+    "en": "FORD / FLOODED ROAD CROSSING AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -1030,14 +1239,19 @@
     "trap": "Ford / Water across road = Đường ngầm có nước chảy tràn qua.",
     "confuse": [
       "W.215a"
+    ],
+    "syn": [
+      "Water across road",
+      "Flooded crossing",
+      "Shallow river ford"
     ]
   },
   {
     "code": "W.217",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Bến phà",
-    "en": "Ferry terminal ahead",
+    "vi": "BẾN PHÀ",
+    "en": "FERRY TERMINAL AHEAD",
     "freq": 2,
     "level": 1,
     "tpl": "W_TRI",
@@ -1054,14 +1268,19 @@
     "trap": "Ferry / Ferry terminal = Sắp đến bến phà.",
     "confuse": [
       "W.215a"
+    ],
+    "syn": [
+      "Ferry landing ahead",
+      "Car ferry dock",
+      "Approaching river ferry"
     ]
   },
   {
     "code": "W.218",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Cửa chui (Hầm chui / Gầm cầu thấp)",
-    "en": "Low underpass / Archway ahead",
+    "vi": "CỬA CHUI (HẦM CHUI / GẦM CẦU THẤP)",
+    "en": "LOW UNDERPASS / ARCHWAY AHEAD",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -1079,14 +1298,19 @@
     "confuse": [
       "W.240",
       "P.117"
+    ],
+    "syn": [
+      "Low arch ahead",
+      "Underpass warning",
+      "Watch overhead height"
     ]
   },
   {
     "code": "W.223a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Vách núi nguy hiểm",
-    "en": "Dangerous cliff / Overhanging rock",
+    "vi": "VÁCH NÚI NGUY HIỂM",
+    "en": "DANGEROUS CLIFF / OVERHANGING ROCK",
     "freq": 1,
     "level": 2,
     "tpl": "W_TRI",
@@ -1103,14 +1327,19 @@
     "trap": "Overhanging cliff = Vách núi sát đường nguy hiểm.",
     "confuse": [
       "W.228a"
+    ],
+    "syn": [
+      "Steep cliff roadside",
+      "Overhanging rock face",
+      "Mountain wall close to road"
     ]
   },
   {
     "code": "W.227",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Công trường đang thi công",
-    "en": "Roadworks / Men at work ahead",
+    "vi": "CÔNG TRƯỜNG ĐANG THI CÔNG",
+    "en": "ROADWORKS / MEN AT WORK AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1125,14 +1354,20 @@
     ],
     "ans": "B",
     "trap": "Roadworks / Men at work (người cầm xẻng) = Công trường đang thi công.",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Men at work",
+      "Construction ahead",
+      "Road repairs in progress",
+      "Slow down — roadwork"
+    ]
   },
   {
     "code": "W.228a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đá lở",
-    "en": "Falling rocks / Landslide danger",
+    "vi": "ĐÁ LỞ",
+    "en": "FALLING ROCKS / LANDSLIDE DANGER",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1150,14 +1385,19 @@
     "confuse": [
       "W.228c",
       "W.223a"
+    ],
+    "syn": [
+      "Rockfall danger",
+      "Landslide area",
+      "Watch for falling stones"
     ]
   },
   {
     "code": "W.228c",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Sỏi đá bắn lên",
-    "en": "Loose gravel / Chippings",
+    "vi": "SỎI ĐÁ BẮN LÊN",
+    "en": "LOOSE GRAVEL / CHIPPINGS",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -1174,14 +1414,19 @@
     "trap": "Loose gravel / chippings (bánh xe bắn sỏi) = Sỏi đá bắn lên dễ vỡ kính xe sau.",
     "confuse": [
       "W.228a"
+    ],
+    "syn": [
+      "Flying stones",
+      "Loose surface",
+      "Gravel chippings — keep distance"
     ]
   },
   {
     "code": "W.229",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Dải máy bay lên xuống (Gần sân bay)",
-    "en": "Low-flying aircraft ahead",
+    "vi": "DẢI MÁY BAY LÊN XUỐNG (GẦN SÂN BAY)",
+    "en": "LOW-FLYING AIRCRAFT AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1196,14 +1441,19 @@
     ],
     "ans": "A",
     "trap": "Low-flying aircraft = Gần sân bay, máy bay bay thấp gây tiếng ồn lớn.",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Airport nearby",
+      "Low airplanes overhead",
+      "Sudden aircraft noise"
+    ]
   },
   {
     "code": "W.232",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Gió ngang",
-    "en": "Strong side winds / Crosswind",
+    "vi": "GIÓ NGANG",
+    "en": "STRONG SIDE WINDS / CROSSWIND",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -1218,14 +1468,19 @@
     ],
     "ans": "B",
     "trap": "Side winds / Crosswind (ống đo gió) = Gió ngang thổi mạnh (đặc biệt trên cầu cao, ven biển).",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Crosswinds ahead",
+      "Gusty side wind",
+      "Hold steering wheel firmly"
+    ]
   },
   {
     "code": "W.233",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Nguy hiểm khác (!)",
-    "en": "Other danger ahead — Proceed with caution",
+    "vi": "NGUY HIỂM KHÁC (!)",
+    "en": "OTHER DANGER AHEAD — PROCEED WITH CAUTION",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1242,14 +1497,20 @@
     "trap": "Dấu chấm than (!) trong tam giác = Cảnh báo nguy hiểm khác, đi chậm quan sát.",
     "confuse": [
       "W.244"
+    ],
+    "syn": [
+      "General danger",
+      "Hazard ahead",
+      "Proceed with caution",
+      "Watch out"
     ]
   },
   {
     "code": "W.239a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đường cáp điện ở phía trên",
-    "en": "Overhead electric cables / High voltage",
+    "vi": "ĐƯỜNG CÁP ĐIỆN Ở PHÍA TRÊN",
+    "en": "OVERHEAD ELECTRIC CABLES / HIGH VOLTAGE",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1266,14 +1527,19 @@
     "trap": "Tia sét = Đường dây điện cao thế phía trên (chú ý xe cao, cần cẩu).",
     "confuse": [
       "P.117"
+    ],
+    "syn": [
+      "High-voltage wires overhead",
+      "Electric lines cross road",
+      "Power cable danger"
     ]
   },
   {
     "code": "W.240",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đường hầm",
-    "en": "Tunnel ahead",
+    "vi": "ĐƯỜNG HẦM",
+    "en": "TUNNEL AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1290,14 +1556,19 @@
     "trap": "Tunnel ahead = Phía trước có đường hầm (bật đèn chiếu gần, không vượt).",
     "confuse": [
       "W.218"
+    ],
+    "syn": [
+      "Tunnel entrance ahead",
+      "Turn on headlights",
+      "No overtaking in tunnel"
     ]
   },
   {
     "code": "W.241",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Ùn tắc giao thông",
-    "en": "Traffic congestion / Queues likely ahead",
+    "vi": "ÙN TẮC GIAO THÔNG",
+    "en": "TRAFFIC CONGESTION / QUEUES LIKELY AHEAD",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1312,14 +1583,20 @@
     ],
     "ans": "B",
     "trap": "3 xe nối đuôi nhau = Traffic jam / congestion (Đoạn đường thường ùn tắc giao thông).",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Traffic jam ahead",
+      "Queues likely",
+      "Congestion warning",
+      "Slow moving traffic"
+    ]
   },
   {
     "code": "W.244",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đoạn đường hay xảy ra tai nạn",
-    "en": "Accident blackspot — High accident area",
+    "vi": "ĐOẠN ĐƯỜNG HAY XẢY RA TAI NẠN",
+    "en": "ACCIDENT BLACKSPOT — HIGH ACCIDENT AREA",
     "freq": 3,
     "level": 2,
     "tpl": "W_TRI",
@@ -1337,14 +1614,19 @@
     "confuse": [
       "W.233",
       "W.245a"
+    ],
+    "syn": [
+      "High-accident zone",
+      "Frequent crashes here",
+      "Drive with extra care"
     ]
   },
   {
     "code": "W.245a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Đi chậm",
-    "en": "Slow down",
+    "vi": "ĐI CHẬM",
+    "en": "SLOW DOWN",
     "freq": 3,
     "level": 1,
     "tpl": "W_TRI",
@@ -1361,14 +1643,19 @@
     "trap": "ĐI CHẬM = Slow down / Reduce speed.",
     "confuse": [
       "R.122"
+    ],
+    "syn": [
+      "Reduce speed",
+      "Drive slowly",
+      "Proceed carefully"
     ]
   },
   {
     "code": "W.246a",
     "group": "W",
     "sub": "hazard_env",
-    "vi": "Chú ý chướng ngại vật (Vòng tránh hai bên)",
-    "en": "Obstacle ahead — Pass on either side",
+    "vi": "CHÚ Ý CHƯỚNG NGẠI VẬT (VÒNG TRÁNH HAI BÊN)",
+    "en": "OBSTACLE AHEAD — PASS ON EITHER SIDE",
     "freq": 2,
     "level": 2,
     "tpl": "W_TRI",
@@ -1385,6 +1672,337 @@
     "trap": "Obstacle ahead (tam giác vàng 2 mũi tên rẽ né chướng ngại vật) = Cảnh báo vòng tránh.",
     "confuse": [
       "R.302c"
+    ],
+    "syn": [
+      "Hazard in road",
+      "Keep left or right",
+      "Pass obstacle on either side"
+    ]
+  },
+  {
+    "code": "W.201c",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "CHỖ NGOẶT NGUY HIỂM CÓ NGUY CƠ LẬT XE BÊN PHẢI (VÒNG SANG TRÁI)",
+    "en": "SHARP LEFT BEND — RISK OF OVERTURNING",
+    "syn": [
+      "Rollover danger on left curve",
+      "Truck overturn warning",
+      "Slow down for high-risk left bend"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_roll_left",
+    "param": "",
+    "stem": "What specific danger does this sign warn drivers about?",
+    "opts": [
+      "A sharp left curve ahead where vehicles risk overturning; slow down.",
+      "Trucks must tilt to the right when parking.",
+      "A car repair shop is on the left.",
+      "Falling rocks may hit trucks from the left."
+    ],
+    "ans": "A",
+    "trap": "Risk of overturning / rollover = Nguy cơ lật xe khi vào cua gấp.",
+    "confuse": [
+      "W.201a",
+      "W.201d"
+    ]
+  },
+  {
+    "code": "W.201d",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "CHỖ NGOẶT NGUY HIỂM CÓ NGUY CƠ LẬT XE BÊN TRÁI (VÒNG SANG PHẢI)",
+    "en": "SHARP RIGHT BEND — RISK OF OVERTURNING",
+    "syn": [
+      "Rollover danger on right curve",
+      "Vehicle tip-over warning",
+      "Slow down on sharp right bend"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_roll_right",
+    "param": "",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "Right turns are strictly prohibited for trucks.",
+      "A sharp right curve ahead with high risk of vehicle rollover.",
+      "Drivers must overtake on the left side.",
+      "The road slopes steeply down to the right."
+    ],
+    "ans": "B",
+    "trap": "Sharp right curve + rollover risk = Cua gấp sang phải dễ lật xe.",
+    "confuse": [
+      "W.201b",
+      "W.201c"
+    ]
+  },
+  {
+    "code": "W.228b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "ĐÁ LỞ (PHÍA BÊN TRÁI)",
+    "en": "FALLING ROCKS FROM THE LEFT",
+    "syn": [
+      "Landslide on the left",
+      "Rockfall hazard left side",
+      "Watch for falling stones"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_rocks_left",
+    "param": "",
+    "stem": "What hazard does this warning sign show?",
+    "opts": [
+      "Gravel is being spread on the right shoulder.",
+      "A mountain tunnel opens on the left.",
+      "Rocks or stones may fall from the slope on the left side.",
+      "Climbing is permitted on the left cliff."
+    ],
+    "ans": "C",
+    "trap": "Falling rocks from the left = Đá lở từ vách núi bên trái.",
+    "confuse": [
+      "W.228a"
+    ]
+  },
+  {
+    "code": "W.228d",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "NỀN ĐƯỜNG YẾU",
+    "en": "WEAK ROADBED / SOFT GROUND AHEAD",
+    "syn": [
+      "Subsiding road surface",
+      "Soft road foundation",
+      "Risk of road collapse"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w_weak_road",
+    "param": "",
+    "stem": "What does this sign warn heavy vehicles about?",
+    "opts": [
+      "The road ahead is freshly painted.",
+      "The speed limit increases to 90 km/h.",
+      "Water is spraying across the bridge.",
+      "The road foundation ahead is weak or prone to subsidence."
+    ],
+    "ans": "D",
+    "trap": "Weak roadbed / soft ground = Nền đường yếu dễ lún sụt.",
+    "confuse": [
+      "W.222b"
+    ]
+  },
+  {
+    "code": "W.237",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "CẦU VỒNG (CẦU CÓ ĐỘ DỐC VỒNG CAO)",
+    "en": "HUMP BRIDGE / ARCHED BRIDGE AHEAD",
+    "syn": [
+      "Steep arched bridge",
+      "Limited visibility over bridge",
+      "High-crest bridge"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_arch_bridge",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "A steep hump-backed bridge ahead with limited visibility; slow down.",
+      "A colorful rainbow tourist attraction nearby.",
+      "An underground pedestrian tunnel ahead.",
+      "A flat multi-lane highway bridge."
+    ],
+    "ans": "A",
+    "trap": "Hump bridge / Arched bridge = Cầu vồng (tầm nhìn bị khuất đỉnh cầu).",
+    "confuse": [
+      "W.221b",
+      "W.212"
+    ]
+  },
+  {
+    "code": "W.238",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "ĐƯỜNG CAO TỐC PHÍA TRƯỚC",
+    "en": "EXPRESSWAY / MOTORWAY AHEAD",
+    "syn": [
+      "Approaching motorway",
+      "Highway junction ahead",
+      "Prepare to enter expressway"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_expr_ahead",
+    "param": "",
+    "stem": "What does this triangle sign warn drivers?",
+    "opts": [
+      "The expressway has just ended.",
+      "An expressway or motorway is coming up ahead.",
+      "All vehicles must stop before the bridge.",
+      "Motorbikes are allowed to race ahead."
+    ],
+    "ans": "B",
+    "trap": "Tam giác vàng hình cầu vượt cao tốc = Cảnh báo phía trước có đường cao tốc.",
+    "confuse": [
+      "IE.452"
+    ]
+  },
+  {
+    "code": "W.239b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "CHIỀU CAO TĨNH KHÔNG THỰC TẾ (VD: 4.2M)",
+    "en": "OVERHEAD CLEARANCE WARNING (E.G., 4.2M)",
+    "syn": [
+      "Low clearance ahead",
+      "Actual headroom 4.2m",
+      "Watch overhead bridge height"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_clearance",
+    "param": "4.2m",
+    "stem": "What does this warning sign tell tall vehicles?",
+    "opts": [
+      "The road ahead is 4.2 meters wide.",
+      "Keep 4.2 meters behind the car in front.",
+      "Overhead clearance ahead is 4.2 meters; check your vehicle height.",
+      "Minimum speed is 42 km/h."
+    ],
+    "ans": "C",
+    "trap": "Tam giác vàng báo trước chiều cao tĩnh không thực tế (khác P.117 biển cấm).",
+    "confuse": [
+      "P.117",
+      "W.218"
+    ]
+  },
+  {
+    "code": "W.242b",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "NƠI ĐƯỜNG SẮT GIAO VUÔNG GÓC (TỪ 2 ĐƯỜNG RAY TRỞ LÊN)",
+    "en": "MULTI-TRACK RAILWAY CROSSING IMMEDIATELY HERE",
+    "syn": [
+      "Two or more train tracks",
+      "Double railway crossing",
+      "Watch for multiple trains"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_CROSS2",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What makes this double-chevron X sign different from a single X?",
+    "opts": [
+      "It marks a hospital with two entrances.",
+      "It bans two cars from crossing together.",
+      "It indicates a railway bridge overhead.",
+      "It warns that there are two or more railway tracks to cross here."
+    ],
+    "ans": "D",
+    "trap": "Chữ X có thêm thanh gập dưới = Giao đường sắt từ 2 đường ray trở lên.",
+    "confuse": [
+      "W.242a",
+      "W.211a"
+    ]
+  },
+  {
+    "code": "W.243a",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "NƠI ĐƯỜNG SẮT GIAO KHÔNG VUÔNG GÓC VỚI ĐƯỜNG BỘ (3 VẠCH / 150M)",
+    "en": "COUNTDOWN MARKER TO RAILWAY CROSSING (150M)",
+    "syn": [
+      "Railway crossing 150m ahead",
+      "Level crossing countdown",
+      "Prepare to stop for trains"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_COUNTDOWN",
+    "glyph": "w_rail_bars",
+    "param": "3",
+    "stem": "What do the three diagonal red stripes on this vertical marker mean?",
+    "opts": [
+      "A level railway crossing is approximately 150m ahead (3 bars = 150m).",
+      "Three lanes are merging into one.",
+      "Parking is banned for 3 hours.",
+      "Three speed bumps are ahead."
+    ],
+    "ans": "A",
+    "trap": "Biển đếm lùi đường sắt: 3 vạch đỏ = 150m, 2 vạch = 100m, 1 vạch = 50m.",
+    "confuse": [
+      "W.210",
+      "W.211a"
+    ]
+  },
+  {
+    "code": "W.245b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "ĐI CHẬM (SONG NGỮ: ĐI CHẬM / SLOW)",
+    "en": "SLOW DOWN (BILINGUAL: ĐI CHẬM / SLOW)",
+    "syn": [
+      "Reduce speed",
+      "Drive slowly",
+      "Proceed with caution"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_slow_bi",
+    "param": "SLOW",
+    "stem": "What must drivers do upon seeing this bilingual sign?",
+    "opts": [
+      "Stop and turn off the engine.",
+      "Reduce speed and proceed cautiously ahead.",
+      "Increase speed to clear the junction.",
+      "Sound the horn continuously."
+    ],
+    "ans": "B",
+    "trap": "ĐI CHẬM / SLOW = Giảm tốc độ đi chậm (bản song ngữ cho tuyến có người nước ngoài).",
+    "confuse": [
+      "W.245a"
+    ]
+  },
+  {
+    "code": "W.246b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "CHÚ Ý CHƯỚNG NGẠI VẬT — VÒNG TRÁNH SANG BÊN TRÁI",
+    "en": "OBSTACLE AHEAD — PASS ON THE LEFT",
+    "syn": [
+      "Keep left around obstacle",
+      "Avoid hazard via left",
+      "Steer left ahead"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_obs_left",
+    "param": "",
+    "stem": "How should drivers pass the obstacle shown on this warning sign?",
+    "opts": [
+      "Drive straight over the obstacle.",
+      "Pass strictly on the right side.",
+      "Steer carefully around the obstacle to the left.",
+      "Make a U-turn immediately."
+    ],
+    "ans": "C",
+    "trap": "Tam giác vàng mũi tên né trái = Cảnh báo vòng tránh chướng ngại vật sang bên trái.",
+    "confuse": [
+      "W.246a",
+      "R.302b"
     ]
   }
 ]

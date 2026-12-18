@@ -139,7 +139,7 @@ const HealthBackup = (function () {
       },
       {
         path: 'eng_exam_studio_backup.json',
-        text: JSON.stringify(Object.assign({}, data, { exportPresets: cfg.exportPresets || [] }), null, 2)
+        text: JSON.stringify(Object.assign({}, data, { exportPresets: cfg.exportPresets || [], brandText: cfg.brandText || '', qcvnPrintHistory: window.QcvnHistory ? QcvnHistory.loadHistory() : {} }), null, 2)
       }
     ];
     if (includeImages) {
@@ -226,9 +226,9 @@ const HealthBackup = (function () {
       }
     }
     if (blobs.length) await IDBStore.putMany('IMAGE_BLOBS', blobs);
-    if (Array.isArray(p.exportPresets) && p.exportPresets.length) {
-      saveLocalCfg({ exportPresets: p.exportPresets });
-    }
+    if (Array.isArray(p.exportPresets) && p.exportPresets.length) saveLocalCfg({ exportPresets: p.exportPresets });
+    if (p.brandText) saveLocalCfg({ brandText: p.brandText });
+    if (p.qcvnPrintHistory && window.QcvnHistory) QcvnHistory.saveHistory(p.qcvnPrintHistory);
 
     restorePreview = null;
     AppShell.closeModal();

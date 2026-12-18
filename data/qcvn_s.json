@@ -3,8 +3,8 @@
     "code": "S.501",
     "group": "S",
     "sub": "dist_scope",
-    "vi": "Phạm vi tác dụng của biển (VD: ↑ 500m ↑)",
-    "en": "Length of road section affected (e.g., for 500m)",
+    "vi": "PHẠM VI TÁC DỤNG CỦA BIỂN (VD: ↑ 500M ↑)",
+    "en": "LENGTH OF ROAD SECTION AFFECTED (E.G., FOR 500M)",
     "freq": 3,
     "level": 2,
     "tpl": "S_PANEL",
@@ -21,14 +21,19 @@
     "trap": "CÓ 2 mũi tên dọc hai bên (↑ 500m ↑) = Phạm vi tác dụng kéo dài suốt 500m (for 500m).",
     "confuse": [
       "S.502"
+    ],
+    "syn": [
+      "For the next 500m",
+      "Applies along 500m",
+      "Distance of restriction"
     ]
   },
   {
     "code": "S.502",
     "group": "S",
     "sub": "dist_scope",
-    "vi": "Khoảng cách đến đối tượng báo hiệu (VD: 200m)",
-    "en": "Distance to the hazard or sign ahead (e.g., 200m ahead)",
+    "vi": "KHOẢNG CÁCH ĐẾN ĐỐI TƯỢNG BÁO HIỆU (VD: 200M)",
+    "en": "DISTANCE TO THE HAZARD OR SIGN AHEAD (E.G., 200M AHEAD)",
     "freq": 3,
     "level": 2,
     "tpl": "S_PANEL",
@@ -45,14 +50,19 @@
     "trap": "KHÔNG có 2 mũi tên (200m) = Còn cách đối tượng 200m phía trước (200m ahead).",
     "confuse": [
       "S.501"
+    ],
+    "syn": [
+      "In 200 meters",
+      "200m ahead",
+      "Distance until hazard starts"
     ]
   },
   {
     "code": "S.503a",
     "group": "S",
     "sub": "dir_time",
-    "vi": "Hướng tác dụng của biển (Sang phải →)",
-    "en": "Direction of application (To the right)",
+    "vi": "HƯỚNG TÁC DỤNG CỦA BIỂN (SANG PHẢI →)",
+    "en": "DIRECTION OF APPLICATION (TO THE RIGHT)",
     "freq": 2,
     "level": 2,
     "tpl": "S_PANEL",
@@ -69,14 +79,19 @@
     "trap": "Biển phụ mũi tên ngang = Hiệu lực của biển chính áp dụng về phía mũi tên chỉ.",
     "confuse": [
       "S.503d"
+    ],
+    "syn": [
+      "Applies to the right",
+      "Right side affected",
+      "Starting from here right"
     ]
   },
   {
     "code": "S.503d",
     "group": "S",
     "sub": "dir_time",
-    "vi": "Hướng tác dụng của biển (Cả hai phía ← →)",
-    "en": "Direction of application (Both sides)",
+    "vi": "HƯỚNG TÁC DỤNG CỦA BIỂN (CẢ HAI PHÍA ← →)",
+    "en": "DIRECTION OF APPLICATION (BOTH SIDES)",
     "freq": 2,
     "level": 2,
     "tpl": "S_PANEL",
@@ -93,14 +108,19 @@
     "trap": "Mũi tên 2 đầu (← →) = Biển chính có hiệu lực cả hai bên (trước và sau biển).",
     "confuse": [
       "S.503a"
+    ],
+    "syn": [
+      "Applies both ways",
+      "Before and after sign",
+      "Both sides affected"
     ]
   },
   {
     "code": "S.504",
     "group": "S",
     "sub": "dir_time",
-    "vi": "Làn đường áp dụng biển báo (↓)",
-    "en": "Applies to this specific lane only",
+    "vi": "LÀN ĐƯỜNG ÁP DỤNG BIỂN BÁO (↓)",
+    "en": "APPLIES TO THIS SPECIFIC LANE ONLY",
     "freq": 2,
     "level": 2,
     "tpl": "S_PANEL",
@@ -115,14 +135,19 @@
     ],
     "ans": "A",
     "trap": "Mũi tên chỉ XUỐNG (↓) = Biển chính chỉ áp dụng cho đúng làn đường bên dưới.",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "This lane only",
+      "Applies to lane below",
+      "Specific lane rule"
+    ]
   },
   {
     "code": "S.505a",
     "group": "S",
     "sub": "vehicle_time",
-    "vi": "Loại xe áp dụng (VD: Chỉ áp dụng cho xe tải)",
-    "en": "Applies only to the vehicle type shown (e.g., Trucks)",
+    "vi": "LOẠI XE ÁP DỤNG (VD: CHỈ ÁP DỤNG CHO XE TẢI)",
+    "en": "APPLIES ONLY TO THE VEHICLE TYPE SHOWN (E.G., TRUCKS)",
     "freq": 3,
     "level": 2,
     "tpl": "S_PANEL",
@@ -139,14 +164,19 @@
     "trap": "Biển phụ vẽ hình loại xe = Biển chính phía trên CHỈ áp dụng cho loại xe đó.",
     "confuse": [
       "P.106a"
+    ],
+    "syn": [
+      "Trucks only",
+      "Applies only to lorries",
+      "Specific vehicle class"
     ]
   },
   {
     "code": "S.506a",
     "group": "S",
     "sub": "dir_time",
-    "vi": "Hướng đường ưu tiên",
-    "en": "Course of the priority road at intersection",
+    "vi": "HƯỚNG ĐƯỜNG ƯU TIÊN",
+    "en": "COURSE OF THE PRIORITY ROAD AT INTERSECTION",
     "freq": 2,
     "level": 3,
     "tpl": "S_PANEL",
@@ -163,14 +193,19 @@
     "trap": "Nét ĐẬM trên biển phụ = Hướng đi của đường ưu tiên tại giao lộ.",
     "confuse": [
       "I.401"
+    ],
+    "syn": [
+      "Priority road bends",
+      "Main route direction",
+      "Thick line = priority"
     ]
   },
   {
     "code": "S.507",
     "group": "S",
     "sub": "dir_time",
-    "vi": "Hướng rẽ (Bảng chevron chỉ hướng khúc cua)",
-    "en": "Sharp deviation / Curve direction chevron",
+    "vi": "HƯỚNG RẼ (BẢNG CHEVRON CHỈ HƯỚNG KHÚC CUA)",
+    "en": "SHARP DEVIATION / CURVE DIRECTION CHEVRON",
     "freq": 2,
     "level": 2,
     "tpl": "S_PANEL",
@@ -187,14 +222,19 @@
     "trap": "Mũi tên chevron lặp lại = Chỉ rõ hướng rẽ gấp ở khúc cua nguy hiểm.",
     "confuse": [
       "W.201b"
+    ],
+    "syn": [
+      "Sharp curve guide",
+      "Bend direction marker",
+      "Follow chevron arrows"
     ]
   },
   {
     "code": "S.508",
     "group": "S",
     "sub": "vehicle_time",
-    "vi": "Biểu thị thời gian áp dụng (VD: 06h–09h, 16h–19h)",
-    "en": "Time restriction panel (e.g., 6–9 AM, 4–7 PM)",
+    "vi": "BIỂU THỊ THỜI GIAN ÁP DỤNG (VD: 06H–09H, 16H–19H)",
+    "en": "TIME RESTRICTION PANEL (E.G., 6–9 AM, 4–7 PM)",
     "freq": 3,
     "level": 1,
     "tpl": "S_PANEL",
@@ -211,14 +251,19 @@
     "trap": "Biển phụ ghi khung giờ = Biển chính CHỈ có hiệu lực trong khung giờ quy định (giờ cao điểm).",
     "confuse": [
       "P.127a"
+    ],
+    "syn": [
+      "During rush hours",
+      "Restricted time window",
+      "Active only in stated hours"
     ]
   },
   {
     "code": "S.509a",
     "group": "S",
     "sub": "vehicle_time",
-    "vi": "Thuyết minh biển chính (Chiều cao an toàn / Ghi chú)",
-    "en": "Explanatory text panel (e.g., Safe clearance)",
+    "vi": "THUYẾT MINH BIỂN CHÍNH (CHIỀU CAO AN TOÀN / GHI CHÚ)",
+    "en": "EXPLANATORY TEXT PANEL (E.G., SAFE CLEARANCE)",
     "freq": 1,
     "level": 2,
     "tpl": "S_PANEL",
@@ -235,6 +280,129 @@
     "trap": "Biển phụ thuyết minh chữ = Giải thích bổ sung điều kiện áp dụng cho biển chính.",
     "confuse": [
       "S.501"
+    ],
+    "syn": [
+      "Additional condition",
+      "Explanatory note",
+      "Extra rule text"
+    ]
+  },
+  {
+    "code": "S.505b",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "LOẠI XE HẠN CHẾ QUA CẦU (TẢI TRỌNG RIÊNG TỪNG LOẠI XE)",
+    "en": "WEIGHT LIMITS BY VEHICLE TYPE ACROSS BRIDGE",
+    "syn": [
+      "Bridge load per vehicle",
+      "Separate weight limits",
+      "Truck vs trailer bridge limit"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "S_PANEL",
+    "glyph": "s_bridge_wt",
+    "param": "10t / 15t",
+    "stem": "Placed below a bridge weight sign, what does this sub-panel specify?",
+    "opts": [
+      "Different maximum weight limits for each category of truck crossing the bridge.",
+      "The minimum speed for trucks on the bridge.",
+      "The height of the bridge above the river.",
+      "The toll fee for each truck type."
+    ],
+    "ans": "A",
+    "trap": "Quy định mức tải trọng riêng cho từng loại xe khi qua cầu yếu.",
+    "confuse": [
+      "P.115",
+      "S.505a"
+    ]
+  },
+  {
+    "code": "S.505c",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "TẢI TRỌNG TRỤC HẠN CHẾ QUA CẦU",
+    "en": "AXLE WEIGHT RESTRICTION PER VEHICLE",
+    "syn": [
+      "Axle load limit",
+      "Bridge axle restriction",
+      "Max weight per axle"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "S_PANEL",
+    "glyph": "s_axle_sub",
+    "param": "6t/truc",
+    "stem": "What does this supplementary panel specify?",
+    "opts": [
+      "The total length of trucks allowed.",
+      "The maximum permitted load per axle for vehicles crossing the bridge.",
+      "The number of wheels required on the highway.",
+      "The distance between trucks on the bridge."
+    ],
+    "ans": "B",
+    "trap": "Tải trọng trục tối đa cho phép qua cầu.",
+    "confuse": [
+      "P.116"
+    ]
+  },
+  {
+    "code": "S.509b",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "CẤM ĐỖ XE KÈM GHI CHÚ BỔ SUNG (VD: TRỪ XE BUÝT)",
+    "en": "NO PARKING WITH EXCEPTION NOTE (E.G., EXCEPT BUSES)",
+    "syn": [
+      "No parking except...",
+      "Exemption panel",
+      "Parking banned for all except..."
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_except",
+    "param": "EXCEPT BUSES",
+    "stem": "Placed beneath a 'No Parking' sign, what does 'EXCEPT BUSES' mean?",
+    "opts": [
+      "Only buses are banned from parking here.",
+      "All vehicles including buses may park here.",
+      "No vehicles may park here except buses.",
+      "Buses must not stop to pick up passengers."
+    ],
+    "ans": "C",
+    "trap": "EXCEPT = Ngoại trừ (rất hay bẫy học sinh THCS: cấm mọi xe NGOẠI TRỪ xe buýt).",
+    "confuse": [
+      "P.131a",
+      "S.505a"
+    ]
+  },
+  {
+    "code": "S.510",
+    "group": "S",
+    "sub": "dist_scope",
+    "vi": "CẢNH BÁO ĐƯỜNG CÓ BĂNG TUYẾT / SƯƠNG MÙ TRƠN TRƯỢT",
+    "en": "ICY ROAD / FOGGY & SLIPPERY CONDITIONS",
+    "syn": [
+      "Ice or snow hazard",
+      "Slippery in bad weather",
+      "Foggy road warning"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_ice_fog",
+    "param": "",
+    "stem": "Placed below a 'Slippery Road' sign, what does this snowflake symbol clarify?",
+    "opts": [
+      "Air conditioning is available ahead.",
+      "Ski equipment is rented nearby.",
+      "The road is closed every winter.",
+      "The road becomes especially slippery in icy, snowy, or cold weather."
+    ],
+    "ans": "D",
+    "trap": "Hình BÔNG TUYẾT = Cảnh báo đường trơn trượt khi có băng tuyết, sương muối (vùng núi cao).",
+    "confuse": [
+      "W.222a"
     ]
   }
 ]

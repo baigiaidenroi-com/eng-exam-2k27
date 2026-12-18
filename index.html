@@ -333,6 +333,39 @@ body.full-width { --max-w: 100%; }
 .qcvn-vi { font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 2px; }
 .qcvn-picked { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #f8fbff; }
 
+/* v3.0: Formula Box, UPPERCASE Cards, Synonyms & Collapsible Advanced Settings */
+.formula-box {
+  background: #f8fafc; border: 1.5px solid #0f172a; border-radius: 8px;
+  overflow: hidden; margin: 10px 0;
+}
+.formula-head {
+  background: #0f172a; color: #fff; padding: 7px 11px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.formula-body { padding: 9px 11px; font-size: 12.5px; }
+.formula-list { margin: 5px 0 6px 18px; padding: 0; }
+.formula-list li { margin-bottom: 3px; }
+.formula-trap {
+  background: #fef3c7; border-left: 3px solid #d97706; padding: 5px 8px;
+  border-radius: 4px; font-size: 12px; color: #78350f;
+}
+.qcvn-en { font-size: 13.5px; font-weight: 800; color: #0f172a; text-transform: uppercase; line-height: 1.28; }
+.qcvn-vi { font-size: 12px; font-weight: 600; color: #334155; text-transform: uppercase; margin-top: 2px; }
+.syn-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.syn-tag {
+  font-size: 11px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+  border-radius: 4px; padding: 1px 5px; font-weight: 600;
+}
+.adv-details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-bottom: 12px; }
+.adv-details > summary {
+  padding: 11px 12px; font-weight: 700; font-size: 14px; cursor: pointer;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface-alt); border-radius: var(--radius);
+}
+.adv-details[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+.adv-details-body { padding: 12px; }
+
   </style>
 </head>
 <body>
@@ -340,7 +373,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v2.2.0</span>
+      <span class="brand-ver">v3.3.0</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyen che do Gon/Full">Full</button>
@@ -398,8 +431,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '2.2.0',
-  BUILD_LABEL: 'v2.2.0 FINAL (Tron bo 194 Bien bao QCVN 41:2024 6 Nhom + Xuat DOCX Trac nghiem & Bang Tra Cuu Song Ngu)',
+  VERSION: '3.3.0',
+  BUILD_LABEL: 'v3.3.0 FINAL (FULL 428 Bien + Seat Stamp HS-01..30 + Watermark + Lich Su In Cuc Bo 0 Can GAS)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -495,11 +528,11 @@ function loadLocalCfg() {
       gasUrl: '', appKey: '', fullWidth: false,
       ghOwner: '', ghRepo: 'eng-exam-studio', ghBranch: 'main',
       aiKeys: [], aiPreferredModel: '', lastSyncTs: '',
-      batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: []
+      batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [], brandText: '', watermarkOn: false
     }, parsed);
   } catch (err) {
     if (window.ObsLogger) window.ObsLogger.logError('CFG_LOAD', err);
-    return { gasUrl: '', appKey: '', fullWidth: false, aiKeys: [], batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [] };
+    return { gasUrl: '', appKey: '', fullWidth: false, aiKeys: [], batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [], brandText: '', watermarkOn: false };
   }
 }
 
@@ -3941,6 +3974,222 @@ const UiSignMerge = (function () {
 window.UiSignMerge = UiSignMerge;
 
 
+/* === 09e_pub_renderer.js === */
+/**
+ * 09e_pub_renderer.js - Industrial ISO/OSHA + Typography + 64 Crisp Mini-Icons Renderer (v3.2)
+ * Powers 6 authentic exam-style templates:
+ *   ISO_DANGER, ISO_CAUTION, ISO_NOTICE, ISO_SAFETY, ISO_PROHIBIT_TXT, ISO_LABEL
+ * Also provides mini-icons for W_TRI hazard signs (biohazard, radiation, corrosive, explosive, hot, laser).
+ */
+
+const PubRenderer = (function () {
+  function escXml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function fitSize(text, maxPx, baseSz) {
+    const len = Math.max(1, String(text || '').length);
+    return Math.max(7.5, Math.min(baseSz, Number((maxPx / (len * 0.62)).toFixed(1))));
+  }
+
+  function getMiniIcon(name, c) {
+    switch (name) {
+      case 'ico_mute':
+        return `<polygon points="10,16 17,16 24,10 24,30 17,24 10,24" fill="${c}"/><line x1="27" y1="14" x2="35" y2="26" stroke="${c}" stroke-width="3"/><line x1="35" y1="14" x2="27" y2="26" stroke="${c}" stroke-width="3"/>`;
+      case 'ico_book':
+        return `<path d="M8,12 Q14,10 20,13 Q26,10 32,12 V30 Q26,28 20,31 Q14,28 8,30 Z" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="20" y1="13" x2="20" y2="31" stroke="${c}" stroke-width="2.4"/>`;
+      case 'ico_calc':
+        return `<rect x="11" y="7" width="18" height="26" rx="2.5" fill="none" stroke="${c}" stroke-width="2.6"/><rect x="14" y="10" width="12" height="6" fill="${c}"/><circle cx="16" cy="21" r="1.7" fill="${c}"/><circle cx="20" cy="21" r="1.7" fill="${c}"/><circle cx="24" cy="21" r="1.7" fill="${c}"/><circle cx="16" cy="27" r="1.7" fill="${c}"/><circle cx="20" cy="27" r="1.7" fill="${c}"/><circle cx="24" cy="27" r="1.7" fill="${c}"/>`;
+      case 'ico_hand':
+        return `<rect x="14" y="18" width="12" height="14" rx="4" fill="${c}"/><line x1="15" y1="19" x2="15" y2="9" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><line x1="18.5" y1="18" x2="18.5" y2="7" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><line x1="22" y1="18" x2="22" y2="8" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><line x1="25.5" y1="20" x2="25.5" y2="11" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+      case 'ico_run':
+        return `<circle cx="23" cy="10" r="3.5" fill="${c}"/><path d="M21,15 L18,24 L11,31 M18,24 L25,31 M20,17 L13,19 M21,17 L28,19" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+      case 'ico_exam':
+        return `<rect x="10" y="7" width="20" height="26" rx="2" fill="none" stroke="${c}" stroke-width="2.5"/><line x1="14" y1="14" x2="26" y2="14" stroke="${c}" stroke-width="2.2"/><line x1="14" y1="20" x2="26" y2="20" stroke="${c}" stroke-width="2.2"/><line x1="14" y1="26" x2="22" y2="26" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_bag':
+        return `<rect x="10" y="14" width="20" height="18" rx="3" fill="${c}"/><path d="M15,14 V10 A5,5 0 0 1 25,10 V14" fill="none" stroke="${c}" stroke-width="2.8"/>`;
+      case 'ico_trash':
+        return `<rect x="13" y="14" width="14" height="18" rx="1.5" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="10" y1="14" x2="30" y2="14" stroke="${c}" stroke-width="2.8"/><rect x="17" y="10" width="6" height="4" fill="${c}"/><line x1="17" y1="18" x2="17" y2="28" stroke="${c}" stroke-width="2"/><line x1="23" y1="18" x2="23" y2="28" stroke="${c}" stroke-width="2"/>`;
+      case 'ico_info':
+        return `<circle cx="20" cy="20" r="13" fill="none" stroke="${c}" stroke-width="2.8"/><circle cx="20" cy="13.5" r="2.2" fill="${c}"/><rect x="18" y="18" width="4" height="10" rx="1" fill="${c}"/>`;
+      case 'ico_ticket':
+        return `<rect x="8" y="12" width="24" height="16" rx="2.5" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="15" y1="12" x2="15" y2="28" stroke="${c}" stroke-width="2" stroke-dasharray="2,2"/><line x1="19" y1="18" x2="28" y2="18" stroke="${c}" stroke-width="2.2"/><line x1="19" y1="23" x2="26" y2="23" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_stop_hand':
+        return `<polygon points="14,7 26,7 33,14 33,26 26,33 14,33 7,26 7,14" fill="none" stroke="${c}" stroke-width="2.8"/><rect x="18.2" y="12" width="3.6" height="10" rx="1" fill="${c}"/><circle cx="20" cy="26.5" r="2.2" fill="${c}"/>`;
+      case 'ico_clock':
+        return `<circle cx="20" cy="20" r="13" fill="none" stroke="${c}" stroke-width="2.8"/><path d="M20,12 V20 L26,24" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;
+      case 'ico_flash':
+        return `<polygon points="22,7 12,22 19,22 17,33 28,18 21,18" fill="${c}"/>`;
+      case 'ico_vape':
+        return `<rect x="9" y="19" width="20" height="7" rx="2" fill="${c}"/><rect x="29" y="20" width="4" height="5" fill="${c}"/><path d="M31,15 Q34,11 31,8" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_skate':
+        return `<rect x="8" y="19" width="24" height="4.5" rx="2" fill="${c}"/><circle cx="14" cy="27" r="3" fill="${c}"/><circle cx="26" cy="27" r="3" fill="${c}"/>`;
+      case 'ico_spit':
+        return `<circle cx="15" cy="14" r="5" fill="${c}"/><circle cx="26" cy="21" r="2" fill="${c}"/><circle cx="30" cy="27" r="2.4" fill="${c}"/>`;
+      case 'ico_shoe':
+        return `<path d="M10,27 H31 V22 L23,19 L19,12 H11 V27 Z" fill="${c}"/>`;
+      case 'ico_cup':
+        return `<path d="M12,11 H28 L25,30 H15 Z" fill="none" stroke="${c}" stroke-width="2.8"/><line x1="13" y1="18" x2="27" y2="18" stroke="${c}" stroke-width="2.4"/>`;
+      case 'ico_plane_out':
+        return `<g fill="${c}" transform="rotate(-24,20,20)"><path d="M7,20 L17,18 L21,9 L24,9 L22,18 L30,17 L33,14 L35,14 L33,20 L35,26 L33,26 L30,23 L22,22 L24,31 L21,31 L17,22 Z"/></g>`;
+      case 'ico_plane_in':
+        return `<g fill="${c}" transform="rotate(24,20,20)"><path d="M7,20 L17,18 L21,9 L24,9 L22,18 L30,17 L33,14 L35,14 L33,20 L35,26 L33,26 L30,23 L22,22 L24,31 L21,31 L17,22 Z"/></g>`;
+      case 'ico_leaf':
+        return `<path d="M10,30 C10,14 22,8 31,9 C31,20 24,30 10,30 Z" fill="${c}"/><path d="M10,30 L25,15" stroke="#fff" stroke-width="2"/>`;
+      case 'ico_animal':
+        return `<rect x="12" y="16" width="14" height="8" rx="3" fill="${c}"/><circle cx="27" cy="14" r="4" fill="${c}"/><path d="M14,24 V31 M18,24 V31 M22,24 V31 M25,24 V31" stroke="${c}" stroke-width="2.4"/>`;
+      case 'ico_dive':
+        return `<circle cx="26" cy="14" r="3" fill="${c}"/><path d="M10,12 L22,15 L29,24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M8,30 Q14,27 20,30 T32,30" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+      case 'ico_water':
+        return `<path d="M8,16 Q14,12 20,16 T32,16 M8,24 Q14,20 20,24 T32,24 M8,31 Q14,27 20,31 T32,31" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;
+      case 'ico_fish':
+        return `<path d="M12,20 Q20,11 29,20 Q20,29 12,20 Z" fill="${c}"/><polygon points="12,20 7,14 7,26" fill="${c}"/><circle cx="24" cy="18.5" r="1.5" fill="#fff"/>`;
+      case 'ico_camp':
+        return `<polygon points="20,9 32,30 8,30" fill="${c}"/><polygon points="20,19 25,30 15,30" fill="#fff"/>`;
+      case 'ico_drop':
+        return `<path d="M20,8 C20,8 10,19 10,25 A10,10 0 0 0 30,25 C30,19 20,8 20,8 Z" fill="${c}"/>`;
+      case 'ico_cash':
+        return `<rect x="7" y="12" width="26" height="16" rx="2" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="20" cy="20" r="4.5" fill="${c}"/>`;
+      case 'ico_card':
+        return `<rect x="7" y="11" width="26" height="18" rx="2.5" fill="none" stroke="${c}" stroke-width="2.6"/><rect x="7" y="15" width="26" height="4.5" fill="${c}"/><rect x="11" y="23" width="7" height="3" fill="${c}"/>`;
+      case 'ico_sale':
+        return `<path d="M9,19 L20,8 H31 V19 L20,30 Z" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="26" cy="13" r="2.2" fill="${c}"/><text x="19" y="23" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="${c}">%</text>`;
+      case 'ico_queue':
+        return `<circle cx="12" cy="13" r="3" fill="${c}"/><rect x="9.5" y="17" width="5" height="13" rx="2" fill="${c}"/><circle cx="20" cy="13" r="3" fill="${c}"/><rect x="17.5" y="17" width="5" height="13" rx="2" fill="${c}"/><circle cx="28" cy="13" r="3" fill="${c}"/><rect x="25.5" y="17" width="5" height="13" rx="2" fill="${c}"/>`;
+      case 'ico_cart':
+        return `<polyline points="7,11 12,11 15,24 29,24 32,14 14,14" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="17" cy="29" r="2.6" fill="${c}"/><circle cx="27" cy="29" r="2.6" fill="${c}"/>`;
+      case 'ico_passport':
+        return `<rect x="10" y="7" width="20" height="26" rx="2.5" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="20" cy="18" r="5.5" fill="none" stroke="${c}" stroke-width="2"/><line x1="14.5" y1="18" x2="25.5" y2="18" stroke="${c}" stroke-width="1.8"/><line x1="14" y1="28" x2="26" y2="28" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_seat':
+        return `<circle cx="16" cy="11" r="3.2" fill="${c}"/><path d="M15,16 V24 H25 L28,31" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'ico_train':
+        return `<rect x="11" y="8" width="18" height="20" rx="3.5" fill="none" stroke="${c}" stroke-width="2.6"/><rect x="14" y="12" width="12" height="7" fill="${c}"/><circle cx="15" cy="24" r="1.8" fill="${c}"/><circle cx="25" cy="24" r="1.8" fill="${c}"/><line x1="12" y1="32" x2="28" y2="32" stroke="${c}" stroke-width="2.6"/>`;
+      case 'ico_escalator':
+        return `<path d="M8,28 H15 L26,14 H32" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="12" r="2.8" fill="${c}"/>`;
+      case 'ico_bell':
+        return `<path d="M20,9 A8,8 0 0 0 12,17 V24 L9,27 H31 L28,24 V17 A8,8 0 0 0 20,9 Z" fill="${c}"/><circle cx="20" cy="30" r="2.6" fill="${c}"/>`;
+      /* === PHASE C NEW 27 MINI-ICONS (Safety, PPE, Medical, Packaging, Doors) === */
+      case 'ico_boom':
+        return `<circle cx="19" cy="23" r="6" fill="${c}"/><path d="M19,7 V14 M19,32 V36 M7,23 H11 M27,23 H34 M10,13 L14,17 M24,17 L30,11 M11,31 L14,28 M24,28 L29,33" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;
+      case 'ico_corrosive':
+        return `<rect x="9" y="11" width="10" height="4" transform="rotate(28,14,13)" fill="${c}"/><rect x="21" y="11" width="10" height="4" transform="rotate(-28,26,13)" fill="${c}"/><circle cx="16" cy="21" r="2" fill="${c}"/><circle cx="24" cy="21" r="2" fill="${c}"/><rect x="8" y="27" width="11" height="5" fill="${c}"/><rect x="21" y="27" width="11" height="5" rx="2" fill="${c}"/>`;
+      case 'ico_bio':
+        return `<g fill="none" stroke="${c}" stroke-width="2.8"><circle cx="20" cy="14" r="6"/><circle cx="14" cy="24" r="6"/><circle cx="26" cy="24" r="6"/></g><circle cx="20" cy="21" r="3" fill="#fff"/>`;
+      case 'ico_rad':
+        return `<circle cx="20" cy="20" r="3.5" fill="${c}"/><path d="M20,14 L14,8 A12,12 0 0 1 26,8 Z M25,22 L32,20 A12,12 0 0 1 26,31 Z M15,22 L14,31 A12,12 0 0 1 8,20 Z" fill="${c}"/>`;
+      case 'ico_hot':
+        return `<path d="M13,26 Q10,20 13,14 Q16,10 13,8 M20,26 Q17,20 20,14 Q23,10 20,8 M27,26 Q24,20 27,14 Q30,10 27,8" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><line x1="9" y1="31" x2="31" y2="31" stroke="${c}" stroke-width="3"/>`;
+      case 'ico_laser':
+        return `<circle cx="14" cy="21" r="4" fill="${c}"/><line x1="14" y1="21" x2="33" y2="21" stroke="${c}" stroke-width="2.8"/><path d="M14,11 V31 M7,14 L21,28 M21,14 L7,28" stroke="${c}" stroke-width="2"/>`;
+      case 'ico_door':
+        return `<rect x="11" y="7" width="18" height="26" rx="1.5" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="25" cy="20" r="2" fill="${c}"/>`;
+      case 'ico_stairs':
+        return `<path d="M9,30 H16 V24 H22 V18 H28 V12 H33" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'ico_goggles':
+        return `<rect x="7" y="14" width="11" height="10" rx="4" fill="none" stroke="${c}" stroke-width="2.8"/><rect x="22" y="14" width="11" height="10" rx="4" fill="none" stroke="${c}" stroke-width="2.8"/><line x1="18" y1="18" x2="22" y2="18" stroke="${c}" stroke-width="2.8"/>`;
+      case 'ico_ear':
+        return `<path d="M11,22 A9,9 0 0 1 29,22" fill="none" stroke="${c}" stroke-width="3"/><rect x="8" y="20" width="6" height="11" rx="3" fill="${c}"/><rect x="26" y="20" width="6" height="11" rx="3" fill="${c}"/>`;
+      case 'ico_vest':
+        return `<path d="M12,9 H16 L20,14 L24,9 H28 L31,15 L28,17 V31 H12 V17 L9,15 Z" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="12" y1="22" x2="28" y2="22" stroke="${c}" stroke-width="2.2"/><line x1="12" y1="27" x2="28" y2="27" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_head':
+        return `<line x1="8" y1="10" x2="32" y2="10" stroke="${c}" stroke-width="3.5"/><circle cx="20" cy="22" r="7" fill="${c}"/><path d="M12,13 L15,17 M28,13 L25,17" stroke="${c}" stroke-width="2.4"/>`;
+      case 'ico_forklift':
+        return `<rect x="9" y="17" width="14" height="10" rx="2" fill="${c}"/><path d="M23,11 V27 H33" fill="none" stroke="${c}" stroke-width="3"/><circle cx="13" cy="29" r="3" fill="${c}"/><circle cx="21" cy="29" r="3" fill="${c}"/>`;
+      case 'ico_mask':
+        return `<rect x="11" y="14" width="18" height="12" rx="4" fill="${c}"/><path d="M11,17 Q6,20 11,23 M29,17 Q34,20 29,23" fill="none" stroke="${c}" stroke-width="2.4"/><line x1="15" y1="20" x2="25" y2="20" stroke="#fff" stroke-width="2"/>`;
+      case 'ico_med':
+        return `<rect x="16.5" y="9" width="7" height="22" rx="1" fill="${c}"/><rect x="9" y="16.5" width="22" height="7" rx="1" fill="${c}"/>`;
+      case 'ico_heart':
+        return `<path d="M20,31 C20,31 8,23 8,15 A6,6 0 0 1 20,13 A6,6 0 0 1 32,15 C32,23 20,31 20,31 Z" fill="${c}"/><polygon points="21,14 17,21 20,21 19,27 24,19 20.5,19" fill="#fff"/>`;
+      case 'ico_up2':
+        return `<line x1="14" y1="29" x2="14" y2="14" stroke="${c}" stroke-width="3"/><polygon points="14,8 9,16 19,16" fill="${c}"/><line x1="26" y1="29" x2="26" y2="14" stroke="${c}" stroke-width="3"/><polygon points="26,8 21,16 31,16" fill="${c}"/><line x1="9" y1="32" x2="31" y2="32" stroke="${c}" stroke-width="2.6"/>`;
+      case 'ico_umbrella':
+        return `<path d="M9,20 A11,11 0 0 1 31,20 Z" fill="${c}"/><path d="M20,20 V29 A3,3 0 0 1 14,29" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="9" r="1.5" fill="${c}"/><circle cx="20" cy="7" r="1.5" fill="${c}"/><circle cx="27" cy="9" r="1.5" fill="${c}"/>`;
+      case 'ico_snow':
+        return `<g stroke="${c}" stroke-width="2.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="32"/><line x1="10" y1="14" x2="30" y2="26"/><line x1="30" y1="14" x2="10" y2="26"/></g><circle cx="20" cy="20" r="3" fill="#fff" stroke="${c}" stroke-width="2"/>`;
+      case 'ico_sun':
+        return `<circle cx="20" cy="20" r="6.5" fill="${c}"/><g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><line x1="20" y1="7" x2="20" y2="11"/><line x1="20" y1="29" x2="20" y2="33"/><line x1="7" y1="20" x2="11" y2="20"/><line x1="29" y1="20" x2="33" y2="20"/><line x1="11" y1="11" x2="14" y2="14"/><line x1="26" y1="26" x2="29" y2="29"/><line x1="29" y1="11" x2="26" y2="14"/><line x1="14" y1="26" x2="11" y2="29"/></g>`;
+      case 'ico_bottle':
+        return `<rect x="17" y="7" width="6" height="6" rx="1" fill="${c}"/><path d="M14,13 H26 L28,18 V32 H12 V18 Z" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="14" y1="23" x2="26" y2="23" stroke="${c}" stroke-width="2"/>`;
+      case 'ico_pill':
+        return `<rect x="11" y="14" width="18" height="12" rx="6" transform="rotate(-35,20,20)" fill="none" stroke="${c}" stroke-width="2.8"/><line x1="16" y1="15" x2="24" y2="25" stroke="${c}" stroke-width="2.6"/>`;
+      case 'ico_box':
+        return `<rect x="10" y="13" width="20" height="18" rx="1.5" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="10" y1="19" x2="30" y2="19" stroke="${c}" stroke-width="2.2"/><line x1="20" y1="13" x2="20" y2="19" stroke="${c}" stroke-width="2.2"/>`;
+      case 'ico_wash_hand':
+        return `<path d="M8,18 L11,30 H29 L32,18" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M11,22 Q15,19 20,22 T29,22" fill="none" stroke="${c}" stroke-width="2"/><rect x="17" y="10" width="6" height="10" rx="2" fill="${c}"/>`;
+      case 'ico_iron':
+        return `<path d="M10,27 H31 L27,18 H15 Q11,18 10,27 Z" fill="${c}"/><path d="M15,18 Q18,12 26,13" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+      case 'ico_lock':
+        return `<rect x="11" y="18" width="18" height="14" rx="2.5" fill="${c}"/><path d="M14,18 V14 A6,6 0 0 1 26,14 V18" fill="none" stroke="${c}" stroke-width="2.8"/><circle cx="20" cy="25" r="2.2" fill="#fff"/>`;
+      case 'ico_paint':
+        return `<rect x="12" y="10" width="16" height="8" rx="2" fill="${c}"/><path d="M28,14 H31 V20 H20 V31" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      default:
+        return `<circle cx="20" cy="20" r="10" fill="none" stroke="${c}" stroke-width="2.8"/>`;
+    }
+  }
+
+  function renderTextLines(lines, yStart, yStep, color, maxW, baseSz) {
+    return lines.map((ln, idx) => {
+      const sz = fitSize(ln, maxW, baseSz);
+      return `<text x="50" y="${yStart + idx * yStep}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${sz}" fill="${color}">${escXml(ln)}</text>`;
+    }).join('');
+  }
+
+  function renderFrame(sign, pal, bw) {
+    const tpl = sign.tpl;
+    const parts = String(sign.param || '').split('|').map((s) => s.trim()).filter(Boolean);
+    const gl = String(sign.glyph || '');
+
+    if (tpl === 'ISO_PROHIBIT_TXT') {
+      const lbl = parts.join(' ') || String(sign.en || '').slice(0, 18);
+      const sz = fitSize(lbl, 82, 11);
+      let innerGlyph = '';
+      if (gl.startsWith('ico_')) {
+        innerGlyph = `<g transform="translate(30,17) scale(1.0)">${getMiniIcon(gl, pal.ink)}</g>`;
+      } else if (window.QcvnGlyphsISP) {
+        const gRaw = QcvnGlyphsISP.getGlyph(gl, '', pal) || '';
+        innerGlyph = `<g transform="translate(50,37) scale(0.56) translate(-50,-50)">${gRaw}</g>`;
+      }
+      return `<rect x="6" y="6" width="88" height="88" rx="6" fill="#fff" stroke="#111827" stroke-width="3"/>` +
+        `<circle cx="50" cy="37" r="25" fill="#fff" stroke="${pal.red}" stroke-width="5.5"/>` +
+        innerGlyph +
+        `<line x1="33" y1="20" x2="67" y2="54" stroke="${pal.red}" stroke-width="5"/>` +
+        `<rect x="10" y="69" width="80" height="20" rx="3" fill="${pal.red}"/>` +
+        `<text x="50" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${sz}" fill="#fff">${escXml(lbl)}</text>`;
+    }
+
+    const header = parts[0] || 'NOTICE';
+    const lines = parts.length > 1 ? parts.slice(1) : [String(sign.en || '').slice(0, 16)];
+    let hdrBg = pal.blue;
+    let hdrTxt = '#ffffff';
+    if (tpl === 'ISO_DANGER') { hdrBg = pal.red; hdrTxt = '#ffffff'; }
+    else if (tpl === 'ISO_CAUTION') { hdrBg = bw ? '#111827' : pal.yellow; hdrTxt = bw ? '#ffffff' : '#111827'; }
+    else if (tpl === 'ISO_SAFETY') { hdrBg = pal.green; hdrTxt = '#ffffff'; }
+    else if (tpl === 'ISO_LABEL') { hdrBg = '#111827'; hdrTxt = '#ffffff'; }
+
+    const hdrSz = fitSize(header, 78, 12.5);
+    const iconColor = tpl === 'ISO_DANGER' ? pal.red : (tpl === 'ISO_SAFETY' ? pal.green : pal.ink);
+    const iconSvg = gl.startsWith('ico_')
+      ? `<g transform="translate(34,30) scale(0.78)">${getMiniIcon(gl, iconColor)}</g>`
+      : (gl.startsWith('pub_') && window.QcvnGlyphsISP
+        ? `<g transform="translate(50,45) scale(0.36) translate(-50,-50)">${QcvnGlyphsISP.getGlyph(gl, '', Object.assign({}, pal, { white: iconColor })) || ''}</g>`
+        : '');
+
+    const yBase = lines.length === 1 ? 78 : 71;
+    const yStep = 14.5;
+    return `<rect x="6" y="6" width="88" height="88" rx="6" fill="#fff" stroke="#111827" stroke-width="3.2"/>` +
+      `<rect x="9" y="9" width="82" height="20" rx="3" fill="${hdrBg}"/>` +
+      `<text x="50" y="23.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${hdrSz}" fill="${hdrTxt}">${escXml(header)}</text>` +
+      iconSvg +
+      renderTextLines(lines, yBase, yStep, pal.ink, 80, 12.5);
+  }
+
+  return { renderFrame, getMiniIcon };
+})();
+
+window.PubRenderer = PubRenderer;
+
+
 /* === 09e_qcvn_glyphs.js === */
 /**
  * 09e_qcvn_glyphs.js - High-Contrast Vector Glyph Library for QCVN 41:2024/BGTVT Road Signs
@@ -4148,6 +4397,179 @@ const QcvnGlyphs = (function () {
 })();
 
 window.QcvnGlyphs = QcvnGlyphs;
+
+
+/* === 09e_qcvn_glyphs_ext.js === */
+/**
+ * 09e_qcvn_glyphs_ext.js - Extended Vector Glyphs for Complete QCVN 41:2024/BGTVT Coverage (v3.0)
+ * Covers newly completed codes across Groups P, W, R, I & S.
+ */
+
+const QcvnGlyphsExt = (function () {
+  function miniTruck(c, tx, ty, sc) {
+    return `<g transform="translate(${tx},${ty}) scale(${sc || 0.48}) translate(-50,-50)">
+      <rect x="18" y="34" width="42" height="26" rx="2" fill="${c}"/>
+      <path d="M62,42 H76 L82,52 V60 H62 Z" fill="${c}"/>
+      <circle cx="30" cy="64" r="6" fill="${c}"/><circle cx="70" cy="64" r="6" fill="${c}"/>
+    </g>`;
+  }
+
+  function miniCar(c, tx, ty, sc) {
+    return `<g transform="translate(${tx},${ty}) scale(${sc || 0.45}) translate(-50,-50)" fill="${c}">
+      <path d="M25,54 L32,38 H68 L75,54 H80 V66 H73 V72 H63 V66 H37 V72 H27 V66 H20 V54 Z"/>
+      <rect x="35" y="42" width="30" height="10" rx="2" fill="#fff"/>
+    </g>`;
+  }
+
+  function whiteBox(inner) {
+    return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/>` + inner;
+  }
+
+  function getGlyph(name, param, pal) {
+    const ink = pal.ink;
+    const red = pal.red;
+    const white = pal.white;
+    const blue = pal.blue;
+    const p = String(param || '');
+
+    switch (name) {
+      /* === EXTENDED P === */
+      case 'p_semi_trailer':
+        return `<rect x="16" y="34" width="42" height="22" fill="${ink}"/><rect x="61" y="42" width="18" height="14" fill="${ink}"/><path d="M74,42 L82,50 V56 H74 Z" fill="${ink}"/><circle cx="24" cy="61" r="5" fill="${ink}"/><circle cx="35" cy="61" r="5" fill="${ink}"/><circle cx="66" cy="61" r="5" fill="${ink}"/><circle cx="77" cy="61" r="5" fill="${ink}"/>`;
+      case 'p_cargo_bike':
+        return `<rect x="24" y="32" width="24" height="16" rx="2" fill="${ink}"/><circle cx="34" cy="62" r="9" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="68" cy="62" r="9" fill="none" stroke="${ink}" stroke-width="4"/><polyline points="34,62 50,48 68,62" fill="none" stroke="${ink}" stroke-width="4"/>`;
+      case 'p_cyclo':
+        return `<path d="M26,42 H48 L44,58 H26 Z" fill="${ink}"/><circle cx="34" cy="63" r="8" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="68" cy="63" r="8" fill="none" stroke="${ink}" stroke-width="4"/><line x1="46" y1="56" x2="68" y2="63" stroke="${ink}" stroke-width="4"/><circle cx="60" cy="36" r="5" fill="${ink}"/><path d="M60,42 L58,56 L66,62" stroke="${ink}" stroke-width="4" fill="none"/>`;
+      case 'p_trike_cargo':
+        return `<rect x="22" y="40" width="32" height="18" fill="${ink}"/><circle cx="30" cy="63" r="7" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="46" cy="63" r="7" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="72" cy="63" r="7" fill="none" stroke="${ink}" stroke-width="4"/><line x1="54" y1="54" x2="72" y2="63" stroke="${ink}" stroke-width="4"/>`;
+      case 'p_lane_speed': {
+        const parts = (p || '80|60').split('|');
+        return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
+          <circle cx="31" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="40" r="15" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${parts[1] || '60'}</text>
+          <line x1="31" y1="78" x2="31" y2="62" stroke="${white}" stroke-width="4"/><polygon points="31,56 25,64 37,64" fill="${white}"/>
+          <line x1="69" y1="78" x2="69" y2="62" stroke="${white}" stroke-width="4"/><polygon points="69,56 63,64 75,64" fill="${white}"/>`;
+      }
+      case 'p_veh_speed': {
+        const parts = (p || '80|60').split('|');
+        return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>
+          <circle cx="31" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="31" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[0] || '80'}</text>
+          <circle cx="69" cy="36" r="14" fill="#fff" stroke="${red}" stroke-width="4"/><text x="69" y="41" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${parts[1] || '60'}</text>
+          ${miniCar(white, 31, 68, 0.36)}${miniTruck(white, 69, 68, 0.36)}`;
+      }
+      case 'p_no_straight':
+        return `<line x1="50" y1="76" x2="50" y2="34" stroke="${ink}" stroke-width="9"/><polygon points="50,20 35,40 65,40" fill="${ink}"/>`;
+      case 'p_no_lr':
+        return `<path d="M50,76 V48 M30,48 H70" stroke="${ink}" stroke-width="8"/><polygon points="20,48 35,38 35,58" fill="${ink}"/><polygon points="80,48 65,38 65,58" fill="${ink}"/>`;
+      case 'p_no_up_left':
+        return `<line x1="58" y1="76" x2="58" y2="34" stroke="${ink}" stroke-width="8"/><polygon points="58,22 47,38 69,38" fill="${ink}"/><line x1="58" y1="54" x2="32" y2="54" stroke="${ink}" stroke-width="8"/><polygon points="20,54 35,44 35,64" fill="${ink}"/>`;
+      case 'p_no_up_right':
+        return `<line x1="42" y1="76" x2="42" y2="34" stroke="${ink}" stroke-width="8"/><polygon points="42,22 31,38 53,38" fill="${ink}"/><line x1="42" y1="54" x2="68" y2="54" stroke="${ink}" stroke-width="8"/><polygon points="80,54 65,44 65,64" fill="${ink}"/>`;
+      case 'p_farm_cart':
+        return `<rect x="22" y="42" width="32" height="16" fill="${ink}"/><rect x="57" y="47" width="18" height="11" fill="${ink}"/><line x1="54" y1="52" x2="57" y2="52" stroke="${ink}" stroke-width="4"/><circle cx="34" cy="63" r="8" fill="${ink}"/><circle cx="69" cy="64" r="6" fill="${ink}"/>`;
+
+      /* === EXTENDED W === */
+      case 'w_roll_left':
+        return `<path d="M40,78 C36,64 40,56 54,50" fill="none" stroke="${ink}" stroke-width="4.5"/><g transform="rotate(26,56,64)">${miniTruck(ink, 56, 64, 0.42)}</g>`;
+      case 'w_roll_right':
+        return `<path d="M60,78 C64,64 60,56 46,50" fill="none" stroke="${ink}" stroke-width="4.5"/><g transform="rotate(-26,44,64)">${miniTruck(ink, 44, 64, 0.42)}</g>`;
+      case 'w_rocks_left':
+        return `<polygon points="44,79 24,79 24,42 38,56" fill="${ink}"/><circle cx="49" cy="54" r="3.5" fill="${ink}"/><circle cx="56" cy="64" r="4" fill="${ink}"/><circle cx="48" cy="70" r="3.5" fill="${ink}"/><circle cx="62" cy="74" r="4.5" fill="${ink}"/>`;
+      case 'w_weak_road':
+        return `<path d="M24,78 H38 L46,72 L54,79 L62,72 H76" fill="none" stroke="${ink}" stroke-width="4"/>${miniTruck(ink, 50, 58, 0.45)}`;
+      case 'w_arch_bridge':
+        return `<path d="M22,76 Q50,48 78,76" fill="none" stroke="${ink}" stroke-width="6"/><path d="M32,78 H68" stroke="${ink}" stroke-width="3" stroke-dasharray="5,4"/>`;
+      case 'w_expr_ahead':
+        return `<polygon points="36,78 44,44 47,44 43,78" fill="${ink}"/><polygon points="64,78 56,44 53,44 57,78" fill="${ink}"/><rect x="30" y="54" width="40" height="6" fill="${ink}"/>`;
+      case 'w_clearance':
+        return `<polygon points="50,36 43,45 57,45" fill="${ink}"/><polygon points="50,79 43,70 57,70" fill="${ink}"/><text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '4.2m'}</text>`;
+      case 'w_rail_bars':
+        return `<g fill="${red}"><polygon points="30,18 70,32 70,42 30,28"/><polygon points="30,42 70,56 70,66 30,52"/><polygon points="30,66 70,80 70,90 30,76"/></g>`;
+      case 'w_slow_bi':
+        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${ink}">ĐI CHẬM</text><text x="50" y="75" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">${p || 'SLOW'}</text>`;
+      case 'w_obs_left':
+        return `<rect x="52" y="42" width="12" height="12" rx="2" fill="${ink}"/><path d="M52,79 V62 L38,54" fill="none" stroke="${ink}" stroke-width="5"/><polygon points="31,50 42,49 37,59" fill="${ink}"/>`;
+
+      /* === EXTENDED R === */
+      case 'r_overpass_right':
+        return `<line x1="46" y1="76" x2="46" y2="32" stroke="${white}" stroke-width="6"/><polygon points="46,22 38,34 54,34" fill="${white}"/><path d="M46,60 C28,60 28,38 46,38 H68" fill="none" stroke="${white}" stroke-width="5.5"/><polygon points="78,38 65,31 65,45" fill="${white}"/>`;
+      case 'r_hazard_up':
+        return miniTruck(white, 50, 66, 0.6) + `<line x1="50" y1="48" x2="50" y2="26" stroke="${white}" stroke-width="6"/><polygon points="50,18 41,30 59,30" fill="${white}"/>`;
+      case 'r_hazard_left':
+        return miniTruck(white, 50, 38, 0.6) + `<line x1="72" y1="68" x2="36" y2="68" stroke="${white}" stroke-width="6"/><polygon points="24,68 39,59 39,77" fill="${white}"/>`;
+      case 'r_sedan_only':
+        return miniCar(white, 50, 50, 0.9);
+      case 'r_lane_car':
+        return miniCar(white, 50, 38, 0.68) + `<line x1="50" y1="78" x2="50" y2="62" stroke="${white}" stroke-width="6"/><polygon points="50,54 41,65 59,65" fill="${white}"/>`;
+      case 'r_lane_truck':
+        return miniTruck(white, 50, 38, 0.68) + `<line x1="50" y1="78" x2="50" y2="62" stroke="${white}" stroke-width="6"/><polygon points="50,54 41,65 59,65" fill="${white}"/>`;
+      case 'r_lane_moto':
+        return `<circle cx="38" cy="46" r="7" fill="none" stroke="${white}" stroke-width="3.5"/><circle cx="62" cy="46" r="7" fill="none" stroke="${white}" stroke-width="3.5"/><path d="M38,46 L48,34 H60 L62,46" fill="none" stroke="${white}" stroke-width="3.5"/><line x1="50" y1="78" x2="50" y2="62" stroke="${white}" stroke-width="6"/><polygon points="50,54 41,65 59,65" fill="${white}"/>`;
+      case 'r_lane_bike':
+        return `<circle cx="38" cy="46" r="7" fill="none" stroke="${white}" stroke-width="3"/><circle cx="62" cy="46" r="7" fill="none" stroke="${white}" stroke-width="3"/><polyline points="38,46 49,35 60,35 50,46 38,46" fill="none" stroke="${white}" stroke-width="3"/><line x1="50" y1="78" x2="50" y2="62" stroke="${white}" stroke-width="6"/><polygon points="50,54 41,65 59,65" fill="${white}"/>`;
+      case 'r_lane_moto_bike':
+        return `<text x="50" y="38" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">MOTO</text><text x="50" y="54" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">+ BIKE</text><line x1="50" y1="78" x2="50" y2="64" stroke="${white}" stroke-width="5"/><polygon points="50,58 43,66 57,66" fill="${white}"/>`;
+      case 'r_lane_bus_end':
+        return `<rect x="28" y="30" width="44" height="24" rx="4" fill="${white}"/><rect x="33" y="35" width="14" height="9" fill="${blue}"/><rect x="52" y="35" width="14" height="9" fill="${blue}"/><text x="50" y="72" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${white}">END LANE</text>`;
+      case 'r_gantry_lanes':
+        return `<line x1="50" y1="16" x2="50" y2="84" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>${miniCar(white, 31, 42, 0.44)}<circle cx="62" cy="46" r="5" fill="none" stroke="${white}" stroke-width="2.5"/><circle cx="76" cy="46" r="5" fill="none" stroke="${white}" stroke-width="2.5"/><line x1="31" y1="78" x2="31" y2="62" stroke="${white}" stroke-width="4"/><polygon points="31,56 26,64 36,64" fill="${white}"/><line x1="69" y1="78" x2="69" y2="62" stroke="${white}" stroke-width="4"/><polygon points="69,56 64,64 74,64" fill="${white}"/>`;
+
+      /* === EXTENDED I === */
+      case 'i_uturn_zone':
+        return `<path d="M62,76 V42 A12,12 0 0 0 38,42 V58" fill="none" stroke="${white}" stroke-width="7"/><polygon points="38,70 28,56 48,56" fill="${white}"/><rect x="20" y="18" width="60" height="8" rx="2" fill="${white}" opacity="0.35"/>`;
+      case 'i_ahead_bus':
+        return `<line x1="20" y1="50" x2="80" y2="50" stroke="${white}" stroke-width="3" stroke-dasharray="6,4"/><line x1="30" y1="36" x2="70" y2="36" stroke="${white}" stroke-width="5"/><polygon points="78,36 66,29 66,43" fill="${white}"/><rect x="34" y="57" width="32" height="16" rx="3" fill="${white}"/>`;
+      case 'i_dir_post':
+        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'HA NOI 15km'}</text><line x1="24" y1="62" x2="66" y2="62" stroke="${white}" stroke-width="6"/><polygon points="78,62 63,52 63,72" fill="${white}"/>`;
+      case 'i_arrow_place':
+        return `<polygon points="18,36 64,36 82,50 64,64 18,64" fill="${white}"/><text x="46" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${blue}">${p || 'CENTER'}</text>`;
+      case 'i_detour':
+        return `<path d="M32,76 V60 H66 V36 H36" fill="none" stroke="${white}" stroke-width="7" stroke-linejoin="round"/><polygon points="24,36 39,27 39,45" fill="${white}"/><line x1="24" y1="50" x2="42" y2="50" stroke="${red}" stroke-width="6"/>`;
+      case 'i_truck_dir':
+        return miniTruck(white, 50, 38, 0.65) + `<line x1="24" y1="68" x2="66" y2="68" stroke="${white}" stroke-width="6"/><polygon points="78,68 63,59 63,77" fill="${white}"/>`;
+      case 'i_no_turn_alt':
+        return `<path d="M40,78 V48 H66 V30 H34" fill="none" stroke="${white}" stroke-width="6" stroke-linejoin="round"/><polygon points="22,30 36,22 36,38" fill="${white}"/><circle cx="38" cy="54" r="9" fill="#fff" stroke="${red}" stroke-width="3"/><line x1="33" y1="49" x2="43" y2="59" stroke="${red}" stroke-width="3"/>`;
+      case 'i_heritage':
+        return whiteBox(`<polygon points="50,26 72,42 28,42" fill="${ink}"/><rect x="32" y="44" width="6" height="24" fill="${ink}"/><rect x="47" y="44" width="6" height="24" fill="${ink}"/><rect x="62" y="44" width="6" height="24" fill="${ink}"/><rect x="26" y="68" width="48" height="6" fill="${ink}"/>`);
+      case 'i_camp':
+        return whiteBox(`<polygon points="50,28 74,70 26,70" fill="${ink}"/><polygon points="50,50 60,70 40,70" fill="#fff"/>`);
+      case 'i_tramstop':
+        return whiteBox(`<rect x="34" y="34" width="32" height="32" rx="4" fill="${ink}"/><rect x="39" y="39" width="22" height="11" fill="#fff"/><path d="M50,34 L43,25 H57 Z" fill="none" stroke="${ink}" stroke-width="3"/>`);
+      case 'i_police':
+        return whiteBox(`<circle cx="50" cy="40" r="10" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${red}">${p || 'CSGT'}</text>`);
+      case 'i_roadwork_info':
+        return whiteBox(`<text x="50" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">ROAD</text><text x="50" y="63" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${red}">WORKS</text>`);
+      case 'i_market':
+        return whiteBox(`<path d="M28,44 H72 L66,68 H34 Z" fill="${ink}"/><path d="M38,44 Q50,26 62,44" fill="none" stroke="${ink}" stroke-width="4"/><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="#fff">${p || 'CHỢ'}</text>`);
+      case 'i_airport':
+        return `<g fill="${white}" transform="rotate(-35,50,50)"><path d="M20,50 L43,46 L52,24 L59,24 L54,46 L72,44 L78,38 L82,38 L78,50 L82,62 L78,62 L72,56 L54,54 L59,76 L52,76 L43,54 Z"/></g>`;
+      case 'i_interchange':
+        return `<line x1="50" y1="20" x2="50" y2="80" stroke="${white}" stroke-width="7"/><line x1="20" y1="50" x2="80" y2="50" stroke="${white}" stroke-width="7"/><circle cx="50" cy="50" r="17" fill="none" stroke="${white}" stroke-width="4.5"/>`;
+      case 'i_escape_lane':
+        return `<line x1="36" y1="78" x2="36" y2="26" stroke="${white}" stroke-width="8"/><path d="M36,64 H64 V30" fill="none" stroke="${white}" stroke-width="7"/><rect x="57" y="22" width="14" height="14" fill="${red}"/><rect x="57" y="22" width="7" height="7" fill="#fff"/><rect x="64" y="29" width="7" height="7" fill="#fff"/>`;
+      case 'i_street_name':
+        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="${white}">ĐƯỜNG</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">${p || 'LE LOI ST.'}</text>`;
+      case 'i_rest_area':
+        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${white}">${p || 'REST 2km'}</text><text x="50" y="68" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">P · WC · ☕</text>`;
+
+      /* === EXTENDED S === */
+      case 's_bridge_wt':
+        return miniTruck(ink, 50, 36, 0.5) + `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '10t / 15t'}</text>`;
+      case 's_axle_sub':
+        return `<line x1="28" y1="42" x2="72" y2="42" stroke="${ink}" stroke-width="4"/><circle cx="28" cy="42" r="6" fill="${ink}"/><circle cx="72" cy="42" r="6" fill="${ink}"/><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || '6t/trục'}</text>`;
+      case 's_except':
+        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${red}">TRỪ XE BUÝT</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${ink}">${p || 'EXCEPT BUSES'}</text>`;
+      case 's_ice_fog':
+        return `<g stroke="${ink}" stroke-width="4" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="76"/><line x1="27" y1="37" x2="73" y2="63"/><line x1="73" y1="37" x2="27" y2="63"/></g><circle cx="50" cy="50" r="5" fill="#fff" stroke="${ink}" stroke-width="3"/>`;
+      default:
+        return null;
+    }
+  }
+
+  return { getGlyph };
+})();
+
+window.QcvnGlyphsExt = QcvnGlyphsExt;
 
 
 /* === 09e_qcvn_glyphs_isp.js === */
@@ -4447,36 +4869,33 @@ window.QcvnGlyphsW = QcvnGlyphsW;
 
 /* === 09f_qcvn_svg.js === */
 /**
- * 09f_qcvn_svg.js - Parametric QCVN 41:2024/BGTVT & Public Safety SVG Renderer + 1-Canvas PNG Rasterizer
- * Supports full QCVN Color mode (screen/classroom) & High-Contrast B&W Ink-Saver mode (printing).
+ * 09f_qcvn_svg.js - Parametric QCVN 41:2024/BGTVT & Public Safety SVG Renderer,
+ * 1-Canvas Sequential PNG Rasterizer & 180-Degree Upside-Down Answer Key Strip Renderer.
  */
 
 const QcvnSvg = (function () {
   function getPalette(bwMode) {
     if (bwMode) {
       return {
-        red: '#000000',
-        blue: '#333333',
-        yellow: '#ffffff',
-        green: '#333333',
-        ink: '#000000',
-        white: '#ffffff',
-        gray: '#555555'
+        red: '#000000', blue: '#333333', yellow: '#ffffff',
+        green: '#333333', ink: '#000000', white: '#ffffff', gray: '#555555'
       };
     }
     return {
-      red: '#d91c1c',
-      blue: '#0052a5',
-      yellow: '#ffcf00',
-      green: '#15803d',
-      ink: '#111827',
-      white: '#ffffff',
-      gray: '#4b5563'
+      red: '#d91c1c', blue: '#0052a5', yellow: '#ffcf00',
+      green: '#15803d', ink: '#111827', white: '#ffffff', gray: '#4b5563'
     };
   }
 
   function resolveGlyph(name, param, pal) {
     const n = String(name || 'empty');
+    if (n.startsWith('ico_') && window.PubRenderer) {
+      return `<g transform="translate(27,37) scale(1.15)">${PubRenderer.getMiniIcon(n, pal.ink)}</g>`;
+    }
+    if (window.QcvnGlyphsExt) {
+      const eg = QcvnGlyphsExt.getGlyph(n, param, pal);
+      if (eg !== null) return eg;
+    }
     if (n.startsWith('w_') && window.QcvnGlyphsW) {
       const wg = QcvnGlyphsW.getGlyph(n, param, pal);
       if (wg !== null) return wg;
@@ -4495,16 +4914,19 @@ const QcvnSvg = (function () {
     const inner = resolveGlyph(sign.glyph || 'empty', sign.param || '', pal);
     let body = '';
 
-    if (tpl === 'P_CIRCLE') {
+    if (tpl.startsWith('ISO_') && window.PubRenderer) {
+      body = PubRenderer.renderFrame(sign, pal, bw);
+    } else if (tpl === 'P_CIRCLE') {
       body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="${pal.red}" stroke-width="9"/>` +
-        inner +
-        `<line x1="20" y1="20" x2="80" y2="80" stroke="${pal.red}" stroke-width="8"/>`;
+        inner + `<line x1="20" y1="20" x2="80" y2="80" stroke="${pal.red}" stroke-width="8"/>`;
     } else if (tpl === 'P_CIRCLE_NO_SLASH') {
       body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="${pal.red}" stroke-width="9"/>` + inner;
     } else if (tpl === 'P_NO_ENTRY') {
       body = `<circle cx="50" cy="50" r="45" fill="${pal.red}" stroke="#000" stroke-width="${bw ? 2 : 0}"/>` + inner;
     } else if (tpl === 'P_NIGHT_SPEED') {
       body = `<circle cx="50" cy="50" r="44" fill="#111827" stroke="${pal.red}" stroke-width="9"/>` + inner;
+    } else if (tpl === 'P_LANE_SPD') {
+      body = `<rect x="8" y="10" width="84" height="80" rx="6" fill="${pal.blue}"/><rect x="12" y="14" width="76" height="72" rx="4" fill="none" stroke="#fff" stroke-width="2"/>` + inner;
     } else if (tpl === 'P_STOP_PARK') {
       const fillBg = bw ? '#4b5563' : pal.blue;
       const g = sign.glyph;
@@ -4516,12 +4938,10 @@ const QcvnSvg = (function () {
       body = `<circle cx="50" cy="50" r="44" fill="${fillBg}" stroke="${pal.red}" stroke-width="9"/>${marks}${slash1}${slash2}`;
     } else if (tpl === 'P_END') {
       body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="#111827" stroke-width="3.5"/>` +
-        inner +
-        `<g stroke="#111827" stroke-width="3"><line x1="20" y1="73" x2="73" y2="20"/><line x1="25" y1="78" x2="78" y2="25"/><line x1="30" y1="83" x2="83" y2="30"/></g>`;
+        inner + `<g stroke="#111827" stroke-width="3"><line x1="20" y1="73" x2="73" y2="20"/><line x1="25" y1="78" x2="78" y2="25"/><line x1="30" y1="83" x2="83" y2="30"/></g>`;
     } else if (tpl === 'R_STOP') {
       body = `<polygon points="31,7 69,7 93,31 93,69 69,93 31,93 7,69 7,31" fill="${pal.red}"/>` +
-        `<polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#fff" stroke-width="2.5"/>` +
-        inner;
+        `<polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#fff" stroke-width="2.5"/>` + inner;
     } else if (tpl === 'R_CIRCLE') {
       body = `<circle cx="50" cy="50" r="45" fill="${pal.blue}"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="2"/>` + inner;
     } else if (tpl === 'R_CIRCLE_END') {
@@ -4546,9 +4966,12 @@ const QcvnSvg = (function () {
       body = `<polygon points="50,8 93,86 7,86" fill="${pal.yellow}" stroke="${pal.red}" stroke-width="8" stroke-linejoin="round"/>` + inner;
     } else if (tpl === 'W_YIELD') {
       body = `<polygon points="7,14 93,14 50,90" fill="${pal.yellow}" stroke="${pal.red}" stroke-width="8" stroke-linejoin="round"/>` + inner;
-    } else if (tpl === 'W_CROSS') {
-      body = `<g stroke="${pal.red}" stroke-width="18" stroke-linecap="butt"><line x1="16" y1="18" x2="84" y2="82"/><line x1="84" y1="18" x2="16" y2="82"/></g>` +
-        `<g stroke="#ffffff" stroke-width="10" stroke-linecap="butt"><line x1="18" y1="20" x2="82" y2="80"/><line x1="82" y1="20" x2="18" y2="80"/></g>`;
+    } else if (tpl === 'W_CROSS' || tpl === 'W_CROSS2') {
+      body = `<g stroke="${pal.red}" stroke-width="16"><line x1="16" y1="16" x2="84" y2="68"/><line x1="84" y1="16" x2="16" y2="68"/></g>` +
+        `<g stroke="#ffffff" stroke-width="9"><line x1="18" y1="18" x2="82" y2="66"/><line x1="82" y1="18" x2="18" y2="66"/></g>` +
+        (tpl === 'W_CROSS2' ? `<polyline points="18,86 50,68 82,86" fill="none" stroke="${pal.red}" stroke-width="11"/><polyline points="18,86 50,68 82,86" fill="none" stroke="#fff" stroke-width="5"/>` : '');
+    } else if (tpl === 'W_COUNTDOWN') {
+      body = `<rect x="28" y="6" width="44" height="88" rx="3" fill="#fff" stroke="#111827" stroke-width="3.5"/>` + inner;
     } else {
       body = `<rect x="8" y="14" width="84" height="72" rx="5" fill="#fff" stroke="#111827" stroke-width="4"/>` + inner;
     }
@@ -4586,15 +5009,46 @@ const QcvnSvg = (function () {
           reject(err);
         }
       };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        reject(new Error('Khong ket xuat duoc PNG cho bien ' + (sign.code || '')));
-      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Khong ket xuat duoc PNG cho bien ' + (sign.code || ''))); };
       img.src = url;
     });
   }
 
-  return { renderSvg, renderSignToPng };
+  function renderUpsideDownKeyStrip(lines) {
+    const w = 1280;
+    const lineH = 28;
+    const h = Math.max(54, lines.length * lineH + 26);
+    if (!sharedCanvas) sharedCanvas = document.createElement('canvas');
+    sharedCanvas.width = w;
+    sharedCanvas.height = h;
+    const ctx = sharedCanvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(Math.PI);
+    ctx.fillStyle = '#111827';
+    ctx.font = 'bold 17px "Times New Roman", Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const startY = -((lines.length - 1) * lineH) / 2;
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], -w / 2 + 18, startY + i * lineH);
+    }
+    ctx.restore();
+
+    const dataUrl = sharedCanvas.toDataURL('image/png');
+    const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');
+    sharedCanvas.width = 0;
+    sharedCanvas.height = 0;
+    return { bytes, w, h };
+  }
+
+  return { renderSvg, renderSignToPng, renderUpsideDownKeyStrip };
 })();
 
 window.QcvnSvg = QcvnSvg;
@@ -4602,32 +5056,21 @@ window.QcvnSvg = QcvnSvg;
 
 /* === 09g_ui_qcvn_lib.js === */
 /**
- * 09g_ui_qcvn_lib.js - QCVN 41:2024/BGTVT Smart Sign Library UI
- * Lazy-loads JSON per group (0 RAM bloat), 20-card pagination, Color/B&W toggle,
- * Classroom Quiz Mode (Hide/Show Answer), Confusion Pairs Modal, Selection Basket & Direct .DOCX Export.
+ * 09g_ui_qcvn_lib.js - Full 428-Sign QCVN 41:2024 + Public Library UI (v3.3 FINAL)
+ * Features: 6 Groups + 10 PUB Sub-Categories, Group Formula Box, UPPERCASE EN/VI + Full Synonyms,
+ * Zero-GAS Local Print History per Class, Personalized Student Seat Stamps, Watermark & 1-Page Cheat Sheet.
  */
 
 const UiQcvnLib = (function () {
   const PAGE_SZ = 20;
   const st = {
-    manifest: null,
-    cacheByGroup: {},
-    loading: false,
-    loadError: '',
-    group: 'ALL',
-    sub: 'ALL',
-    freq: 'ALL',
-    level: 'ALL',
-    q: '',
-    page: 1,
-    bwPreview: false,
-    classroomMode: false,
-    selectedCodes: new Set(),
-    expBw: true,
-    expCols: 2,
-    expCodes: 1,
-    exporting: false,
-    exportMsg: ''
+    manifest: null, formulas: null, cacheByGroup: {},
+    loading: false, loadError: '',
+    group: 'ALL', sub: 'ALL', freq: 'ALL', level: 'ALL', q: '', page: 1,
+    excludeClass: 'NONE', classTag: '', autoRecPrint: true,
+    bwPreview: false, classroomMode: false, selectedCodes: new Set(),
+    expBw: true, expCols: 2, expCodes: 1, expAnsMode: 'NONE',
+    expFormula: true, expGuidedBlank: false, exporting: false, exportMsg: ''
   };
 
   async function ensureLoaded() {
@@ -4636,9 +5079,13 @@ const UiQcvnLib = (function () {
       st.loading = true;
       st.loadError = '';
       try {
-        const res = await fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION);
-        if (!res.ok) throw new Error('HTTP ' + res.status + ' khi tai qcvn_manifest.json');
-        st.manifest = await res.json();
+        const [rM, rF] = await Promise.all([
+          fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION),
+          fetch('./data/qcvn_formulas.json?v=' + APP_CONFIG.VERSION)
+        ]);
+        if (!rM.ok) throw new Error('HTTP ' + rM.status + ' khi tai qcvn_manifest.json');
+        st.manifest = await rM.json();
+        if (rF.ok) st.formulas = await rF.json();
       } catch (err) {
         st.loadError = err.message || String(err);
         ObsLogger.logError('QCVN_MANIFEST', err);
@@ -4648,19 +5095,22 @@ const UiQcvnLib = (function () {
       }
     }
 
-    const groupsToLoad = (st.manifest.groups || []).filter((g) => g.ready && !st.cacheByGroup[g.id]);
-    const targets = st.group === 'ALL'
-      ? groupsToLoad
-      : groupsToLoad.filter((g) => g.id === st.group);
-
+    const readyGroups = (st.manifest.groups || []).filter((g) => g.ready && !st.cacheByGroup[g.id]);
+    const targets = st.group === 'ALL' ? readyGroups : readyGroups.filter((g) => g.id === st.group);
     if (targets.length) {
       st.loading = true;
       try {
         for (let i = 0; i < targets.length; i++) {
           const g = targets[i];
-          const r = await fetch('./' + g.file + '?v=' + APP_CONFIG.VERSION);
-          if (!r.ok) throw new Error('HTTP ' + r.status + ' khi tai ' + g.file);
-          st.cacheByGroup[g.id] = await r.json();
+          const fileList = Array.isArray(g.files) && g.files.length ? g.files : [g.file];
+          const combined = [];
+          for (let f = 0; f < fileList.length; f++) {
+            const r = await fetch('./' + fileList[f] + '?v=' + APP_CONFIG.VERSION);
+            if (!r.ok) throw new Error('HTTP ' + r.status + ' khi tai ' + fileList[f]);
+            const arr = await r.json();
+            if (Array.isArray(arr)) combined.push(...arr);
+          }
+          st.cacheByGroup[g.id] = combined;
         }
       } catch (err) {
         st.loadError = err.message || String(err);
@@ -4689,13 +5139,15 @@ const UiQcvnLib = (function () {
 
   function getFiltered() {
     const term = st.q.trim().toLowerCase();
+    const exclSet = window.QcvnHistory ? QcvnHistory.getPrintedSet(st.excludeClass) : new Set();
     return getAllLoadedSigns().filter((s) => {
       if (st.group !== 'ALL' && s.group !== st.group) return false;
       if (st.sub !== 'ALL' && s.sub !== st.sub) return false;
       if (st.freq !== 'ALL' && String(s.freq) !== st.freq) return false;
       if (st.level !== 'ALL' && String(s.level) !== st.level) return false;
+      if (exclSet.size && exclSet.has(s.code)) return false;
       if (term) {
-        const hay = [s.code, s.vi, s.en, s.trap, (s.opts || []).join(' ')].join(' ').toLowerCase();
+        const hay = [s.code, s.vi, s.en, (s.syn || []).join(' '), s.trap, (s.opts || []).join(' ')].join(' ').toLowerCase();
         if (!hay.includes(term)) return false;
       }
       return true;
@@ -4703,25 +5155,23 @@ const UiQcvnLib = (function () {
   }
 
   function getSelectedSignObjects() {
-    const all = getAllLoadedSigns();
-    return all.filter((s) => st.selectedCodes.has(s.code));
+    return getAllLoadedSigns().filter((s) => st.selectedCodes.has(s.code));
   }
 
   function starsText(freq) {
-    if (freq === 3) return '★★★ Hay thi';
-    if (freq === 2) return '★★ Hay gap';
-    return '★ Mo rong';
+    return freq === 3 ? '★★★ Hay thi' : (freq === 2 ? '★★ Hay gap' : '★ Mo rong');
   }
 
   function renderHtml() {
     if (!st.manifest && !st.loadError) {
       ensureLoaded();
-      return '<div class="panel">Dang tai thu vien bien bao chuan QCVN 41:2024/BGTVT...</div>';
+      return '<div class="panel">Dang tai thu vien 428 bien bao QCVN 41:2024 &amp; Cong cong...</div>';
     }
     if (st.loadError) {
       return `<div class="panel" style="border-color:var(--err)"><strong>Loi tai du lieu QCVN:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="qcvn_retry_load">Thu lai</button></div>`;
     }
 
+    const cfg = loadLocalCfg();
     const groups = st.manifest.groups || [];
     const activeGroupObj = groups.find((g) => g.id === st.group);
     if (st.group !== 'ALL' && activeGroupObj && activeGroupObj.ready && !st.cacheByGroup[st.group]) {
@@ -4741,45 +5191,36 @@ const UiQcvnLib = (function () {
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h3 class="panel-title">Thu Vien Bien Bao Giao Thong Viet Nam (${escHtml(st.manifest.standard)})</h3>
-            <div class="kpi-sub">Da san sang <strong>${allLoaded.length} bien bao chuan</strong> (Hinh Vector sac net + Tieng Anh + Dich Tieng Viet + 4 dap an A/B/C/D)</div>
+            <h3 class="panel-title">Thu Vien Bien Bao Viet Nam (${escHtml(st.manifest.standard)} &middot; ${allLoaded.length} bien)</h3>
+            <div class="kpi-sub">1-Click dung ngay 0 can GAS &middot; Hinh Vector + TIENG ANH IN DAM + TIENG VIET + Full Synonyms + 4 Dap An</div>
           </div>
           <div class="toolbar" style="margin:0">
-            <button type="button" class="btn btn-sm ${st.bwPreview ? 'btn-primary' : ''}" data-act="qcvn_toggle_bw">
-              ${st.bwPreview ? 'Xem Den-Trang (In an)' : 'Xem Mau QCVN'}
-            </button>
-            <button type="button" class="btn btn-sm ${st.classroomMode ? 'btn-primary' : ''}" data-act="qcvn_toggle_class">
-              ${st.classroomMode ? 'Dang An Dap An (Chieu lop)' : 'An Dap An (Chieu lop)'}
-            </button>
+            <button type="button" class="btn btn-sm btn-primary" data-act="qcvn_open_master_formula">&#x1F4D8; Bang Cong Thuc Tong</button>
+            <button type="button" class="btn btn-sm ${st.bwPreview ? 'btn-primary' : ''}" data-act="qcvn_toggle_bw">${st.bwPreview ? 'Den-Trang' : 'Mau QCVN'}</button>
+            <button type="button" class="btn btn-sm ${st.classroomMode ? 'btn-primary' : ''}" data-act="qcvn_toggle_class">${st.classroomMode ? 'Dang An DA' : 'Chieu lop (An DA)'}</button>
             <button type="button" class="btn btn-sm" data-act="qcvn_open_confuse_all">Cap De Nham (${(st.manifest.confusion_pairs || []).length})</button>
           </div>
         </div>
 
         <div class="qcvn-group-bar">
-          <button type="button" class="qcvn-gpill ${st.group === 'ALL' ? 'active' : ''}" data-act="qcvn_set_group" data-val="ALL">
-            Tat ca san co (${allLoaded.length})
-          </button>
+          <button type="button" class="qcvn-gpill ${st.group === 'ALL' ? 'active' : ''}" data-act="qcvn_set_group" data-val="ALL">Tat ca (${allLoaded.length})</button>
           ${groups.map((g) => {
             const cnt = st.cacheByGroup[g.id] ? st.cacheByGroup[g.id].length : 0;
-            if (!g.ready) {
-              return `<span class="qcvn-gpill disabled" title="Se bo sung trong ${escHtml(g.eta || 'ban sau')}">${escHtml(g.name_vi)} (${escHtml(g.eta || '')})</span>`;
-            }
-            return `<button type="button" class="qcvn-gpill ${st.group === g.id ? 'active' : ''}" style="--gp-col:${escHtml(g.color)}" data-act="qcvn_set_group" data-val="${escHtml(g.id)}">
-              ${escHtml(g.name_vi)} (${cnt})
-            </button>`;
+            return `<button type="button" class="qcvn-gpill ${st.group === g.id ? 'active' : ''}" style="--gp-col:${escHtml(g.color)}" data-act="qcvn_set_group" data-val="${escHtml(g.id)}">${escHtml(g.name_vi)} (${cnt})</button>`;
           }).join('')}
         </div>
 
+        ${st.group !== 'ALL' ? QcvnModals.renderGroupFormulaBox(st.formulas, st.group) : ''}
+
         <div class="toolbar" style="margin-top:8px">
-          <input class="input input-grow" placeholder="Tim ma bien (VD: P.130, R.301), ten tieng Viet hoac tieng Anh..." value="${escHtml(st.q)}" data-in="qcvn_search" />
-          ${subs.length ? `
-            <select class="select" data-chg="qcvn_flt_sub">
-              <option value="ALL" ${st.sub === 'ALL' ? 'selected' : ''}>Moi phan nhom con</option>
-              ${subs.map((sb) => `<option value="${escHtml(sb.id)}" ${st.sub === sb.id ? 'selected' : ''}>${escHtml(sb.label)}</option>`).join('')}
-            </select>` : ''}
+          <input class="input input-grow" placeholder="Tim ma (P.136, PUB.063...), tieng Viet, tieng Anh hoac Synonym..." value="${escHtml(st.q)}" data-in="qcvn_search" />
+          ${subs.length ? `<select class="select" data-chg="qcvn_flt_sub">
+            <option value="ALL" ${st.sub === 'ALL' ? 'selected' : ''}>Moi phan nhom con</option>
+            ${subs.map((sb) => `<option value="${escHtml(sb.id)}" ${st.sub === sb.id ? 'selected' : ''}>${escHtml(sb.label)}</option>`).join('')}
+          </select>` : ''}
           <select class="select" data-chg="qcvn_flt_freq">
-            <option value="ALL" ${st.freq === 'ALL' ? 'selected' : ''}>Moi tan suat thi</option>
-            <option value="3" ${st.freq === '3' ? 'selected' : ''}>★★★ Rat hay thi THCS</option>
+            <option value="ALL" ${st.freq === 'ALL' ? 'selected' : ''}>Moi tan suat</option>
+            <option value="3" ${st.freq === '3' ? 'selected' : ''}>★★★ Rat hay thi</option>
             <option value="2" ${st.freq === '2' ? 'selected' : ''}>★★ Hay gap</option>
             <option value="1" ${st.freq === '1' ? 'selected' : ''}>★ Mo rong</option>
           </select>
@@ -4794,25 +5235,33 @@ const UiQcvnLib = (function () {
         <div class="qcvn-export-bar">
           <div class="toolbar" style="margin:0;gap:6px">
             <span class="chip chip-blue">Gio xuat .DOCX: <strong>${selCount}</strong> bien</span>
-            <button type="button" class="btn btn-sm" data-act="qcvn_pick_top20">Chon nhanh 24 bien ★★★ (Hon hop 6 nhom)</button>
-            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chon ca danh sach loc (${list.length})</button>
+            <button type="button" class="btn btn-sm btn-primary" data-act="qcvn_pick_top20">Chon 24 bien chuan Ma tran Thi 10</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_export_cheatsheet" ${st.exporting ? 'disabled' : ''}>&#x1F525; Xuat Cheat Sheet 36 Bien (1 To A4)</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chon muc dang loc (${list.length})</button>
             ${selCount ? `<button type="button" class="btn btn-sm" data-act="qcvn_pick_clear">Bo chon het</button>` : ''}
           </div>
           <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expBw ? 'checked' : ''} data-chg="qcvn_exp_bw" /> In Den-Trang tiet kiem muc (bo tick = In Mau)</label>
+            <input class="input" style="flex:1 1 200px;padding:5px 8px;font-size:12.5px" placeholder="Thuong hieu chong photo (VD: Lop Tieng Anh Thay Tien - 09xx...)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+            <select class="select" data-chg="qcvn_exp_ansmode">
+              <option value="NONE" ${st.expAnsMode === 'NONE' ? 'selected' : ''}>Khong in dap an (Chong photo)</option>
+              <option value="UPSIDE_DOWN" ${st.expAnsMode === 'UPSIDE_DOWN' ? 'selected' : ''}>Dap an chu nguoc 180° cuoi trang</option>
+              <option value="SEPARATE_KEY" ${st.expAnsMode === 'SEPARATE_KEY' ? 'selected' : ''}>Tach trang Dap an + Synonyms (Ban GV)</option>
+            </select>
             <select class="select" data-chg="qcvn_exp_cols">
               <option value="2" ${st.expCols === 2 ? 'selected' : ''}>2 Cot A4</option>
-              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cot chu to</option>
+              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cot</option>
             </select>
             <select class="select" data-chg="qcvn_exp_codes">
-              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Ma de' : `Tron ${n} Ma de`}</option>`).join('')}
+              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Ma de' : `Tron ${n} Ma`}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_quiz" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
-              &#x2B07; Xuat De Trac Nghiem A/B/C/D (.DOCX)
-            </button>
-            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_flash" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
-              &#x1F4CB; Xuat Bang Tra Cuu Song Ngu (.DOCX)
-            </button>
+          </div>
+          ${window.QcvnHistory ? QcvnHistory.renderProtectionRowHtml(st, cfg) : ''}
+          <div class="toolbar" style="margin:6px 0 0;gap:6px">
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expBw ? 'checked' : ''} data-chg="qcvn_exp_bw" /> In Den-Trang</label>
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expFormula ? 'checked' : ''} data-chg="qcvn_exp_formula" /> Kem Hop Cong thuc</label>
+            <label class="chip chip-warn" style="cursor:pointer"><input type="checkbox" ${st.expGuidedBlank ? 'checked' : ''} data-chg="qcvn_exp_blank" /> Khuyet tu khoa (Chong photo)</label>
+            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_quiz" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>&#x2B07; Xuat De Trac Nghiem (.DOCX)</button>
+            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_flash" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>&#x1F4CB; Xuat So Tay Song Ngu (.DOCX)</button>
           </div>
           ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
         </div>
@@ -4833,24 +5282,25 @@ const UiQcvnLib = (function () {
                     <span class="chip">Muc ${escHtml(s.level)}</span>
                     ${(s.confuse && s.confuse.length) ? `<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px" data-act="qcvn_compare_pair" data-a="${escHtml(s.code)}" data-b="${escHtml(s.confuse[0])}">De nham: ${escHtml(s.confuse[0])}</button>` : ''}
                   </div>
-                  <button type="button" class="btn btn-sm" data-act="qcvn_clone_mine" data-code="${escHtml(s.code)}" title="Luu ban sao vao Kho rieng Google Sheets de tuy chinh/tao bien the AI">+ Luu Kho rieng</button>
+                  <button type="button" class="btn btn-sm" data-act="qcvn_clone_mine" data-code="${escHtml(s.code)}">+ Luu Kho rieng</button>
                 </div>
-
                 <div class="sign-body">
                   <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
                   <div style="flex:1;min-width:0">
                     ${hide
-                      ? '<div class="chip chip-warn">Che do chieu lop: Dang an ten Anh-Viet &amp; dap an</div>'
-                      : `<div class="qcvn-en">${escHtml(s.en)}</div><div class="qcvn-vi">${escHtml(s.vi)}</div>`}
+                      ? '<div class="chip chip-warn">Che do chieu lop: Dang an nghia, Synonyms &amp; dap an</div>'
+                      : `<div class="qcvn-en">${escHtml(s.en)}</div>
+                         <div class="qcvn-vi">${escHtml(s.vi)}</div>
+                         ${(s.syn && s.syn.length) ? `<div class="syn-row">${s.syn.map((x) => `<span class="syn-tag">${escHtml(x)}</span>`).join('')}</div>` : ''}`}
                     <div style="margin-top:5px"><strong>${escHtml(s.stem)}</strong></div>
                     <div class="opts-grid" style="margin-top:3px">
                       ${['A', 'B', 'C', 'D'].map((k, idx) => `<div class="${(!hide && s.ans === k) ? 'opt-correct' : ''}">${k}. ${escHtml(s.opts[idx] || '')}</div>`).join('')}
                     </div>
                   </div>
                 </div>
-                ${!hide && s.trap ? `<div class="kpi-sub">Ghi chu / Bay tu vung: ${escHtml(s.trap)}</div>` : ''}
+                ${!hide && s.trap ? `<div class="kpi-sub">Bay tu vung: ${escHtml(s.trap)}</div>` : ''}
               </div>`;
-          }).join('') : '<div class="kpi-sub">Khong tim thay bien bao nao khop tu khoa loc.</div>'}
+          }).join('') : '<div class="kpi-sub">Khong tim thay bien bao nao khop bo loc (hoac tat ca da duoc in cho lop nay).</div>'}
         </div>
 
         <div class="pager">
@@ -4861,82 +5311,13 @@ const UiQcvnLib = (function () {
       </div>`;
   }
 
-  function openCompareModal(codeA, codeB) {
-    const sa = getSignByCode(codeA);
-    const sb = getSignByCode(codeB);
-    const pairNote = ((st.manifest && st.manifest.confusion_pairs) || []).find(
-      (p) => (p.a === codeA && p.b === codeB) || (p.a === codeB && p.b === codeA)
-    );
-    const renderOne = (s, code) => s ? `
-      <div class="merge-side">
-        <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
-        <div style="flex:1">
-          <span class="chip chip-blue">${escHtml(s.code)}</span>
-          <div class="qcvn-en" style="margin-top:4px">${escHtml(s.en)}</div>
-          <div class="qcvn-vi">${escHtml(s.vi)}</div>
-          <div class="kpi-sub" style="margin-top:4px">${escHtml(s.trap || '')}</div>
-        </div>
-      </div>` : `<div class="merge-side"><div class="kpi-sub">Bien ${escHtml(code)} se co trong dot cap nhat tiep theo.</div></div>`;
-
-    const body = `
-      ${pairNote ? `<div class="panel" style="background:#fef3c7;border-color:#f59e0b;margin-bottom:10px"><strong>Diem khac biet cot loi:</strong> ${escHtml(pairNote.note)}</div>` : ''}
-      <div class="merge-pair">${renderOne(sa, codeA)}${renderOne(sb, codeB)}</div>`;
-    AppShell.openModal(`So Sanh Cap Bien De Nham: ${codeA} vs ${codeB}`, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
-  }
-
-  function openAllConfusionModal() {
-    const pairs = (st.manifest && st.manifest.confusion_pairs) || [];
-    const body = pairs.map((p) => {
-      const sa = getSignByCode(p.a);
-      const sb = getSignByCode(p.b);
-      return `
-        <div class="merge-pair">
-          <div style="grid-column:1/-1;font-size:12.5px"><strong>${escHtml(p.a)} vs ${escHtml(p.b)}:</strong> ${escHtml(p.note)}</div>
-          <div class="merge-side">
-            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sa ? QcvnSvg.renderSvg(sa, st.bwPreview) : ''}</div>
-            <div><strong>${escHtml(p.a)}</strong><div class="qcvn-en">${escHtml(sa ? sa.en : '')}</div><div class="qcvn-vi">${escHtml(sa ? sa.vi : '')}</div></div>
-          </div>
-          <div class="merge-side">
-            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sb ? QcvnSvg.renderSvg(sb, st.bwPreview) : ''}</div>
-            <div><strong>${escHtml(p.b)}</strong><div class="qcvn-en">${escHtml(sb ? sb.en : '')}</div><div class="qcvn-vi">${escHtml(sb ? sb.vi : '')}</div></div>
-          </div>
-        </div>`;
-    }).join('');
-    AppShell.openModal('Cac Cap Bien Bao Hoc Sinh THCS Cuc De Nham', body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
-  }
-
-  async function cloneToPersonalBank(code) {
-    const s = getSignByCode(code);
-    if (!s) return;
-    AppShell.toast(`Dang luu ${s.code} vao Kho rieng...`, 'info');
-    const png = await QcvnSvg.renderSignToPng(s, true, 320);
-    const driveId = await ApiSync.uploadSignImage(png.dataUrl, `qcvn_${s.code.replace(/[^a-zA-Z0-9]/g, '_')}.png`);
-    const ts = nowGmt7();
-    const aId = uid('SA');
-    const assetObj = {
-      Asset_ID: aId, Asset_Type: 'IMAGE_SIGN', Category: 'Traffic',
-      Drive_Image_ID: driveId, Notice_Title: '', Notice_Body: '',
-      Core_Meaning: `${s.en} (${s.vi})`, Image_PHash: '', Is_Vault_Std: '1',
-      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code, vi: s.vi })
-    };
-    const qObj = {
-      Q_ID: uid('SQ'), Asset_ID: aId, Level_Tier: String(s.level || 2),
-      Stem: s.stem, Opt_A: s.opts[0], Opt_B: s.opts[1], Opt_C: s.opts[2], Opt_D: s.opts[3],
-      Answer: s.ans, Key_Trap: `${s.code}: ${s.vi} — ${s.trap}`,
-      Verify_State: 'VERIFIED', Printed_Tags: '', Source_Ref: 'QCVN_41_2024_' + s.code,
-      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code })
-    };
-    await ApiSync.upsertAndCache('SIGN_ASSETS', [assetObj]);
-    await ApiSync.upsertAndCache('SIGN_QUESTIONS', [qObj]);
-    await AppShell.refreshFromStore();
-    AppShell.toast(`Da luu ${s.code} (${s.vi}) vao Kho rieng!`, 'ok');
-  }
-
   async function runDocxExport(mode) {
     const picked = getSelectedSignObjects();
     if (!picked.length) { AppShell.toast('Hay chon it nhat 1 bien bao truoc khi xuat.', 'warn'); return; }
+    const cfg = loadLocalCfg();
+    const seatStamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
     st.exporting = true;
-    st.exportMsg = `Dang ket xuat 0/${picked.length} hinh bien bao...`;
+    st.exportMsg = `Dang ket xuat 0/${picked.length} bien bao...`;
     AppShell.renderCurrentRoute();
     try {
       const onStep = (i, tot, code) => {
@@ -4944,11 +5325,57 @@ const UiQcvnLib = (function () {
         const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
         if (el) el.textContent = st.exportMsg;
       };
-      const opts = { bwMode: st.expBw, columns: st.expCols, codeCount: st.expCodes };
+      const opts = {
+        bwMode: st.expBw, columns: st.expCols, codeCount: st.expCodes,
+        ansMode: st.expAnsMode, includeFormula: st.expFormula,
+        guidedBlank: st.expGuidedBlank, brandText: cfg.brandText || '',
+        watermarkOn: Boolean(cfg.watermarkOn), seatStamps: seatStamps,
+        classTag: st.classTag.trim(), formulas: st.formulas
+      };
       const info = mode === 'flash'
-        ? await QcvnDocx.exportBilingualFlashSheetDocx(picked, opts, onStep)
+        ? await QcvnHandbook.exportHandbookDocx(picked, opts, onStep)
         : await QcvnDocx.exportQuizDocx(picked, opts, onStep);
+
+      if (st.autoRecPrint && st.classTag.trim() && window.QcvnHistory) {
+        QcvnHistory.recordPrinted(st.classTag.trim(), picked.map((x) => x.code));
+      }
       AppShell.toast(`Da tai ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
+    } finally {
+      st.exporting = false;
+      st.exportMsg = '';
+      AppShell.renderCurrentRoute();
+    }
+  }
+
+  async function runCheatSheetExport() {
+    const cfg = loadLocalCfg();
+    const topCodes = [
+      'P.101', 'P.102', 'P.103a', 'P.110a', 'P.112', 'P.123a', 'P.124a', 'P.125', 'P.127', 'P.130', 'P.131a',
+      'W.208', 'W.210', 'W.211a', 'W.222a', 'W.224', 'W.225', 'W.227',
+      'R.122', 'R.301a', 'R.303', 'R.306', 'I.407a', 'S.501',
+      'PUB.001', 'PUB.021', 'PUB.022', 'PUB.025', 'PUB.041', 'PUB.063',
+      'PUB.090', 'PUB.101', 'PUB.110', 'PUB.127', 'PUB.161', 'PUB.172'
+    ];
+    const picked = topCodes.map(getSignByCode).filter(Boolean);
+    if (picked.length < 18) {
+      AppShell.toast('Hay bam "Tat ca" de tai du 6 nhom truoc khi xuat Cheat Sheet.', 'warn');
+      return;
+    }
+    st.exporting = true;
+    st.exportMsg = `Dang dong goi 1-Page Cheat Sheet (${picked.length} bien)...`;
+    AppShell.renderCurrentRoute();
+    try {
+      const onStep = (i, tot, code) => {
+        st.exportMsg = `Cheat Sheet ${i}/${tot} (${code})...`;
+        const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
+        if (el) el.textContent = st.exportMsg;
+      };
+      const info = await QcvnHandbook.exportCheatSheetDocx(
+        picked, (st.manifest && st.manifest.confusion_pairs) || [],
+        { bwMode: st.expBw, brandText: cfg.brandText || '', watermarkOn: Boolean(cfg.watermarkOn), formulas: st.formulas },
+        onStep
+      );
+      AppShell.toast(`Da tai ${info.fileName} (${formatBytes(info.bytes)}) — in 2 mat = 1 to A4!`, 'ok');
     } finally {
       st.exporting = false;
       st.exportMsg = '';
@@ -4958,41 +5385,53 @@ const UiQcvnLib = (function () {
 
   AppShell.registerHandlers({
     inp: {
-      qcvn_search: (el) => {
-        st.q = el.value;
-        st.page = 1;
-        PerfCache.debounce('qcvn_search', () => AppShell.renderCurrentRoute(), 180);
-      }
+      qcvn_search: (el) => { st.q = el.value; st.page = 1; PerfCache.debounce('qcvn_search', () => AppShell.renderCurrentRoute(), 180); },
+      qcvn_brand_input: (el) => { saveLocalCfg({ brandText: el.value }); },
+      qcvn_class_tag: (el) => { st.classTag = el.value; }
     },
     chg: {
       qcvn_flt_sub: (el) => { st.sub = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_flt_freq: (el) => { st.freq = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_flt_lvl: (el) => { st.level = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_excl_class: (el) => { st.excludeClass = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_auto_rec: (el) => { st.autoRecPrint = el.checked; },
+      qcvn_exp_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); },
       qcvn_toggle_pick: (el) => {
         const c = el.getAttribute('data-code');
-        if (el.checked) st.selectedCodes.add(c);
-        else st.selectedCodes.delete(c);
+        if (el.checked) st.selectedCodes.add(c); else st.selectedCodes.delete(c);
         AppShell.renderCurrentRoute();
       },
       qcvn_exp_bw: (el) => { st.expBw = el.checked; },
       qcvn_exp_cols: (el) => { st.expCols = Number(el.value) || 2; },
-      qcvn_exp_codes: (el) => { st.expCodes = Number(el.value) || 1; }
+      qcvn_exp_codes: (el) => { st.expCodes = Number(el.value) || 1; },
+      qcvn_exp_ansmode: (el) => { st.expAnsMode = el.value; },
+      qcvn_exp_formula: (el) => { st.expFormula = el.checked; },
+      qcvn_exp_blank: (el) => { st.expGuidedBlank = el.checked; }
     },
     act: {
       qcvn_retry_load: () => { st.manifest = null; st.loadError = ''; AppShell.renderCurrentRoute(); },
       qcvn_set_group: (el) => { st.group = el.getAttribute('data-val'); st.sub = 'ALL'; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_toggle_bw: () => { st.bwPreview = !st.bwPreview; AppShell.renderCurrentRoute(); },
       qcvn_toggle_class: () => { st.classroomMode = !st.classroomMode; AppShell.renderCurrentRoute(); },
+      qcvn_open_master_formula: () => QcvnModals.openMasterFormulaModal(st.formulas),
       qcvn_pick_top20: () => {
-        const quotas = { P: 5, W: 5, R: 4, I: 3, S: 2, PUB: 5 };
+        st.selectedCodes.clear();
+        const excl = window.QcvnHistory ? QcvnHistory.getPrintedSet(st.excludeClass) : new Set();
+        const qQuotas = { P: 3, W: 3, R: 2, I: 1, S: 1 };
         const picked = [];
-        Object.keys(quotas).forEach((gid) => {
-          const arr = (st.cacheByGroup[gid] || []).filter((s) => s.freq === 3);
-          arr.slice(0, quotas[gid]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
+        Object.keys(qQuotas).forEach((gid) => {
+          const arr = (st.cacheByGroup[gid] || []).filter((s) => s.freq === 3 && !excl.has(s.code));
+          arr.slice(0, qQuotas[gid]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
+        });
+        const pubAll = (st.cacheByGroup.PUB || []).filter((s) => s.freq === 3 && !excl.has(s.code));
+        const pubSubs = { school_exam: 2, prohibit_pub: 2, park_env: 2, shop_dining: 1, transit_airport: 1, safety_hazard: 2, packaging_label: 2, door_office: 2 };
+        Object.keys(pubSubs).forEach((sb) => {
+          pubAll.filter((s) => s.sub === sb).slice(0, pubSubs[sb]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
         });
         AppShell.renderCurrentRoute();
-        AppShell.toast(`Da chon ${picked.length} bien ★★★ hon hop du 6 nhom vao Gio xuat!`, 'ok');
+        AppShell.toast(`Da chon ${picked.length} bien ★★★ chuan Ma tran Thi 10!`, 'ok');
       },
+      qcvn_export_cheatsheet: () => runCheatSheetExport(),
       qcvn_pick_filtered: () => {
         const list = getFiltered();
         list.forEach((s) => st.selectedCodes.add(s.code));
@@ -5000,9 +5439,9 @@ const UiQcvnLib = (function () {
         AppShell.toast(`Da them ${list.length} bien vao Gio xuat!`, 'ok');
       },
       qcvn_pick_clear: () => { st.selectedCodes.clear(); AppShell.renderCurrentRoute(); },
-      qcvn_compare_pair: (el) => openCompareModal(el.getAttribute('data-a'), el.getAttribute('data-b')),
-      qcvn_open_confuse_all: () => openAllConfusionModal(),
-      qcvn_clone_mine: (el) => cloneToPersonalBank(el.getAttribute('data-code')),
+      qcvn_compare_pair: (el) => QcvnModals.openCompareModal(st.manifest, getSignByCode, st.bwPreview, el.getAttribute('data-a'), el.getAttribute('data-b')),
+      qcvn_open_confuse_all: () => QcvnModals.openAllConfusionModal(st.manifest, getSignByCode, st.bwPreview),
+      qcvn_clone_mine: (el) => QcvnModals.cloneToPersonalBank(getSignByCode(el.getAttribute('data-code'))),
       qcvn_export_quiz: () => runDocxExport('quiz'),
       qcvn_export_flash: () => runDocxExport('flash'),
       qcvn_page_prev: () => { if (st.page > 1) { st.page--; AppShell.renderCurrentRoute(); } },
@@ -5014,6 +5453,343 @@ const UiQcvnLib = (function () {
 })();
 
 window.UiQcvnLib = UiQcvnLib;
+
+
+/* === 09h_qcvn_modals.js === */
+/**
+ * 09h_qcvn_modals.js - Group Formula Box Renderer, Master Formula Modal, Confusion Pairs & Clone to Bank
+ */
+
+const QcvnModals = (function () {
+  function renderGroupFormulaBox(formulas, groupId) {
+    if (!formulas || !formulas.groups || !formulas.groups[groupId]) return '';
+    const f = formulas.groups[groupId];
+    return `
+      <div class="formula-box">
+        <div class="formula-head">
+          <span>&#x1F4CC; ${escHtml(f.title)}</span>
+          <span class="chip" style="background:#1e293b;color:#93c5fd;border-color:#334155">Cong thuc chung dau nhom</span>
+        </div>
+        <div class="formula-body">
+          <div><strong>Dau hieu nhan dien:</strong> ${escHtml(f.visual || '')}</div>
+          <ul class="formula-list">
+            ${(f.structures || []).map((s) => `<li><strong>${escHtml(s.split('(')[0].trim())}</strong>${s.includes('(') ? ' (' + escHtml(s.split('(').slice(1).join('(')) : ''}</li>`).join('')}
+          </ul>
+          ${f.trap_tip ? `<div class="formula-trap"><strong>Luu y chong bay:</strong> ${escHtml(f.trap_tip)}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function openMasterFormulaModal(formulas) {
+    if (!formulas || !formulas.master) {
+      AppShell.toast('Dang tai du lieu cong thuc...', 'info');
+      return;
+    }
+    const m = formulas.master;
+    const body = `
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Hinh dang / Mau sac</th><th>Y nghia nhom</th><th>Cau truc Tieng Anh dac trung</th></tr></thead>
+          <tbody>
+            ${(m.rows || []).map((r) => `
+              <tr>
+                <td><strong>${escHtml(r.shape)}</strong></td>
+                <td><strong>${escHtml(r.meaning)}</strong></td>
+                <td>${escHtml(r.en_cue)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="kpi-sub" style="margin-top:8px">Chon tung Nhom ben ngoai (Cam / Nguy hiem / Hieu lenh / Chi dan / Bien phu / Cong cong) de xem bang cong thuc chi tiet dau bai cua rieng nhom do.</div>`;
+    AppShell.openModal(m.title, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  function openCompareModal(manifest, getSignByCode, bwPreview, codeA, codeB) {
+    const sa = getSignByCode(codeA);
+    const sb = getSignByCode(codeB);
+    const pairNote = ((manifest && manifest.confusion_pairs) || []).find(
+      (p) => (p.a === codeA && p.b === codeB) || (p.a === codeB && p.b === codeA)
+    );
+    const renderOne = (s, code) => s ? `
+      <div class="merge-side">
+        <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, bwPreview)}</div>
+        <div style="flex:1">
+          <span class="chip chip-blue">${escHtml(s.code)}</span>
+          <div class="qcvn-en" style="margin-top:4px">${escHtml(s.en)}</div>
+          <div class="qcvn-vi">${escHtml(s.vi)}</div>
+          <div class="kpi-sub" style="margin-top:4px">${escHtml(s.trap || '')}</div>
+        </div>
+      </div>` : `<div class="merge-side"><div class="kpi-sub">Chua tai bien ${escHtml(code)}.</div></div>`;
+
+    const body = `
+      ${pairNote ? `<div class="panel" style="background:#fef3c7;border-color:#f59e0b;margin-bottom:10px"><strong>Diem khac biet cot loi:</strong> ${escHtml(pairNote.note)}</div>` : ''}
+      <div class="merge-pair">${renderOne(sa, codeA)}${renderOne(sb, codeB)}</div>`;
+    AppShell.openModal(`So Sanh Cap Bien De Nham: ${codeA} vs ${codeB}`, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  function openAllConfusionModal(manifest, getSignByCode, bwPreview) {
+    const pairs = (manifest && manifest.confusion_pairs) || [];
+    const body = pairs.map((p) => {
+      const sa = getSignByCode(p.a);
+      const sb = getSignByCode(p.b);
+      return `
+        <div class="merge-pair">
+          <div style="grid-column:1/-1;font-size:12.5px"><strong>${escHtml(p.a)} vs ${escHtml(p.b)}:</strong> ${escHtml(p.note)}</div>
+          <div class="merge-side">
+            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sa ? QcvnSvg.renderSvg(sa, bwPreview) : ''}</div>
+            <div><strong>${escHtml(p.a)}</strong><div class="qcvn-en">${escHtml(sa ? sa.en : '')}</div><div class="qcvn-vi">${escHtml(sa ? sa.vi : '')}</div></div>
+          </div>
+          <div class="merge-side">
+            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sb ? QcvnSvg.renderSvg(sb, bwPreview) : ''}</div>
+            <div><strong>${escHtml(p.b)}</strong><div class="qcvn-en">${escHtml(sb ? sb.en : '')}</div><div class="qcvn-vi">${escHtml(sb ? sb.vi : '')}</div></div>
+          </div>
+        </div>`;
+    }).join('');
+    AppShell.openModal(`Cac Cap Bien Bao Hoc Sinh THCS Cuc De Nham (${pairs.length} cap)`, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  async function cloneToPersonalBank(s) {
+    if (!s) return;
+    AppShell.toast(`Dang luu ${s.code} vao Kho rieng...`, 'info');
+    const png = await QcvnSvg.renderSignToPng(s, true, 320);
+    const driveId = await ApiSync.uploadSignImage(png.dataUrl, `qcvn_${s.code.replace(/[^a-zA-Z0-9]/g, '_')}.png`);
+    const ts = nowGmt7();
+    const aId = uid('SA');
+    const assetObj = {
+      Asset_ID: aId, Asset_Type: 'IMAGE_SIGN', Category: s.group === 'PUB' ? 'Public' : 'Traffic',
+      Drive_Image_ID: driveId, Notice_Title: '', Notice_Body: '',
+      Core_Meaning: `${s.en} (${s.vi})`, Image_PHash: '', Is_Vault_Std: '1',
+      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code, vi: s.vi, syn: s.syn || [] })
+    };
+    const qObj = {
+      Q_ID: uid('SQ'), Asset_ID: aId, Level_Tier: String(s.level || 2),
+      Stem: s.stem, Opt_A: s.opts[0], Opt_B: s.opts[1], Opt_C: s.opts[2], Opt_D: s.opts[3],
+      Answer: s.ans, Key_Trap: `${s.code}: ${s.vi} — Syn: ${(s.syn || []).join(', ')}`,
+      Verify_State: 'VERIFIED', Printed_Tags: '', Source_Ref: 'QCVN_41_2024_' + s.code,
+      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code })
+    };
+    await ApiSync.upsertAndCache('SIGN_ASSETS', [assetObj]);
+    await ApiSync.upsertAndCache('SIGN_QUESTIONS', [qObj]);
+    await AppShell.refreshFromStore();
+    AppShell.toast(`Da luu ${s.code} vao Kho rieng!`, 'ok');
+  }
+
+  return { renderGroupFormulaBox, openMasterFormulaModal, openCompareModal, openAllConfusionModal, cloneToPersonalBank };
+})();
+
+window.QcvnModals = QcvnModals;
+
+
+/* === 09i_qcvn_history.js === */
+/**
+ * 09i_qcvn_history.js - Zero-GAS Local Print History per Class & Personalized Student Seat Stamps (v3.3)
+ * Prevents re-printing old signs to the same class & embeds discreet student IDs (HS-01..HS-30) against leaks.
+ */
+
+const QcvnHistory = (function () {
+  const HIST_KEY = 'ees_qcvn_print_hist_v1';
+  const MAX_STAMPS = 40;
+  const stampState = {
+    mode: 'NONE', // NONE | AUTO | CUSTOM
+    autoPrefix: 'HS-',
+    autoCount: 10,
+    customRaw: ''
+  };
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HIST_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (err) {
+      ObsLogger.logError('HIST_LOAD', err);
+      return {};
+    }
+  }
+
+  function saveHistory(obj) {
+    localStorage.setItem(HIST_KEY, JSON.stringify(obj || {}));
+  }
+
+  function getClassNames() {
+    return Object.keys(loadHistory()).sort();
+  }
+
+  function getPrintedSet(className) {
+    if (!className || className === 'NONE') return new Set();
+    const h = loadHistory();
+    const rec = h[className];
+    return new Set(rec && Array.isArray(rec.codes) ? rec.codes : []);
+  }
+
+  function recordPrinted(className, codes) {
+    const cls = String(className || '').trim();
+    if (!cls || !Array.isArray(codes) || !codes.length) return 0;
+    const h = loadHistory();
+    const prev = h[cls] && Array.isArray(h[cls].codes) ? h[cls].codes : [];
+    const merged = Array.from(new Set(prev.concat(codes)));
+    h[cls] = {
+      codes: merged,
+      updatedAt: nowGmt7(),
+      exports: ((h[cls] && h[cls].exports) || 0) + 1
+    };
+    saveHistory(h);
+    ObsLogger.logActivity('PRINT_HIST', `Ghi lich su da in lop ${cls}: +${codes.length} bien (tong ${merged.length}).`);
+    return merged.length;
+  }
+
+  function clearClass(className) {
+    const h = loadHistory();
+    delete h[className];
+    saveHistory(h);
+  }
+
+  function clearAll() {
+    saveHistory({});
+  }
+
+  function getActiveStamps() {
+    if (stampState.mode === 'NONE') return [];
+    if (stampState.mode === 'AUTO') {
+      const n = Math.max(1, Math.min(MAX_STAMPS, Number(stampState.autoCount) || 1));
+      const pfx = String(stampState.autoPrefix || 'HS-').trim();
+      const out = [];
+      for (let i = 1; i <= n; i++) out.push(pfx + String(i).padStart(2, '0'));
+      return out;
+    }
+    return String(stampState.customRaw || '')
+      .split(/[\n,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, MAX_STAMPS);
+  }
+
+  function openSeatStampModal() {
+    const cur = getActiveStamps();
+    const body = `
+      <div class="kpi-sub" style="margin-bottom:8px">
+        Dong dau ma dinh danh ca nhan vao goc moi ban in (toi da ${MAX_STAMPS} hoc sinh/luot) de hoc sinh co trach nhiem bao quan tai lieu, chong mang ra ngoai photo.
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Che do dinh danh hoc sinh khi xuat De (.DOCX)</label>
+          <select class="select" id="seat-mode-sel" data-chg="seat_mode_toggle">
+            <option value="NONE" ${stampState.mode === 'NONE' ? 'selected' : ''}>Tat (Xuat theo Ma de thuong)</option>
+            <option value="AUTO" ${stampState.mode === 'AUTO' ? 'selected' : ''}>Tu dong sinh ma HS-01 den HS-N</option>
+            <option value="CUSTOM" ${stampState.mode === 'CUSTOM' ? 'selected' : ''}>Dan danh sach ten / ma hoc sinh cua lop</option>
+          </select>
+        </div>
+        <div id="seat-auto-box" class="form-grid cols-2 ${stampState.mode === 'AUTO' ? '' : 'hidden'}">
+          <div class="field"><label>Tien to ma (VD: 9A-HS)</label><input class="input" id="seat-auto-pfx" value="${escHtml(stampState.autoPrefix)}" /></div>
+          <div class="field"><label>So luong hoc sinh (1-${MAX_STAMPS})</label><input class="input" type="number" min="1" max="${MAX_STAMPS}" id="seat-auto-cnt" value="${stampState.autoCount}" /></div>
+        </div>
+        <div id="seat-custom-box" class="field ${stampState.mode === 'CUSTOM' ? '' : 'hidden'}">
+          <label>Danh sach hoc sinh (moi dong 1 em hoac cach nhau dau phay, VD: 01-Minh, 02-Lan, 03-Huy)</label>
+          <textarea class="textarea" id="seat-custom-ta" placeholder="01-Nguyen Minh&#10;02-Tran Lan&#10;03-Le Huy">${escHtml(stampState.customRaw)}</textarea>
+        </div>
+        <div class="kpi-sub">Hien tai dang chon: <strong>${cur.length}</strong> ma dinh danh ${cur.length ? '(' + escHtml(cur.slice(0, 5).join(', ')) + (cur.length > 5 ? '...' : '') + ')' : '(Tat)'}.</div>
+      </div>`;
+    const foot = `
+      <button type="button" class="btn" data-act="close_modal">Huy</button>
+      <button type="button" class="btn btn-primary" data-act="seat_save_cfg">Ap dung Dinh danh</button>`;
+    AppShell.openModal('Ma Dinh Danh Hoc Sinh Chong Ro Ri (Seat Stamp)', body, foot);
+  }
+
+  function openHistoryModal() {
+    const h = loadHistory();
+    const classes = Object.keys(h).sort();
+    const body = classes.length ? `
+      <div class="kpi-sub" style="margin-bottom:8px">Lich su duoc luu cuc bo ngay tren trinh duyet (0 can Google Sheets). Khi loc "Bo bien da in", App se tu an cac bien lop do da hoc/thi.</div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Lop / Dot</th><th>So bien da in</th><th>Lan in cuoi</th><th>Thao tac</th></tr></thead>
+          <tbody>
+            ${classes.map((c) => `
+              <tr>
+                <td><strong>${escHtml(c)}</strong></td>
+                <td>${(h[c].codes || []).length} bien (${h[c].exports || 1} dot)</td>
+                <td>${escHtml(h[c].updatedAt || '')}</td>
+                <td><button type="button" class="btn btn-sm btn-err" data-act="qhist_del_class" data-cls="${escHtml(c)}">Xoa lop</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="toolbar" style="margin-top:10px;margin-bottom:0">
+        <button type="button" class="btn btn-sm btn-err" data-act="qhist_clear_all">Xoa toan bo lich su in</button>
+      </div>
+    ` : '<div class="chip chip-ok">Chua co lich su in cuc bo nao. Hay nhap ten Lop (VD: 9A) truoc khi bam Xuat .DOCX de tu dong luu vet.</div>';
+    AppShell.openModal('Quan Ly Lich Su Da In Cuc Bo Theo Lop (0 Can GAS)', body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  function renderProtectionRowHtml(st, cfg) {
+    const stamps = getActiveStamps();
+    const classes = getClassNames();
+    return `
+      <div class="toolbar" style="margin:6px 0 0;gap:6px;padding-top:6px;border-top:1px dashed #7dd3fc">
+        <input class="input" style="width:125px;padding:5px 7px;font-size:12px" placeholder="Ten lop (VD: 9A)" value="${escHtml(st.classTag)}" data-in="qcvn_class_tag" />
+        <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.autoRecPrint ? 'checked' : ''} data-chg="qcvn_auto_rec" /> Tu luu lich su in</label>
+        <select class="select" data-chg="qcvn_excl_class" title="Loc bo cac bien da tung in cho lop nay">
+          <option value="NONE" ${st.excludeClass === 'NONE' ? 'selected' : ''}>Khong loc lich su in</option>
+          ${classes.map((c) => `<option value="${escHtml(c)}" ${st.excludeClass === c ? 'selected' : ''}>Bo bien da in lop ${escHtml(c)} (${getPrintedSet(c).size})</option>`).join('')}
+        </select>
+        <label class="chip" style="cursor:pointer" title="Chen chu cheo nhat #E2E8F0 ten thuong hieu vao nen tai lieu"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark nhat</label>
+        <button type="button" class="btn btn-sm ${stamps.length ? 'btn-primary' : ''}" data-act="seat_open_modal">Dinh danh HS (${stamps.length})</button>
+        <button type="button" class="btn btn-sm" data-act="qhist_open_modal">Lich su in (${classes.length})</button>
+      </div>`;
+  }
+
+  AppShell.registerHandlers({
+    chg: {
+      seat_mode_toggle: (el) => {
+        const m = el.value;
+        const ab = document.getElementById('seat-auto-box');
+        const cb = document.getElementById('seat-custom-box');
+        if (ab) ab.classList.toggle('hidden', m !== 'AUTO');
+        if (cb) cb.classList.toggle('hidden', m !== 'CUSTOM');
+      }
+    },
+    act: {
+      seat_open_modal: () => openSeatStampModal(),
+      seat_save_cfg: () => {
+        const ms = document.getElementById('seat-mode-sel');
+        const ap = document.getElementById('seat-auto-pfx');
+        const ac = document.getElementById('seat-auto-cnt');
+        const ct = document.getElementById('seat-custom-ta');
+        stampState.mode = ms ? ms.value : 'NONE';
+        if (ap) stampState.autoPrefix = ap.value.trim() || 'HS-';
+        if (ac) stampState.autoCount = Math.max(1, Math.min(MAX_STAMPS, Number(ac.value) || 10));
+        if (ct) stampState.customRaw = ct.value;
+        const cnt = getActiveStamps().length;
+        AppShell.closeModal();
+        AppShell.renderCurrentRoute();
+        AppShell.toast(cnt ? `Da bat Dinh danh cho ${cnt} hoc sinh!` : 'Da tat che do Dinh danh hoc sinh.', 'ok');
+      },
+      qhist_open_modal: () => openHistoryModal(),
+      qhist_del_class: (el) => {
+        const cls = el.getAttribute('data-cls');
+        clearClass(cls);
+        AppShell.renderCurrentRoute();
+        openHistoryModal();
+        AppShell.toast('Da xoa lich su in lop ' + cls, 'info');
+      },
+      qhist_clear_all: async () => {
+        const ok = await AppShell.confirmDialog('Xoa lich su in cuc bo', 'Xoa toan bo lich su da in cua tat ca cac lop tren may nay?');
+        if (!ok) return;
+        clearAll();
+        AppShell.closeModal();
+        AppShell.renderCurrentRoute();
+        AppShell.toast('Da xoa sach lich su in cuc bo.', 'ok');
+      }
+    }
+  });
+
+  return {
+    loadHistory, saveHistory, getClassNames, getPrintedSet,
+    recordPrinted, clearClass, clearAll, getActiveStamps,
+    renderProtectionRowHtml, openHistoryModal, openSeatStampModal
+  };
+})();
+
+window.QcvnHistory = QcvnHistory;
 
 
 /* === 10_ui_dict.js === */
@@ -6406,12 +7182,12 @@ const UiIngest = (function () {
 
 /* === 11c_docx_xml_parts.js === */
 /**
- * 11c_docx_xml_parts.js - Pure OpenXML (.docx) XML Builders
+ * 11c_docx_xml_parts.js - Pure OpenXML (.docx) XML Builders (v3.3)
  * Engineered for 100% identical rendering on Microsoft Word & LibreOffice Writer:
- * - Zero nested tables, zero floating textboxes
+ * - Zero nested tables, zero floating textboxes in body
  * - Flat 1-column atomic tables with <w:cantSplit/>
- * - Merged paragraph borders (<w:pBdr> + <w:between w:val="none"/>) for Notice & Dictionary frames
- * - Accurate PNG/JPEG dimension reader -> 3.2cm crisp B&W inline <w:drawing>
+ * - Merged paragraph borders (<w:pBdr> + <w:between w:val="none"/>)
+ * - Clean header1.xml with optional subtle diagonal #E2E8F0 anti-photocopy watermark
  */
 
 const DocxXmlParts = (function () {
@@ -6420,15 +7196,14 @@ const DocxXmlParts = (function () {
   const WP_NS = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
   const A_NS = 'http://schemas.openxmlformats.org/drawingml/2006/main';
   const PIC_NS = 'http://schemas.openxmlformats.org/drawingml/2006/picture';
+  const V_NS = 'urn:schemas-microsoft-com:vml';
+  const O_NS = 'urn:schemas-microsoft-com:office:office';
 
   function xmlEsc(str) {
     return String(str === undefined || str === null ? '' : str)
       .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
   }
 
   function readImageDimensions(bytes, ext) {
@@ -6537,10 +7312,7 @@ const DocxXmlParts = (function () {
     const ratio = (heightPx || 1) / (widthPx || 1);
     let cx = maxW;
     let cy = Math.round(cx * ratio);
-    if (cy > maxH) {
-      cy = maxH;
-      cx = Math.round(cy / ratio);
-    }
+    if (cy > maxH) { cy = maxH; cx = Math.round(cy / ratio); }
     const drawing = [
       '<w:r><w:drawing>',
       '<wp:inline distT="0" distB="0" distL="0" distR="0">',
@@ -6559,7 +7331,7 @@ const DocxXmlParts = (function () {
     return pXml(drawing, { align: 'center', before: 40, after: 50, line: 240 });
   }
 
-  function buildContentTypesXml(hasJpg) {
+  function buildContentTypesXml(hasJpg, hasHeader) {
     return [
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
@@ -6569,6 +7341,7 @@ const DocxXmlParts = (function () {
       hasJpg ? '<Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/>' : '',
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>',
       '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>',
+      hasHeader ? '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' : '',
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>',
       '</Types>'
     ].join('');
@@ -6583,9 +7356,10 @@ const DocxXmlParts = (function () {
     ].join('');
   }
 
-  function buildDocRelsXml(mediaList) {
+  function buildDocRelsXml(mediaList, hasHeader) {
     const items = [
       '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
+      hasHeader ? '<Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>' : '',
       '<Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
     ];
     (mediaList || []).forEach((m) => {
@@ -6614,6 +7388,22 @@ const DocxXmlParts = (function () {
     ].join('');
   }
 
+  function buildHeaderXml(brandText, watermarkOn) {
+    const label = String(brandText || '').trim() || 'ENG-EXAM STUDIO · TAI LIEU LUU HANH NOI BO';
+    const wmPict = watermarkOn
+      ? `<w:r><w:pict><v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" path="m@7,l@8,m@5,21600l@6,21600e"><v:path textpathok="t" o:connecttype="custom"/></v:shapetype><v:shape id="PowerPlusWaterMarkObject" type="#_x0000_t136" style="position:absolute;margin-left:0;margin-top:0;width:460pt;height:115pt;rotation:315;z-index:-251657216;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" fillcolor="#E2E8F0" stroked="f"><v:fill opacity=".55"/><v:textpath style="font-family:&quot;Arial&quot;;font-size:1pt" string="${xmlEsc(label.toUpperCase())}"/></v:shape></w:pict></w:r>`
+      : '';
+    const topBrand = brandText
+      ? runXml(brandText + '  ·  Tai lieu luu hanh noi bo', { italic: true, sz: 15, color: '94A3B8' })
+      : '';
+    return [
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      `<w:hdr xmlns:w="${W_NS}" xmlns:v="${V_NS}" xmlns:o="${O_NS}">`,
+      pXml(topBrand + wmPict, { align: 'right', before: 0, after: 0, line: 200 }),
+      '</w:hdr>'
+    ].join('');
+  }
+
   function buildFooterXml(footerLabel) {
     const field = (instr) => `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
     return [
@@ -6621,9 +7411,7 @@ const DocxXmlParts = (function () {
       `<w:ftr xmlns:w="${W_NS}">`,
       pXml(
         runXml((footerLabel || 'ENG-EXAM STUDIO') + '   |   Trang ', { sz: 17, color: '555555' }) +
-        field('PAGE') +
-        runXml(' / ', { sz: 17, color: '555555' }) +
-        field('NUMPAGES'),
+        field('PAGE') + runXml(' / ', { sz: 17, color: '555555' }) + field('NUMPAGES'),
         { align: 'right', before: 0, after: 0, line: 220 }
       ),
       '</w:ftr>'
@@ -6641,7 +7429,8 @@ const DocxXmlParts = (function () {
   return {
     xmlEsc, readImageDimensions, runXml, richRunsXml, pXml, pageBreakXml,
     atomicBlockTableXml, inlineImageParagraphXml, buildContentTypesXml,
-    buildRootRelsXml, buildDocRelsXml, buildStylesXml, buildFooterXml, wrapDocumentXml
+    buildRootRelsXml, buildDocRelsXml, buildStylesXml, buildHeaderXml,
+    buildFooterXml, wrapDocumentXml
   };
 })();
 
@@ -6953,21 +7742,217 @@ const DocxBuilder = (function () {
 window.DocxBuilder = DocxBuilder;
 
 
+/* === 11e2_qcvn_handbook.js === */
+/**
+ * 11e2_qcvn_handbook.js - Ultra-Dense Bilingual Mastery Handbook (.DOCX) & 1-Page Cheat Sheet (36 Top Signs)
+ * - Mastery Handbook: 10-12 signs/A4 page, Black Header Bars, Group Formula Box, ☐☐☐ boxes, Guided Blanks
+ * - 1-Page Cheat Sheet (2-sided A4): 36 highest-frequency exam signs (3-col ultra-compact) + 8 Confusion Pairs
+ */
+
+const QcvnHandbook = (function () {
+  const GROUP_ORDER = ['P', 'W', 'R', 'I', 'S', 'PUB'];
+
+  function formatSynonymsLine(synArr, guidedBlank) {
+    const arr = Array.isArray(synArr) ? synArr.filter(Boolean) : [];
+    if (!arr.length) return '';
+    if (guidedBlank && arr.length >= 2) {
+      const cp = arr.slice();
+      cp[cp.length - 1] = '______________';
+      return 'Syn: ' + cp.join(' · ');
+    }
+    return 'Syn: ' + arr.join(' · ');
+  }
+
+  async function exportHandbookDocx(signs, opts, onStep) {
+    if (!signs || !signs.length) throw new Error('Chua chon bien bao nao de xuat So Tay Song Ngu.');
+    const P = DocxXmlParts;
+    const bwMode = opts.bwMode !== false;
+    const guidedBlank = Boolean(opts.guidedBlank);
+    const brandText = String(opts.brandText || '').trim();
+    const formulas = opts.formulas || null;
+
+    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(signs, bwMode, 240, onStep);
+    const docPrRef = { next: 1 };
+
+    const title = String(opts.title || 'SO TAY SIEU TOC BIEN BAO SONG NGU ANH - VIET (QCVN 41:2024)').toUpperCase();
+    const subParts = [
+      `TONG SO: ${signs.length} BIEN BAO`,
+      guidedBlank ? 'BAN KHUYET TU KHOA (DIEN TAI LOP)' : 'BAN DAY DU SONG NGU & SYNONYMS'
+    ];
+    if (brandText) subParts.push(brandText.toUpperCase());
+
+    const body = [
+      P.pXml(P.runXml(title, { bold: true, sz: 22 }), { align: 'center', before: 0, after: 20, line: 230 }),
+      P.pXml(P.runXml(subParts.join('  ·  '), { italic: true, sz: 17, color: '333333' }), { align: 'center', before: 0, after: 60, line: 225 })
+    ];
+
+    const byGroup = {};
+    signs.forEach((s) => {
+      if (!byGroup[s.group]) byGroup[s.group] = [];
+      byGroup[s.group].push(s);
+    });
+    const activeGroups = GROUP_ORDER.filter((gid) => byGroup[gid] && byGroup[gid].length);
+
+    const makeSignCells = (s) => {
+      if (!s) {
+        return `<w:tc><w:tcPr><w:tcW w:w="1360" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>` +
+          `<w:tc><w:tcPr><w:tcW w:w="3913" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+      }
+      const m = mediaMap[s.code];
+      const imgP = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 2.0) : P.pXml('', { after: 0 });
+      const freqMark = s.freq === 3 ? ' [★★★]' : (s.freq === 2 ? ' [★★]' : '');
+      const synLine = formatSynonymsLine(s.syn, guidedBlank);
+
+      const txtPs = [
+        P.pXml(
+          P.runXml(`${s.code}${freqMark}`, { bold: true, sz: 16, color: '1e3a8a' }) +
+          P.runXml('    ☐ ☐ ☐', { sz: 15, color: '666666' }),
+          { before: 10, after: 10, line: 205 }
+        ),
+        P.pXml(P.runXml(String(s.en || '').toUpperCase(), { bold: true, sz: 18 }), { before: 8, after: 12, line: 215 }),
+        P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { sz: 17, color: '222222' }), { before: 6, after: 12, line: 215 }),
+        synLine ? P.pXml(P.runXml(synLine, { italic: true, sz: 16, color: '334155' }), { before: 4, after: 10, line: 205 }) : ''
+      ].join('');
+
+      return `<w:tc><w:tcPr><w:tcW w:w="1360" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${imgP}</w:tc>` +
+        `<w:tc><w:tcPr><w:tcW w:w="3913" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${txtPs}</w:tc>`;
+    };
+
+    activeGroups.forEach((gid) => {
+      const list = byGroup[gid];
+      const fObj = formulas && formulas.groups ? formulas.groups[gid] : null;
+      if (fObj) body.push(QcvnDocx.formulaBoxXml(fObj, brandText, guidedBlank));
+      else body.push(QcvnDocx.blackBarXml(`NHOM ${gid} (${list.length} BIEN)`, brandText, 10546));
+
+      const rows = [];
+      for (let i = 0; i < list.length; i += 2) {
+        rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + makeSignCells(list[i]) + makeSignCells(list[i + 1] || null) + '</w:tr>');
+      }
+
+      body.push(
+        '<w:tbl><w:tblPr><w:tblW w:w="10546" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+        '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="111827"/><w:left w:val="single" w:sz="6" w:color="111827"/>' +
+        '<w:bottom w:val="single" w:sz="6" w:color="111827"/><w:right w:val="single" w:sz="6" w:color="111827"/>' +
+        '<w:insideH w:val="single" w:sz="4" w:color="94A3B8"/><w:insideV w:val="single" w:sz="4" w:color="94A3B8"/></w:tblBorders>' +
+        '<w:tblCellMar><w:top w:w="22" w:type="dxa"/><w:left w:w="48" w:type="dxa"/><w:bottom w:w="22" w:type="dxa"/><w:right w:w="48" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+        '<w:tblGrid><w:gridCol w:w="1360"/><w:gridCol w:w="3913"/><w:gridCol w:w="1360"/><w:gridCol w:w="3913"/></w:tblGrid>' +
+        rows.join('') + '</w:tbl>'
+      );
+
+      body.push(P.pXml(
+        P.runXml('MEO GHI NHO LOP HOC: ...........................................................................................................................', { italic: true, sz: 16, color: '475569' }),
+        { before: 25, after: 75, line: 210 }
+      ));
+    });
+
+    const hasHeader = Boolean(brandText || opts.watermarkOn);
+    body.push(QcvnDocx.sectPrXml(1, false, hasHeader));
+    const blob = QcvnDocx.packDocxBlob(body.join(''), mediaList, brandText, Boolean(opts.watermarkOn));
+    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
+    const fname = `QCVN_SoTay_${signs.length}Bien_${guidedBlank ? 'KhuyetTu' : 'Full'}_${bwMode ? 'BW' : 'Mau'}_${stamp}.docx`;
+    QcvnDocx.downloadBlob(blob, fname);
+    ObsLogger.logActivity('QCVN_DOCX_HANDBOOK', `Xuat ${fname} (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size };
+  }
+
+  async function exportCheatSheetDocx(top36Signs, confusionPairs, opts, onStep) {
+    if (!top36Signs || !top36Signs.length) throw new Error('Chua tai du du lieu 36 bien dinh cao.');
+    const P = DocxXmlParts;
+    const bwMode = opts.bwMode !== false;
+    const brandText = String(opts.brandText || '').trim();
+    const formulas = opts.formulas || null;
+
+    const { mediaMap, mediaList } = await QcvnDocx.rasterizeSequentially(top36Signs, bwMode, 200, onStep);
+    const docPrRef = { next: 1 };
+    const body = [
+      QcvnDocx.blackBarXml('1-PAGE CHEAT SHEET: 36 BIEN BAO THI NHIEU NHAT MOI THOI DAI (IN 2 MAT = 1 TO A4)', brandText, 10546)
+    ];
+
+    if (formulas && formulas.master && Array.isArray(formulas.master.rows)) {
+      const fPs = formulas.master.rows.map((r) =>
+        P.pXml(P.runXml(`${r.shape} = ${r.meaning}: `, { bold: true, sz: 15 }) + P.runXml(r.en_cue, { sz: 15 }), { before: 4, after: 6, line: 195 })
+      ).join('');
+      body.push(
+        `<w:tbl><w:tblPr><w:tblW w:w="10546" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="4" w:color="111827"/><w:bottom w:val="single" w:sz="4" w:color="111827"/><w:right w:val="single" w:sz="4" w:color="111827"/></w:tblBorders><w:tblCellMar><w:top w:w="15" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="15" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="10546"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="10546" w:type="dxa"/></w:tcPr>${fPs}</w:tc></w:tr></w:tbl>`
+      );
+    }
+
+    // Ultra-compact 3-column grid (10546 / 3 = 3515 dxa per cell: 1.55cm icon + bold EN + VI)
+    const makeCell = (s) => {
+      if (!s) return `<w:tc><w:tcPr><w:tcW w:w="3515" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+      const m = mediaMap[s.code];
+      const imgP = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 1.45) : '';
+      const synShort = (s.syn || []).slice(0, 2).join(' / ');
+      const ps = [
+        imgP,
+        P.pXml(P.runXml(`${s.code} · ${String(s.en || '').toUpperCase()}`, { bold: true, sz: 15 }), { align: 'center', before: 4, after: 6, line: 195 }),
+        P.pXml(P.runXml(String(s.vi || '').toUpperCase(), { sz: 14, color: '222222' }), { align: 'center', before: 2, after: 6, line: 190 }),
+        synShort ? P.pXml(P.runXml(synShort, { italic: true, sz: 13, color: '475569' }), { align: 'center', before: 0, after: 6, line: 185 }) : ''
+      ].join('');
+      return `<w:tc><w:tcPr><w:tcW w:w="3515" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${ps}</w:tc>`;
+    };
+
+    const rows = [];
+    for (let i = 0; i < top36Signs.length; i += 3) {
+      rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + makeCell(top36Signs[i]) + makeCell(top36Signs[i + 1]) + makeCell(top36Signs[i + 2]) + '</w:tr>');
+    }
+    body.push(
+      P.pXml('', { before: 0, after: 30, line: 80 }),
+      '<w:tbl><w:tblPr><w:tblW w:w="10546" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+      '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="111827"/><w:left w:val="single" w:sz="6" w:color="111827"/>' +
+      '<w:bottom w:val="single" w:sz="6" w:color="111827"/><w:right w:val="single" w:sz="6" w:color="111827"/>' +
+      '<w:insideH w:val="single" w:sz="4" w:color="94A3B8"/><w:insideV w:val="single" w:sz="4" w:color="94A3B8"/></w:tblBorders>' +
+      '<w:tblCellMar><w:top w:w="15" w:type="dxa"/><w:left w:w="35" w:type="dxa"/><w:bottom w:w="15" w:type="dxa"/><w:right w:w="35" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblGrid><w:gridCol w:w="3515"/><w:gridCol w:w="3515"/><w:gridCol w:w="3515"/></w:tblGrid>' +
+      rows.join('') + '</w:tbl>'
+    );
+
+    const topPairs = (confusionPairs || []).slice(0, 8);
+    if (topPairs.length) {
+      body.push(P.pXml('', { before: 0, after: 30, line: 80 }), QcvnDocx.blackBarXml('8 CAP BIEN DE NHAM NHAT PHAI NHO TRUOC KHI VAO PHONG THI', brandText, 10546));
+      topPairs.forEach((p, idx) => {
+        body.push(P.pXml(
+          P.runXml(`${idx + 1}. ${p.a} vs ${p.b}: `, { bold: true, sz: 15 }) + P.runXml(p.note, { sz: 15 }),
+          { before: 6, after: 8, line: 195 }
+        ));
+      });
+    }
+    const hasHeader = Boolean(brandText || opts.watermarkOn);
+    body.push(QcvnDocx.sectPrXml(1, false, hasHeader));
+    const blob = QcvnDocx.packDocxBlob(body.join(''), mediaList, brandText, Boolean(opts.watermarkOn));
+    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
+    const fname = `CheatSheet_36BienDinhCao_1ToA4_${bwMode ? 'BW' : 'Mau'}_${stamp}.docx`;
+    QcvnDocx.downloadBlob(blob, fname);
+    ObsLogger.logActivity('QCVN_DOCX_CHEATSHEET', `Xuat ${fname} (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size };
+  }
+
+  return { exportHandbookDocx, exportCheatSheetDocx };
+})();
+
+window.QcvnHandbook = QcvnHandbook;
+
+
 /* === 11e_qcvn_docx.js === */
 /**
- * 11e_qcvn_docx.js - Direct QCVN 41:2024 .DOCX Exporter (Quiz A/B/C/D & Bilingual Reference Flash-Sheet)
- * Sequential 1-Canvas rasterization (0 RAM overflow), supports Ink-Saver B&W (default) & Full QCVN Color.
+ * 11e_qcvn_docx.js - Pro QCVN Quiz .DOCX Exporter (v3.3 FINAL)
+ * - Brand-Lock Black Header Bars + optional #E2E8F0 diagonal Watermark (header1.xml)
+ * - Personalized Student Seat Stamps (HS-01..HS-30 or custom list, rotating across 1-4 exam codes)
+ * - Smart 2x2 horizontal options layout when all 4 options <= 32 chars (saves 30% paper)
+ * - 3 Answer Modes: NONE (anti-leak), UPSIDE_DOWN (180deg PNG strip), SEPARATE_KEY (Teacher Key + Synonyms)
  */
 
 const QcvnDocx = (function () {
   const PG_SZ = '<w:pgSz w:w="11906" w:h="16838"/>';
-  const PG_MAR = '<w:pgMar w:top="680" w:right="720" w:bottom="680" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>';
+  const PG_MAR = '<w:pgMar w:top="620" w:right="680" w:bottom="620" w:left="680" w:header="300" w:footer="320" w:gutter="0"/>';
+  const HEADER_REF = '<w:headerReference w:type="default" r:id="rIdHeader1"/>';
   const FOOTER_REF = '<w:footerReference w:type="default" r:id="rIdFooter1"/>';
 
-  function sectPrXml(cols, continuous) {
+  function sectPrXml(cols, continuous, withHeader) {
+    const hRef = withHeader ? HEADER_REF : '';
     const typeTag = continuous ? '<w:type w:val="continuous"/>' : '';
-    const colTag = cols === 2 ? '<w:cols w:num="2" w:space="368" w:sep="1"/>' : '<w:cols w:num="1"/>';
-    return `<w:sectPr>${FOOTER_REF}${typeTag}${PG_SZ}${PG_MAR}${colTag}</w:sectPr>`;
+    const colTag = cols === 2 ? '<w:cols w:num="2" w:space="340" w:sep="1"/>' : '<w:cols w:num="1"/>';
+    return `<w:sectPr>${hRef}${FOOTER_REF}${typeTag}${PG_SZ}${PG_MAR}${colTag}</w:sectPr>`;
   }
 
   function shuffleArr(arr) {
@@ -6989,6 +7974,50 @@ const QcvnDocx = (function () {
       return p.text;
     });
     return Object.assign({}, s, { opts: newOpts, ans: newAns });
+  }
+
+  function blackBarXml(leftTitle, rightBrand, widthTwips) {
+    const P = DocxXmlParts;
+    const w = widthTwips || 10546;
+    const leftW = rightBrand ? Math.round(w * 0.68) : w;
+    const rightW = w - leftW;
+    const cellL = `<w:tc><w:tcPr><w:tcW w:w="${leftW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="111827"/></w:tcPr>${P.pXml(P.runXml(leftTitle, { bold: true, sz: 19, color: 'FFFFFF' }), { before: 30, after: 30, line: 220 })}</w:tc>`;
+    const cellR = rightBrand
+      ? `<w:tc><w:tcPr><w:tcW w:w="${rightW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="111827"/></w:tcPr>${P.pXml(P.runXml(rightBrand, { italic: true, sz: 16, color: 'E2E8F0' }), { align: 'right', before: 30, after: 30, line: 220 })}</w:tc>`
+      : '';
+    return `<w:tbl><w:tblPr><w:tblW w:w="${w}" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+      '<w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      `<w:tblGrid><w:gridCol w:w="${leftW}"/>${rightBrand ? `<w:gridCol w:w="${rightW}"/>` : ''}</w:tblGrid>` +
+      `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellL}${cellR}</w:tr></w:tbl>`;
+  }
+
+  function formulaBoxXml(formulaObj, brandText, guidedBlank) {
+    if (!formulaObj) return '';
+    const P = DocxXmlParts;
+    const maskLine = (txt) => {
+      if (!guidedBlank || !Array.isArray(formulaObj.blank_keywords)) return txt;
+      let out = txt;
+      formulaObj.blank_keywords.forEach((kw) => {
+        const re = new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+        out = out.replace(re, '__________');
+      });
+      return out;
+    };
+    const ps = [
+      P.pXml(P.runXml('NHAN DIEN: ', { bold: true, sz: 18 }) + P.runXml(formulaObj.visual || '', { sz: 18 }), { before: 20, after: 20, line: 230 })
+    ];
+    (formulaObj.structures || []).forEach((s) => {
+      ps.push(P.pXml(P.runXml('• ' + maskLine(s), { sz: 18 }), { before: 10, after: 15, line: 225, indentLeft: 120 }));
+    });
+    if (formulaObj.trap_tip) {
+      ps.push(P.pXml(P.runXml('LUU Y BAY: ', { bold: true, sz: 17 }) + P.runXml(formulaObj.trap_tip, { italic: true, sz: 17, color: '333333' }), { before: 20, after: 15, line: 225 }));
+    }
+    const inner = `<w:tbl><w:tblPr><w:tblW w:w="10546" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+      '<w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="6" w:color="111827"/><w:bottom w:val="single" w:sz="6" w:color="111827"/><w:right w:val="single" w:sz="6" w:color="111827"/></w:tblBorders>' +
+      '<w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="35" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblGrid><w:gridCol w:w="10546"/></w:tblGrid>' +
+      `<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="10546" w:type="dxa"/></w:tcPr>${ps.join('')}</w:tc></w:tr></w:tbl>`;
+    return blackBarXml(formulaObj.title || 'CONG THUC NHAN DIEN', brandText, 10546) + inner + P.pXml('', { before: 0, after: 50, line: 120 });
   }
 
   async function rasterizeSequentially(signs, bwMode, pxSize, onStep) {
@@ -7017,39 +8046,113 @@ const QcvnDocx = (function () {
     setTimeout(() => URL.revokeObjectURL(url), 2500);
   }
 
+  function formatBrandFooter(brandText) {
+    const b = String(brandText || '').trim();
+    return b ? (`Bien soan doc quyen: ${b}`) : 'ENG-EXAM STUDIO · QCVN 41:2024';
+  }
+
+  function packDocxBlob(bodyXml, mediaList, brandText, watermarkOn) {
+    const P = DocxXmlParts;
+    const hasHeader = Boolean(String(brandText || '').trim() || watermarkOn);
+    const zipFiles = [
+      { path: '[Content_Types].xml', text: P.buildContentTypesXml(false, hasHeader) },
+      { path: '_rels/.rels', text: P.buildRootRelsXml() },
+      { path: 'word/_rels/document.xml.rels', text: P.buildDocRelsXml(mediaList, hasHeader) },
+      { path: 'word/styles.xml', text: P.buildStylesXml() },
+      { path: 'word/footer1.xml', text: P.buildFooterXml(formatBrandFooter(brandText)) },
+      { path: 'word/document.xml', text: P.wrapDocumentXml(bodyXml) }
+    ];
+    if (hasHeader) {
+      zipFiles.push({ path: 'word/header1.xml', text: P.buildHeaderXml(brandText, Boolean(watermarkOn)) });
+    }
+    mediaList.forEach((m) => zipFiles.push({ path: 'word/media/' + m.fileName, bytes: m.bytes }));
+    return ZipEngine.buildStoreZip(zipFiles, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }
+
   async function exportQuizDocx(signs, opts, onStep) {
     if (!signs || !signs.length) throw new Error('Chua chon bien bao nao de xuat.');
     const P = DocxXmlParts;
     const cols = Number(opts.columns) === 1 ? 1 : 2;
-    const colW = cols === 2 ? 5049 : 10466;
+    const colW = cols === 2 ? 5103 : 10546;
     const bwMode = opts.bwMode !== false;
     const codeCount = Math.max(1, Math.min(4, Number(opts.codeCount || 1)));
+    const ansMode = opts.ansMode || 'NONE';
+    const brandText = String(opts.brandText || '').trim();
+    const watermarkOn = Boolean(opts.watermarkOn);
+    const hasHeader = Boolean(brandText || watermarkOn);
+    const formulas = opts.formulas || null;
+    const stamps = Array.isArray(opts.seatStamps) ? opts.seatStamps : [];
 
     const { mediaMap, mediaList } = await rasterizeSequentially(signs, bwMode, 280, onStep);
-    const variants = [];
+    const uniqueVariants = [];
     for (let c = 0; c < codeCount; c++) {
-      variants.push({
+      uniqueVariants.push({
         code: String(101 + c),
         list: c === 0 ? signs.slice() : shuffleArr(signs).map(shuffleOneSign)
       });
     }
 
+    // Build print copies: either 1 copy per unique code, or 1 personalized copy per student seat stamp (rotating codes!)
+    const copies = stamps.length
+      ? stamps.map((stLabel, idx) => ({ variant: uniqueVariants[idx % uniqueVariants.length], seat: stLabel }))
+      : uniqueVariants.map((v) => ({ variant: v, seat: '' }));
+
+    const upsideStripByCode = {};
+    if (ansMode === 'UPSIDE_DOWN') {
+      uniqueVariants.forEach((v, idx) => {
+        const chunks = [];
+        for (let k = 0; k < v.list.length; k += 10) {
+          const row = v.list.slice(k, k + 10).map((item, j) => `${k + j + 1}-${item.ans}`).join('   |   ');
+          chunks.push((k === 0 ? `DAP AN TU HOC (MA ${v.code}):  ` : '    ') + row);
+        }
+        const strip = QcvnSvg.renderUpsideDownKeyStrip(chunks);
+        const rId = 'rIdUpside' + (idx + 1);
+        mediaList.push({ rId, fileName: `upside_key_${idx + 1}.png`, bytes: strip.bytes, w: strip.w, h: strip.h });
+        upsideStripByCode[v.code] = { rId, w: strip.w, h: strip.h };
+      });
+    }
+
     const docPrRef = { next: 1 };
     const body = [];
-    const title = String(opts.title || 'BAI TAP TRAC NGHIEM BIEN BAO GIAO THONG (QCVN 41:2024)').toUpperCase();
-    const sub = 'Tieng Anh THCS Global Success 6-9 · ' + (bwMode ? 'Ban In Den-Trang Tiet Kiem Muc' : 'Ban In Mau Chuan QCVN');
+    const title = String(opts.title || 'PHIEU LUYEN DE TRAC NGHIEM BIEN BAO (QCVN 41:2024)').toUpperCase();
+    const subParts = ['TIENG ANH THCS GLOBAL SUCCESS 6-9', bwMode ? 'BAN IN DEN-TRANG' : 'BAN IN MAU QCVN'];
+    if (opts.classTag) subParts.push('LOP ' + String(opts.classTag).toUpperCase());
+    if (brandText) subParts.push(brandText.toUpperCase());
 
-    for (let vi = 0; vi < variants.length; vi++) {
-      const v = variants[vi];
-      if (vi > 0) body.push(P.pageBreakXml());
-      const codeTxt = variants.length > 1 ? `   |   MA DE: ${v.code}` : '';
+    for (let ci = 0; ci < copies.length; ci++) {
+      const v = copies[ci].variant;
+      const seat = copies[ci].seat;
+      if (ci > 0) body.push(P.pageBreakXml());
+
+      const codeBadge = (uniqueVariants.length > 1 || seat)
+        ? `   |   MA: ${v.code}${seat ? ('-' + seat) : ''}`
+        : '';
+      const infoLine = seat
+        ? `Ban danh rieng cho: ${seat}   |   Lop: ${opts.classTag || '........'}   |   Diem: .........${codeBadge}`
+        : `Ho va ten: .......................................................   Lop: ${opts.classTag || '..........'}   Diem: .........${codeBadge}`;
+
       body.push(
-        P.pXml(P.runXml(title, { bold: true, sz: 23 }), { align: 'center', before: 0, after: 25, line: 240 }),
-        P.pXml(P.runXml(sub, { italic: true, sz: 18, color: '333333' }), { align: 'center', before: 0, after: 55, line: 240 }),
-        P.pXml(P.runXml('Ho va ten: .......................................................   Lop: ..........   Diem: .........' + codeTxt, { bold: true, sz: 19 }), {
-          before: 0, after: 80, line: 240, bottomRule: true, sectPr: sectPrXml(1, false)
-        })
+        P.pXml(P.runXml(title, { bold: true, sz: 23 }), { align: 'center', before: 0, after: 20, line: 235 }),
+        P.pXml(P.runXml(subParts.join('  ·  '), { italic: true, sz: 17, color: '333333' }), { align: 'center', before: 0, after: 45, line: 225 }),
+        P.pXml(P.runXml(infoLine, { bold: true, sz: 19 }), { before: 0, after: 65, line: 235, bottomRule: true })
       );
+
+      if (opts.includeFormula && formulas && formulas.groups) {
+        const uniqGroups = Array.from(new Set(v.list.map((s) => s.group)));
+        if (uniqGroups.length === 1 && formulas.groups[uniqGroups[0]]) {
+          body.push(formulaBoxXml(formulas.groups[uniqGroups[0]], brandText, Boolean(opts.guidedBlank)));
+        } else if (formulas.master) {
+          const rowsXml = formulas.master.rows.map((r) =>
+            P.pXml(P.runXml(`${r.shape} (${r.meaning}): `, { bold: true, sz: 17 }) + P.runXml(r.en_cue, { sz: 17 }), { before: 8, after: 12, line: 220 })
+          ).join('');
+          body.push(
+            blackBarXml(formulas.master.title, brandText, 10546),
+            `<w:tbl><w:tblPr><w:tblW w:w="10546" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="none"/><w:left w:val="single" w:sz="6" w:color="111827"/><w:bottom w:val="single" w:sz="6" w:color="111827"/><w:right w:val="single" w:sz="6" w:color="111827"/></w:tblBorders><w:tblCellMar><w:top w:w="25" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="25" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="10546"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="10546" w:type="dxa"/></w:tcPr>${rowsXml}</w:tc></w:tr></w:tbl>`
+          );
+        }
+      }
+
+      body.push(P.pXml('', { before: 0, after: 0, line: 40, sectPr: sectPrXml(1, false, hasHeader) }));
 
       for (let i = 0; i < v.list.length; i++) {
         const s = v.list[i];
@@ -7057,133 +8160,69 @@ const QcvnDocx = (function () {
         const block = [];
         block.push(P.pXml(
           P.runXml(`Question ${i + 1}. `, { bold: true, sz: 20 }) + P.runXml(s.stem || 'What does this traffic sign mean?', { sz: 20 }),
-          { before: 20, after: 30, line: 248 }
+          { before: 15, after: 25, line: 242 }
         ));
-        if (m) block.push(P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 3.0));
-        ['A', 'B', 'C', 'D'].forEach((k, idx) => {
-          block.push(P.pXml(
-            P.runXml(`${k}. `, { bold: true, sz: 20 }) + P.runXml(s.opts[idx] || '', { sz: 20 }),
-            { before: 10, after: 18, line: 248, indentLeft: 100 }
-          ));
-        });
+        if (m) block.push(P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 2.75));
+
+        const allShort = s.opts.every((o) => String(o || '').length <= 32);
+        if (allShort) {
+          block.push(
+            P.pXml(P.runXml('A. ', { bold: true, sz: 19 }) + P.runXml((s.opts[0] || '') + '     ', { sz: 19 }) + P.runXml('B. ', { bold: true, sz: 19 }) + P.runXml(s.opts[1] || '', { sz: 19 }), { before: 8, after: 14, line: 238, indentLeft: 80 }),
+            P.pXml(P.runXml('C. ', { bold: true, sz: 19 }) + P.runXml((s.opts[2] || '') + '     ', { sz: 19 }) + P.runXml('D. ', { bold: true, sz: 19 }) + P.runXml(s.opts[3] || '', { sz: 19 }), { before: 8, after: 18, line: 238, indentLeft: 80 })
+          );
+        } else {
+          ['A', 'B', 'C', 'D'].forEach((k, idx) => {
+            block.push(P.pXml(P.runXml(`${k}. `, { bold: true, sz: 19 }) + P.runXml(s.opts[idx] || '', { sz: 19 }), { before: 8, after: 14, line: 238, indentLeft: 80 }));
+          });
+        }
         body.push(P.atomicBlockTableXml(block.join(''), colW));
       }
 
-      body.push(P.pXml('', { before: 0, after: 0, sectPr: sectPrXml(cols, true) }));
+      if (ansMode === 'UPSIDE_DOWN' && upsideStripByCode[v.code]) {
+        const stp = upsideStripByCode[v.code];
+        body.push(P.pXml('', { before: 0, after: 0, line: 40, sectPr: sectPrXml(cols, true, hasHeader) }));
+        body.push(P.pXml(P.runXml('▼ Lat nguoc trang giay de doi chieu dap an tu hoc:', { italic: true, sz: 16, color: '666666' }), { before: 40, after: 15, line: 200 }));
+        body.push(P.inlineImageParagraphXml(stp.rId, docPrRef.next++, stp.w, stp.h, 17.8));
+        if (ci < copies.length - 1) body.push(P.pXml('', { before: 0, after: 0, line: 40, sectPr: sectPrXml(1, true, hasHeader) }));
+      } else {
+        const hasMore = (ci < copies.length - 1) || (ansMode === 'SEPARATE_KEY');
+        if (hasMore) body.push(P.pXml('', { before: 0, after: 0, line: 40, sectPr: sectPrXml(cols, true, hasHeader) }));
+      }
     }
 
-    // Answer Key + Bilingual Teacher Guide
-    body.push(P.pageBreakXml());
-    body.push(P.pXml(P.runXml('BANG DAP AN & DICH NGHIA SONG NGU (BAN GIAO VIEN)', { bold: true, sz: 22 }), { align: 'center', before: 20, after: 90 }));
-
-    variants.forEach((v) => {
-      body.push(P.pXml(P.runXml(`MA DE ${v.code} (${v.list.length} cau)`, { bold: true, sz: 20 }), { before: 70, after: 35, bottomRule: true }));
-      v.list.forEach((s, idx) => {
-        body.push(P.pXml(
-          P.runXml(`Q${idx + 1}: ${s.ans} `, { bold: true, sz: 19 }) +
-          P.runXml(`[${s.code}] ${s.en} — `, { bold: true, sz: 18, color: '1e3a8a' }) +
-          P.runXml(`${s.vi}`, { sz: 18 }) +
-          (s.trap ? P.runXml(` (${s.trap})`, { italic: true, sz: 17, color: '444444' }) : ''),
-          { before: 12, after: 20, line: 235 }
-        ));
+    if (ansMode === 'SEPARATE_KEY') {
+      body.push(P.pageBreakXml());
+      body.push(blackBarXml('BANG DAP AN, DICH NGHIA SONG NGU & FULL SYNONYMS (BAN GIAO VIEN)', brandText, 10546));
+      uniqueVariants.forEach((v) => {
+        body.push(P.pXml(P.runXml(`MA DE ${v.code} (${v.list.length} CAU)`, { bold: true, sz: 20 }), { before: 65, after: 30, bottomRule: true }));
+        v.list.forEach((s, idx) => {
+          const synTxt = Array.isArray(s.syn) && s.syn.length ? ('  |  Synonyms: ' + s.syn.join(', ')) : '';
+          body.push(P.pXml(
+            P.runXml(`Q${idx + 1}: ${s.ans} `, { bold: true, sz: 19 }) +
+            P.runXml(`[${s.code}] ${String(s.en || '').toUpperCase()} — `, { bold: true, sz: 18, color: '1e3a8a' }) +
+            P.runXml(String(s.vi || '').toUpperCase(), { sz: 18 }) +
+            P.runXml(synTxt, { italic: true, sz: 16, color: '333333' }),
+            { before: 12, after: 18, line: 230 }
+          ));
+        });
       });
-    });
-    body.push(sectPrXml(1, false));
+      body.push(sectPrXml(1, false, hasHeader));
+    } else if (ansMode === 'UPSIDE_DOWN') {
+      body.push(sectPrXml(1, true, hasHeader));
+    } else {
+      body.push(sectPrXml(cols, true, hasHeader));
+    }
 
-    const zipFiles = [
-      { path: '[Content_Types].xml', text: P.buildContentTypesXml(false) },
-      { path: '_rels/.rels', text: P.buildRootRelsXml() },
-      { path: 'word/_rels/document.xml.rels', text: P.buildDocRelsXml(mediaList) },
-      { path: 'word/styles.xml', text: P.buildStylesXml() },
-      { path: 'word/footer1.xml', text: P.buildFooterXml('ENG-EXAM STUDIO · QCVN 41:2024') },
-      { path: 'word/document.xml', text: P.wrapDocumentXml(body.join('')) }
-    ];
-    mediaList.forEach((m) => zipFiles.push({ path: 'word/media/' + m.fileName, bytes: m.bytes }));
-
-    const blob = ZipEngine.buildStoreZip(zipFiles, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    const blob = packDocxBlob(body.join(''), mediaList, brandText, watermarkOn);
     const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
-    const fname = `QCVN_TracNghiem_${signs.length}Bien_${bwMode ? 'BW' : 'Mau'}_${cols}Cot_${stamp}.docx`;
+    const seatSuffix = stamps.length ? `_${stamps.length}HS` : '';
+    const fname = `QCVN_DeThi_${signs.length}Bien${seatSuffix}_${ansMode}_${bwMode ? 'BW' : 'Mau'}_${stamp}.docx`;
     downloadBlob(blob, fname);
     ObsLogger.logActivity('QCVN_DOCX_QUIZ', `Xuat ${fname} (${formatBytes(blob.size)})`);
     return { fileName: fname, bytes: blob.size };
   }
 
-  async function exportBilingualFlashSheetDocx(signs, opts, onStep) {
-    if (!signs || !signs.length) throw new Error('Chua chon bien bao nao de xuat Bang Tra Cuu.');
-    const P = DocxXmlParts;
-    const bwMode = opts.bwMode !== false;
-    const { mediaMap, mediaList } = await rasterizeSequentially(signs, bwMode, 240, onStep);
-    const docPrRef = { next: 1 };
-
-    const title = String(opts.title || 'BANG TRA CUU BIEN BAO GIAO THONG SONG NGU ANH - VIET (QCVN 41:2024)').toUpperCase();
-    const sub = `Tong so: ${signs.length} bien bao chuan QCVN 41:2024/BGTVT · Phieu hoc thuoc tiet kiem giay 2 cot`;
-
-    const body = [
-      P.pXml(P.runXml(title, { bold: true, sz: 22 }), { align: 'center', before: 0, after: 25, line: 235 }),
-      P.pXml(P.runXml(sub, { italic: true, sz: 18, color: '333333' }), { align: 'center', before: 0, after: 70, line: 235 })
-    ];
-
-    // 4-column compact table (2 signs per row: Img 1500 | Text 3733 | Img 1500 | Text 3733 = 10466 dxa)
-    const rows = [];
-    const hdrCell = (txt, w) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/></w:tcPr>${P.pXml(P.runXml(txt, { bold: true, sz: 18 }), { align: 'center', before: 20, after: 20, line: 220 })}</w:tc>`;
-    rows.push(
-      '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' +
-      hdrCell('Hinh', 1500) + hdrCell('Ma · Tieng Anh · Dich Tieng Viet', 3733) +
-      hdrCell('Hinh', 1500) + hdrCell('Ma · Tieng Anh · Dich Tieng Viet', 3733) +
-      '</w:tr>'
-    );
-
-    const makeSignCells = (s) => {
-      if (!s) {
-        return `<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>` +
-          `<w:tc><w:tcPr><w:tcW w:w="3733" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
-      }
-      const m = mediaMap[s.code];
-      const imgP = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 2.2) : P.pXml('', { after: 0 });
-      const stars = s.freq === 3 ? ' [Hay thi]' : '';
-      const txtPs = [
-        P.pXml(P.runXml(s.code + stars, { bold: true, sz: 18, color: '1e3a8a' }), { before: 15, after: 15, line: 220 }),
-        P.pXml(P.runXml(s.en, { bold: true, sz: 19 }), { before: 10, after: 20, line: 230 }),
-        P.pXml(P.runXml(s.vi, { italic: true, sz: 18, color: '333333' }), { before: 10, after: 15, line: 230 })
-      ].join('');
-      return `<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${imgP}</w:tc>` +
-        `<w:tc><w:tcPr><w:tcW w:w="3733" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${txtPs}</w:tc>`;
-    };
-
-    for (let i = 0; i < signs.length; i += 2) {
-      rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + makeSignCells(signs[i]) + makeSignCells(signs[i + 1] || null) + '</w:tr>');
-    }
-
-    body.push(
-      '<w:tbl><w:tblPr><w:tblW w:w="10466" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
-      '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="333333"/><w:left w:val="single" w:sz="6" w:color="333333"/>' +
-      '<w:bottom w:val="single" w:sz="6" w:color="333333"/><w:right w:val="single" w:sz="6" w:color="333333"/>' +
-      '<w:insideH w:val="single" w:sz="4" w:color="999999"/><w:insideV w:val="single" w:sz="4" w:color="999999"/></w:tblBorders>' +
-      '<w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="55" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="55" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
-      '<w:tblGrid><w:gridCol w:w="1500"/><w:gridCol w:w="3733"/><w:gridCol w:w="1500"/><w:gridCol w:w="3733"/></w:tblGrid>' +
-      rows.join('') + '</w:tbl>'
-    );
-    body.push(sectPrXml(1, false));
-
-    const zipFiles = [
-      { path: '[Content_Types].xml', text: P.buildContentTypesXml(false) },
-      { path: '_rels/.rels', text: P.buildRootRelsXml() },
-      { path: 'word/_rels/document.xml.rels', text: P.buildDocRelsXml(mediaList) },
-      { path: 'word/styles.xml', text: P.buildStylesXml() },
-      { path: 'word/footer1.xml', text: P.buildFooterXml('ENG-EXAM STUDIO · Bang Tra Cuu Song Ngu QCVN 41:2024') },
-      { path: 'word/document.xml', text: P.wrapDocumentXml(body.join('')) }
-    ];
-    mediaList.forEach((m) => zipFiles.push({ path: 'word/media/' + m.fileName, bytes: m.bytes }));
-
-    const blob = ZipEngine.buildStoreZip(zipFiles, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
-    const fname = `QCVN_BangTraCuu_SongNgu_${signs.length}Bien_${bwMode ? 'BW' : 'Mau'}_${stamp}.docx`;
-    downloadBlob(blob, fname);
-    ObsLogger.logActivity('QCVN_DOCX_FLASH', `Xuat ${fname} (${formatBytes(blob.size)})`);
-    return { fileName: fname, bytes: blob.size };
-  }
-
-  return { exportQuizDocx, exportBilingualFlashSheetDocx };
+  return { blackBarXml, formulaBoxXml, rasterizeSequentially, downloadBlob, formatBrandFooter, packDocxBlob, sectPrXml, exportQuizDocx };
 })();
 
 window.QcvnDocx = QcvnDocx;
@@ -7191,7 +8230,9 @@ window.QcvnDocx = QcvnDocx;
 
 /* === 12_ui_system.js === */
 /**
- * 12_ui_system.js - System Settings, AI Key Hub, Mobile 1-Click ZIP Updater, Backup/Restore & Health Check
+ * 12_ui_system.js - Zero-Setup First System Tab:
+ * Brand-Lock Anti-Photocopy, Mobile 1-Click ZIP Updater, Backup/Restore, Health Check,
+ * and Collapsible Optional Advanced Setup (GAS + AI Key Hub).
  */
 
 const UiSystem = (function () {
@@ -7205,67 +8246,49 @@ const UiSystem = (function () {
     main.innerHTML = `
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">1. Ket noi Backend Google Apps Script (0 Dong)</h3>
-          <span class="chip ${cfg.gasUrl ? 'chip-ok' : 'chip-warn'}">${cfg.gasUrl ? 'Da cau hinh' : 'Chua ket noi'}</span>
+          <h3 class="panel-title">1. Thuong Hieu Doc Quyen &amp; Chong Photocopy (Brand-Lock)</h3>
+          <span class="chip chip-ok">Luu rieng tren may nay · 0 lo len GitHub</span>
         </div>
-        <div class="form-grid cols-2">
-          <div class="field"><label>GAS Web App URL</label><input class="input" id="cfg-gas-url" value="${escHtml(cfg.gasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-          <div class="field"><label>Ma bao ve APP_KEY (luu rieng tren may nay)</label><input class="input" type="password" id="cfg-app-key" value="${escHtml(cfg.appKey)}" placeholder="Nhap APP_KEY da cai tren GAS" /></div>
-        </div>
-        <div class="toolbar" style="margin-top:10px">
-          <button type="button" class="btn btn-primary" data-act="sys_save_gas">Luu ket noi</button>
-          <button type="button" class="btn" data-act="sys_test_gas">Kiem tra Ping</button>
-          <button type="button" class="btn" data-act="sys_init_db">Khoi tao 7 bang &amp; Drive</button>
-          <button type="button" class="btn" data-act="sys_sync_full">Dong bo lai toan bo</button>
-        </div>
-        <div class="kpi-sub">Lan dong bo cuoi: ${escHtml(cfg.lastSyncTs || 'Chua dong bo')} &middot; Kho cuc bo: ${d.signQuestions.length} Bien bao, ${d.dictQuestions.length} Tu dien.</div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h3 class="panel-title">2. AI Key Hub (Xoay vong nhieu Gemini Key &amp; Tu do Model song)</h3>
-          <span class="chip chip-blue">Model uu tien: ${escHtml(cfg.aiPreferredModel || 'Tu dong do')}</span>
-        </div>
-        <div class="toolbar">
-          <input class="input input-grow" type="password" id="cfg-new-aikey" placeholder="Dan Gemini API Key moi..." />
-          <button type="button" class="btn btn-primary" data-act="sys_add_aikey">+ Them Key</button>
-          <button type="button" class="btn" data-act="sys_probe_ai">Do Model song</button>
-        </div>
-        <div class="toolbar">
-          ${keys.length ? keys.map((k, idx) => `
-            <span class="chip">Key #${idx + 1}: ${escHtml(AiKeyHub.maskKey(k))}
-              <button type="button" class="btn btn-sm" style="padding:0 5px;margin-left:4px" data-act="sys_del_aikey" data-idx="${idx}">x</button>
-            </span>`).join('') : '<span class="kpi-sub">Chua co Gemini API Key nao.</span>'}
+        <div class="field">
+          <label>Ten Thay/Co, Ten Lop hoac SDT/Zalo (tu dong in vao thanh tieu de den &amp; chan trang moi tep .DOCX)</label>
+          <div class="toolbar" style="margin:0">
+            <input class="input input-grow" id="sys-brand-text" value="${escHtml(cfg.brandText || '')}" placeholder="VD: Lop Tieng Anh Thay Tien - 09xx.xxx.xxx" />
+            <button type="button" class="btn btn-primary" data-act="sys_save_brand">Luu Thuong Hieu</button>
+          </div>
+          <label style="margin-top:6px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="sys-wm-chk" ${cfg.watermarkOn ? 'checked' : ''} data-chg="sys_toggle_wm" />
+            <span>Bat Watermark chu cheo nhat (#E2E8F0) tren nen moi trang .DOCX (em mat khi in phun, hien dam khi photocopy)</span>
+          </label>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">3. Mobile 1-Click Update tu tep .ZIP (Khong can giai nen)</h3>
-          <span class="chip chip-ok">Thuan JS DecompressionStream</span>
+          <h3 class="panel-title">2. Mobile 1-Click Update tu tep .ZIP (Khong can giai nen)</h3>
+          <span class="chip chip-ok">Phien ban ${escHtml(APP_CONFIG.VERSION)}</span>
         </div>
         <div class="form-grid cols-3" style="margin-bottom:8px">
-          <div class="field"><label>GitHub Owner</label><input class="input" id="cfg-gh-owner" value="${escHtml(cfg.ghOwner)}" placeholder="ten-tai-khoan-github" /></div>
-          <div class="field"><label>GitHub Repo</label><input class="input" id="cfg-gh-repo" value="${escHtml(cfg.ghRepo || 'eng-exam-studio')}" /></div>
+          <div class="field"><label>GitHub Owner</label><input class="input" id="cfg-gh-owner" value="${escHtml(cfg.ghOwner)}" placeholder="baigiaidenroi-com" /></div>
+          <div class="field"><label>GitHub Repo</label><input class="input" id="cfg-gh-repo" value="${escHtml(cfg.ghRepo || 'eng-exam-2k27')}" /></div>
           <div class="field"><label>Nhanh (Branch)</label><input class="input" id="cfg-gh-branch" value="${escHtml(cfg.ghBranch || 'main')}" /></div>
         </div>
         <div class="form-grid cols-2" style="margin-bottom:8px">
           <div class="field"><label>Ma PIN trien khai (GH_DEPLOY_PIN tren Vercel)</label><input class="input" type="password" id="upd-deploy-pin" placeholder="Nhap PIN bao ve /api/deploy" /></div>
-          <div class="field"><label>Token GitHub tam trong RAM (du phong, 0 luu o cung)</label><input class="input" type="password" id="upd-temp-token" placeholder="Chi dung neu chua cai GH_DEPLOY_TOKEN tren Vercel" /></div>
+          <div class="field"><label>Token GitHub tam trong RAM (du phong)</label><input class="input" type="password" id="upd-temp-token" placeholder="Bo trong neu da cai GH_DEPLOY_TOKEN tren Vercel" /></div>
         </div>
         <div class="toolbar">
           <input type="file" accept=".zip" class="input input-grow" data-chg="sys_zip_pick" />
           <button type="button" class="btn btn-primary" data-act="sys_zip_deploy" ${parsedZipState ? '' : 'disabled'}>Day 1 Commit len GitHub</button>
         </div>
         <div id="zip-inspect-box">
-          ${parsedZipState ? renderZipPreview(parsedZipState) : '<div class="kpi-sub">Chon tep .ZIP ban cap nhat moi de App tu giai nen trong RAM va soi HUONG_DAN_UPDATE.</div>'}
+          ${parsedZipState ? renderZipPreview(parsedZipState) : '<div class="kpi-sub">Chon tep .ZIP ban cap nhat moi de App tu giai nen trong RAM va day len Vercel.</div>'}
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">4. Phien ban PWA, Sao Luu &amp; Khoi Phuc (.ZIP)</h3>
-          <span class="chip chip-blue">${escHtml(APP_CONFIG.VERSION)}</span>
+          <h3 class="panel-title">3. Phien ban PWA, Sao Luu &amp; Khoi Phuc (.ZIP)</h3>
+          <span class="chip chip-blue">v${escHtml(APP_CONFIG.VERSION)}</span>
         </div>
         <div class="toolbar">
           <button type="button" class="btn" data-act="sys_check_ver">Kiem tra ban moi</button>
@@ -7282,16 +8305,54 @@ const UiSystem = (function () {
         </div>
       </div>
 
+      <details class="adv-details" ${(cfg.gasUrl || keys.length) ? '' : ''}>
+        <summary>
+          <span>&#x1F527; Cai Dat Nang Cao — Tuy Chon (Chi can bat neu muon tu nap PDF/AI hoac dong bo Google Sheets)</span>
+          <span class="chip ${cfg.gasUrl ? 'chip-ok' : ''}">${cfg.gasUrl ? 'GAS Da noi' : 'Khong bat buoc'} &middot; ${keys.length} AI Key</span>
+        </summary>
+        <div class="adv-details-body">
+          <div style="margin-bottom:14px">
+            <h4 style="margin:0 0 8px">A. Ket noi Backend Google Apps Script (Dong bo Kho rieng PC &harr; Mobile)</h4>
+            <div class="form-grid cols-2">
+              <div class="field"><label>GAS Web App URL</label><input class="input" id="cfg-gas-url" value="${escHtml(cfg.gasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+              <div class="field"><label>Ma bao ve APP_KEY</label><input class="input" type="password" id="cfg-app-key" value="${escHtml(cfg.appKey)}" placeholder="Nhap APP_KEY da cai tren GAS" /></div>
+            </div>
+            <div class="toolbar" style="margin-top:8px">
+              <button type="button" class="btn btn-primary" data-act="sys_save_gas">Luu ket noi</button>
+              <button type="button" class="btn" data-act="sys_test_gas">Kiem tra Ping</button>
+              <button type="button" class="btn" data-act="sys_init_db">Khoi tao 7 bang &amp; Drive</button>
+              <button type="button" class="btn" data-act="sys_sync_full">Dong bo lai toan bo</button>
+            </div>
+            <div class="kpi-sub">Lan dong bo cuoi: ${escHtml(cfg.lastSyncTs || 'Chua dong bo')} &middot; Kho rieng: ${d.signQuestions.length} Bien bao, ${d.dictQuestions.length} Tu dien.</div>
+          </div>
+
+          <div style="padding-top:12px;border-top:1px solid var(--border)">
+            <h4 style="margin:0 0 8px">B. AI Key Hub (Chi can khi boc de PDF/DOCX bang AI hoac tu sinh Tu dien)</h4>
+            <div class="toolbar">
+              <input class="input input-grow" type="password" id="cfg-new-aikey" placeholder="Dan Gemini API Key mien phi..." />
+              <button type="button" class="btn btn-primary" data-act="sys_add_aikey">+ Them Key</button>
+              <button type="button" class="btn" data-act="sys_probe_ai">Do Model song (${escHtml(cfg.aiPreferredModel || 'Auto')})</button>
+            </div>
+            <div class="toolbar" style="margin-bottom:0">
+              ${keys.length ? keys.map((k, idx) => `
+                <span class="chip">Key #${idx + 1}: ${escHtml(AiKeyHub.maskKey(k))}
+                  <button type="button" class="btn btn-sm" style="padding:0 5px;margin-left:4px" data-act="sys_del_aikey" data-idx="${idx}">x</button>
+                </span>`).join('') : '<span class="kpi-sub">Chua co Gemini API Key (Thu vien 254 bien bao QCVN van chay 100% khong can Key).</span>'}
+            </div>
+          </div>
+        </div>
+      </details>
+
       ${window.HealthBackup ? HealthBackup.renderHealthHtml(d) : ''}`;
   }
 
   function renderZipPreview(st) {
     return `
       <div class="panel" style="background:var(--surface-alt);margin:6px 0 0">
-        <div><strong>Tep da giai nen trong RAM:</strong> ${st.files.length} tep (da tu bo thu muc boc ngoai, 0 dinh secret cuc bo).</div>
+        <div><strong>Tep da giai nen trong RAM:</strong> ${st.files.length} tep.</div>
         <div style="margin-top:4px">
           <span class="chip ${st.needsBackend ? 'chip-warn' : 'chip-ok'}">
-            ${st.needsBackend ? 'CAN CAP NHAT BACKEND GAS THU CONG (Xem chi tiet ben duoi)' : '100% XONG NGAY TREN MOBILE - KHONG CAN DUNG GAS'}
+            ${st.needsBackend ? 'CAN CAP NHAT BACKEND GAS THU CONG' : '100% XONG NGAY TREN MOBILE - KHONG CAN DUNG GAS'}
           </span>
         </div>
         ${st.guideExcerpt ? `<pre style="font-size:11.5px;white-space:pre-wrap;background:#fff;padding:8px;border:1px solid var(--border);border-radius:5px;max-height:150px;overflow:auto">${escHtml(st.guideExcerpt)}</pre>` : ''}
@@ -7339,7 +8400,7 @@ const UiSystem = (function () {
     let sec = 35;
     const tick = () => {
       if (prog) {
-        prog.innerHTML = `<div class="chip chip-ok">Commit thanh cong (${escHtml(data.commit_sha.slice(0, 7))})! Dang cho Vercel build &amp; tu tai lai sau ${sec}s...</div>
+        prog.innerHTML = `<div class="chip chip-ok">Commit thanh cong (${escHtml(data.commit_sha.slice(0, 7))})! Tu tai lai sau ${sec}s...</div>
           <div class="progress-wrap"><div class="progress-fill" style="width:${Math.round(((35 - sec) / 35) * 100)}%"></div></div>`;
       }
       if (sec <= 0) { ApiSync.forceClearCacheAndReload(); return; }
@@ -7351,8 +8412,16 @@ const UiSystem = (function () {
 
   AppShell.registerRoute('system', render);
   AppShell.registerHandlers({
-    chg: { sys_zip_pick: async (el) => { const f = el.files && el.files[0]; if (f) await inspectSelectedZip(f); } },
+    chg: {
+      sys_zip_pick: async (el) => { const f = el.files && el.files[0]; if (f) await inspectSelectedZip(f); },
+      sys_toggle_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); AppShell.toast(el.checked ? 'Da bat Watermark chong photo!' : 'Da tat Watermark.', 'ok'); }
+    },
     act: {
+      sys_save_brand: () => {
+        const inp = document.getElementById('sys-brand-text');
+        saveLocalCfg({ brandText: inp ? inp.value.trim() : '' });
+        AppShell.toast('Da luu Thuong hieu Brand-Lock thanh cong!', 'ok');
+      },
       sys_save_gas: () => {
         saveLocalCfg({ gasUrl: document.getElementById('cfg-gas-url').value.trim(), appKey: document.getElementById('cfg-app-key').value.trim() });
         ObsLogger.logActivity('CFG_SAVE', 'Da luu cau hinh GAS URL & APP_KEY');
@@ -7564,7 +8633,7 @@ const HealthBackup = (function () {
       },
       {
         path: 'eng_exam_studio_backup.json',
-        text: JSON.stringify(Object.assign({}, data, { exportPresets: cfg.exportPresets || [] }), null, 2)
+        text: JSON.stringify(Object.assign({}, data, { exportPresets: cfg.exportPresets || [], brandText: cfg.brandText || '', qcvnPrintHistory: window.QcvnHistory ? QcvnHistory.loadHistory() : {} }), null, 2)
       }
     ];
     if (includeImages) {
@@ -7651,9 +8720,9 @@ const HealthBackup = (function () {
       }
     }
     if (blobs.length) await IDBStore.putMany('IMAGE_BLOBS', blobs);
-    if (Array.isArray(p.exportPresets) && p.exportPresets.length) {
-      saveLocalCfg({ exportPresets: p.exportPresets });
-    }
+    if (Array.isArray(p.exportPresets) && p.exportPresets.length) saveLocalCfg({ exportPresets: p.exportPresets });
+    if (p.brandText) saveLocalCfg({ brandText: p.brandText });
+    if (p.qcvnPrintHistory && window.QcvnHistory) QcvnHistory.saveHistory(p.qcvnPrintHistory);
 
     restorePreview = null;
     AppShell.closeModal();

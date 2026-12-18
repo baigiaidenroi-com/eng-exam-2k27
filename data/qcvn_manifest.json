@@ -1,12 +1,12 @@
 {
   "standard": "QCVN 41:2024/BGTVT",
-  "version": "2.2.0",
+  "version": "3.2.0",
   "groups": [
     {
       "id": "P",
       "name_vi": "Nhóm 1: Biển báo Cấm & Hết cấm",
       "name_en": "Prohibitory & End of Prohibition Signs",
-      "code_range": "P.101–P.140, DP.133–DP.135",
+      "code_range": "P.101–P.140, DP.133–DP.135 (Full 60)",
       "ready": true,
       "file": "data/qcvn_p.json",
       "color": "#dc2626",
@@ -37,7 +37,7 @@
       "id": "W",
       "name_vi": "Nhóm 2: Biển Nguy hiểm & Cảnh báo",
       "name_en": "Warning & Danger Signs",
-      "code_range": "W.201–W.247",
+      "code_range": "W.201–W.247 (Full 68)",
       "ready": true,
       "file": "data/qcvn_w.json",
       "color": "#d97706",
@@ -64,7 +64,7 @@
       "id": "R",
       "name_vi": "Nhóm 3: Biển Hiệu lệnh (Bắt buộc)",
       "name_en": "Mandatory & Regulatory Signs",
-      "code_range": "R.122, R.301–R.310, R.403–R.421",
+      "code_range": "R.122, R.301–R.421 (Full 42)",
       "ready": true,
       "file": "data/qcvn_r.json",
       "color": "#1d4ed8",
@@ -91,7 +91,7 @@
       "id": "I",
       "name_vi": "Nhóm 4: Biển Chỉ dẫn & Cao tốc",
       "name_en": "Informational & Expressway Signs",
-      "code_range": "I.401–I.449, IE.452–IE.474",
+      "code_range": "I.401–I.449, IE.452–IE.465 (Full 44)",
       "ready": true,
       "file": "data/qcvn_i.json",
       "color": "#0284c7",
@@ -114,7 +114,7 @@
       "id": "S",
       "name_vi": "Nhóm 5: Biển phụ & Thuyết minh",
       "name_en": "Supplementary Panels",
-      "code_range": "S.501–S.510",
+      "code_range": "S.501–S.510 (Full 14)",
       "ready": true,
       "file": "data/qcvn_s.json",
       "color": "#475569",
@@ -135,25 +135,59 @@
     },
     {
       "id": "PUB",
-      "name_vi": "Nhóm 6: Biển Công cộng & Trường học (Thi THCS)",
+      "name_vi": "Nhóm 6: Biển Công cộng & Trường học (FULL 200)",
       "name_en": "Public, School & Safety Signs",
-      "code_range": "PUB.01–PUB.26",
+      "code_range": "PUB.001–PUB.200 (10 tiểu nhóm × 20 biển)",
       "ready": true,
-      "file": "data/qcvn_pub.json",
+      "file": "data/qcvn_pub_1.json",
       "color": "#0f766e",
       "subs": [
         {
+          "id": "school_exam",
+          "label": "1. Trường học, Phòng thi & Thư viện (20)"
+        },
+        {
           "id": "prohibit_pub",
-          "label": "Biển Cấm nơi công cộng & trường học"
+          "label": "2. Cấm nơi Công cộng (20)"
         },
         {
-          "id": "safety_pub",
-          "label": "Cảnh báo an toàn, cháy nổ & khẩn cấp"
+          "id": "park_env",
+          "label": "3. Công viên, Hồ bơi & Môi trường (20)"
         },
         {
-          "id": "public_school",
-          "label": "Tiện ích trường học, môi trường & thông báo"
+          "id": "shop_dining",
+          "label": "4. Mua sắm, Nhà hàng & Dịch vụ (20)"
+        },
+        {
+          "id": "transit_airport",
+          "label": "5. Sân bay, Tàu điện & Du lịch (20)"
+        },
+        {
+          "id": "safety_hazard",
+          "label": "6. An toàn Điện, Cháy nổ & Hóa chất (20)"
+        },
+        {
+          "id": "workplace_ppe",
+          "label": "7. An toàn Lao động & Công trường (20)"
+        },
+        {
+          "id": "medical_hygiene",
+          "label": "8. Bệnh viện, Y tế & Vệ sinh (20)"
+        },
+        {
+          "id": "packaging_label",
+          "label": "9. Nhãn Bao bì, Thuốc & Thực phẩm (20)"
+        },
+        {
+          "id": "door_office",
+          "label": "10. Biển Cửa, Văn phòng & Đời sống (20)"
         }
+      ],
+      "files": [
+        "data/qcvn_pub_1.json",
+        "data/qcvn_pub_2.json",
+        "data/qcvn_pub_3.json",
+        "data/qcvn_pub_4.json"
       ]
     }
   ],
@@ -267,6 +301,77 @@
       "a": "S.501",
       "b": "S.502",
       "note": "S.501 có 2 mũi tên dọc (↑ 500m ↑) chỉ PHẠM VI kéo dài 500m; S.502 không có mũi tên (200m) chỉ KHOẢNG CÁCH còn 200m nữa mới tới."
+    },
+    {
+      "a": "P.136",
+      "b": "R.301a",
+      "note": "P.136 (tròn viền đỏ gạch chéo mũi tên thẳng) là CẤM ĐI THẲNG; R.301a (tròn xanh mũi tên trắng) là CHỈ ĐƯỢC ĐI THẲNG."
+    },
+    {
+      "a": "P.137",
+      "b": "R.301h",
+      "note": "P.137 (tròn viền đỏ gạch chéo) là CẤM RẼ TRÁI & RẼ PHẢI; R.301h (tròn xanh) là BẮT BUỘC RẼ TRÁI HOẶC RẼ PHẢI."
+    },
+    {
+      "a": "I.444",
+      "b": "W.229",
+      "note": "I.444 (vuông xanh hình máy bay) chỉ hướng ĐẾN SÂN BAY; W.229 (tam giác vàng hình máy bay) cảnh báo MÁY BAY BAY THẤP GÂY ỒN."
+    },
+    {
+      "a": "W.238",
+      "b": "IE.452",
+      "note": "W.238 (tam giác vàng) CẢNH BÁO sắp tới đường cao tốc; IE.452 (vuông xanh lá) báo BẮT ĐẦU đi vào đường cao tốc."
+    },
+    {
+      "a": "PUB.024",
+      "b": "PUB.025",
+      "note": "PUB.024 (No photography) CẤM hoàn toàn chụp ảnh; PUB.025 (No flash photography) VẪN ĐƯỢC chụp nhưng phải TẮT ĐÈN FLASH."
+    },
+    {
+      "a": "PUB.027",
+      "b": "PUB.054",
+      "note": "PUB.027 (No pets) CẤM mang chó vào; PUB.054 (Keep dogs on a leash) ĐƯỢC dắt chó vào NHƯNG PHẢI XÍCH DÂY."
+    },
+    {
+      "a": "PUB.045",
+      "b": "PUB.046",
+      "note": "PUB.045 là NƯỚC NÔNG (Shallow water — cấm nhảy cắm đầu); PUB.046 là NƯỚC SÂU (Deep water — nguy hiểm cho người không biết bơi)."
+    },
+    {
+      "a": "PUB.081",
+      "b": "PUB.082",
+      "note": "PUB.081 (Arrivals — máy bay hạ cánh) là GA ĐẾN; PUB.082 (Departures — máy bay cất cánh) là GA ĐI."
+    },
+    {
+      "a": "PUB.181",
+      "b": "PUB.182",
+      "note": "PUB.181 (PUSH) là ĐẨY cửa ra phía trước; PUB.182 (PULL) là KÉO cửa về phía mình."
+    },
+    {
+      "a": "PUB.168",
+      "b": "PUB.169",
+      "note": "PUB.168 (BEST BEFORE) là ngon nhất trước ngày (chất lượng); PUB.169 (USE BY) là hạn cuối an toàn, quá ngày TUYỆT ĐỐI không ăn/uống."
+    },
+    {
+      "a": "PUB.171",
+      "b": "PUB.172",
+      "note": "PUB.171 (Take 2 tablets after meals) là thuốc UỐNG sau ăn; PUB.172 (For external use only) là CHỈ DÙNG NGOÀI DA, cấm uống."
+    },
+    {
+      "a": "PUB.151",
+      "b": "PUB.152",
+      "note": "PUB.151 (Not drinking water) là nước KHÔNG uống được; PUB.152 (Drinking water) là nước sạch UỐNG ĐƯỢC."
+    },
+    {
+      "a": "PUB.110",
+      "b": "PUB.111",
+      "note": "PUB.110 (Emergency exit) là LỐI THOÁT HIỂM để chạy ra khỏi tòa nhà; PUB.111 (Fire assembly point) là ĐIỂM TẬP KẾT an toàn ngoài trời."
+    },
+    {
+      "a": "PUB.193",
+      "b": "PUB.194",
+      "note": "PUB.193 (Do not disturb) là KHÔNG LÀM PHIỀN; PUB.194 (Please make up room) là nhờ nhân viên DỌN PHÒNG."
     }
-  ]
+  ],
+  "formulas_file": "data/qcvn_formulas.json"
 }

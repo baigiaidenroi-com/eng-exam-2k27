@@ -1,0 +1,149 @@
+{
+  "master": {
+    "title": "BẢNG CÔNG THỨC NHẬN DIỆN NHANH 6 NHÓM BIỂN BÁO (HỌC 1 LẦN DÙNG CẢ ĐỜI)",
+    "rows": [
+      {
+        "shape": "TRÒN VIỀN ĐỎ (P)",
+        "meaning": "BIỂN CẤM",
+        "en_cue": "No + V-ing/N · Don't + V · mustn't / can't · be prohibited / banned / forbidden from V-ing · not allowed / permitted to V"
+      },
+      {
+        "shape": "TAM GIÁC VÀNG (W)",
+        "meaning": "CẢNH BÁO NGUY HIỂM",
+        "en_cue": "Caution / Danger / Beware of · Watch out / Look out for · Be careful · Slow down / Reduce speed · ... ahead"
+      },
+      {
+        "shape": "TRÒN NỀN XANH (R)",
+        "meaning": "HIỆU LỆNH BẮT BUỘC",
+        "en_cue": "must / have to + V · be required / obliged to V · ... ONLY · mandatory / compulsory · designated / reserved for"
+      },
+      {
+        "shape": "VUÔNG/CHỮ NHẬT XANH (I)",
+        "meaning": "CHỈ DẪN & TIỆN ÍCH",
+        "en_cue": "available / located nearby · permitted / allowed here · priority road · one-way · dead end / no through road"
+      },
+      {
+        "shape": "CHỮ NHẬT TRẮNG (S)",
+        "meaning": "BIỂN PHỤ THUYẾT MINH",
+        "en_cue": "applies only to ... · for [500m] (có 2 mũi tên) vs [200m] ahead (không mũi tên) · during [hours]"
+      },
+      {
+        "shape": "CÔNG CỘNG & TRƯỜNG HỌC (PUB)",
+        "meaning": "NỘI QUY & AN TOÀN",
+        "en_cue": "Keep off / Keep quiet / Out of order / Authorized staff only / Handle with care / Emergency exit"
+      }
+    ]
+  },
+  "groups": {
+    "P": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 1: BIỂN BÁO CẤM & HẾT CẤM (P / DP)",
+      "visual": "Hình tròn viền ĐỎ, nền TRẮNG, gạch chéo ĐỎ (riêng P.102 nền đỏ vạch trắng; P.130/P.131 nền xanh gạch đỏ; DP hết cấm nền trắng gạch ĐEN chéo).",
+      "structures": [
+        "No + V-ing / Danh từ  (VD: No parking / No entry / No overtaking)",
+        "Do not / Don't + V-nguyên mẫu  (VD: Do not enter / Don't turn left)",
+        "S + mustn't / cannot (can't) + V  (Lớp 6–7)",
+        "S + be NOT allowed / NOT permitted + to V  (Lớp 7–8)",
+        "S + be prohibited / banned / forbidden + from V-ing  (Lớp 8–9 thi vào 10)",
+        "Giới hạn: must not exceed / faster than / heavier than / taller than ...",
+        "Hết lệnh cấm (DP): End of ... / ... is permitted again / no longer applies"
+      ],
+      "blank_keywords": [
+        "mustn't",
+        "prohibited",
+        "exceed",
+        "End of"
+      ],
+      "trap_tip": "Bẫy kinh điển: Biển Cấm KHÔNG dùng 'must' hay 'have to' khẳng định (trừ 'must stop' ở trạm kiểm soát). Phân biệt P.130 (gạch X = cấm DỪNG & ĐỖ) vs P.131a (1 gạch = chỉ cấm ĐỖ)."
+    },
+    "W": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 2: BIỂN NGUY HIỂM & CẢNH BÁO (W)",
+      "visual": "Hình tam giác đều viền ĐỎ, nền VÀNG, hình vẽ ĐEN (riêng W.208 tam giác LỘN NGƯỢC = nhường đường; W.242 chữ X trắng viền đỏ = đường sắt).",
+      "structures": [
+        "Watch out for / Look out for / Beware of + N  (Coi chừng...)",
+        "Danger / Caution / Warning: + N / V-ing  (Nguy hiểm / Cẩn thận...)",
+        "There is a [hazard] ahead / coming up  (Phía trước có...)",
+        "Slow down / Reduce speed / Drive carefully / Proceed with caution",
+        "Be ready to stop / Yield to / Give way to ...  (Nhường đường)"
+      ],
+      "blank_keywords": [
+        "Beware of",
+        "ahead",
+        "Slow down",
+        "Give way"
+      ],
+      "trap_tip": "Bẫy kinh điển: Biển tam giác vàng CHỈ CẢNH BÁO để giảm tốc, KHÔNG có nghĩa là 'cấm' (prohibited/banned). VD: W.224 cảnh báo người đi bộ cắt ngang ≠ P.112 cấm người đi bộ."
+    },
+    "R": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 3: BIỂN HIỆU LỆNH BẮT BUỘC (R)",
+      "visual": "Hình tròn nền XANH DƯƠNG, hình vẽ TRẮNG (riêng R.122 STOP hình bát giác ĐỎ; nhóm làn đường R.403/R.412 hình chữ nhật xanh; R.420/421 khu dân cư nền trắng).",
+      "structures": [
+        "S + must / have to + V  (Bắt buộc phải làm gì)",
+        "S + be required / obliged / instructed + to V  (Được yêu cầu bắt buộc)",
+        "... ONLY / exclusively for / reserved for / dedicated to + N  (Chỉ dành riêng cho...)",
+        "Mandatory / Compulsory + N  (Điều bắt buộc)",
+        "Tốc độ tối thiểu (R.306): at least [60] km/h / minimum speed (≠ P.127 tối đa)"
+      ],
+      "blank_keywords": [
+        "must",
+        "required",
+        "ONLY",
+        "at least"
+      ],
+      "trap_tip": "Bẫy kinh điển: Phân biệt R.306 (tròn xanh = tốc độ TỐI THIỂU 'at least') vs P.127 (tròn viền đỏ = tốc độ TỐI ĐA 'maximum / must not exceed'). Gạch đỏ chéo trên biển xanh = HẾT hiệu lực."
+    },
+    "I": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 4: BIỂN CHỈ DẪN & CAO TỐC (I / IE)",
+      "visual": "Hình vuông hoặc chữ nhật nền XANH DƯƠNG (riêng Đường cao tốc IE nền XANH LÁ; I.401 đường ưu tiên hình THOI VÀNG).",
+      "structures": [
+        "[Service] is available / located nearby / ahead  (Có dịch vụ... gần đây)",
+        "You are allowed / permitted to ... here  (Được phép đỗ xe / quay đầu tại đây)",
+        "Priority road / Right of way / Priority over oncoming vehicles  (Được ưu tiên)",
+        "One-way street / Dead end / No through road / No outlet  (Đường một chiều / Đường cụt)",
+        "Expressway / Motorway begins / ends · Emergency stopping lane (SOS)"
+      ],
+      "blank_keywords": [
+        "available",
+        "permitted",
+        "Priority",
+        "Dead end"
+      ],
+      "trap_tip": "Bẫy kinh điển: I.407a (hình VUÔNG xanh = đường 1 chiều) ≠ R.301a (hình TRÒN xanh = chỉ được đi thẳng). I.408/I.409 nền xanh là ĐƯỢC PHÉP (đỗ xe/quay đầu), trái ngược biển tròn viền đỏ."
+    },
+    "S": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 5: BIỂN PHỤ & THUYẾT MINH (S)",
+      "visual": "Hình chữ nhật nền TRẮNG, viền ĐEN, chữ/hình ĐEN — luôn đặt ngay BÊN DƯỚI biển chính để bổ sung điều kiện.",
+      "structures": [
+        "Applies ONLY to + [vehicle / lane / time]  (Chỉ áp dụng cho...)",
+        "Có 2 mũi tên dọc (↑ 500m ↑): FOR 500m / along the next 500m (Phạm vi kéo dài)",
+        "KHÔNG có mũi tên (200m): 200m AHEAD / in 200m (Khoảng cách còn 200m nữa tới)",
+        "Mũi tên ngang (→ / ← →): to the right / in both directions (Hướng tác dụng)",
+        "Khung giờ (06h-09h): during rush hours / between ... and ... ONLY"
+      ],
+      "blank_keywords": [
+        "Applies ONLY to",
+        "FOR",
+        "AHEAD",
+        "during"
+      ],
+      "trap_tip": "Bẫy kinh điển: Phân biệt S.501 (có 2 mũi tên ↑ 500m ↑ = kéo dài SUỐT 500m) vs S.502 (chỉ ghi 200m = còn CÁCH 200m phía trước mới bắt đầu)."
+    },
+    "PUB": {
+      "title": "CÔNG THỨC NHẬN DIỆN NHÓM 6: BIỂN CÔNG CỘNG, TRƯỜNG HỌC & AN TOÀN (PUB)",
+      "visual": "Kết hợp chuẩn quốc tế ISO 7010 (Tròn đỏ = Cấm · Tam giác vàng = Cảnh báo · Tròn xanh = Bắt buộc bảo hộ · Vuông xanh lá = Thoát hiểm/Môi trường · Khung chữ = Thông báo/Nhãn mác).",
+      "structures": [
+        "Keep off / Keep out / Keep away from / Keep out of reach of ...",
+        "Out of order = broken = not working = temporarily unavailable",
+        "Staff only = Authorized personnel only = No unauthorized entry",
+        "Handle with care / Fragile / Keep dry / Keep refrigerated (Nhãn bao bì)",
+        "Switch off / Turn off / Save energy / Recycle / Wash hands"
+      ],
+      "blank_keywords": [
+        "Keep off",
+        "Out of order",
+        "Authorized",
+        "Fragile"
+      ],
+      "trap_tip": "Bẫy kinh điển đề Thi vào 10: 'Out of order' KHÔNG có nghĩa là 'lộn xộn' mà là 'ĐANG HỎNG'; 'Keep off the grass' = không giẫm lên cỏ; 'Flammable' = dễ cháy."
+    }
+  }
+}

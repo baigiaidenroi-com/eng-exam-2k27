@@ -3,8 +3,8 @@
     "code": "R.122",
     "group": "R",
     "sub": "priority_stop",
-    "vi": "Dừng lại (STOP)",
-    "en": "Stop and give way",
+    "vi": "DỪNG LẠI (STOP)",
+    "en": "STOP AND GIVE WAY",
     "freq": 3,
     "level": 1,
     "tpl": "R_STOP",
@@ -21,14 +21,19 @@
     "trap": "STOP (Bát giác đỏ) = Bắt buộc dừng lại hoàn toàn trước vạch dừng.",
     "confuse": [
       "P.129"
+    ],
+    "syn": [
+      "Come to a full stop",
+      "Halt and yield",
+      "Mandatory complete stop"
     ]
   },
   {
     "code": "R.303",
     "group": "R",
     "sub": "priority_stop",
-    "vi": "Nơi giao nhau chạy theo vòng xuyến",
-    "en": "Roundabout ahead — follow rotary direction",
+    "vi": "NƠI GIAO NHAU CHẠY THEO VÒNG XUYẾN",
+    "en": "ROUNDABOUT AHEAD — FOLLOW ROTARY DIRECTION",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -43,14 +48,19 @@
     ],
     "ans": "B",
     "trap": "Roundabout / traffic circle = Đi theo vòng xuyến (ngược chiều kim đồng hồ).",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Follow roundabout",
+      "Traffic circle — go counterclockwise",
+      "Rotary direction compulsory"
+    ]
   },
   {
     "code": "R.306",
     "group": "R",
     "sub": "priority_stop",
-    "vi": "Tốc độ tối thiểu cho phép (VD: 60 km/h)",
-    "en": "Minimum speed limit (e.g., 60 km/h)",
+    "vi": "TỐC ĐỘ TỐI THIỂU CHO PHÉP (VD: 60 KM/H)",
+    "en": "MINIMUM SPEED LIMIT (E.G., 60 KM/H)",
     "freq": 3,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -68,14 +78,19 @@
     "confuse": [
       "P.127",
       "R.307"
+    ],
+    "syn": [
+      "Drive at least 60 km/h",
+      "Minimum speed 60",
+      "Do not drive below 60 km/h"
     ]
   },
   {
     "code": "R.307",
     "group": "R",
     "sub": "priority_stop",
-    "vi": "Hết hạn chế tốc độ tối thiểu (VD: 60)",
-    "en": "End of minimum speed limit (e.g., 60)",
+    "vi": "HẾT HẠN CHẾ TỐC ĐỘ TỐI THIỂU (VD: 60)",
+    "en": "END OF MINIMUM SPEED LIMIT (E.G., 60)",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE_END",
@@ -93,14 +108,19 @@
     "confuse": [
       "R.306",
       "DP.134"
+    ],
+    "syn": [
+      "Minimum speed ends",
+      "60 km/h minimum lifted",
+      "May drive below 60 now"
     ]
   },
   {
     "code": "R.301a",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được đi thẳng",
-    "en": "Go straight ahead only",
+    "vi": "CÁC XE CHỈ ĐƯỢC ĐI THẲNG",
+    "en": "GO STRAIGHT AHEAD ONLY",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -118,14 +138,19 @@
     "confuse": [
       "R.301d",
       "R.301e"
+    ],
+    "syn": [
+      "Straight only",
+      "Must go ahead",
+      "No turning left or right"
     ]
   },
   {
     "code": "R.301b",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được rẽ phải (đặt sau ngã ba/tư)",
-    "en": "Turn right only",
+    "vi": "CÁC XE CHỈ ĐƯỢC RẼ PHẢI (ĐẶT SAU NGÃ BA/TƯ)",
+    "en": "TURN RIGHT ONLY",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -144,14 +169,19 @@
       "P.123b",
       "R.301c",
       "R.301d"
+    ],
+    "syn": [
+      "Right turn only",
+      "Must turn right",
+      "Compulsory right turn"
     ]
   },
   {
     "code": "R.301c",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được rẽ trái (đặt sau ngã ba/tư)",
-    "en": "Turn left only",
+    "vi": "CÁC XE CHỈ ĐƯỢC RẼ TRÁI (ĐẶT SAU NGÃ BA/TƯ)",
+    "en": "TURN LEFT ONLY",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -170,14 +200,19 @@
       "P.123a",
       "R.301b",
       "R.301e"
+    ],
+    "syn": [
+      "Left turn only",
+      "Must turn left",
+      "Compulsory left turn"
     ]
   },
   {
     "code": "R.301d",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được rẽ phải (đặt trước ngã ba/tư)",
-    "en": "Turn right ahead only",
+    "vi": "CÁC XE CHỈ ĐƯỢC RẼ PHẢI (ĐẶT TRƯỚC NGÃ BA/TƯ)",
+    "en": "TURN RIGHT AHEAD ONLY",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -195,14 +230,19 @@
     "confuse": [
       "R.301b",
       "P.123b"
+    ],
+    "syn": [
+      "Must turn right ahead",
+      "Mandatory right turn at junction",
+      "Turn right only ahead"
     ]
   },
   {
     "code": "R.301e",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được rẽ trái (đặt trước ngã ba/tư)",
-    "en": "Turn left ahead only",
+    "vi": "CÁC XE CHỈ ĐƯỢC RẼ TRÁI (ĐẶT TRƯỚC NGÃ BA/TƯ)",
+    "en": "TURN LEFT AHEAD ONLY",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -220,14 +260,19 @@
     "confuse": [
       "R.301c",
       "P.123a"
+    ],
+    "syn": [
+      "Must turn left ahead",
+      "Mandatory left turn at junction",
+      "Turn left only ahead"
     ]
   },
   {
     "code": "R.301f",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được đi thẳng và rẽ phải",
-    "en": "Go straight or turn right only",
+    "vi": "CÁC XE CHỈ ĐƯỢC ĐI THẲNG VÀ RẼ PHẢI",
+    "en": "GO STRAIGHT OR TURN RIGHT ONLY",
     "freq": 3,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -245,14 +290,19 @@
     "confuse": [
       "R.301g",
       "R.301h"
+    ],
+    "syn": [
+      "Ahead or right only",
+      "No left turn",
+      "Straight or turn right"
     ]
   },
   {
     "code": "R.301g",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được đi thẳng và rẽ trái",
-    "en": "Go straight or turn left only",
+    "vi": "CÁC XE CHỈ ĐƯỢC ĐI THẲNG VÀ RẼ TRÁI",
+    "en": "GO STRAIGHT OR TURN LEFT ONLY",
     "freq": 3,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -270,14 +320,19 @@
     "confuse": [
       "R.301f",
       "R.301h"
+    ],
+    "syn": [
+      "Ahead or left only",
+      "No right turn",
+      "Straight or turn left"
     ]
   },
   {
     "code": "R.301h",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Các xe chỉ được rẽ trái và rẽ phải",
-    "en": "Turn left or turn right only",
+    "vi": "CÁC XE CHỈ ĐƯỢC RẼ TRÁI VÀ RẼ PHẢI",
+    "en": "TURN LEFT OR TURN RIGHT ONLY",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -295,14 +350,19 @@
     "confuse": [
       "R.301a",
       "R.301f"
+    ],
+    "syn": [
+      "Left or right only",
+      "No going straight",
+      "Must turn left or right"
     ]
   },
   {
     "code": "R.302a",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Hướng phải đi vòng chướng ngại vật sang bên phải",
-    "en": "Keep right (Pass obstacle on the right)",
+    "vi": "HƯỚNG PHẢI ĐI VÒNG CHƯỚNG NGẠI VẬT SANG BÊN PHẢI",
+    "en": "KEEP RIGHT (PASS OBSTACLE ON THE RIGHT)",
     "freq": 3,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -320,14 +380,19 @@
     "confuse": [
       "R.302b",
       "R.302c"
+    ],
+    "syn": [
+      "Pass on the right",
+      "Stay right of divider",
+      "Keep to the right"
     ]
   },
   {
     "code": "R.302b",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Hướng phải đi vòng chướng ngại vật sang bên trái",
-    "en": "Keep left (Pass obstacle on the left)",
+    "vi": "HƯỚNG PHẢI ĐI VÒNG CHƯỚNG NGẠI VẬT SANG BÊN TRÁI",
+    "en": "KEEP LEFT (PASS OBSTACLE ON THE LEFT)",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -345,14 +410,19 @@
     "confuse": [
       "R.302a",
       "R.302c"
+    ],
+    "syn": [
+      "Pass on the left",
+      "Stay left of divider",
+      "Keep to the left"
     ]
   },
   {
     "code": "R.302c",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Hướng phải đi vòng chướng ngại vật (trái hoặc phải)",
-    "en": "Pass obstacle on either side",
+    "vi": "HƯỚNG PHẢI ĐI VÒNG CHƯỚNG NGẠI VẬT (TRÁI HOẶC PHẢI)",
+    "en": "PASS OBSTACLE ON EITHER SIDE",
     "freq": 1,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -370,14 +440,19 @@
     "confuse": [
       "R.302a",
       "R.302b"
+    ],
+    "syn": [
+      "Keep left or right",
+      "Pass on either side",
+      "Both sides permitted"
     ]
   },
   {
     "code": "R.308a",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Tuyến đường cầu vượt cắt qua (đi thẳng hoặc rẽ trái qua cầu vượt)",
-    "en": "Use overpass to turn left",
+    "vi": "TUYẾN ĐƯỜNG CẦU VƯỢT CẮT QUA (ĐI THẲNG HOẶC RẼ TRÁI QUA CẦU VƯỢT)",
+    "en": "USE OVERPASS TO TURN LEFT",
     "freq": 1,
     "level": 3,
     "tpl": "R_CIRCLE",
@@ -392,14 +467,19 @@
     ],
     "ans": "D",
     "trap": "overpass = cầu vượt (đi thẳng hoặc rẽ trái trên cầu vượt).",
-    "confuse": []
+    "confuse": [],
+    "syn": [
+      "Left turn via flyover",
+      "Use overpass loop",
+      "Ahead or left via overpass"
+    ]
   },
   {
     "code": "R.309",
     "group": "R",
     "sub": "mandatory_dir",
-    "vi": "Ấn còi",
-    "en": "Sound horn",
+    "vi": "ẤN CÒI",
+    "en": "SOUND HORN",
     "freq": 2,
     "level": 2,
     "tpl": "R_CIRCLE",
@@ -416,14 +496,19 @@
     "trap": "Biển tròn XANH hình kèn = Bắt buộc/hiệu lệnh Ấn còi (trái ngược P.128 Cấm còi).",
     "confuse": [
       "P.128"
+    ],
+    "syn": [
+      "Honk your horn",
+      "Use horn to warn",
+      "Mandatory horn signal"
     ]
   },
   {
     "code": "R.304",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Đường dành cho xe thô sơ (xe đạp)",
-    "en": "Route for non-motorized vehicles / bicycles",
+    "vi": "ĐƯỜNG DÀNH CHO XE THÔ SƠ (XE ĐẠP)",
+    "en": "ROUTE FOR NON-MOTORIZED VEHICLES / BICYCLES",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -441,14 +526,19 @@
     "confuse": [
       "P.110a",
       "R.305"
+    ],
+    "syn": [
+      "Bicycle track only",
+      "Cycle path",
+      "Non-motorized route only"
     ]
   },
   {
     "code": "R.305",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Đường dành cho người đi bộ",
-    "en": "Pedestrian path only",
+    "vi": "ĐƯỜNG DÀNH CHO NGƯỜI ĐI BỘ",
+    "en": "PEDESTRIAN PATH ONLY",
     "freq": 3,
     "level": 1,
     "tpl": "R_CIRCLE",
@@ -466,14 +556,19 @@
     "confuse": [
       "P.112",
       "R.304"
+    ],
+    "syn": [
+      "Footpath only",
+      "Walkway exclusively for pedestrians",
+      "No vehicles or bikes"
     ]
   },
   {
     "code": "R.310a",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Hướng đi phải theo cho các xe chở hàng nguy hiểm (rẽ phải)",
-    "en": "Mandatory route for dangerous goods vehicles",
+    "vi": "HƯỚNG ĐI PHẢI THEO CHO CÁC XE CHỞ HÀNG NGUY HIỂM (RẼ PHẢI)",
+    "en": "MANDATORY ROUTE FOR DANGEROUS GOODS VEHICLES",
     "freq": 1,
     "level": 3,
     "tpl": "R_CIRCLE",
@@ -490,14 +585,19 @@
     "trap": "Mandatory route for hazardous goods = Hướng bắt buộc cho xe chở hàng nguy hiểm.",
     "confuse": [
       "P.106c"
+    ],
+    "syn": [
+      "Hazmat trucks turn right",
+      "Dangerous cargo right only",
+      "Mandatory hazmat route"
     ]
   },
   {
     "code": "R.403a",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Đường dành cho xe ô tô",
-    "en": "Road reserved for cars / motor vehicles",
+    "vi": "ĐƯỜNG DÀNH CHO XE Ô TÔ",
+    "en": "ROAD RESERVED FOR CARS / MOTOR VEHICLES",
     "freq": 2,
     "level": 2,
     "tpl": "R_RECT",
@@ -515,14 +615,19 @@
     "confuse": [
       "P.103a",
       "R.404a"
+    ],
+    "syn": [
+      "Cars-only road",
+      "Motor vehicles exclusively",
+      "Reserved for cars"
     ]
   },
   {
     "code": "R.404a",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Hết đường dành cho xe ô tô",
-    "en": "End of road reserved for cars",
+    "vi": "HẾT ĐƯỜNG DÀNH CHO XE Ô TÔ",
+    "en": "END OF ROAD RESERVED FOR CARS",
     "freq": 2,
     "level": 2,
     "tpl": "R_RECT_END",
@@ -539,14 +644,19 @@
     "trap": "Biển chữ nhật xanh có gạch đỏ chéo = Hết đường dành riêng cho xe ô tô.",
     "confuse": [
       "R.403a"
+    ],
+    "syn": [
+      "Cars-only road ends",
+      "End of motor-vehicle road",
+      "Mixed traffic ahead"
     ]
   },
   {
     "code": "R.412a",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Làn đường dành riêng cho xe buýt",
-    "en": "Bus lane only",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE BUÝT",
+    "en": "BUS LANE ONLY",
     "freq": 3,
     "level": 1,
     "tpl": "R_RECT",
@@ -563,14 +673,19 @@
     "trap": "Bus lane only = Làn đường dành riêng cho xe buýt.",
     "confuse": [
       "P.107a"
+    ],
+    "syn": [
+      "Bus-only lane",
+      "Lane reserved for buses",
+      "Buses exclusively"
     ]
   },
   {
     "code": "R.412f",
     "group": "R",
     "sub": "dedicated",
-    "vi": "Làn đường dành riêng cho xe ô tô, mô tô, xe máy",
-    "en": "Dedicated lane for cars and motorbikes",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ, MÔ TÔ, XE MÁY",
+    "en": "DEDICATED LANE FOR CARS AND MOTORBIKES",
     "freq": 2,
     "level": 2,
     "tpl": "R_RECT",
@@ -587,14 +702,19 @@
     "trap": "Dedicated lane = Làn đường dành riêng (xe ô tô & xe máy).",
     "confuse": [
       "P.105"
+    ],
+    "syn": [
+      "Car & motorbike lane",
+      "Motorized two- & four-wheeler lane",
+      "Dedicated lane"
     ]
   },
   {
     "code": "R.411",
     "group": "R",
     "sub": "zone",
-    "vi": "Hướng đi trên mỗi làn đường phải theo",
-    "en": "Mandatory lane directions ahead",
+    "vi": "HƯỚNG ĐI TRÊN MỖI LÀN ĐƯỜNG PHẢI THEO",
+    "en": "MANDATORY LANE DIRECTIONS AHEAD",
     "freq": 3,
     "level": 2,
     "tpl": "R_RECT",
@@ -611,14 +731,19 @@
     "trap": "Mandatory lane directions = Hướng đi bắt buộc trên từng làn đường.",
     "confuse": [
       "R.301f"
+    ],
+    "syn": [
+      "Lane directions",
+      "Follow lane arrows",
+      "Required movement per lane"
     ]
   },
   {
     "code": "R.420",
     "group": "R",
     "sub": "zone",
-    "vi": "Bắt đầu khu đông dân cư",
-    "en": "Entering built-up / populated area",
+    "vi": "BẮT ĐẦU KHU ĐÔNG DÂN CƯ",
+    "en": "ENTERING BUILT-UP / POPULATED AREA",
     "freq": 3,
     "level": 2,
     "tpl": "R_ZONE",
@@ -635,14 +760,19 @@
     "trap": "Built-up / populated area = Bắt đầu khu đông dân cư (áp dụng tốc độ đô thị).",
     "confuse": [
       "R.421"
+    ],
+    "syn": [
+      "Urban area begins",
+      "Populated zone — lower speed",
+      "City limits start"
     ]
   },
   {
     "code": "R.421",
     "group": "R",
     "sub": "zone",
-    "vi": "Hết khu đông dân cư",
-    "en": "Leaving built-up / populated area",
+    "vi": "HẾT KHU ĐÔNG DÂN CƯ",
+    "en": "LEAVING BUILT-UP / POPULATED AREA",
     "freq": 3,
     "level": 2,
     "tpl": "R_ZONE_END",
@@ -659,6 +789,457 @@
     "trap": "Gạch đỏ chéo hình thành phố = Hết khu đông dân cư.",
     "confuse": [
       "R.420"
+    ],
+    "syn": [
+      "Urban area ends",
+      "Leaving populated zone",
+      "City speed limit ends"
+    ]
+  },
+  {
+    "code": "R.308b",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "TUYẾN ĐƯỜNG CẦU VƯỢT CẮT QUA (ĐI THẲNG HOẶC RẼ PHẢI QUA CẦU VƯỢT)",
+    "en": "GO STRAIGHT OR USE OVERPASS TO TURN RIGHT",
+    "syn": [
+      "Right turn via overpass",
+      "Use flyover to turn right",
+      "Mandatory overpass route"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "r_overpass_right",
+    "param": "",
+    "stem": "What does this mandatory sign guide drivers to do?",
+    "opts": [
+      "Make a U-turn under the bridge.",
+      "Stop before entering the right lane.",
+      "Only pedestrians may turn right here.",
+      "Go straight or take the overpass loop to turn right."
+    ],
+    "ans": "D",
+    "trap": "overpass / flyover = cầu vượt (rẽ phải qua cầu vượt).",
+    "confuse": [
+      "R.308a"
+    ]
+  },
+  {
+    "code": "R.310b",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HƯỚNG ĐI PHẢI THEO CHO XE CHỞ HÀNG NGUY HIỂM (ĐI THẲNG)",
+    "en": "DANGEROUS GOODS VEHICLES MUST GO STRAIGHT",
+    "syn": [
+      "Hazmat trucks straight only",
+      "Mandatory straight route for hazardous cargo",
+      "No turning for dangerous cargo"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "r_hazard_up",
+    "param": "",
+    "stem": "What must vehicles carrying dangerous goods do here?",
+    "opts": [
+      "They must continue straight ahead only.",
+      "They must turn left at the intersection.",
+      "They are banned from going straight.",
+      "They must stop and unload immediately."
+    ],
+    "ans": "A",
+    "trap": "Biển hiệu lệnh bắt buộc xe chở hàng nguy hiểm đi thẳng.",
+    "confuse": [
+      "R.310a",
+      "P.106c"
+    ]
+  },
+  {
+    "code": "R.310c",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HƯỚNG ĐI PHẢI THEO CHO XE CHỞ HÀNG NGUY HIỂM (RẼ TRÁI)",
+    "en": "DANGEROUS GOODS VEHICLES MUST TURN LEFT",
+    "syn": [
+      "Hazmat trucks turn left",
+      "Mandatory left route for dangerous cargo",
+      "Hazardous vehicles left only"
+    ],
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "r_hazard_left",
+    "param": "",
+    "stem": "What does this blue sign require?",
+    "opts": [
+      "All cars must turn left here.",
+      "Vehicles transporting dangerous goods must turn left.",
+      "Dangerous goods trucks cannot turn left.",
+      "Only fire engines may turn left."
+    ],
+    "ans": "B",
+    "trap": "Hướng bắt buộc rẽ trái cho xe chở hàng nguy hiểm.",
+    "confuse": [
+      "R.310a",
+      "R.310b"
+    ]
+  },
+  {
+    "code": "R.403b",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "ĐƯỜNG DÀNH CHO XE Ô TÔ VÀ XE MÁY",
+    "en": "ROAD RESERVED FOR CARS AND MOTORCYCLES",
+    "syn": [
+      "Cars and motorbikes only",
+      "Motor vehicles dedicated road",
+      "No bicycles or pedestrians"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "rect_car_moto",
+    "param": "",
+    "stem": "Who may use the road marked by this sign?",
+    "opts": [
+      "Only bicycles and handcarts.",
+      "Pedestrians and tourist buses only.",
+      "Cars and motorcycles exclusively.",
+      "Only heavy trucks and tractors."
+    ],
+    "ans": "C",
+    "trap": "Đường dành riêng cho ô tô và xe máy (cấm xe thô sơ, người đi bộ).",
+    "confuse": [
+      "R.403a",
+      "R.404b",
+      "P.105"
+    ]
+  },
+  {
+    "code": "R.403c",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "ĐƯỜNG DÀNH CHO XE BUÝT",
+    "en": "ROAD RESERVED EXCLUSIVELY FOR BUSES",
+    "syn": [
+      "Bus-only road",
+      "Buses exclusively",
+      "No private cars allowed"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "rect_bus",
+    "param": "",
+    "stem": "What does this rectangular blue sign indicate?",
+    "opts": [
+      "Buses are forbidden to enter.",
+      "A bus repair garage is ahead.",
+      "Cars may park along this road.",
+      "This entire road is reserved for buses only."
+    ],
+    "ans": "D",
+    "trap": "Bus-only road = Đường dành riêng cho xe buýt.",
+    "confuse": [
+      "R.412a",
+      "R.404c"
+    ]
+  },
+  {
+    "code": "R.403d",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "ĐƯỜNG DÀNH CHO XE Ô TÔ CON",
+    "en": "ROAD RESERVED FOR PASSENGER CARS ONLY",
+    "syn": [
+      "Passenger cars only",
+      "Private cars dedicated road",
+      "No trucks or buses"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "r_sedan_only",
+    "param": "",
+    "stem": "Which vehicles are allowed on this road?",
+    "opts": [
+      "Passenger cars only.",
+      "Heavy trucks and trailers only.",
+      "Bicycles and pedestrians only.",
+      "All motorbikes and buses."
+    ],
+    "ans": "A",
+    "trap": "Biển xanh hình ô tô con (sedan) = Đường dành riêng cho xe ô tô con.",
+    "confuse": [
+      "R.403a"
+    ]
+  },
+  {
+    "code": "R.404b",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT ĐƯỜNG DÀNH CHO XE Ô TÔ VÀ XE MÁY",
+    "en": "END OF ROAD RESERVED FOR CARS AND MOTORCYCLES",
+    "syn": [
+      "Car & motorbike road ends",
+      "Shared traffic ahead",
+      "Dedicated road finishes"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "rect_car_moto",
+    "param": "",
+    "stem": "What does this sign with a red slash mean?",
+    "opts": [
+      "Cars and motorbikes are banned ahead.",
+      "The dedicated road for cars and motorcycles ends here.",
+      "A new expressway for motorbikes starts.",
+      "Parking is forbidden for cars and motorbikes."
+    ],
+    "ans": "B",
+    "trap": "Gạch đỏ chéo = Hết đường dành riêng cho xe ô tô và xe máy.",
+    "confuse": [
+      "R.403b"
+    ]
+  },
+  {
+    "code": "R.404c",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT ĐƯỜNG DÀNH CHO XE BUÝT",
+    "en": "END OF BUS-ONLY ROAD",
+    "syn": [
+      "Bus road ends",
+      "End of bus priority route",
+      "Normal traffic resumes"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "rect_bus",
+    "param": "",
+    "stem": "What does this sign show?",
+    "opts": [
+      "Buses must stop immediately.",
+      "A bus lane starts right ahead.",
+      "The road reserved exclusively for buses ends here.",
+      "Buses cannot turn left ahead."
+    ],
+    "ans": "C",
+    "trap": "End of bus-only road = Hết đường dành riêng cho xe buýt.",
+    "confuse": [
+      "R.403c"
+    ]
+  },
+  {
+    "code": "R.412b",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ CON",
+    "en": "DEDICATED LANE FOR PASSENGER CARS",
+    "syn": [
+      "Car lane only",
+      "Lane reserved for cars",
+      "Passenger cars only lane"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r_lane_car",
+    "param": "",
+    "stem": "Which lane rule does this sign enforce?",
+    "opts": [
+      "Passenger cars cannot enter this lane.",
+      "Trucks must drive in this lane.",
+      "Bicycles have priority in this lane.",
+      "This specific lane is reserved for passenger cars."
+    ],
+    "ans": "D",
+    "trap": "Làn đường dành riêng cho xe ô tô con.",
+    "confuse": [
+      "R.412c",
+      "R.412d"
+    ]
+  },
+  {
+    "code": "R.412c",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE Ô TÔ TẢI",
+    "en": "DEDICATED LANE FOR TRUCKS / LORRIES",
+    "syn": [
+      "Truck lane only",
+      "Lorries must use this lane",
+      "Lane reserved for trucks"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r_lane_truck",
+    "param": "",
+    "stem": "Who is this lane designated for?",
+    "opts": [
+      "Trucks and cargo lorries.",
+      "Bicycles and mopeds.",
+      "Pedestrians walking along the highway.",
+      "Taxis and passenger cars only."
+    ],
+    "ans": "A",
+    "trap": "Truck lane only = Làn đường dành riêng cho xe ô tô tải.",
+    "confuse": [
+      "P.106a",
+      "R.412b"
+    ]
+  },
+  {
+    "code": "R.412d",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE MÔ TÔ (XE MÁY)",
+    "en": "DEDICATED LANE FOR MOTORCYCLES",
+    "syn": [
+      "Motorbike lane only",
+      "Motorcycle-only lane",
+      "Lane reserved for motorbikes"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r_lane_moto",
+    "param": "",
+    "stem": "What does this blue lane sign mean?",
+    "opts": [
+      "Motorcycles are prohibited from entering.",
+      "This lane is reserved exclusively for motorcycles.",
+      "Motorbikes must park along the curb.",
+      "Cars must overtake motorbikes here."
+    ],
+    "ans": "B",
+    "trap": "Motorcycle lane only = Làn đường dành riêng cho xe máy (mô tô).",
+    "confuse": [
+      "P.104",
+      "R.412e"
+    ]
+  },
+  {
+    "code": "R.412e",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE ĐẠP / XE THÔ SƠ",
+    "en": "DEDICATED LANE FOR BICYCLES",
+    "syn": [
+      "Bicycle lane only",
+      "Cycle lane",
+      "Lane reserved for cyclists"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "r_lane_bike",
+    "param": "",
+    "stem": "What does this rectangular blue bicycle sign indicate?",
+    "opts": [
+      "Cycling is prohibited in this area.",
+      "Beware of cyclists crossing the highway.",
+      "This lane is reserved exclusively for bicycles and non-motorized vehicles.",
+      "A bicycle parking station is ahead."
+    ],
+    "ans": "C",
+    "trap": "Cycle lane / Bike lane = Làn đường dành riêng cho xe đạp.",
+    "confuse": [
+      "P.110a",
+      "W.226"
+    ]
+  },
+  {
+    "code": "R.412g",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "LÀN ĐƯỜNG DÀNH RIÊNG CHO XE MÁY VÀ XE ĐẠP",
+    "en": "DEDICATED LANE FOR MOTORCYCLES AND BICYCLES",
+    "syn": [
+      "Motorbikes & bikes lane",
+      "Two-wheeler lane",
+      "Shared lane for motos & cyclists"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "r_lane_moto_bike",
+    "param": "",
+    "stem": "Which vehicles should travel in this lane?",
+    "opts": [
+      "Heavy trucks and city buses.",
+      "Cars and taxis only.",
+      "Pedestrians only.",
+      "Motorcycles and bicycles."
+    ],
+    "ans": "D",
+    "trap": "Làn hỗn hợp dành riêng cho xe máy và xe đạp (rất phổ biến ở TP.HCM).",
+    "confuse": [
+      "R.412d",
+      "R.412e"
+    ]
+  },
+  {
+    "code": "R.412i",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "HẾT LÀN ĐƯỜNG DÀNH RIÊNG (R.412I–P)",
+    "en": "END OF DEDICATED VEHICLE LANE",
+    "syn": [
+      "Dedicated lane ends",
+      "Bus/vehicle lane finishes",
+      "Merge back into general traffic"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "r_lane_bus_end",
+    "param": "",
+    "stem": "What does a dedicated lane sign crossed by a red diagonal line mean?",
+    "opts": [
+      "The dedicated lane for that vehicle type ends here.",
+      "That vehicle type is banned from the whole city.",
+      "A new dedicated lane begins right ahead.",
+      "Vehicles must stop completely."
+    ],
+    "ans": "A",
+    "trap": "Gạch đỏ chéo trên biển làn đường (R.412i–p) = HẾT làn đường dành riêng.",
+    "confuse": [
+      "R.412a"
+    ]
+  },
+  {
+    "code": "R.415",
+    "group": "R",
+    "sub": "zone",
+    "vi": "BIỂN GỘP LÀN ĐƯỜNG THEO PHƯƠNG TIỆN",
+    "en": "COMBINED LANE ALLOCATION BY VEHICLE TYPE",
+    "syn": [
+      "Lane assignment by vehicle",
+      "Cars left / Motorbikes right",
+      "Vehicle lane separation"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "r_gantry_lanes",
+    "param": "",
+    "stem": "What does this wide blue overhead sign show?",
+    "opts": [
+      "All vehicles may drive in any lane they like.",
+      "Which specific vehicle types are assigned to each road lane.",
+      "Maximum height limits for bridges.",
+      "Parking spots reserved for different cars."
+    ],
+    "ans": "B",
+    "trap": "Biển gộp phân làn theo phương tiện (R.415 — cực phổ biến trên đại lộ VN).",
+    "confuse": [
+      "R.411",
+      "P.127c"
     ]
   }
 ]

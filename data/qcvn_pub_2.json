@@ -1,0 +1,1426 @@
+[
+  {
+    "code": "PUB.051",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CHỈ BỎ RÁC HỮU CƠ DỄ PHÂN HỦY",
+    "en": "ORGANIC / COMPOST WASTE ONLY",
+    "syn": [
+      "Food scraps only",
+      "Biodegradable waste",
+      "No plastic in this bin"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_leaf",
+    "param": "COMPOST|ORGANIC|WASTE ONLY",
+    "stem": "What should you put into a bin with this green label?",
+    "opts": [
+      "Old batteries and broken smartphones.",
+      "Plastic shopping bags and glass bottles.",
+      "Food scraps, fruit peels, and natural biodegradable waste.",
+      "Metal cans and aluminum foil."
+    ],
+    "ans": "C",
+    "trap": "Organic / Compost waste = Rác hữu cơ (vỏ trái cây, thức ăn thừa).",
+    "confuse": [
+      "PUB.050",
+      "PUB.052"
+    ]
+  },
+  {
+    "code": "PUB.052",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CHỈ BỎ CHAI NHỰA VÀ LON KIM LOẠI",
+    "en": "PLASTIC BOTTLES AND CANS ONLY",
+    "syn": [
+      "Plastics & metal cans",
+      "Recyclable containers only",
+      "No paper or food waste"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_trash",
+    "param": "RECYCLE|PLASTIC &|CANS ONLY",
+    "stem": "Which items belong in this recycling container?",
+    "opts": [
+      "Wet tissues and leftover noodles.",
+      "Old newspapers and cardboard boxes.",
+      "Broken ceramic plates and tree branches.",
+      "Empty plastic bottles and aluminum drink cans."
+    ],
+    "ans": "D",
+    "trap": "Plastic & cans only = Chỉ bỏ nhựa và lon kim loại.",
+    "confuse": [
+      "PUB.050",
+      "PUB.051"
+    ]
+  },
+  {
+    "code": "PUB.053",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "TIẾT KIỆM NƯỚC — KHÓA VÒI SAU KHI DÙNG",
+    "en": "SAVE WATER — TURN OFF THE TAP",
+    "syn": [
+      "Conserve water",
+      "Do not waste water",
+      "Close faucet tightly"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_drop",
+    "param": "SAVE WATER|TURN OFF|THE TAP",
+    "stem": "What does this sign above a sink remind people to do?",
+    "opts": [
+      "Close the tap tightly after use so water is not wasted.",
+      "Leave the water running to clean the sink.",
+      "Do not drink water from this building.",
+      "Wash your car in the school yard."
+    ],
+    "ans": "A",
+    "trap": "Turn off the tap = Khóa vòi nước; Save water = Tiết kiệm nước.",
+    "confuse": [
+      "PUB.011"
+    ]
+  },
+  {
+    "code": "PUB.054",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "PHẢI XÍCH CHÓ KHI DẮT ĐI DẠO",
+    "en": "KEEP DOGS ON A LEASH",
+    "syn": [
+      "Dogs must be on a lead",
+      "Leash required",
+      "Do not let dogs run loose"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_animal",
+    "param": "PARK RULE|KEEP DOGS|ON A LEASH",
+    "stem": "What rule must dog owners follow in this park?",
+    "opts": [
+      "Dogs are completely prohibited from entering the park.",
+      "Dogs are allowed, but owners must keep them on a leash.",
+      "Dogs should run freely without collars.",
+      "Free dog leashes are given at the exit."
+    ],
+    "ans": "B",
+    "trap": "Bẫy hay thi: Keep dogs ON A LEASH = Vẫn được dắt chó vào NHƯNG PHẢI XÍCH DÂY (khác PUB.027 cấm chó).",
+    "confuse": [
+      "PUB.027",
+      "PUB.055"
+    ]
+  },
+  {
+    "code": "PUB.055",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "THU DỌN CHẤT THẢI CỦA THÚ CƯNG",
+    "en": "CLEAN UP AFTER YOUR PET",
+    "syn": [
+      "Scoop the poop",
+      "Pick up dog waste",
+      "Keep paths clean"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_trash",
+    "param": "PET OWNERS|CLEAN UP|AFTER PET",
+    "stem": "What responsibility do pet owners have in this park?",
+    "opts": [
+      "Give their dogs a bath in the park fountain.",
+      "Leave their pets outside the park fence.",
+      "Pick up and dispose of their pet's waste properly.",
+      "Feed stray dogs near the playground."
+    ],
+    "ans": "C",
+    "trap": "Clean up after your pet = Dọn sạch chất thải của thú cưng.",
+    "confuse": [
+      "PUB.054"
+    ]
+  },
+  {
+    "code": "PUB.056",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "TẮM TRÁNG TRƯỚC KHI XUỐNG HỒ BƠI",
+    "en": "SHOWER BEFORE ENTERING THE POOL",
+    "syn": [
+      "Rinse off first",
+      "Pool hygiene rule",
+      "Take a shower before swimming"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_drop",
+    "param": "POOL RULE|SHOWER BEFORE|SWIMMING",
+    "stem": "What must swimmers do before getting into the swimming pool?",
+    "opts": [
+      "Eat a full meal right beside the pool.",
+      "Jump straight into the water with street shoes on.",
+      "Dry off with a towel before swimming.",
+      "Take a quick shower to keep the pool water clean."
+    ],
+    "ans": "D",
+    "trap": "Shower before entering = Tắm tráng trước khi xuống hồ.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.057",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "TRẺ EM PHẢI CÓ NGƯỜI LỚN TRÔNG COI",
+    "en": "CHILDREN MUST BE SUPERVISED BY ADULTS",
+    "syn": [
+      "Adult supervision required",
+      "Do not leave children unattended",
+      "Accompanied by an adult"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_info",
+    "param": "SAFETY RULE|CHILDREN MUST|BE SUPERVISED",
+    "stem": "What does this playground or pool sign require?",
+    "opts": [
+      "An adult must watch over children at all times here.",
+      "Children under 12 are completely banned from this area.",
+      "Adults are not allowed to enter the playground.",
+      "Teachers will babysit children free of charge."
+    ],
+    "ans": "A",
+    "trap": "be supervised by adults = có người lớn đi kèm và trông coi.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.058",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "CÓ NHÂN VIÊN CỨU HỘ ĐANG TRỰC",
+    "en": "LIFEGUARD ON DUTY",
+    "syn": [
+      "Supervised swimming area",
+      "Rescue staff present",
+      "Safe guarded zone"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_water",
+    "param": "BEACH / POOL|LIFEGUARD|ON DUTY",
+    "stem": "What does 'LIFEGUARD ON DUTY' at a beach mean?",
+    "opts": [
+      "The beach is closed because of a storm.",
+      "A trained lifeguard is present to watch swimmers and help in emergencies.",
+      "You must pay a lifeguard before entering the water.",
+      "Swimming is prohibited today."
+    ],
+    "ans": "B",
+    "trap": "Lifeguard on duty = Có nhân viên cứu hộ đang túc trực.",
+    "confuse": [
+      "PUB.044"
+    ]
+  },
+  {
+    "code": "PUB.059",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "KHÔNG MANG ĐỒ THỦY TINH VÀO KHU HỒ BƠI",
+    "en": "NO GLASS CONTAINERS IN POOL AREA",
+    "syn": [
+      "No glass bottles",
+      "Plastic containers only",
+      "Glass prohibited near pool"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_cup",
+    "param": "NO GLASS BY POOL",
+    "stem": "Why are glass bottles forbidden around the swimming pool?",
+    "opts": [
+      "Glass bottles float away in the water.",
+      "Drinking water is banned near the pool.",
+      "Broken glass can seriously cut bare feet around the pool.",
+      "Only glass cups are sold at the pool bar."
+    ],
+    "ans": "C",
+    "trap": "No glass containers = Cấm chai/ly thủy tinh (tránh vỡ gây đứt chân).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.060",
+    "group": "PUB",
+    "sub": "park_env",
+    "vi": "BẢO VỆ THIÊN NHIÊN — CHỈ ĐI TRÊN LỐI MÒN",
+    "en": "PROTECT WILDLIFE — STAY ON THE TRAIL",
+    "syn": [
+      "Keep to marked paths",
+      "Do not leave the trail",
+      "Protect forest plants"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_leaf",
+    "param": "ECO RESERVE|STAY ON|THE TRAIL",
+    "stem": "What does this nature reserve sign ask hikers to do?",
+    "opts": [
+      "Cut new shortcuts through the thick bushes.",
+      "Collect wild insects and rare leaves.",
+      "Drive motorbikes along the forest streams.",
+      "Walk only on the marked path to protect plants and wildlife."
+    ],
+    "ans": "D",
+    "trap": "Stay on the trail / marked path = Chỉ đi trên đường mòn quy định.",
+    "confuse": [
+      "PUB.041"
+    ]
+  },
+  {
+    "code": "PUB.061",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "ĐANG MỞ CỬA ĐÓN KHÁCH",
+    "en": "OPEN — COME IN",
+    "syn": [
+      "Open for business",
+      "Welcome — We are open",
+      "Shop is open now"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_info",
+    "param": "WELCOME|WE ARE|OPEN",
+    "stem": "What does this sign hanging on a shop door tell customers?",
+    "opts": [
+      "The store is open and welcoming customers inside.",
+      "The shop will remain closed until next week.",
+      "Only staff members may enter through this door.",
+      "All items inside are currently sold out."
+    ],
+    "ans": "A",
+    "trap": "Open = Đang mở cửa phục vụ.",
+    "confuse": [
+      "PUB.062"
+    ]
+  },
+  {
+    "code": "PUB.062",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "XIN LỖI, CỬA HÀNG ĐÃ ĐÓNG CỬA",
+    "en": "SORRY, WE ARE CLOSED",
+    "syn": [
+      "Closed now",
+      "Shop is closed",
+      "Come back during opening hours"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_clock",
+    "param": "SORRY|WE ARE|CLOSED",
+    "stem": "What does this door sign tell shoppers?",
+    "opts": [
+      "The store is having a midnight sale right now.",
+      "The shop is currently closed and not serving customers.",
+      "You can push the door hard to go inside.",
+      "Customers must wait inside the store."
+    ],
+    "ans": "B",
+    "trap": "Closed = Đã đóng cửa.",
+    "confuse": [
+      "PUB.061",
+      "PUB.077"
+    ]
+  },
+  {
+    "code": "PUB.063",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "ĐANG HỎNG / NGỪNG HOẠT ĐỘNG",
+    "en": "OUT OF ORDER",
+    "syn": [
+      "Broken",
+      "Not working",
+      "Malfunctioning",
+      "Temporarily unavailable"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_stop_hand",
+    "param": "NOTICE|OUT OF|ORDER",
+    "stem": "What does an 'OUT OF ORDER' sign on an elevator or vending machine mean?",
+    "opts": [
+      "The machine is working faster than normal.",
+      "The items inside are neatly organized in order.",
+      "The machine is broken and cannot be used at the moment.",
+      "You must stand in a straight line to use it."
+    ],
+    "ans": "C",
+    "trap": "Out of order = broken = not working = Đang bị hỏng (cực hay ra thi lớp 9).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.064",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "CHỈ NHẬN TIỀN MẶT — KHÔNG NHẬN THẺ",
+    "en": "CASH ONLY — NO CREDIT CARDS",
+    "syn": [
+      "Pay by cash only",
+      "Cards not accepted",
+      "No electronic payment"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_cash",
+    "param": "PAYMENT|CASH ONLY|NO CARDS",
+    "stem": "How must customers pay at a shop displaying this sign?",
+    "opts": [
+      "By credit card or bank transfer only.",
+      "They can take items now and pay next month.",
+      "By scanning a mobile QR code only.",
+      "With physical cash because cards are not accepted."
+    ],
+    "ans": "D",
+    "trap": "Cash only = Chỉ thanh toán bằng tiền mặt.",
+    "confuse": [
+      "PUB.065"
+    ]
+  },
+  {
+    "code": "PUB.065",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "CHẤP NHẬN THANH TOÁN THẺ & VÍ ĐIỆN TỬ",
+    "en": "CREDIT CARDS & E-WALLETS ACCEPTED",
+    "syn": [
+      "Card payment welcome",
+      "Cashless payment available",
+      "Pay by card here"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_card",
+    "param": "PAYMENT|CARDS|ACCEPTED",
+    "stem": "What does this sign at the cashier mean?",
+    "opts": [
+      "Customers can pay using credit cards or digital wallets.",
+      "Cash is strictly forbidden at this store.",
+      "All credit cards get a 90% discount automatically.",
+      "The card reader machine is currently broken."
+    ],
+    "ans": "A",
+    "trap": "Cards accepted = Chấp nhận thanh toán thẻ.",
+    "confuse": [
+      "PUB.064"
+    ]
+  },
+  {
+    "code": "PUB.066",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "MUA MỘT TẶNG MỘT MIỄN PHÍ",
+    "en": "BUY ONE GET ONE FREE (BOGO)",
+    "syn": [
+      "2 for the price of 1",
+      "One free item with every purchase",
+      "Special 1+1 offer"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_sale",
+    "param": "SPECIAL OFFER|BUY 1 GET 1|FREE",
+    "stem": "What deal is offered by this store promotion sign?",
+    "opts": [
+      "You must pay double for every single item.",
+      "When you buy one item, you receive a second one at no extra cost.",
+      "Everything in the store is completely free today.",
+      "You only get a discount if you buy ten items."
+    ],
+    "ans": "B",
+    "trap": "Buy 1 get 1 free = 2 for the price of 1 = Mua 1 tặng 1.",
+    "confuse": [
+      "PUB.067"
+    ]
+  },
+  {
+    "code": "PUB.067",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "GIẢM GIÁ MỘT NỬA — GIẢM 50%",
+    "en": "HALF PRICE SALE — 50% OFF",
+    "syn": [
+      "50% discount",
+      "Pay only half the original price",
+      "Big clearance sale"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_sale",
+    "param": "BIG SALE|50% OFF|HALF PRICE",
+    "stem": "If a shirt originally costs $20, how much do you pay during this sale?",
+    "opts": [
+      "$20 because there is no discount on shirts.",
+      "$15 because the price drops by 25%.",
+      "$10 because items are reduced by half (50% off).",
+      "$30 because prices increased by 50%."
+    ],
+    "ans": "C",
+    "trap": "50% off = Half price = Giảm một nửa giá gốc.",
+    "confuse": [
+      "PUB.066"
+    ]
+  },
+  {
+    "code": "PUB.068",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "VUI LÒNG XẾP HÀNG TẠI ĐÂY",
+    "en": "PLEASE QUEUE HERE / WAIT IN LINE",
+    "syn": [
+      "Form a single line",
+      "Stand in line here",
+      "Do not jump the queue"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_queue",
+    "param": "PLEASE|QUEUE|HERE",
+    "stem": "What does this sign near a ticket counter instruct customers to do?",
+    "opts": [
+      "Walk directly to the front without waiting.",
+      "Sit down outside the building until called.",
+      "Leave your shopping cart at the entrance.",
+      "Stand neatly in line at this spot to wait your turn."
+    ],
+    "ans": "D",
+    "trap": "Queue (Anh-Anh) = Wait in line (Anh-Mỹ) = Xếp hàng.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.069",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "QUẦY TỰ PHỤC VỤ",
+    "en": "SELF-SERVICE COUNTER",
+    "syn": [
+      "Serve yourself",
+      "No table service",
+      "Order and collect at counter"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_cup",
+    "param": "CAFETERIA|SELF|SERVICE",
+    "stem": "What does 'SELF-SERVICE' mean in a cafeteria or gas station?",
+    "opts": [
+      "Customers get their own food, drinks, or fuel without waiter service.",
+      "Waiters will bring every dish directly to your table.",
+      "All meals are prepared exclusively by the manager.",
+      "Customers must wash their own dishes in the kitchen."
+    ],
+    "ans": "A",
+    "trap": "Self-service = Tự phục vụ (tự lấy đồ ăn/nước, không có người phục vụ bàn).",
+    "confuse": [
+      "PUB.074"
+    ]
+  },
+  {
+    "code": "PUB.070",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "HÀNG MUA RỒI MIỄN ĐỔI TRẢ",
+    "en": "NO REFUNDS OR EXCHANGES",
+    "syn": [
+      "All sales are final",
+      "Cannot return items",
+      "Non-refundable purchase"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_stop_hand",
+    "param": "SALE POLICY|NO REFUNDS|OR EXCHANGES",
+    "stem": "What should shoppers know before buying items with this sign?",
+    "opts": [
+      "You can return any item within 30 days for cash back.",
+      "Once bought, items cannot be returned for money back or swapped.",
+      "You may exchange clothes as many times as you like.",
+      "Broken items will be repaired free for life."
+    ],
+    "ans": "B",
+    "trap": "No refunds or exchanges = All sales final = Không hoàn tiền, không đổi trả.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.071",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "CHỈ NHẬN TIỀN LẺ VỪA ĐÚNG GIÁ",
+    "en": "EXACT CHANGE ONLY",
+    "syn": [
+      "No change given",
+      "Have exact fare ready",
+      "Exact amount required"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_cash",
+    "param": "NOTICE|EXACT CHANGE|ONLY",
+    "stem": "What does 'EXACT CHANGE ONLY' on a bus or machine mean?",
+    "opts": [
+      "The machine gives back extra bonus coins.",
+      "You must pay using large paper banknotes only.",
+      "You must insert the exact amount because no change can be returned.",
+      "The ticket price changes every hour."
+    ],
+    "ans": "C",
+    "trap": "Exact change only = Phải trả đúng số tiền lẻ (không có tiền thối lại).",
+    "confuse": [
+      "PUB.064"
+    ]
+  },
+  {
+    "code": "PUB.072",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "PHÒNG THỬ ĐỒ — TỐI ĐA 3 SẢN PHẨM",
+    "en": "FITTING ROOM — MAX 3 ITEMS",
+    "syn": [
+      "Changing room limit 3",
+      "No more than 3 garments",
+      "Try on up to 3 items"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "FITTING ROOM|MAX 3 ITEMS|AT A TIME",
+    "stem": "What rule applies when trying on clothes here?",
+    "opts": [
+      "You must buy at least 3 shirts before leaving.",
+      "Only 3 people may share one changing room.",
+      "Clothes cannot be tried on before paying.",
+      "You may take no more than 3 pieces of clothing inside at once."
+    ],
+    "ans": "D",
+    "trap": "Fitting room = Changing room = Phòng thử đồ; Max 3 items = Tối đa 3 món.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.073",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "BÀN ĐÃ ĐƯỢC ĐẶT TRƯỚC",
+    "en": "RESERVED TABLE",
+    "syn": [
+      "Table booked",
+      "Already taken",
+      "Not available for walk-ins"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_clock",
+    "param": "TABLE|RESERVED",
+    "stem": "What does a 'RESERVED' card placed on a restaurant table mean?",
+    "opts": [
+      "Someone has already booked this table, so choose another one.",
+      "This table is free for anyone to sit at immediately.",
+      "The table is broken and waiting for repair.",
+      "Meals at this table are served at half price."
+    ],
+    "ans": "A",
+    "trap": "Reserved = Booked = Đã được đặt chỗ trước.",
+    "confuse": [
+      "PUB.074"
+    ]
+  },
+  {
+    "code": "PUB.074",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "VUI LÒNG CHỜ NHÂN VIÊN SẮP XẾP CHỖ NGỒI",
+    "en": "PLEASE WAIT TO BE SEATED",
+    "syn": [
+      "Wait for host/waiter",
+      "Do not choose your own table",
+      "Staff will guide you to a table"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_queue",
+    "param": "RESTAURANT|PLEASE WAIT|TO BE SEATED",
+    "stem": "What should diners do when entering a restaurant with this sign?",
+    "opts": [
+      "Walk straight in and pick any empty table.",
+      "Wait at the entrance until a staff member shows you to a table.",
+      "Go directly to the kitchen to order your food.",
+      "Pay for your meal before sitting down."
+    ],
+    "ans": "B",
+    "trap": "Wait to be seated = Chờ nhân viên dẫn vào bàn (khác self-service).",
+    "confuse": [
+      "PUB.069",
+      "PUB.073"
+    ]
+  },
+  {
+    "code": "PUB.075",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "MIỄN PHÍ THÊM NƯỚC NGỌT",
+    "en": "FREE REFILLS ON SOFT DRINKS",
+    "syn": [
+      "Unlimited soft drink refills",
+      "Refill cup at no cost",
+      "Complimentary drink refills"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_cup",
+    "param": "DRINK BAR|FREE REFILLS|SOFT DRINKS",
+    "stem": "What benefit do customers get with this restaurant sign?",
+    "opts": [
+      "All food and desserts on the menu are completely free.",
+      "You must pay full price every time you want more soda.",
+      "You can refill your soft drink cup again without paying extra.",
+      "Soft drinks are not served after 6:00 PM."
+    ],
+    "ans": "C",
+    "trap": "Free refills = Được rót thêm nước miễn phí không tính thêm tiền.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.076",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "KHÔNG MANG ĐỒ ĂN THỨC UỐNG BÊN NGOÀI VÀO",
+    "en": "NO OUTSIDE FOOD OR DRINKS",
+    "syn": [
+      "Only venue food permitted",
+      "Do not bring own snacks",
+      "Outside beverages banned"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "pub_no_food",
+    "param": "NO OUTSIDE FOOD",
+    "stem": "What does this sign outside a cinema or cafe mean?",
+    "opts": [
+      "No food or drinks are sold inside this cinema.",
+      "Customers must eat all their snacks outside in the rain.",
+      "Eating popcorn is forbidden while watching movies.",
+      "You cannot bring food or drinks bought elsewhere into this place."
+    ],
+    "ans": "D",
+    "trap": "No outside food = Không mang đồ ăn mua từ bên ngoài vào (đồ mua tại quầy vẫn được).",
+    "confuse": [
+      "PUB.023"
+    ]
+  },
+  {
+    "code": "PUB.077",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "QUAY LẠI SAU 15 PHÚT",
+    "en": "BACK IN 15 MINUTES",
+    "syn": [
+      "Temporarily away",
+      "Returning shortly",
+      "Shopkeeper back soon"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_clock",
+    "param": "BE RIGHT BACK|BACK IN|15 MINUTES",
+    "stem": "What does this note on a shop window tell customers?",
+    "opts": [
+      "The staff stepped out briefly and will return in 15 minutes.",
+      "The store is permanently closed forever.",
+      "Every customer must finish shopping within 15 minutes.",
+      "Deliveries take 15 days to arrive."
+    ],
+    "ans": "A",
+    "trap": "Back in 15 minutes = Tạm vắng mặt, sẽ quay lại sau 15 phút.",
+    "confuse": [
+      "PUB.062"
+    ]
+  },
+  {
+    "code": "PUB.078",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "ĐÃ BÁN HẾT HÀNG",
+    "en": "SOLD OUT / OUT OF STOCK",
+    "syn": [
+      "No longer available",
+      "All gone",
+      "Temporarily unavailable"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_cart",
+    "param": "SORRY|SOLD OUT|OUT OF STOCK",
+    "stem": "What does 'SOLD OUT' on a ticket booth or shelf mean?",
+    "opts": [
+      "Items are being sold outside the shop.",
+      "All tickets or products have been bought and none remain.",
+      "Everything is discounted by 50% today.",
+      "New stock has just arrived in large quantities."
+    ],
+    "ans": "B",
+    "trap": "Sold out = Out of stock = Đã bán hết sạch không còn hàng/vé.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.079",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "KIỂM TRA TIỀN THỪA TRƯỚC KHI RỜI QUẦY",
+    "en": "CHECK YOUR CHANGE BEFORE LEAVING",
+    "syn": [
+      "Count your money at counter",
+      "Mistakes cannot be corrected later",
+      "Verify change now"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_cash",
+    "param": "CASHIER|CHECK YOUR|CHANGE HERE",
+    "stem": "Why is this notice posted next to the cash register?",
+    "opts": [
+      "To ask customers to donate all their coins.",
+      "To remind shoppers to change their clothes quickly.",
+      "To advise customers to count their returned money before leaving the counter.",
+      "To announce that prices will change tomorrow."
+    ],
+    "ans": "C",
+    "trap": "change (n) = tiền thừa / tiền thối lại; check before leaving = kiểm tra trước khi đi.",
+    "confuse": [
+      "PUB.071"
+    ]
+  },
+  {
+    "code": "PUB.080",
+    "group": "PUB",
+    "sub": "shop_dining",
+    "vi": "QUẦY THANH TOÁN NHANH — TỪ 10 MÓN TRỞ XUỐNG",
+    "en": "EXPRESS CHECKOUT — 10 ITEMS OR LESS",
+    "syn": [
+      "Fast lane for small baskets",
+      "Maximum 10 items",
+      "Quick checkout counter"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_cart",
+    "param": "EXPRESS LANE|10 ITEMS|OR LESS",
+    "stem": "Who may use this supermarket checkout lane?",
+    "opts": [
+      "Shoppers with a full trolley of 30 groceries.",
+      "Customers who want to buy exactly 10 boxes of milk.",
+      "Only supermarket staff buying lunch.",
+      "Shoppers buying 10 items or fewer for faster payment."
+    ],
+    "ans": "D",
+    "trap": "Express checkout — 10 items or less = Quầy thanh toán nhanh cho khách mua <= 10 món.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.081",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "GA ĐẾN / KHU VỰC HÀNH KHÁCH ĐẾN",
+    "en": "ARRIVALS",
+    "syn": [
+      "Arriving flights / passengers",
+      "Landing terminal",
+      "Meeting point for arrivals"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_plane_in",
+    "param": "AIRPORT|ARRIVALS",
+    "stem": "Where should you go at the airport to pick up a friend whose flight just landed?",
+    "opts": [
+      "To the Arrivals hall where incoming passengers exit.",
+      "To the Departures lounge where flights take off.",
+      "To the Security Checkpoint for boarding.",
+      "To the Airport Runway directly."
+    ],
+    "ans": "A",
+    "trap": "Arrivals (máy bay chúc xuống) = Ga đến (ngược Departures = Ga đi).",
+    "confuse": [
+      "PUB.082"
+    ]
+  },
+  {
+    "code": "PUB.082",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "GA ĐI / KHU VỰC KHỞI HÀNH",
+    "en": "DEPARTURES",
+    "syn": [
+      "Departing flights",
+      "Check-in & boarding terminal",
+      "Outgoing passengers"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_plane_out",
+    "param": "AIRPORT|DEPARTURES",
+    "stem": "Which terminal area should passengers go to before flying out?",
+    "opts": [
+      "Baggage Claim to collect suitcases.",
+      "Departures to check in and board their outgoing flight.",
+      "Arrivals to greet incoming tourists.",
+      "Lost and Found to buy a new ticket."
+    ],
+    "ans": "B",
+    "trap": "Departures (máy bay bay lên) = Ga đi / Khởi hành.",
+    "confuse": [
+      "PUB.081"
+    ]
+  },
+  {
+    "code": "PUB.083",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "KHU VỰC NHẬN HÀNH LÝ KÝ GỬI",
+    "en": "BAGGAGE CLAIM",
+    "syn": [
+      "Luggage collection",
+      "Collect checked suitcases here",
+      "Baggage reclaim"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_bag",
+    "param": "AIRPORT|BAGGAGE|CLAIM",
+    "stem": "What do passengers do at the area marked 'BAGGAGE CLAIM'?",
+    "opts": [
+      "Buy new suitcases at a duty-free shop.",
+      "Weigh their bags before boarding the plane.",
+      "Collect their checked luggage after landing.",
+      "Throw away unwanted bags."
+    ],
+    "ans": "C",
+    "trap": "Baggage claim / reclaim = Khu vực lấy hành lý sau khi hạ cánh.",
+    "confuse": [
+      "PUB.095"
+    ]
+  },
+  {
+    "code": "PUB.084",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "KHU VỰC KIỂM TRA HỘ CHIẾU / XUẤT NHẬP CẢNH",
+    "en": "PASSPORT CONTROL / IMMIGRATION",
+    "syn": [
+      "Border control",
+      "Have passports ready",
+      "Immigration inspection"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_passport",
+    "param": "BORDER|PASSPORT|CONTROL",
+    "stem": "What must international travelers have ready at this checkpoint?",
+    "opts": [
+      "Their hotel room key and restaurant menu.",
+      "Only their driver's license and library card.",
+      "A receipt from the airport coffee shop.",
+      "Their passport and visa/entry documents for inspection."
+    ],
+    "ans": "D",
+    "trap": "Passport control = Immigration = Kiểm tra hộ chiếu, xuất nhập cảnh.",
+    "confuse": [
+      "PUB.085"
+    ]
+  },
+  {
+    "code": "PUB.085",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "HẢI QUAN — KHÔNG CÓ HÀNG HÓA CẦN KHAI BÁO",
+    "en": "CUSTOMS — NOTHING TO DECLARE",
+    "syn": [
+      "Green customs channel",
+      "No dutiable goods",
+      "Customs clearance"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_bag",
+    "param": "CUSTOMS|NOTHING TO|DECLARE",
+    "stem": "Who should walk through the green 'NOTHING TO DECLARE' lane at Customs?",
+    "opts": [
+      "Passengers who are not carrying restricted or taxable goods.",
+      "Travelers bringing large quantities of taxable goods to report.",
+      "Airline pilots leaving for another country.",
+      "Passengers who forgot their passport on the plane."
+    ],
+    "ans": "A",
+    "trap": "Customs — Nothing to declare (luồng Xanh) = Không có hàng hóa phải khai báo/đóng thuế.",
+    "confuse": [
+      "PUB.084"
+    ]
+  },
+  {
+    "code": "PUB.086",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "CỔNG LÊN MÁY BAY",
+    "en": "BOARDING GATE",
+    "syn": [
+      "Departure gate",
+      "Gate for boarding flights",
+      "Proceed to gate"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_plane_out",
+    "param": "AIRPORT|BOARDING|GATE B12",
+    "stem": "What happens at a 'BOARDING GATE'?",
+    "opts": [
+      "Passengers wait to pick up their suitcases.",
+      "Passengers show their boarding pass and get onto the airplane.",
+      "Travelers apply for a new tourist passport.",
+      "Buses drop off city commuters."
+    ],
+    "ans": "B",
+    "trap": "Boarding gate = Cổng lên máy bay.",
+    "confuse": [
+      "PUB.087"
+    ]
+  },
+  {
+    "code": "PUB.087",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "QUẦY LÀM THỦ TỤC LÊN MÁY BAY",
+    "en": "CHECK-IN COUNTERS",
+    "syn": [
+      "Flight check-in",
+      "Drop luggage & get boarding pass",
+      "Airline desks"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_ticket",
+    "param": "AIRPORT|CHECK-IN|COUNTERS",
+    "stem": "What do travelers do first at the 'CHECK-IN' desk?",
+    "opts": [
+      "Board the airplane directly through the door.",
+      "Buy souvenirs for their family.",
+      "Register for their flight, drop checked luggage, and get a boarding pass.",
+      "Wait for a taxi into the city center."
+    ],
+    "ans": "C",
+    "trap": "Check-in = Làm thủ tục bay, gửi hành lý và lấy thẻ lên máy bay.",
+    "confuse": [
+      "PUB.086"
+    ]
+  },
+  {
+    "code": "PUB.088",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "CỔNG KIỂM TRA AN NINH",
+    "en": "SECURITY CHECKPOINT",
+    "syn": [
+      "Security screening",
+      "Bag X-ray check",
+      "Remove metal & liquids"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_info",
+    "param": "AIRPORT|SECURITY|CHECKPOINT",
+    "stem": "What happens at an airport 'SECURITY CHECKPOINT'?",
+    "opts": [
+      "Passengers exchange foreign currency.",
+      "Airlines sell last-minute discount tickets.",
+      "Tourists rent cars for their trip.",
+      "Passengers and carry-on bags are screened for prohibited items."
+    ],
+    "ans": "D",
+    "trap": "Security checkpoint = Khu vực soi chiếu kiểm tra an ninh.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.089",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "GHẾ ƯU TIÊN NGƯỜI GIÀ, PHỤ NỮ MANG THAI & KHUYẾT TẬT",
+    "en": "PRIORITY SEAT",
+    "syn": [
+      "Give up seat to those in need",
+      "Courtesy seat",
+      "Reserved for elderly & pregnant"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_seat",
+    "param": "BUS / METRO|PRIORITY|SEAT",
+    "stem": "What should a healthy young student do if seated in a 'PRIORITY SEAT' when an elderly person boards?",
+    "opts": [
+      "Stand up and offer the seat to the elderly passenger.",
+      "Pretend to be asleep so they do not have to move.",
+      "Ask the elderly person to pay for the seat.",
+      "Stay seated because they arrived on the bus first."
+    ],
+    "ans": "A",
+    "trap": "Priority seat = Ghế ưu tiên (nhường cho người già, phụ nữ mang thai, người khuyết tật).",
+    "confuse": [
+      "PUB.023"
+    ]
+  },
+  {
+    "code": "PUB.090",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "CẨN THẬN KHOẢNG TRỐNG GIỮA TÀU VÀ SÂN GA",
+    "en": "MIND THE GAP",
+    "syn": [
+      "Watch the step between train and platform",
+      "Be careful of the gap",
+      "Step carefully when boarding"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_train",
+    "param": "PLATFORM|MIND THE|GAP",
+    "stem": "What does the famous railway sign 'MIND THE GAP' warn passengers about?",
+    "opts": [
+      "Do not talk to the train driver.",
+      "Watch your step over the space between the train door and the platform.",
+      "Keep a 2-meter gap from other passengers.",
+      "The train will skip the next station."
+    ],
+    "ans": "B",
+    "trap": "Mind the gap = Cẩn thận bước hụt vào khe hở giữa tàu điện và sân ga (cực hay thi!).",
+    "confuse": [
+      "PUB.097"
+    ]
+  },
+  {
+    "code": "PUB.091",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "ĐỨNG BÊN PHẢI, ĐI BỘ BÊN TRÁI TRÊN THANG CUỐN",
+    "en": "STAND ON THE RIGHT, WALK ON THE LEFT",
+    "syn": [
+      "Keep right when standing",
+      "Pass on the left",
+      "Escalator etiquette"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_escalator",
+    "param": "ESCALATOR|STAND RIGHT|WALK LEFT",
+    "stem": "If you are standing still on an escalator with this sign, which side should you stay on?",
+    "opts": [
+      "The left side to block people in a hurry.",
+      "Right in the middle with your luggage.",
+      "The right side so people who want to walk can pass on the left.",
+      "You must walk backwards down the steps."
+    ],
+    "ans": "C",
+    "trap": "Stand on the right, walk on the left = Đứng bên phải, nhường bên trái cho người đi vội.",
+    "confuse": [
+      "PUB.092"
+    ]
+  },
+  {
+    "code": "PUB.092",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "VỊN TAY VỊN KHI ĐI THANG CUỐN",
+    "en": "HOLD THE HANDRAIL",
+    "syn": [
+      "Grip handrail firmly",
+      "Escalator safety",
+      "Keep hold of rail"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_escalator",
+    "param": "ESCALATOR|HOLD THE|HANDRAIL",
+    "stem": "What safety instruction does this escalator sign give?",
+    "opts": [
+      "Sit on the moving steps while riding up.",
+      "Jump off the escalator before reaching the top.",
+      "Push heavy shopping carts onto the escalator.",
+      "Hold onto the moving handrail tightly to keep your balance."
+    ],
+    "ans": "D",
+    "trap": "Hold the handrail = Nắm chặt tay vịn thang cuốn để giữ thăng bằng.",
+    "confuse": [
+      "PUB.091"
+    ]
+  },
+  {
+    "code": "PUB.093",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "PHÒNG BÁN VÉ",
+    "en": "TICKET OFFICE / BUY TICKETS HERE",
+    "syn": [
+      "Ticket counter",
+      "Purchase fares here",
+      "Booking office"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_ticket",
+    "param": "STATION|TICKET|OFFICE",
+    "stem": "Where should passengers go when they see this sign?",
+    "opts": [
+      "To buy train, bus, or entrance tickets.",
+      "To report lost passports to the police.",
+      "To pick up their checked suitcases.",
+      "To wait for arriving airplanes."
+    ],
+    "ans": "A",
+    "trap": "Ticket office = Phòng/quầy bán vé.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.094",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "QUẦY HƯỚNG DẪN THÔNG TIN DU LỊCH",
+    "en": "INFORMATION DESK / TOURIST INFO",
+    "syn": [
+      "Ask for help here",
+      "Visitor information center",
+      "Maps & directions"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "VISITOR|INFORMATION|DESK",
+    "stem": "What is the 'i' (Information) sign used for in stations and malls?",
+    "opts": [
+      "To warn of an internet outage.",
+      "To mark a desk where visitors can ask for directions, maps, or help.",
+      "To show the location of an emergency exit.",
+      "To indicate a staff-only locker room."
+    ],
+    "ans": "B",
+    "trap": "Biểu tượng chữ 'i' = Information desk = Quầy hướng dẫn thông tin.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.095",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "KHÔNG ĐỂ HÀNH LÝ KHÔNG CÓ NGƯỜI TRÔNG COI",
+    "en": "DO NOT LEAVE LUGGAGE UNATTENDED",
+    "syn": [
+      "Keep bags with you at all times",
+      "Unattended bags may be removed",
+      "Watch your belongings"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_bag",
+    "param": "SECURITY|DO NOT LEAVE|BAGS UNATTENDED",
+    "stem": "What does this airport security warning tell travelers?",
+    "opts": [
+      "Leave your suitcases anywhere while going shopping.",
+      "Airport staff will guard bags left on the floor.",
+      "Always keep your bags with you; unattended bags may be destroyed for security.",
+      "Handbags are not allowed inside the airport."
+    ],
+    "ans": "C",
+    "trap": "unattended = không có người trông coi (cực hay xuất hiện trong đề thi đọc biển).",
+    "confuse": [
+      "PUB.083"
+    ]
+  },
+  {
+    "code": "PUB.096",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "THẮT DÂY AN TOÀN",
+    "en": "FASTEN YOUR SEATBELT",
+    "syn": [
+      "Buckle up",
+      "Wear safety belt",
+      "Seatbelt required"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_seat",
+    "param": "SAFETY|FASTEN|SEATBELT",
+    "stem": "What must passengers do when this sign lights up on a plane or bus?",
+    "opts": [
+      "Stand up and walk to the back of the cabin.",
+      "Open the overhead luggage compartments.",
+      "Switch on their mobile phones immediately.",
+      "Stay seated and fasten their safety belt securely."
+    ],
+    "ans": "D",
+    "trap": "Fasten your seatbelt = Buckle up = Thắt dây an toàn.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.097",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "KHÔNG ĐỨNG VƯỢT QUÁ VẠCH VÀNG AN TOÀN",
+    "en": "STAND BEHIND THE YELLOW LINE",
+    "syn": [
+      "Keep back from platform edge",
+      "Do not cross yellow line",
+      "Wait behind safety line"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_train",
+    "param": "PLATFORM|STAND BEHIND|YELLOW LINE",
+    "stem": "Why must metro passengers stand behind the yellow line?",
+    "opts": [
+      "To stay safely away from the edge as fast trains approach.",
+      "To let cyclists ride along the platform edge.",
+      "Because the yellow paint is still wet today.",
+      "To pay their fare to the conductor."
+    ],
+    "ans": "A",
+    "trap": "Stand behind the yellow line = Đứng sau vạch vàng an toàn trên sân ga.",
+    "confuse": [
+      "PUB.090"
+    ]
+  },
+  {
+    "code": "PUB.098",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "BẤM NÚT BÁO DỪNG XE BUÝT",
+    "en": "PRESS BUTTON TO STOP BUS",
+    "syn": [
+      "Push bell for next stop",
+      "Signal driver to stop",
+      "Stop request button"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_bell",
+    "param": "BUS STOP|PRESS BUTTON|TO STOP",
+    "stem": "When should bus passengers press a button labeled 'STOP'?",
+    "opts": [
+      "At the very start of the journey.",
+      "Before their desired station to signal the driver to stop.",
+      "Only if the bus is running out of petrol.",
+      "Whenever they want the driver to drive faster."
+    ],
+    "ans": "B",
+    "trap": "Press button to stop = Bấm chuông báo tài xế dừng trạm kế tiếp.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.099",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "ĐIỂM ĐÓN XE TAXI CHÍNH THỨC",
+    "en": "TAXI STAND / TAXI RANK",
+    "syn": [
+      "Catch a cab here",
+      "Official taxi pick-up",
+      "Taxi waiting area"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "TRANSPORT|TAXI STAND|PICK-UP HERE",
+    "stem": "What does a 'TAXI STAND' sign outside a station indicate?",
+    "opts": [
+      "Taxis are strictly forbidden from entering this street.",
+      "Taxi drivers must stand outside their cars.",
+      "The official designated spot where passengers can catch a taxi.",
+      "A repair workshop exclusively for taxis."
+    ],
+    "ans": "C",
+    "trap": "Taxi stand / Taxi rank = Bến đón taxi (ngược P.107b cấm taxi).",
+    "confuse": [
+      "P.107b"
+    ]
+  },
+  {
+    "code": "PUB.100",
+    "group": "PUB",
+    "sub": "transit_airport",
+    "vi": "PHÒNG TÌM ĐỒ THẤT LẠC",
+    "en": "LOST AND FOUND OFFICE",
+    "syn": [
+      "Lost property desk",
+      "Report missing items here",
+      "Claim found belongings"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_bag",
+    "param": "SERVICE|LOST AND|FOUND",
+    "stem": "Where should you go if you accidentally left your backpack on a train?",
+    "opts": [
+      "To the Boarding Gate to catch another train.",
+      "To the Customs desk to pay a fine.",
+      "To the Express Checkout counter.",
+      "To the Lost and Found office to check if it was turned in."
+    ],
+    "ans": "D",
+    "trap": "Lost and found = Lost property = Phòng tìm đồ thất lạc.",
+    "confuse": []
+  }
+]

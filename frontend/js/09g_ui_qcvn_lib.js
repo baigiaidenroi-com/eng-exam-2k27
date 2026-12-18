@@ -1,30 +1,19 @@
 /**
- * 09g_ui_qcvn_lib.js - QCVN 41:2024/BGTVT Smart Sign Library UI
- * Lazy-loads JSON per group (0 RAM bloat), 20-card pagination, Color/B&W toggle,
- * Classroom Quiz Mode (Hide/Show Answer), Confusion Pairs Modal, Selection Basket & Direct .DOCX Export.
+ * 09g_ui_qcvn_lib.js - Full 428-Sign QCVN 41:2024 + Public Library UI (v3.3 FINAL)
+ * Features: 6 Groups + 10 PUB Sub-Categories, Group Formula Box, UPPERCASE EN/VI + Full Synonyms,
+ * Zero-GAS Local Print History per Class, Personalized Student Seat Stamps, Watermark & 1-Page Cheat Sheet.
  */
 
 const UiQcvnLib = (function () {
   const PAGE_SZ = 20;
   const st = {
-    manifest: null,
-    cacheByGroup: {},
-    loading: false,
-    loadError: '',
-    group: 'ALL',
-    sub: 'ALL',
-    freq: 'ALL',
-    level: 'ALL',
-    q: '',
-    page: 1,
-    bwPreview: false,
-    classroomMode: false,
-    selectedCodes: new Set(),
-    expBw: true,
-    expCols: 2,
-    expCodes: 1,
-    exporting: false,
-    exportMsg: ''
+    manifest: null, formulas: null, cacheByGroup: {},
+    loading: false, loadError: '',
+    group: 'ALL', sub: 'ALL', freq: 'ALL', level: 'ALL', q: '', page: 1,
+    excludeClass: 'NONE', classTag: '', autoRecPrint: true,
+    bwPreview: false, classroomMode: false, selectedCodes: new Set(),
+    expBw: true, expCols: 2, expCodes: 1, expAnsMode: 'NONE',
+    expFormula: true, expGuidedBlank: false, exporting: false, exportMsg: ''
   };
 
   async function ensureLoaded() {
@@ -33,9 +22,13 @@ const UiQcvnLib = (function () {
       st.loading = true;
       st.loadError = '';
       try {
-        const res = await fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION);
-        if (!res.ok) throw new Error('HTTP ' + res.status + ' khi tai qcvn_manifest.json');
-        st.manifest = await res.json();
+        const [rM, rF] = await Promise.all([
+          fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION),
+          fetch('./data/qcvn_formulas.json?v=' + APP_CONFIG.VERSION)
+        ]);
+        if (!rM.ok) throw new Error('HTTP ' + rM.status + ' khi tai qcvn_manifest.json');
+        st.manifest = await rM.json();
+        if (rF.ok) st.formulas = await rF.json();
       } catch (err) {
         st.loadError = err.message || String(err);
         ObsLogger.logError('QCVN_MANIFEST', err);
@@ -45,19 +38,22 @@ const UiQcvnLib = (function () {
       }
     }
 
-    const groupsToLoad = (st.manifest.groups || []).filter((g) => g.ready && !st.cacheByGroup[g.id]);
-    const targets = st.group === 'ALL'
-      ? groupsToLoad
-      : groupsToLoad.filter((g) => g.id === st.group);
-
+    const readyGroups = (st.manifest.groups || []).filter((g) => g.ready && !st.cacheByGroup[g.id]);
+    const targets = st.group === 'ALL' ? readyGroups : readyGroups.filter((g) => g.id === st.group);
     if (targets.length) {
       st.loading = true;
       try {
         for (let i = 0; i < targets.length; i++) {
           const g = targets[i];
-          const r = await fetch('./' + g.file + '?v=' + APP_CONFIG.VERSION);
-          if (!r.ok) throw new Error('HTTP ' + r.status + ' khi tai ' + g.file);
-          st.cacheByGroup[g.id] = await r.json();
+          const fileList = Array.isArray(g.files) && g.files.length ? g.files : [g.file];
+          const combined = [];
+          for (let f = 0; f < fileList.length; f++) {
+            const r = await fetch('./' + fileList[f] + '?v=' + APP_CONFIG.VERSION);
+            if (!r.ok) throw new Error('HTTP ' + r.status + ' khi tai ' + fileList[f]);
+            const arr = await r.json();
+            if (Array.isArray(arr)) combined.push(...arr);
+          }
+          st.cacheByGroup[g.id] = combined;
         }
       } catch (err) {
         st.loadError = err.message || String(err);
@@ -86,13 +82,15 @@ const UiQcvnLib = (function () {
 
   function getFiltered() {
     const term = st.q.trim().toLowerCase();
+    const exclSet = window.QcvnHistory ? QcvnHistory.getPrintedSet(st.excludeClass) : new Set();
     return getAllLoadedSigns().filter((s) => {
       if (st.group !== 'ALL' && s.group !== st.group) return false;
       if (st.sub !== 'ALL' && s.sub !== st.sub) return false;
       if (st.freq !== 'ALL' && String(s.freq) !== st.freq) return false;
       if (st.level !== 'ALL' && String(s.level) !== st.level) return false;
+      if (exclSet.size && exclSet.has(s.code)) return false;
       if (term) {
-        const hay = [s.code, s.vi, s.en, s.trap, (s.opts || []).join(' ')].join(' ').toLowerCase();
+        const hay = [s.code, s.vi, s.en, (s.syn || []).join(' '), s.trap, (s.opts || []).join(' ')].join(' ').toLowerCase();
         if (!hay.includes(term)) return false;
       }
       return true;
@@ -100,25 +98,23 @@ const UiQcvnLib = (function () {
   }
 
   function getSelectedSignObjects() {
-    const all = getAllLoadedSigns();
-    return all.filter((s) => st.selectedCodes.has(s.code));
+    return getAllLoadedSigns().filter((s) => st.selectedCodes.has(s.code));
   }
 
   function starsText(freq) {
-    if (freq === 3) return '★★★ Hay thi';
-    if (freq === 2) return '★★ Hay gap';
-    return '★ Mo rong';
+    return freq === 3 ? '★★★ Hay thi' : (freq === 2 ? '★★ Hay gap' : '★ Mo rong');
   }
 
   function renderHtml() {
     if (!st.manifest && !st.loadError) {
       ensureLoaded();
-      return '<div class="panel">Dang tai thu vien bien bao chuan QCVN 41:2024/BGTVT...</div>';
+      return '<div class="panel">Dang tai thu vien 428 bien bao QCVN 41:2024 &amp; Cong cong...</div>';
     }
     if (st.loadError) {
       return `<div class="panel" style="border-color:var(--err)"><strong>Loi tai du lieu QCVN:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="qcvn_retry_load">Thu lai</button></div>`;
     }
 
+    const cfg = loadLocalCfg();
     const groups = st.manifest.groups || [];
     const activeGroupObj = groups.find((g) => g.id === st.group);
     if (st.group !== 'ALL' && activeGroupObj && activeGroupObj.ready && !st.cacheByGroup[st.group]) {
@@ -138,45 +134,36 @@ const UiQcvnLib = (function () {
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h3 class="panel-title">Thu Vien Bien Bao Giao Thong Viet Nam (${escHtml(st.manifest.standard)})</h3>
-            <div class="kpi-sub">Da san sang <strong>${allLoaded.length} bien bao chuan</strong> (Hinh Vector sac net + Tieng Anh + Dich Tieng Viet + 4 dap an A/B/C/D)</div>
+            <h3 class="panel-title">Thu Vien Bien Bao Viet Nam (${escHtml(st.manifest.standard)} &middot; ${allLoaded.length} bien)</h3>
+            <div class="kpi-sub">1-Click dung ngay 0 can GAS &middot; Hinh Vector + TIENG ANH IN DAM + TIENG VIET + Full Synonyms + 4 Dap An</div>
           </div>
           <div class="toolbar" style="margin:0">
-            <button type="button" class="btn btn-sm ${st.bwPreview ? 'btn-primary' : ''}" data-act="qcvn_toggle_bw">
-              ${st.bwPreview ? 'Xem Den-Trang (In an)' : 'Xem Mau QCVN'}
-            </button>
-            <button type="button" class="btn btn-sm ${st.classroomMode ? 'btn-primary' : ''}" data-act="qcvn_toggle_class">
-              ${st.classroomMode ? 'Dang An Dap An (Chieu lop)' : 'An Dap An (Chieu lop)'}
-            </button>
+            <button type="button" class="btn btn-sm btn-primary" data-act="qcvn_open_master_formula">&#x1F4D8; Bang Cong Thuc Tong</button>
+            <button type="button" class="btn btn-sm ${st.bwPreview ? 'btn-primary' : ''}" data-act="qcvn_toggle_bw">${st.bwPreview ? 'Den-Trang' : 'Mau QCVN'}</button>
+            <button type="button" class="btn btn-sm ${st.classroomMode ? 'btn-primary' : ''}" data-act="qcvn_toggle_class">${st.classroomMode ? 'Dang An DA' : 'Chieu lop (An DA)'}</button>
             <button type="button" class="btn btn-sm" data-act="qcvn_open_confuse_all">Cap De Nham (${(st.manifest.confusion_pairs || []).length})</button>
           </div>
         </div>
 
         <div class="qcvn-group-bar">
-          <button type="button" class="qcvn-gpill ${st.group === 'ALL' ? 'active' : ''}" data-act="qcvn_set_group" data-val="ALL">
-            Tat ca san co (${allLoaded.length})
-          </button>
+          <button type="button" class="qcvn-gpill ${st.group === 'ALL' ? 'active' : ''}" data-act="qcvn_set_group" data-val="ALL">Tat ca (${allLoaded.length})</button>
           ${groups.map((g) => {
             const cnt = st.cacheByGroup[g.id] ? st.cacheByGroup[g.id].length : 0;
-            if (!g.ready) {
-              return `<span class="qcvn-gpill disabled" title="Se bo sung trong ${escHtml(g.eta || 'ban sau')}">${escHtml(g.name_vi)} (${escHtml(g.eta || '')})</span>`;
-            }
-            return `<button type="button" class="qcvn-gpill ${st.group === g.id ? 'active' : ''}" style="--gp-col:${escHtml(g.color)}" data-act="qcvn_set_group" data-val="${escHtml(g.id)}">
-              ${escHtml(g.name_vi)} (${cnt})
-            </button>`;
+            return `<button type="button" class="qcvn-gpill ${st.group === g.id ? 'active' : ''}" style="--gp-col:${escHtml(g.color)}" data-act="qcvn_set_group" data-val="${escHtml(g.id)}">${escHtml(g.name_vi)} (${cnt})</button>`;
           }).join('')}
         </div>
 
+        ${st.group !== 'ALL' ? QcvnModals.renderGroupFormulaBox(st.formulas, st.group) : ''}
+
         <div class="toolbar" style="margin-top:8px">
-          <input class="input input-grow" placeholder="Tim ma bien (VD: P.130, R.301), ten tieng Viet hoac tieng Anh..." value="${escHtml(st.q)}" data-in="qcvn_search" />
-          ${subs.length ? `
-            <select class="select" data-chg="qcvn_flt_sub">
-              <option value="ALL" ${st.sub === 'ALL' ? 'selected' : ''}>Moi phan nhom con</option>
-              ${subs.map((sb) => `<option value="${escHtml(sb.id)}" ${st.sub === sb.id ? 'selected' : ''}>${escHtml(sb.label)}</option>`).join('')}
-            </select>` : ''}
+          <input class="input input-grow" placeholder="Tim ma (P.136, PUB.063...), tieng Viet, tieng Anh hoac Synonym..." value="${escHtml(st.q)}" data-in="qcvn_search" />
+          ${subs.length ? `<select class="select" data-chg="qcvn_flt_sub">
+            <option value="ALL" ${st.sub === 'ALL' ? 'selected' : ''}>Moi phan nhom con</option>
+            ${subs.map((sb) => `<option value="${escHtml(sb.id)}" ${st.sub === sb.id ? 'selected' : ''}>${escHtml(sb.label)}</option>`).join('')}
+          </select>` : ''}
           <select class="select" data-chg="qcvn_flt_freq">
-            <option value="ALL" ${st.freq === 'ALL' ? 'selected' : ''}>Moi tan suat thi</option>
-            <option value="3" ${st.freq === '3' ? 'selected' : ''}>★★★ Rat hay thi THCS</option>
+            <option value="ALL" ${st.freq === 'ALL' ? 'selected' : ''}>Moi tan suat</option>
+            <option value="3" ${st.freq === '3' ? 'selected' : ''}>★★★ Rat hay thi</option>
             <option value="2" ${st.freq === '2' ? 'selected' : ''}>★★ Hay gap</option>
             <option value="1" ${st.freq === '1' ? 'selected' : ''}>★ Mo rong</option>
           </select>
@@ -191,25 +178,33 @@ const UiQcvnLib = (function () {
         <div class="qcvn-export-bar">
           <div class="toolbar" style="margin:0;gap:6px">
             <span class="chip chip-blue">Gio xuat .DOCX: <strong>${selCount}</strong> bien</span>
-            <button type="button" class="btn btn-sm" data-act="qcvn_pick_top20">Chon nhanh 24 bien ★★★ (Hon hop 6 nhom)</button>
-            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chon ca danh sach loc (${list.length})</button>
+            <button type="button" class="btn btn-sm btn-primary" data-act="qcvn_pick_top20">Chon 24 bien chuan Ma tran Thi 10</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_export_cheatsheet" ${st.exporting ? 'disabled' : ''}>&#x1F525; Xuat Cheat Sheet 36 Bien (1 To A4)</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chon muc dang loc (${list.length})</button>
             ${selCount ? `<button type="button" class="btn btn-sm" data-act="qcvn_pick_clear">Bo chon het</button>` : ''}
           </div>
           <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expBw ? 'checked' : ''} data-chg="qcvn_exp_bw" /> In Den-Trang tiet kiem muc (bo tick = In Mau)</label>
+            <input class="input" style="flex:1 1 200px;padding:5px 8px;font-size:12.5px" placeholder="Thuong hieu chong photo (VD: Lop Tieng Anh Thay Tien - 09xx...)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+            <select class="select" data-chg="qcvn_exp_ansmode">
+              <option value="NONE" ${st.expAnsMode === 'NONE' ? 'selected' : ''}>Khong in dap an (Chong photo)</option>
+              <option value="UPSIDE_DOWN" ${st.expAnsMode === 'UPSIDE_DOWN' ? 'selected' : ''}>Dap an chu nguoc 180° cuoi trang</option>
+              <option value="SEPARATE_KEY" ${st.expAnsMode === 'SEPARATE_KEY' ? 'selected' : ''}>Tach trang Dap an + Synonyms (Ban GV)</option>
+            </select>
             <select class="select" data-chg="qcvn_exp_cols">
               <option value="2" ${st.expCols === 2 ? 'selected' : ''}>2 Cot A4</option>
-              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cot chu to</option>
+              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cot</option>
             </select>
             <select class="select" data-chg="qcvn_exp_codes">
-              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Ma de' : `Tron ${n} Ma de`}</option>`).join('')}
+              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Ma de' : `Tron ${n} Ma`}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_quiz" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
-              &#x2B07; Xuat De Trac Nghiem A/B/C/D (.DOCX)
-            </button>
-            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_flash" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
-              &#x1F4CB; Xuat Bang Tra Cuu Song Ngu (.DOCX)
-            </button>
+          </div>
+          ${window.QcvnHistory ? QcvnHistory.renderProtectionRowHtml(st, cfg) : ''}
+          <div class="toolbar" style="margin:6px 0 0;gap:6px">
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expBw ? 'checked' : ''} data-chg="qcvn_exp_bw" /> In Den-Trang</label>
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expFormula ? 'checked' : ''} data-chg="qcvn_exp_formula" /> Kem Hop Cong thuc</label>
+            <label class="chip chip-warn" style="cursor:pointer"><input type="checkbox" ${st.expGuidedBlank ? 'checked' : ''} data-chg="qcvn_exp_blank" /> Khuyet tu khoa (Chong photo)</label>
+            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_quiz" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>&#x2B07; Xuat De Trac Nghiem (.DOCX)</button>
+            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_flash" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>&#x1F4CB; Xuat So Tay Song Ngu (.DOCX)</button>
           </div>
           ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
         </div>
@@ -230,24 +225,25 @@ const UiQcvnLib = (function () {
                     <span class="chip">Muc ${escHtml(s.level)}</span>
                     ${(s.confuse && s.confuse.length) ? `<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px" data-act="qcvn_compare_pair" data-a="${escHtml(s.code)}" data-b="${escHtml(s.confuse[0])}">De nham: ${escHtml(s.confuse[0])}</button>` : ''}
                   </div>
-                  <button type="button" class="btn btn-sm" data-act="qcvn_clone_mine" data-code="${escHtml(s.code)}" title="Luu ban sao vao Kho rieng Google Sheets de tuy chinh/tao bien the AI">+ Luu Kho rieng</button>
+                  <button type="button" class="btn btn-sm" data-act="qcvn_clone_mine" data-code="${escHtml(s.code)}">+ Luu Kho rieng</button>
                 </div>
-
                 <div class="sign-body">
                   <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
                   <div style="flex:1;min-width:0">
                     ${hide
-                      ? '<div class="chip chip-warn">Che do chieu lop: Dang an ten Anh-Viet &amp; dap an</div>'
-                      : `<div class="qcvn-en">${escHtml(s.en)}</div><div class="qcvn-vi">${escHtml(s.vi)}</div>`}
+                      ? '<div class="chip chip-warn">Che do chieu lop: Dang an nghia, Synonyms &amp; dap an</div>'
+                      : `<div class="qcvn-en">${escHtml(s.en)}</div>
+                         <div class="qcvn-vi">${escHtml(s.vi)}</div>
+                         ${(s.syn && s.syn.length) ? `<div class="syn-row">${s.syn.map((x) => `<span class="syn-tag">${escHtml(x)}</span>`).join('')}</div>` : ''}`}
                     <div style="margin-top:5px"><strong>${escHtml(s.stem)}</strong></div>
                     <div class="opts-grid" style="margin-top:3px">
                       ${['A', 'B', 'C', 'D'].map((k, idx) => `<div class="${(!hide && s.ans === k) ? 'opt-correct' : ''}">${k}. ${escHtml(s.opts[idx] || '')}</div>`).join('')}
                     </div>
                   </div>
                 </div>
-                ${!hide && s.trap ? `<div class="kpi-sub">Ghi chu / Bay tu vung: ${escHtml(s.trap)}</div>` : ''}
+                ${!hide && s.trap ? `<div class="kpi-sub">Bay tu vung: ${escHtml(s.trap)}</div>` : ''}
               </div>`;
-          }).join('') : '<div class="kpi-sub">Khong tim thay bien bao nao khop tu khoa loc.</div>'}
+          }).join('') : '<div class="kpi-sub">Khong tim thay bien bao nao khop bo loc (hoac tat ca da duoc in cho lop nay).</div>'}
         </div>
 
         <div class="pager">
@@ -258,82 +254,13 @@ const UiQcvnLib = (function () {
       </div>`;
   }
 
-  function openCompareModal(codeA, codeB) {
-    const sa = getSignByCode(codeA);
-    const sb = getSignByCode(codeB);
-    const pairNote = ((st.manifest && st.manifest.confusion_pairs) || []).find(
-      (p) => (p.a === codeA && p.b === codeB) || (p.a === codeB && p.b === codeA)
-    );
-    const renderOne = (s, code) => s ? `
-      <div class="merge-side">
-        <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
-        <div style="flex:1">
-          <span class="chip chip-blue">${escHtml(s.code)}</span>
-          <div class="qcvn-en" style="margin-top:4px">${escHtml(s.en)}</div>
-          <div class="qcvn-vi">${escHtml(s.vi)}</div>
-          <div class="kpi-sub" style="margin-top:4px">${escHtml(s.trap || '')}</div>
-        </div>
-      </div>` : `<div class="merge-side"><div class="kpi-sub">Bien ${escHtml(code)} se co trong dot cap nhat tiep theo.</div></div>`;
-
-    const body = `
-      ${pairNote ? `<div class="panel" style="background:#fef3c7;border-color:#f59e0b;margin-bottom:10px"><strong>Diem khac biet cot loi:</strong> ${escHtml(pairNote.note)}</div>` : ''}
-      <div class="merge-pair">${renderOne(sa, codeA)}${renderOne(sb, codeB)}</div>`;
-    AppShell.openModal(`So Sanh Cap Bien De Nham: ${codeA} vs ${codeB}`, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
-  }
-
-  function openAllConfusionModal() {
-    const pairs = (st.manifest && st.manifest.confusion_pairs) || [];
-    const body = pairs.map((p) => {
-      const sa = getSignByCode(p.a);
-      const sb = getSignByCode(p.b);
-      return `
-        <div class="merge-pair">
-          <div style="grid-column:1/-1;font-size:12.5px"><strong>${escHtml(p.a)} vs ${escHtml(p.b)}:</strong> ${escHtml(p.note)}</div>
-          <div class="merge-side">
-            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sa ? QcvnSvg.renderSvg(sa, st.bwPreview) : ''}</div>
-            <div><strong>${escHtml(p.a)}</strong><div class="qcvn-en">${escHtml(sa ? sa.en : '')}</div><div class="qcvn-vi">${escHtml(sa ? sa.vi : '')}</div></div>
-          </div>
-          <div class="merge-side">
-            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sb ? QcvnSvg.renderSvg(sb, st.bwPreview) : ''}</div>
-            <div><strong>${escHtml(p.b)}</strong><div class="qcvn-en">${escHtml(sb ? sb.en : '')}</div><div class="qcvn-vi">${escHtml(sb ? sb.vi : '')}</div></div>
-          </div>
-        </div>`;
-    }).join('');
-    AppShell.openModal('Cac Cap Bien Bao Hoc Sinh THCS Cuc De Nham', body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
-  }
-
-  async function cloneToPersonalBank(code) {
-    const s = getSignByCode(code);
-    if (!s) return;
-    AppShell.toast(`Dang luu ${s.code} vao Kho rieng...`, 'info');
-    const png = await QcvnSvg.renderSignToPng(s, true, 320);
-    const driveId = await ApiSync.uploadSignImage(png.dataUrl, `qcvn_${s.code.replace(/[^a-zA-Z0-9]/g, '_')}.png`);
-    const ts = nowGmt7();
-    const aId = uid('SA');
-    const assetObj = {
-      Asset_ID: aId, Asset_Type: 'IMAGE_SIGN', Category: 'Traffic',
-      Drive_Image_ID: driveId, Notice_Title: '', Notice_Body: '',
-      Core_Meaning: `${s.en} (${s.vi})`, Image_PHash: '', Is_Vault_Std: '1',
-      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code, vi: s.vi })
-    };
-    const qObj = {
-      Q_ID: uid('SQ'), Asset_ID: aId, Level_Tier: String(s.level || 2),
-      Stem: s.stem, Opt_A: s.opts[0], Opt_B: s.opts[1], Opt_C: s.opts[2], Opt_D: s.opts[3],
-      Answer: s.ans, Key_Trap: `${s.code}: ${s.vi} — ${s.trap}`,
-      Verify_State: 'VERIFIED', Printed_Tags: '', Source_Ref: 'QCVN_41_2024_' + s.code,
-      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code })
-    };
-    await ApiSync.upsertAndCache('SIGN_ASSETS', [assetObj]);
-    await ApiSync.upsertAndCache('SIGN_QUESTIONS', [qObj]);
-    await AppShell.refreshFromStore();
-    AppShell.toast(`Da luu ${s.code} (${s.vi}) vao Kho rieng!`, 'ok');
-  }
-
   async function runDocxExport(mode) {
     const picked = getSelectedSignObjects();
     if (!picked.length) { AppShell.toast('Hay chon it nhat 1 bien bao truoc khi xuat.', 'warn'); return; }
+    const cfg = loadLocalCfg();
+    const seatStamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
     st.exporting = true;
-    st.exportMsg = `Dang ket xuat 0/${picked.length} hinh bien bao...`;
+    st.exportMsg = `Dang ket xuat 0/${picked.length} bien bao...`;
     AppShell.renderCurrentRoute();
     try {
       const onStep = (i, tot, code) => {
@@ -341,11 +268,57 @@ const UiQcvnLib = (function () {
         const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
         if (el) el.textContent = st.exportMsg;
       };
-      const opts = { bwMode: st.expBw, columns: st.expCols, codeCount: st.expCodes };
+      const opts = {
+        bwMode: st.expBw, columns: st.expCols, codeCount: st.expCodes,
+        ansMode: st.expAnsMode, includeFormula: st.expFormula,
+        guidedBlank: st.expGuidedBlank, brandText: cfg.brandText || '',
+        watermarkOn: Boolean(cfg.watermarkOn), seatStamps: seatStamps,
+        classTag: st.classTag.trim(), formulas: st.formulas
+      };
       const info = mode === 'flash'
-        ? await QcvnDocx.exportBilingualFlashSheetDocx(picked, opts, onStep)
+        ? await QcvnHandbook.exportHandbookDocx(picked, opts, onStep)
         : await QcvnDocx.exportQuizDocx(picked, opts, onStep);
+
+      if (st.autoRecPrint && st.classTag.trim() && window.QcvnHistory) {
+        QcvnHistory.recordPrinted(st.classTag.trim(), picked.map((x) => x.code));
+      }
       AppShell.toast(`Da tai ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
+    } finally {
+      st.exporting = false;
+      st.exportMsg = '';
+      AppShell.renderCurrentRoute();
+    }
+  }
+
+  async function runCheatSheetExport() {
+    const cfg = loadLocalCfg();
+    const topCodes = [
+      'P.101', 'P.102', 'P.103a', 'P.110a', 'P.112', 'P.123a', 'P.124a', 'P.125', 'P.127', 'P.130', 'P.131a',
+      'W.208', 'W.210', 'W.211a', 'W.222a', 'W.224', 'W.225', 'W.227',
+      'R.122', 'R.301a', 'R.303', 'R.306', 'I.407a', 'S.501',
+      'PUB.001', 'PUB.021', 'PUB.022', 'PUB.025', 'PUB.041', 'PUB.063',
+      'PUB.090', 'PUB.101', 'PUB.110', 'PUB.127', 'PUB.161', 'PUB.172'
+    ];
+    const picked = topCodes.map(getSignByCode).filter(Boolean);
+    if (picked.length < 18) {
+      AppShell.toast('Hay bam "Tat ca" de tai du 6 nhom truoc khi xuat Cheat Sheet.', 'warn');
+      return;
+    }
+    st.exporting = true;
+    st.exportMsg = `Dang dong goi 1-Page Cheat Sheet (${picked.length} bien)...`;
+    AppShell.renderCurrentRoute();
+    try {
+      const onStep = (i, tot, code) => {
+        st.exportMsg = `Cheat Sheet ${i}/${tot} (${code})...`;
+        const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
+        if (el) el.textContent = st.exportMsg;
+      };
+      const info = await QcvnHandbook.exportCheatSheetDocx(
+        picked, (st.manifest && st.manifest.confusion_pairs) || [],
+        { bwMode: st.expBw, brandText: cfg.brandText || '', watermarkOn: Boolean(cfg.watermarkOn), formulas: st.formulas },
+        onStep
+      );
+      AppShell.toast(`Da tai ${info.fileName} (${formatBytes(info.bytes)}) — in 2 mat = 1 to A4!`, 'ok');
     } finally {
       st.exporting = false;
       st.exportMsg = '';
@@ -355,41 +328,53 @@ const UiQcvnLib = (function () {
 
   AppShell.registerHandlers({
     inp: {
-      qcvn_search: (el) => {
-        st.q = el.value;
-        st.page = 1;
-        PerfCache.debounce('qcvn_search', () => AppShell.renderCurrentRoute(), 180);
-      }
+      qcvn_search: (el) => { st.q = el.value; st.page = 1; PerfCache.debounce('qcvn_search', () => AppShell.renderCurrentRoute(), 180); },
+      qcvn_brand_input: (el) => { saveLocalCfg({ brandText: el.value }); },
+      qcvn_class_tag: (el) => { st.classTag = el.value; }
     },
     chg: {
       qcvn_flt_sub: (el) => { st.sub = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_flt_freq: (el) => { st.freq = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_flt_lvl: (el) => { st.level = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_excl_class: (el) => { st.excludeClass = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_auto_rec: (el) => { st.autoRecPrint = el.checked; },
+      qcvn_exp_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); },
       qcvn_toggle_pick: (el) => {
         const c = el.getAttribute('data-code');
-        if (el.checked) st.selectedCodes.add(c);
-        else st.selectedCodes.delete(c);
+        if (el.checked) st.selectedCodes.add(c); else st.selectedCodes.delete(c);
         AppShell.renderCurrentRoute();
       },
       qcvn_exp_bw: (el) => { st.expBw = el.checked; },
       qcvn_exp_cols: (el) => { st.expCols = Number(el.value) || 2; },
-      qcvn_exp_codes: (el) => { st.expCodes = Number(el.value) || 1; }
+      qcvn_exp_codes: (el) => { st.expCodes = Number(el.value) || 1; },
+      qcvn_exp_ansmode: (el) => { st.expAnsMode = el.value; },
+      qcvn_exp_formula: (el) => { st.expFormula = el.checked; },
+      qcvn_exp_blank: (el) => { st.expGuidedBlank = el.checked; }
     },
     act: {
       qcvn_retry_load: () => { st.manifest = null; st.loadError = ''; AppShell.renderCurrentRoute(); },
       qcvn_set_group: (el) => { st.group = el.getAttribute('data-val'); st.sub = 'ALL'; st.page = 1; AppShell.renderCurrentRoute(); },
       qcvn_toggle_bw: () => { st.bwPreview = !st.bwPreview; AppShell.renderCurrentRoute(); },
       qcvn_toggle_class: () => { st.classroomMode = !st.classroomMode; AppShell.renderCurrentRoute(); },
+      qcvn_open_master_formula: () => QcvnModals.openMasterFormulaModal(st.formulas),
       qcvn_pick_top20: () => {
-        const quotas = { P: 5, W: 5, R: 4, I: 3, S: 2, PUB: 5 };
+        st.selectedCodes.clear();
+        const excl = window.QcvnHistory ? QcvnHistory.getPrintedSet(st.excludeClass) : new Set();
+        const qQuotas = { P: 3, W: 3, R: 2, I: 1, S: 1 };
         const picked = [];
-        Object.keys(quotas).forEach((gid) => {
-          const arr = (st.cacheByGroup[gid] || []).filter((s) => s.freq === 3);
-          arr.slice(0, quotas[gid]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
+        Object.keys(qQuotas).forEach((gid) => {
+          const arr = (st.cacheByGroup[gid] || []).filter((s) => s.freq === 3 && !excl.has(s.code));
+          arr.slice(0, qQuotas[gid]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
+        });
+        const pubAll = (st.cacheByGroup.PUB || []).filter((s) => s.freq === 3 && !excl.has(s.code));
+        const pubSubs = { school_exam: 2, prohibit_pub: 2, park_env: 2, shop_dining: 1, transit_airport: 1, safety_hazard: 2, packaging_label: 2, door_office: 2 };
+        Object.keys(pubSubs).forEach((sb) => {
+          pubAll.filter((s) => s.sub === sb).slice(0, pubSubs[sb]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
         });
         AppShell.renderCurrentRoute();
-        AppShell.toast(`Da chon ${picked.length} bien ★★★ hon hop du 6 nhom vao Gio xuat!`, 'ok');
+        AppShell.toast(`Da chon ${picked.length} bien ★★★ chuan Ma tran Thi 10!`, 'ok');
       },
+      qcvn_export_cheatsheet: () => runCheatSheetExport(),
       qcvn_pick_filtered: () => {
         const list = getFiltered();
         list.forEach((s) => st.selectedCodes.add(s.code));
@@ -397,9 +382,9 @@ const UiQcvnLib = (function () {
         AppShell.toast(`Da them ${list.length} bien vao Gio xuat!`, 'ok');
       },
       qcvn_pick_clear: () => { st.selectedCodes.clear(); AppShell.renderCurrentRoute(); },
-      qcvn_compare_pair: (el) => openCompareModal(el.getAttribute('data-a'), el.getAttribute('data-b')),
-      qcvn_open_confuse_all: () => openAllConfusionModal(),
-      qcvn_clone_mine: (el) => cloneToPersonalBank(el.getAttribute('data-code')),
+      qcvn_compare_pair: (el) => QcvnModals.openCompareModal(st.manifest, getSignByCode, st.bwPreview, el.getAttribute('data-a'), el.getAttribute('data-b')),
+      qcvn_open_confuse_all: () => QcvnModals.openAllConfusionModal(st.manifest, getSignByCode, st.bwPreview),
+      qcvn_clone_mine: (el) => QcvnModals.cloneToPersonalBank(getSignByCode(el.getAttribute('data-code'))),
       qcvn_export_quiz: () => runDocxExport('quiz'),
       qcvn_export_flash: () => runDocxExport('flash'),
       qcvn_page_prev: () => { if (st.page > 1) { st.page--; AppShell.renderCurrentRoute(); } },

@@ -1,0 +1,33 @@
+[APP: eng-exam-studio]
+[VERSION: 3.3.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+BAN FINAL v3.3.0 - FULL 428 BIEN BAO + CHONG AN CAP CHAT XAM + 0 CAN GAS
+========================================================================
+TRANG THAI BACKEND GAS:
+-> KHONG CAN CAI DAT HOAC DUNG VAO GOOGLE APPS SCRIPT!
+   Mo App la dung ngay 100% Thu vien 428 Bien bao + Xuat .DOCX Pro + Lich su in cuc bo.
+
+TONG HOP TINH NANG HOAN THIEN TRONG v3.3.0 FINAL:
+1. KHO 428 BIEN BAO CHUAN (TAI LUOI JSON - 0 LAG, 0 TRAN RAM):
+   - 228 Bien Giao thong Viet Nam FULL QCVN 41:2024/BGTVT (P:60, W:68, R:42, I/IE:44, S:14).
+   - 200 Bien Cong cong, Truong hoc, An toan, Y te, Nhan thuoc/bao bi & Cua (PUB.001-200, 10 tieu nhom x 20 bien).
+   - 100% VIET HOA IN DAM Tieng Anh + VIET HOA Tieng Viet + Full Synonyms + 4 dap an A/B/C/D + 36 Cap de nham.
+   - 6 Hop Cong Thuc Nhan Dien o dau moi Nhom + Bang Cong Thuc Tong.
+2. XUAT .DOCX CHUYEN NGHIEP & TIET KIEM GIAY:
+   - De Trac Nghiem 2 cot (tu dong 2x2 dap an ngan tiet kiem 30% giay, tron 1-4 ma de, In Den-Trang hoac In Mau).
+   - So Tay Sieu Toc (10-12 bien/mat A4, thanh den chu trang, o tick ☐☐☐).
+   - Cheat Sheet 36 Bien Dinh Cao (in 2 mat = dung 1 to A4).
+3. HE THONG CHONG AN CAP CHAT XAM & CHONG PHOTOCOPY:
+   - Brand-Lock tu do (ten Thay/Co/Lop/SDT tren tieu de, header & chan trang).
+   - Watermark chu cheo nhat #E2E8F0 tren nen moi trang (em mat khi in phun, hien dam khi photocopy).
+   - 3 Che do Dap an: Khong in dap an / Dap an chu nguoc 180° cuoi trang / Tach trang Ban GV.
+   - Che do Khuyet Tu Khoa (Guided Blanks) o So Tay & Cong thuc.
+   - Ma Dinh Danh Hoc Sinh (Seat Stamp: HS-01..HS-30 hoac danh sach ten lop) xoay ma de tung ban in.
+   - Lich su Da In Cuc Bo theo lop (VD: 9A, 8B) luu ngay tren trinh duyet (0 can GAS) + bo loc Bo bien da in.
+
+CAP NHAT NHANH 1-CLICK (30 GIAY):
+- PC Windows: Giai nen eng-exam-studio-v3.3.zip de vao thu muc du an cu -> Bam dup 1_CLICK_DAY_LEN_GITHUB.bat -> doi 30s -> Ctrl+Shift+R.
+- Mobile    : He Thong -> Muc 2 -> chon thang tep eng-exam-studio-v3.3.zip -> nhap GH_DEPLOY_PIN -> Day 1 Commit -> doi 35s.

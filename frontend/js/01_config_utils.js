@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '2.2.0',
-  BUILD_LABEL: 'v2.2.0 FINAL (Tron bo 194 Bien bao QCVN 41:2024 6 Nhom + Xuat DOCX Trac nghiem & Bang Tra Cuu Song Ngu)',
+  VERSION: '3.3.0',
+  BUILD_LABEL: 'v3.3.0 FINAL (FULL 428 Bien + Seat Stamp HS-01..30 + Watermark + Lich Su In Cuc Bo 0 Can GAS)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -102,11 +102,11 @@ function loadLocalCfg() {
       gasUrl: '', appKey: '', fullWidth: false,
       ghOwner: '', ghRepo: 'eng-exam-studio', ghBranch: 'main',
       aiKeys: [], aiPreferredModel: '', lastSyncTs: '',
-      batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: []
+      batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [], brandText: '', watermarkOn: false
     }, parsed);
   } catch (err) {
     if (window.ObsLogger) window.ObsLogger.logError('CFG_LOAD', err);
-    return { gasUrl: '', appKey: '', fullWidth: false, aiKeys: [], batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [] };
+    return { gasUrl: '', appKey: '', fullWidth: false, aiKeys: [], batchDelaySec: 4.5, skipDupFileHash: true, exportPresets: [], brandText: '', watermarkOn: false };
   }
 }
 

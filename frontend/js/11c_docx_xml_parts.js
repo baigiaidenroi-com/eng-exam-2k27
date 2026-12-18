@@ -1,10 +1,10 @@
 /**
- * 11c_docx_xml_parts.js - Pure OpenXML (.docx) XML Builders
+ * 11c_docx_xml_parts.js - Pure OpenXML (.docx) XML Builders (v3.3)
  * Engineered for 100% identical rendering on Microsoft Word & LibreOffice Writer:
- * - Zero nested tables, zero floating textboxes
+ * - Zero nested tables, zero floating textboxes in body
  * - Flat 1-column atomic tables with <w:cantSplit/>
- * - Merged paragraph borders (<w:pBdr> + <w:between w:val="none"/>) for Notice & Dictionary frames
- * - Accurate PNG/JPEG dimension reader -> 3.2cm crisp B&W inline <w:drawing>
+ * - Merged paragraph borders (<w:pBdr> + <w:between w:val="none"/>)
+ * - Clean header1.xml with optional subtle diagonal #E2E8F0 anti-photocopy watermark
  */
 
 const DocxXmlParts = (function () {
@@ -13,15 +13,14 @@ const DocxXmlParts = (function () {
   const WP_NS = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
   const A_NS = 'http://schemas.openxmlformats.org/drawingml/2006/main';
   const PIC_NS = 'http://schemas.openxmlformats.org/drawingml/2006/picture';
+  const V_NS = 'urn:schemas-microsoft-com:vml';
+  const O_NS = 'urn:schemas-microsoft-com:office:office';
 
   function xmlEsc(str) {
     return String(str === undefined || str === null ? '' : str)
       .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
   }
 
   function readImageDimensions(bytes, ext) {
@@ -130,10 +129,7 @@ const DocxXmlParts = (function () {
     const ratio = (heightPx || 1) / (widthPx || 1);
     let cx = maxW;
     let cy = Math.round(cx * ratio);
-    if (cy > maxH) {
-      cy = maxH;
-      cx = Math.round(cy / ratio);
-    }
+    if (cy > maxH) { cy = maxH; cx = Math.round(cy / ratio); }
     const drawing = [
       '<w:r><w:drawing>',
       '<wp:inline distT="0" distB="0" distL="0" distR="0">',
@@ -152,7 +148,7 @@ const DocxXmlParts = (function () {
     return pXml(drawing, { align: 'center', before: 40, after: 50, line: 240 });
   }
 
-  function buildContentTypesXml(hasJpg) {
+  function buildContentTypesXml(hasJpg, hasHeader) {
     return [
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
@@ -162,6 +158,7 @@ const DocxXmlParts = (function () {
       hasJpg ? '<Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/>' : '',
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>',
       '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>',
+      hasHeader ? '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' : '',
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>',
       '</Types>'
     ].join('');
@@ -176,9 +173,10 @@ const DocxXmlParts = (function () {
     ].join('');
   }
 
-  function buildDocRelsXml(mediaList) {
+  function buildDocRelsXml(mediaList, hasHeader) {
     const items = [
       '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
+      hasHeader ? '<Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>' : '',
       '<Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
     ];
     (mediaList || []).forEach((m) => {
@@ -207,6 +205,22 @@ const DocxXmlParts = (function () {
     ].join('');
   }
 
+  function buildHeaderXml(brandText, watermarkOn) {
+    const label = String(brandText || '').trim() || 'ENG-EXAM STUDIO · TAI LIEU LUU HANH NOI BO';
+    const wmPict = watermarkOn
+      ? `<w:r><w:pict><v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" path="m@7,l@8,m@5,21600l@6,21600e"><v:path textpathok="t" o:connecttype="custom"/></v:shapetype><v:shape id="PowerPlusWaterMarkObject" type="#_x0000_t136" style="position:absolute;margin-left:0;margin-top:0;width:460pt;height:115pt;rotation:315;z-index:-251657216;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" fillcolor="#E2E8F0" stroked="f"><v:fill opacity=".55"/><v:textpath style="font-family:&quot;Arial&quot;;font-size:1pt" string="${xmlEsc(label.toUpperCase())}"/></v:shape></w:pict></w:r>`
+      : '';
+    const topBrand = brandText
+      ? runXml(brandText + '  ·  Tai lieu luu hanh noi bo', { italic: true, sz: 15, color: '94A3B8' })
+      : '';
+    return [
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      `<w:hdr xmlns:w="${W_NS}" xmlns:v="${V_NS}" xmlns:o="${O_NS}">`,
+      pXml(topBrand + wmPict, { align: 'right', before: 0, after: 0, line: 200 }),
+      '</w:hdr>'
+    ].join('');
+  }
+
   function buildFooterXml(footerLabel) {
     const field = (instr) => `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
     return [
@@ -214,9 +228,7 @@ const DocxXmlParts = (function () {
       `<w:ftr xmlns:w="${W_NS}">`,
       pXml(
         runXml((footerLabel || 'ENG-EXAM STUDIO') + '   |   Trang ', { sz: 17, color: '555555' }) +
-        field('PAGE') +
-        runXml(' / ', { sz: 17, color: '555555' }) +
-        field('NUMPAGES'),
+        field('PAGE') + runXml(' / ', { sz: 17, color: '555555' }) + field('NUMPAGES'),
         { align: 'right', before: 0, after: 0, line: 220 }
       ),
       '</w:ftr>'
@@ -234,7 +246,8 @@ const DocxXmlParts = (function () {
   return {
     xmlEsc, readImageDimensions, runXml, richRunsXml, pXml, pageBreakXml,
     atomicBlockTableXml, inlineImageParagraphXml, buildContentTypesXml,
-    buildRootRelsXml, buildDocRelsXml, buildStylesXml, buildFooterXml, wrapDocumentXml
+    buildRootRelsXml, buildDocRelsXml, buildStylesXml, buildHeaderXml,
+    buildFooterXml, wrapDocumentXml
   };
 })();
 

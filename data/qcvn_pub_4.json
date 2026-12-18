@@ -1,0 +1,1432 @@
+[
+  {
+    "code": "PUB.151",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "NƯỚC KHÔNG UỐNG ĐƯỢC",
+    "en": "NOT DRINKING WATER / NON-POTABLE WATER",
+    "syn": [
+      "Do not drink this water",
+      "Unfit for drinking",
+      "For washing only"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_drop",
+    "param": "NOT DRINKING WATER",
+    "stem": "What does this crossed-out cup-and-tap sign mean?",
+    "opts": [
+      "This tap supplies clean, cold mineral water.",
+      "You must pay before filling your water bottle.",
+      "The water from this tap is NOT safe to drink.",
+      "Washing hands is prohibited at this sink."
+    ],
+    "ans": "C",
+    "trap": "Not drinking water / Non-potable = Nước KHÔNG uống được (chỉ dùng tưới cây/rửa).",
+    "confuse": [
+      "PUB.152"
+    ]
+  },
+  {
+    "code": "PUB.152",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "ĐIỂM LẤY NƯỚC UỐNG SẠCH MIỄN PHÍ",
+    "en": "DRINKING WATER AVAILABLE HERE",
+    "syn": [
+      "Safe potable water",
+      "Water fountain",
+      "Refill your bottle here"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_cup",
+    "param": "FREE|DRINKING|WATER",
+    "stem": "What facility does this green tap-and-cup sign mark?",
+    "opts": [
+      "Polluted water that must not be touched.",
+      "A coffee shop selling expensive drinks.",
+      "A restroom with hot shower facilities.",
+      "Clean drinking water where you can drink or refill your bottle."
+    ],
+    "ans": "D",
+    "trap": "Drinking water / Potable water = Nước sạch uống được (ngược PUB.151).",
+    "confuse": [
+      "PUB.151"
+    ]
+  },
+  {
+    "code": "PUB.153",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "KHÔNG BỎ GIẤY HAY RÁC VÀO BỒN CẦU",
+    "en": "DO NOT FLUSH TRASH DOWN THE TOILET",
+    "syn": [
+      "Use the waste bin",
+      "Do not block toilet",
+      "Flush toilet paper only"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_trash",
+    "param": "DO NOT FLUSH TRASH",
+    "stem": "What does this restroom notice ask users to do?",
+    "opts": [
+      "Put tissues, wipes, and trash into the bin instead of the toilet.",
+      "Never flush the toilet after using it.",
+      "Throw plastic bottles into the toilet bowl.",
+      "Leave all rubbish on the sink counter."
+    ],
+    "ans": "A",
+    "trap": "Do not flush trash = Không vứt rác vào bồn cầu (tránh tắc nghẽn).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.154",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "NHỚ XẢ NƯỚC SAU KHI ĐI VỆ SINH",
+    "en": "PLEASE FLUSH AFTER USE",
+    "syn": [
+      "Flush the toilet",
+      "Keep toilet clean",
+      "Press flush button"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_drop",
+    "param": "RESTROOM|PLEASE FLUSH|AFTER USE",
+    "stem": "What simple hygiene rule does this restroom sign remind users of?",
+    "opts": [
+      "Turn off the bathroom lights before entering.",
+      "Flush the toilet after using it to keep it clean for the next person.",
+      "Leave the stall door wide open.",
+      "Do not use soap at the washbasin."
+    ],
+    "ans": "B",
+    "trap": "Flush after use = Xả nước sau khi đi vệ sinh.",
+    "confuse": [
+      "PUB.153"
+    ]
+  },
+  {
+    "code": "PUB.155",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "VÒI RỬA MẮT KHẨN CẤP (PHÒNG THÍ NGHIỆM)",
+    "en": "EMERGENCY EYEWASH STATION",
+    "syn": [
+      "Rinse eyes immediately",
+      "Chemical splash aid",
+      "Lab eye shower"
+    ],
+    "freq": 2,
+    "level": 3,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_goggles",
+    "param": "LAB SAFETY|EMERGENCY|EYEWASH",
+    "stem": "When should a student use the green 'EYEWASH' station in a chemistry lab?",
+    "opts": [
+      "Every morning to wake up before class.",
+      "To wash dirty lab beakers and test tubes.",
+      "Immediately if hazardous chemicals accidentally splash into their eyes.",
+      "To drink cold water during a break."
+    ],
+    "ans": "C",
+    "trap": "Eyewash station = Vòi rửa mắt khẩn cấp khi hóa chất bắn vào mắt.",
+    "confuse": [
+      "PUB.122"
+    ]
+  },
+  {
+    "code": "PUB.156",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "PHÒNG Y TẾ HỌC ĐƯỜNG",
+    "en": "SCHOOL NURSE / MEDICAL ROOM",
+    "syn": [
+      "Health clinic",
+      "Infirmary",
+      "Get medical help here"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_med",
+    "param": "SCHOOL|MEDICAL ROOM|NURSE",
+    "stem": "Where should a student go if they feel dizzy or get a scrape at school?",
+    "opts": [
+      "To the school bicycle parking lot.",
+      "To the computer laboratory.",
+      "To the main assembly hall.",
+      "To the Medical Room (School Nurse) for care."
+    ],
+    "ans": "D",
+    "trap": "Medical room / School nurse / Infirmary = Phòng y tế trường học.",
+    "confuse": [
+      "PUB.146"
+    ]
+  },
+  {
+    "code": "PUB.157",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "ĐO THÂN NHIỆT TRƯỚC KHI VÀO",
+    "en": "TEMPERATURE CHECK REQUIRED",
+    "syn": [
+      "Health screening at entrance",
+      "Thermal check",
+      "Check fever before entry"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_med",
+    "param": "HEALTH CHECK|TEMPERATURE|SCREENING",
+    "stem": "What must people do at the entrance displaying this sign?",
+    "opts": [
+      "Have their body temperature checked before going inside.",
+      "Adjust the building's air-conditioning temperature.",
+      "Bring their own medical thermometer from home.",
+      "Wait outside if the weather is sunny."
+    ],
+    "ans": "A",
+    "trap": "Temperature check = Đo thân nhiệt kiểm tra sức khỏe.",
+    "confuse": [
+      "PUB.142"
+    ]
+  },
+  {
+    "code": "PUB.158",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "PHÒNG CHĂM SÓC TRẺ EM / THAY TÃ CHO BÉ",
+    "en": "BABY CHANGING ROOM",
+    "syn": [
+      "Nursery room",
+      "Infant care facilities",
+      "Parents with babies"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_info",
+    "param": "FAMILY|BABY CHANGING|ROOM",
+    "stem": "Who is this facility in a shopping mall or airport designed for?",
+    "opts": [
+      "Teenagers looking for a sports locker room.",
+      "Parents who need a clean, private space to feed or change their baby.",
+      "Shoppers exchanging clothes they bought.",
+      "Pet owners washing their dogs."
+    ],
+    "ans": "B",
+    "trap": "Baby changing room = Phòng thay tã, chăm sóc em bé.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.159",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "LỐI VÀO PHÒNG CẤP CỨU — KHÔNG CHẮN XE CỨU THƯƠNG",
+    "en": "EMERGENCY ENTRANCE — KEEP CLEAR FOR AMBULANCES",
+    "syn": [
+      "Ambulance access only",
+      "Do not block hospital gate",
+      "ER entrance"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_med",
+    "param": "EMERGENCY|AMBULANCE|ACCESS ONLY",
+    "stem": "Why must private cars never stop in front of this hospital sign?",
+    "opts": [
+      "Because parking costs $50 per hour here.",
+      "Because the hospital is closed to emergency patients.",
+      "Because ambulances need immediate clear access to bring in urgent patients.",
+      "Because only hospital staff may walk through this gate."
+    ],
+    "ans": "C",
+    "trap": "Ambulance access / Emergency entrance = Lối riêng cho xe cứu thương cấp cứu.",
+    "confuse": [
+      "I.425"
+    ]
+  },
+  {
+    "code": "PUB.160",
+    "group": "PUB",
+    "sub": "medical_hygiene",
+    "vi": "CHE MIỆNG KHI HO HOẶC HẮT HƠI",
+    "en": "COVER YOUR MOUTH WHEN COUGHING OR SNEEZING",
+    "syn": [
+      "Use a tissue or elbow",
+      "Stop the spread of germs",
+      "Respiratory hygiene"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_mask",
+    "param": "HYGIENE|COVER COUGH|OR SNEEZE",
+    "stem": "What health advice does this poster give?",
+    "opts": [
+      "Sneeze loudly without covering your face.",
+      "Never wash your hands after blowing your nose.",
+      "Share your used tissues with classmates.",
+      "Use a tissue or your elbow to cover your mouth when coughing or sneezing."
+    ],
+    "ans": "D",
+    "trap": "Cover your mouth when coughing/sneezing = Che miệng khi ho/hắt hơi để tránh lây bệnh.",
+    "confuse": [
+      "PUB.142"
+    ]
+  },
+  {
+    "code": "PUB.161",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "HÀNG DỄ VỠ — XIN NHẸ TAY",
+    "en": "FRAGILE — HANDLE WITH CARE",
+    "syn": [
+      "Breakable items inside",
+      "Do not drop",
+      "Glassware — Carry gently"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_NOTICE",
+    "glyph": "pub_fragile",
+    "param": "FRAGILE",
+    "stem": "What does this cracked-glass icon on a delivery box mean?",
+    "opts": [
+      "The contents break easily, so handle and carry the box gently.",
+      "The box contains free empty drinking glasses.",
+      "You can drop the box from any height safely.",
+      "Heavy stones should be stacked on top of this box."
+    ],
+    "ans": "A",
+    "trap": "Fragile = Breakable = Hàng dễ vỡ, phải nhẹ tay (rất hay thi lớp 8–9).",
+    "confuse": [
+      "PUB.162"
+    ]
+  },
+  {
+    "code": "PUB.162",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "ĐẶT ĐÚNG CHIỀU NÀY LÊN TRÊN",
+    "en": "THIS WAY UP / KEEP UPRIGHT",
+    "syn": [
+      "Do not turn upside down",
+      "Top side up",
+      "Keep box standing upright"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_up2",
+    "param": "SHIPPING|THIS WAY UP|KEEP UPRIGHT",
+    "stem": "What do the two upward arrows on a shipping carton instruct handlers to do?",
+    "opts": [
+      "Turn the box upside down before opening it.",
+      "Always keep the box upright in the direction the arrows point.",
+      "Carry the box only on the second floor.",
+      "Throw the box upward onto the delivery truck."
+    ],
+    "ans": "B",
+    "trap": "This way up = Keep upright = Đặt đúng chiều mũi tên hướng lên (không lộn ngược).",
+    "confuse": [
+      "PUB.161",
+      "PUB.163"
+    ]
+  },
+  {
+    "code": "PUB.163",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "TRÁNH ẨM ƯỚT — BẢO QUẢN NƠI KHÔ RÁO",
+    "en": "KEEP DRY / PROTECT FROM MOISTURE",
+    "syn": [
+      "Keep away from rain",
+      "Store in a dry place",
+      "Do not get wet"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_umbrella",
+    "param": "STORAGE|KEEP DRY|NO RAIN",
+    "stem": "What does this umbrella-and-raindrops icon on a package mean?",
+    "opts": [
+      "The box contains colorful umbrellas for sale.",
+      "Wash the cardboard box with water before use.",
+      "Keep the package dry and away from rain or dampness.",
+      "Leave the parcel outside during heavy rain."
+    ],
+    "ans": "C",
+    "trap": "Hình CHIẾC Ô có giọt mưa = Keep dry (Tránh mưa ẩm, để nơi khô ráo).",
+    "confuse": [
+      "PUB.164"
+    ]
+  },
+  {
+    "code": "PUB.164",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG UỐN CONG HOẶC GẬP BƯU PHẨM",
+    "en": "DO NOT BEND / DO NOT FOLD",
+    "syn": [
+      "Keep flat",
+      "Contains certificates / photos",
+      "Do not crease"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_exam",
+    "param": "MAIL NOTICE|DO NOT BEND|KEEP FLAT",
+    "stem": "What should a postman avoid doing with an envelope stamped 'DO NOT BEND'?",
+    "opts": [
+      "Delivering it to the address printed on the front.",
+      "Keeping it flat inside a protective folder.",
+      "Handing it carefully to the recipient.",
+      "Folding or bending it to force it into a small mailbox."
+    ],
+    "ans": "D",
+    "trap": "Do not bend = Do not fold = Không bẻ cong hay gấp lại (thường đựng bằng cấp/ảnh).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.165",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "BẢO QUẢN LẠNH TRONG TỦ MÁT (2°C – 8°C)",
+    "en": "KEEP REFRIGERATED (2°C – 8°C)",
+    "syn": [
+      "Store in the fridge",
+      "Keep chilled",
+      "Refrigerate after opening"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_snow",
+    "param": "STORAGE|KEEP|REFRIGERATED",
+    "stem": "Where should you store a carton of fresh milk with this label?",
+    "opts": [
+      "Inside a refrigerator to keep it cold and fresh.",
+      "In direct sunlight on the kitchen windowsill.",
+      "Next to a hot oven or stove.",
+      "Inside a warm backpack for three days."
+    ],
+    "ans": "A",
+    "trap": "Keep refrigerated = Store in the fridge = Bảo quản trong ngăn mát tủ lạnh.",
+    "confuse": [
+      "PUB.166"
+    ]
+  },
+  {
+    "code": "PUB.166",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "TRÁNH ÁNH NẮNG TRỰC TIẾP VÀ NƠI NHIỆT ĐỘ CAO",
+    "en": "KEEP AWAY FROM DIRECT SUNLIGHT / STORE IN A COOL PLACE",
+    "syn": [
+      "Avoid heat and sunlight",
+      "Keep in cool, dry place",
+      "Do not expose to sun"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_sun",
+    "param": "STORAGE|AVOID DIRECT|SUNLIGHT",
+    "stem": "How should you store a product with this instruction?",
+    "opts": [
+      "Leave it out in the midday sun to dry.",
+      "Store it in a cool, shaded place away from sunlight and heat.",
+      "Freeze it immediately at -30°C.",
+      "Heat it in the microwave for 10 minutes."
+    ],
+    "ans": "B",
+    "trap": "Avoid direct sunlight = Keep in a cool place = Tránh ánh nắng trực tiếp.",
+    "confuse": [
+      "PUB.165"
+    ]
+  },
+  {
+    "code": "PUB.167",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "LẮC ĐỀU TRƯỚC KHI SỬ DỤNG",
+    "en": "SHAKE WELL BEFORE USE",
+    "syn": [
+      "Mix thoroughly before drinking",
+      "Shake bottle first",
+      "Contents may settle"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_bottle",
+    "param": "DIRECTION|SHAKE WELL|BEFORE USE",
+    "stem": "What should you do right before opening a bottle of juice or medicine with this label?",
+    "opts": [
+      "Freeze the bottle solid before drinking.",
+      "Pour out half of the liquid immediately.",
+      "Shake the closed bottle well so the ingredients mix evenly.",
+      "Leave the bottle untouched on the table."
+    ],
+    "ans": "C",
+    "trap": "Shake well before use = Lắc đều chai trước khi dùng.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.168",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "NGON NHẤT TRƯỚC NGÀY... (HẠN SỬ DỤNG CHẤT LƯỢNG)",
+    "en": "BEST BEFORE (DATE)",
+    "syn": [
+      "Best quality before date",
+      "Consume before for best taste",
+      "Expiry / Best-by date"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_clock",
+    "param": "FOOD LABEL|BEST BEFORE|30/12/2026",
+    "stem": "What does 'BEST BEFORE 30/12/2026' on a pack of biscuits mean?",
+    "opts": [
+      "The biscuits were baked on December 30, 2026.",
+      "You must not open the pack until after December 30, 2026.",
+      "The biscuits taste best when heated for 30 minutes.",
+      "For the best flavor and quality, eat them before December 30, 2026."
+    ],
+    "ans": "D",
+    "trap": "Best before = Ngon nhất trước ngày... (chỉ chất lượng/hương vị; khác Use by = quá hạn không ăn).",
+    "confuse": [
+      "PUB.169"
+    ]
+  },
+  {
+    "code": "PUB.169",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG SỬ DỤNG SAU NGÀY HẾT HẠN (USE BY)",
+    "en": "USE BY (EXPIRY DATE) — DO NOT CONSUME AFTER",
+    "syn": [
+      "Expiration date",
+      "Unsafe after this date",
+      "Discard after expiry"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_clock",
+    "param": "EXPIRY|USE BY|DO NOT EAT AFTER",
+    "stem": "What should you do with fresh meat or medicine past its 'USE BY' date?",
+    "opts": [
+      "Do not eat or use it because it may no longer be safe.",
+      "Eat it anyway since it becomes fresher over time.",
+      "Sell it at half price to your neighbors.",
+      "Wash it with cold water and store it for another year."
+    ],
+    "ans": "A",
+    "trap": "Use by / Expiry date = Hạn cuối an toàn (quá ngày này KHÔNG được ăn/uống).",
+    "confuse": [
+      "PUB.168"
+    ]
+  },
+  {
+    "code": "PUB.170",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "ĐỂ XA TẦM TAY TRẺ EM",
+    "en": "KEEP OUT OF REACH OF CHILDREN",
+    "syn": [
+      "Store away from kids",
+      "Dangerous for children",
+      "Child-safe storage"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_pill",
+    "param": "WARNING|KEEP OUT OF|REACH OF KIDS",
+    "stem": "Why is 'KEEP OUT OF REACH OF CHILDREN' printed on medicine and cleaning bottles?",
+    "opts": [
+      "Children should drink it every morning before school.",
+      "Store it somewhere high or locked so young children cannot swallow it.",
+      "Only children under 5 are allowed to open the bottle.",
+      "It is a toy designed for babies."
+    ],
+    "ans": "B",
+    "trap": "Keep out of reach of children = Để xa tầm tay trẻ em (cực hay thi lớp 8–9).",
+    "confuse": [
+      "PUB.172"
+    ]
+  },
+  {
+    "code": "PUB.171",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "UỐNG 2 VIÊN MỖI NGÀY SAU BỮA ĂN",
+    "en": "TAKE 2 TABLETS DAILY AFTER MEALS",
+    "syn": [
+      "Dosage: 2 pills a day",
+      "Do not take on empty stomach",
+      "Swallow after eating"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_pill",
+    "param": "DOSAGE|TAKE 2 TABLETS|AFTER MEALS",
+    "stem": "According to this medicine label, how should the patient take these pills?",
+    "opts": [
+      "Take 2 tablets right before breakfast on an empty stomach.",
+      "Take 6 tablets all at once before going to sleep.",
+      "Take 2 tablets each day after eating food.",
+      "Apply the tablets directly onto the skin."
+    ],
+    "ans": "C",
+    "trap": "Take 2 tablets daily after meals = Uống 2 viên mỗi ngày sau khi ăn.",
+    "confuse": [
+      "PUB.172"
+    ]
+  },
+  {
+    "code": "PUB.172",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "CHỈ DÙNG NGOÀI DA — KHÔNG ĐƯỢC UỐNG",
+    "en": "FOR EXTERNAL USE ONLY — DO NOT SWALLOW",
+    "syn": [
+      "Apply to skin only",
+      "Not for drinking",
+      "Do not ingest"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_bottle",
+    "param": "MEDICINE|EXTERNAL USE|ONLY",
+    "stem": "What does 'FOR EXTERNAL USE ONLY' on a cream or lotion bottle mean?",
+    "opts": [
+      "Use the medicine only when standing outdoors.",
+      "Swallow one spoonful with warm water.",
+      "Add two drops into your daily soup.",
+      "Apply it only on the outside of the body (skin); never eat or drink it."
+    ],
+    "ans": "D",
+    "trap": "External use only = Chỉ bôi/dùng ngoài da, TUYỆT ĐỐI không uống (bẫy hay thi!).",
+    "confuse": [
+      "PUB.171"
+    ]
+  },
+  {
+    "code": "PUB.173",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG XẾP CHỒNG LÊN HỘP NÀY",
+    "en": "DO NOT STACK",
+    "syn": [
+      "Nothing on top",
+      "Top load only",
+      "Box cannot bear weight"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_box",
+    "param": "DO NOT STACK",
+    "stem": "What does this shipping icon mean for warehouse workers?",
+    "opts": [
+      "Do not pile or place other heavy boxes on top of this carton.",
+      "Stack at least ten boxes on top of it.",
+      "Open the box immediately using a sharp knife.",
+      "Roll the box down the stairs."
+    ],
+    "ans": "A",
+    "trap": "Do not stack = Không chồng chất vật khác lên trên.",
+    "confuse": [
+      "PUB.161"
+    ]
+  },
+  {
+    "code": "PUB.174",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG DÙNG DAO RẠCH MỞ HỘP",
+    "en": "DO NOT USE SHARP BLADE / KNIFE TO OPEN",
+    "syn": [
+      "No box cutters",
+      "Open without knife",
+      "Avoid cutting contents"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_box",
+    "param": "NO SHARP BLADE",
+    "stem": "Why does this parcel warn 'DO NOT USE A KNIFE TO OPEN'?",
+    "opts": [
+      "The box is made of solid steel.",
+      "A sharp blade could accidentally slice and damage the product inside.",
+      "Knives are sold inside the parcel.",
+      "The parcel is already open at the bottom."
+    ],
+    "ans": "B",
+    "trap": "Do not use blade/knife = Không dùng dao rạch hộp (tránh rách đồ bên trong).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.175",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "CẢNH BÁO DỊ ỨNG: CÓ CHỨA ĐẬU PHỘNG / SỮA",
+    "en": "ALLERGY ADVICE: CONTAINS NUTS / DAIRY",
+    "syn": [
+      "Allergen warning",
+      "May contain peanuts",
+      "Check ingredients if allergic"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_info",
+    "param": "ALLERGY INFO|CONTAINS|NUTS & DAIRY",
+    "stem": "Who needs to pay special attention to this food packaging notice?",
+    "opts": [
+      "People who want to buy empty cardboard boxes.",
+      "Customers looking for spicy seafood dishes.",
+      "People who are allergic to nuts or dairy products.",
+      "Shoppers who only pay with cash."
+    ],
+    "ans": "C",
+    "trap": "Allergy advice / Contains nuts = Cảnh báo thành phần gây dị ứng (đậu phộng, sữa).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.176",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG PHÙ HỢP CHO TRẺ DƯỚI 3 TUỔI (NGUY CƠ HÓC)",
+    "en": "NOT SUITABLE FOR CHILDREN UNDER 3 (CHOKING HAZARD)",
+    "syn": [
+      "Small parts warning",
+      "Keep away from toddlers",
+      "Age 3+ only"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_info",
+    "param": "NOT FOR UNDER 3 YRS",
+    "stem": "Why is this toy labeled 'NOT SUITABLE FOR CHILDREN UNDER 3'?",
+    "opts": [
+      "The toy is too heavy for adults to lift.",
+      "Only babies under 3 years old can play with it.",
+      "It needs to be kept in the refrigerator.",
+      "It contains tiny parts that young children could accidentally swallow and choke on."
+    ],
+    "ans": "D",
+    "trap": "Choking hazard / Small parts = Nguy cơ hóc nghẹn ở trẻ nhỏ dưới 3 tuổi.",
+    "confuse": [
+      "PUB.170"
+    ]
+  },
+  {
+    "code": "PUB.177",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "DÙNG HẾT TRONG VÒNG 3 NGÀY SAU KHI MỞ NẮP",
+    "en": "CONSUME WITHIN 3 DAYS OF OPENING",
+    "syn": [
+      "Use within 3 days once opened",
+      "Do not keep open over 3 days",
+      "Freshness limit"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_bottle",
+    "param": "FRESHNESS|USE WITHIN|3 DAYS OPEN",
+    "stem": "If you open this juice bottle on Monday, when should you finish it by?",
+    "opts": [
+      "By Thursday (within 3 days after opening).",
+      "Next year in December.",
+      "Within 3 minutes of buying it at the store.",
+      "Only after leaving it open for 3 weeks."
+    ],
+    "ans": "A",
+    "trap": "Consume within 3 days of opening = Dùng hết trong vòng 3 ngày sau khi mở.",
+    "confuse": [
+      "PUB.165"
+    ]
+  },
+  {
+    "code": "PUB.178",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "CHỈ GIẶT TAY — KHÔNG GIẶT MÁY",
+    "en": "HAND WASH ONLY — DO NOT MACHINE WASH",
+    "syn": [
+      "Wash gently by hand",
+      "No washing machine",
+      "Delicate fabric care"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_wash_hand",
+    "param": "CARE LABEL|HAND WASH|ONLY",
+    "stem": "How should you clean a sweater with this clothing care label?",
+    "opts": [
+      "Put it in the washing machine on the hottest cycle.",
+      "Wash it gently by hand; do not put it in a washing machine.",
+      "Never wash it with water at all.",
+      "Dry it directly over an open fire."
+    ],
+    "ans": "B",
+    "trap": "Hand wash only = Chỉ giặt bằng tay (không bỏ vào máy giặt).",
+    "confuse": [
+      "PUB.179"
+    ]
+  },
+  {
+    "code": "PUB.179",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG ĐƯỢC ỦI / LÀ BẰNG BÀN ỦI NÓNG",
+    "en": "DO NOT IRON",
+    "syn": [
+      "No ironing",
+      "Heat damages fabric",
+      "Keep hot iron away"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_iron",
+    "param": "DO NOT IRON",
+    "stem": "What does this crossed-out iron symbol on a shirt tag mean?",
+    "opts": [
+      "Iron the shirt at the highest temperature.",
+      "Wash the shirt with iron nails.",
+      "Do not press this garment with a hot iron.",
+      "Hang the shirt on a metal fence."
+    ],
+    "ans": "C",
+    "trap": "Do not iron = Không được ủi/là quần áo này.",
+    "confuse": [
+      "PUB.178"
+    ]
+  },
+  {
+    "code": "PUB.180",
+    "group": "PUB",
+    "sub": "packaging_label",
+    "vi": "KHÔNG ĐỔ NƯỚC TRỰC TIẾP / TRÁNH HÓA CHẤT TẨY MẠNH",
+    "en": "DO NOT BLEACH",
+    "syn": [
+      "No chlorine bleach",
+      "Color-safe wash only",
+      "Avoid bleaching agents"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_PROHIBIT_TXT",
+    "glyph": "ico_bottle",
+    "param": "DO NOT BLEACH",
+    "stem": "What does a crossed-out triangle on a clothing care tag instruct?",
+    "opts": [
+      "Soak the clothes in strong bleach overnight.",
+      "Fold the shirt into a triangle shape.",
+      "Dry-clean the jacket every single day.",
+      "Do not use bleach when washing this item."
+    ],
+    "ans": "D",
+    "trap": "Do not bleach = Không dùng thuốc tẩy (dễ phai màu/hỏng vải).",
+    "confuse": [
+      "PUB.178",
+      "PUB.179"
+    ]
+  },
+  {
+    "code": "PUB.181",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "ĐẨY CỬA VÀO (PUSH)",
+    "en": "PUSH TO OPEN",
+    "syn": [
+      "Push door forward",
+      "Do not pull",
+      "Press door to enter"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_door",
+    "param": "DOOR|PUSH",
+    "stem": "How do you open a door marked 'PUSH'?",
+    "opts": [
+      "Push the door away from you to open it.",
+      "Pull the handle toward yourself strongly.",
+      "Slide the door sideways to the left.",
+      "Wait for a guard to unlock it."
+    ],
+    "ans": "A",
+    "trap": "PUSH = Đẩy ra phía trước (phân biệt với PULL = Kéo về phía mình).",
+    "confuse": [
+      "PUB.182"
+    ]
+  },
+  {
+    "code": "PUB.182",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "KÉO CỬA RA (PULL)",
+    "en": "PULL TO OPEN",
+    "syn": [
+      "Pull door toward you",
+      "Do not push",
+      "Grip handle and pull"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_door",
+    "param": "DOOR|PULL",
+    "stem": "How should you open a door with the sign 'PULL'?",
+    "opts": [
+      "Push hard against the glass pane.",
+      "Pull the door handle toward yourself to open it.",
+      "Knock three times and wait outside.",
+      "Kick the bottom of the door gently."
+    ],
+    "ans": "B",
+    "trap": "PULL = Kéo về phía mình (ngược với PUSH = Đẩy).",
+    "confuse": [
+      "PUB.181"
+    ]
+  },
+  {
+    "code": "PUB.183",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "CỬA TỰ ĐỘNG — KHÔNG CHẠM TAY",
+    "en": "AUTOMATIC DOOR — STAND CLEAR",
+    "syn": [
+      "Door opens automatically",
+      "Do not force open",
+      "Keep clear of sliding door"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_door",
+    "param": "AUTOMATIC|DOOR|STAND CLEAR",
+    "stem": "What does this sticker on a supermarket glass door mean?",
+    "opts": [
+      "You must pull the door open manually with both hands.",
+      "The door is permanently locked and broken.",
+      "The door opens and closes by itself; do not block or force it.",
+      "Only cars may drive through this entrance."
+    ],
+    "ans": "C",
+    "trap": "Automatic door = Cửa đóng mở tự động (đứng gọn, không cậy/chặn cửa).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.184",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "KHU VỰC NỘI BỘ — CHỈ NHÂN VIÊN ĐƯỢC VÀO",
+    "en": "STAFF ONLY / AUTHORIZED PERSONNEL ONLY",
+    "syn": [
+      "Employees only",
+      "No unauthorized entry",
+      "Private work area"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_NOTICE",
+    "glyph": "pub_staff",
+    "param": "STAFF ONLY",
+    "stem": "Who is permitted to enter a room with this sign?",
+    "opts": [
+      "Any customer looking for a restroom.",
+      "Students waiting to meet their friends.",
+      "Tourists wanting to take photos.",
+      "Only employees or authorized staff members."
+    ],
+    "ans": "D",
+    "trap": "Staff only = Authorized personnel only = Chỉ nhân viên có nhiệm vụ mới được vào.",
+    "confuse": [
+      "PUB.185"
+    ]
+  },
+  {
+    "code": "PUB.185",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "TÀI SẢN RIÊNG — CẤM XÂM NHẬP",
+    "en": "PRIVATE PROPERTY — NO TRESPASSING",
+    "syn": [
+      "Keep out",
+      "No unauthorized entry",
+      "Private land — Do not enter"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_lock",
+    "param": "PRIVATE|NO|TRESPASSING",
+    "stem": "What does 'PRIVATE PROPERTY — NO TRESPASSING' on a gate mean?",
+    "opts": [
+      "This land belongs to a private owner; entering without permission is illegal.",
+      "This is a free public park open to all visitors.",
+      "You may park your motorbike inside for free.",
+      "A garage sale is taking place inside the yard."
+    ],
+    "ans": "A",
+    "trap": "No trespassing = Cấm xâm nhập trái phép vào đất/tài sản tư nhân.",
+    "confuse": [
+      "PUB.184",
+      "PUB.132"
+    ]
+  },
+  {
+    "code": "PUB.186",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "COI CHỪNG CHÓ DỮ!",
+    "en": "BEWARE OF THE DOG",
+    "syn": [
+      "Guard dog on premises",
+      "Watch out — Fierce dog",
+      "Keep gate closed — Dog inside"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_animal",
+    "param": "WARNING|BEWARE OF|THE DOG",
+    "stem": "What warning does this sign on a house gate give visitors?",
+    "opts": [
+      "Free puppies are being given away here.",
+      "There is a guard dog inside that may bite; do not enter uninvited.",
+      "Dogs are not allowed to walk past this street.",
+      "A veterinary hospital is open behind this gate."
+    ],
+    "ans": "B",
+    "trap": "Beware of the dog = Coi chừng chó dữ (cực hay gặp trong bài đọc biển THCS!).",
+    "confuse": [
+      "PUB.027"
+    ]
+  },
+  {
+    "code": "PUB.187",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "CẨN THẬN SƠN ƯỚT — KHÔNG CHẠM VÀO",
+    "en": "CAUTION: WET PAINT",
+    "syn": [
+      "Freshly painted — Do not touch",
+      "Paint not dry yet",
+      "Keep clothes away"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_paint",
+    "param": "CAUTION|WET PAINT|DO NOT TOUCH",
+    "stem": "Why is a 'WET PAINT' sign taped to a park bench or wall?",
+    "opts": [
+      "To invite children to paint pictures on the wall.",
+      "To advertise a local paint store nearby.",
+      "To warn people not to sit on or touch it because the paint is still wet.",
+      "To show that the bench is broken and missing legs."
+    ],
+    "ans": "C",
+    "trap": "Wet paint = Sơn mới quét còn ướt (không ngồi/chạm vào kẻo dính áo).",
+    "confuse": [
+      "PUB.102"
+    ]
+  },
+  {
+    "code": "PUB.188",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "KHU VỰC CÓ CAMERA AN NINH GIÁM SÁT 24/7",
+    "en": "CCTV IN OPERATION / SECURITY CAMERAS",
+    "syn": [
+      "24-hour video surveillance",
+      "Area monitored by cameras",
+      "Recording in progress"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_cctv",
+    "param": "CCTV",
+    "stem": "What does this sign inform everyone entering the building?",
+    "opts": [
+      "Visitors are encouraged to film videos freely.",
+      "All television sets are turned off at night.",
+      "Cameras are strictly banned from this street.",
+      "Security cameras are actively monitoring and recording this area."
+    ],
+    "ans": "D",
+    "trap": "CCTV in operation = Camera giám sát an ninh đang hoạt động.",
+    "confuse": [
+      "PUB.024"
+    ]
+  },
+  {
+    "code": "PUB.189",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "CÓ WI-FI MIỄN PHÍ TẠI ĐÂY",
+    "en": "FREE WI-FI AVAILABLE",
+    "syn": [
+      "Complimentary wireless internet",
+      "Free internet access",
+      "Wi-Fi hotspot"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_wifi",
+    "param": "Wi-Fi",
+    "stem": "What service is offered to guests where you see this sign?",
+    "opts": [
+      "Free wireless internet access for laptops and phones.",
+      "Mobile phones must be switched off completely.",
+      "Customers must pay an hourly fee to browse the web.",
+      "Free mobile phones are lent at the reception desk."
+    ],
+    "ans": "A",
+    "trap": "Free Wi-Fi available = Có mạng Wi-Fi miễn phí.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.190",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "TRẠM SẠC ĐIỆN THOẠI / THIẾT BỊ MIỄN PHÍ",
+    "en": "FREE CHARGING STATION",
+    "syn": [
+      "Charge your phone here",
+      "Power outlets available",
+      "Device charging point"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_flash",
+    "param": "SERVICE|FREE CHARGING|STATION",
+    "stem": "What can travelers do at an airport corner with this sign?",
+    "opts": [
+      "Buy brand-new laptops at half price.",
+      "Plug in and recharge their mobile phones or tablets for free.",
+      "Check their luggage weight before boarding.",
+      "Exchange foreign banknotes."
+    ],
+    "ans": "B",
+    "trap": "Charging station = Trạm sạc pin điện thoại/thiết bị.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.191",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "ĐÓNG CỬA LẠI SAU KHI ĐI QUA",
+    "en": "PLEASE CLOSE THE DOOR BEHIND YOU",
+    "syn": [
+      "Shut the door",
+      "Keep air-conditioning in",
+      "Do not leave door open"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_door",
+    "param": "PLEASE|CLOSE DOOR|BEHIND YOU",
+    "stem": "What does this polite notice on an air-conditioned office door ask?",
+    "opts": [
+      "Lock the door with a padlock when leaving.",
+      "Leave the door wide open for fresh wind.",
+      "Shut the door after walking through it.",
+      "Enter through the back window instead."
+    ],
+    "ans": "C",
+    "trap": "Close the door behind you = Đóng cửa lại sau khi ra/vào.",
+    "confuse": [
+      "PUB.114"
+    ]
+  },
+  {
+    "code": "PUB.192",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "GÕ CỬA TRƯỚC KHI VÀO",
+    "en": "PLEASE KNOCK BEFORE ENTERING",
+    "syn": [
+      "Knock and wait",
+      "Do not walk straight in",
+      "Ask permission to enter"
+    ],
+    "freq": 2,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_hand",
+    "param": "OFFICE|PLEASE KNOCK|BEFORE ENTERING",
+    "stem": "What should you do before opening a door with this sign?",
+    "opts": [
+      "Push the door open immediately without warning.",
+      "Shout your name loudly from the stairs.",
+      "Leave a note on the floor and walk away.",
+      "Knock on the door and wait to be invited in."
+    ],
+    "ans": "D",
+    "trap": "Knock before entering = Gõ cửa trước khi vào phòng.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.193",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "KHÔNG LÀM PHIỀN (PHÒNG KHÁCH SẠN / PHÒNG HỌP)",
+    "en": "DO NOT DISTURB",
+    "syn": [
+      "Please do not knock",
+      "Privacy requested",
+      "Meeting / Rest in progress"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_DANGER",
+    "glyph": "ico_mute",
+    "param": "PLEASE|DO NOT|DISTURB",
+    "stem": "What does a 'DO NOT DISTURB' hanger on a hotel room door mean?",
+    "opts": [
+      "The guest wants privacy; staff should not knock or enter right now.",
+      "The room is ready to be cleaned immediately.",
+      "The guest has already checked out of the hotel.",
+      "Everyone is invited to join a party inside."
+    ],
+    "ans": "A",
+    "trap": "Do not disturb = Xin đừng làm phiền (treo cửa khách sạn hoặc phòng họp).",
+    "confuse": [
+      "PUB.194"
+    ]
+  },
+  {
+    "code": "PUB.194",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "VUI LÒNG DỌN PHÒNG (KHÁCH SẠN)",
+    "en": "PLEASE MAKE UP MY ROOM",
+    "syn": [
+      "Clean room please",
+      "Housekeeping requested",
+      "Room service needed"
+    ],
+    "freq": 2,
+    "level": 2,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_info",
+    "param": "HOTEL|PLEASE MAKE UP|MY ROOM",
+    "stem": "When a hotel guest hangs 'PLEASE MAKE UP ROOM' outside their door, what do they want?",
+    "opts": [
+      "No one to enter the room all day.",
+      "Housekeeping staff to come in and clean the room.",
+      "A taxi to take them to the airport immediately.",
+      "Extra breakfast delivered at midnight."
+    ],
+    "ans": "B",
+    "trap": "Make up the room = Dọn dẹp, sắp xếp lại phòng khách sạn (ngược Do not disturb).",
+    "confuse": [
+      "PUB.193"
+    ]
+  },
+  {
+    "code": "PUB.195",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "TẠM ĐÓNG CỬA ĐỂ SỬA CHỮA / NÂNG CẤP",
+    "en": "CLOSED FOR RENOVATION",
+    "syn": [
+      "Under refurbishment",
+      "Temporarily closed for repairs",
+      "Reopening soon"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_paint",
+    "param": "NOTICE|CLOSED FOR|RENOVATION",
+    "stem": "Why can customers not enter a museum displaying 'CLOSED FOR RENOVATION'?",
+    "opts": [
+      "It has gone out of business forever.",
+      "It is only open to school teachers today.",
+      "It is temporarily shut while being repaired or remodeled.",
+      "It is holding a private wedding party."
+    ],
+    "ans": "C",
+    "trap": "Closed for renovation = Đóng cửa tạm thời để tu sửa, nâng cấp (từ vựng cực hay thi lớp 9!).",
+    "confuse": [
+      "PUB.062"
+    ]
+  },
+  {
+    "code": "PUB.196",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "LỐI VÀO (ENTRANCE)",
+    "en": "ENTRANCE / WAY IN",
+    "syn": [
+      "Enter here",
+      "Main entry door",
+      "In only"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_SAFETY",
+    "glyph": "ico_door",
+    "param": "WAY IN|ENTRANCE",
+    "stem": "What does a door labeled 'ENTRANCE ONLY' mean?",
+    "opts": [
+      "You can only leave the building through this door.",
+      "The building is completely closed today.",
+      "Emergency fire trucks park behind this door.",
+      "People should use this door to go into the building, not to exit."
+    ],
+    "ans": "D",
+    "trap": "Entrance = Way in = Lối đi vào (ngược Exit = Way out = Lối ra).",
+    "confuse": [
+      "PUB.197"
+    ]
+  },
+  {
+    "code": "PUB.197",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "LỐI RA (EXIT / WAY OUT)",
+    "en": "EXIT / WAY OUT",
+    "syn": [
+      "Leave here",
+      "Exit only",
+      "Way out of building"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_door",
+    "param": "WAY OUT|EXIT",
+    "stem": "Which sign should you follow when you want to leave a large shopping mall?",
+    "opts": [
+      "The 'EXIT / WAY OUT' signs leading outside.",
+      "The 'STAFF ONLY' doors behind the kitchen.",
+      "The 'ENTRANCE ONLY' one-way gates.",
+      "The 'NO ENTRY' basement signs."
+    ],
+    "ans": "A",
+    "trap": "Exit = Way out = Lối đi ra.",
+    "confuse": [
+      "PUB.196",
+      "PUB.110"
+    ]
+  },
+  {
+    "code": "PUB.198",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "THANG MÁY — TẢI TRỌNG TỐI ĐA 8 NGƯỜI / 600KG",
+    "en": "ELEVATOR CAPACITY: MAX 8 PERSONS / 600KG",
+    "syn": [
+      "Maximum load 600kg",
+      "Do not overload lift",
+      "8 passengers max"
+    ],
+    "freq": 3,
+    "level": 2,
+    "tpl": "ISO_LABEL",
+    "glyph": "ico_queue",
+    "param": "ELEVATOR|MAX 8 PERSONS|600 KG",
+    "stem": "What should you do if 8 people are already inside an elevator with this sign?",
+    "opts": [
+      "Squeeze inside quickly before the door closes.",
+      "Wait for the next elevator so you do not exceed the safe weight limit.",
+      "Ask two people to jump up and down inside.",
+      "Press the emergency stop button immediately."
+    ],
+    "ans": "B",
+    "trap": "Max capacity / load = Tải trọng tối đa cho phép (không đi quá số người quy định).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.199",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "PHÒNG VỆ SINH ĐANG ĐƯỢC DỌN DẸP",
+    "en": "RESTROOM CLOSED FOR CLEANING",
+    "syn": [
+      "Cleaning in progress",
+      "Use another washroom",
+      "Temporarily unavailable"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_CAUTION",
+    "glyph": "ico_drop",
+    "param": "RESTROOM|CLOSED FOR|CLEANING",
+    "stem": "What does this sign in front of a mall restroom tell visitors?",
+    "opts": [
+      "You must clean the sink before leaving.",
+      "The restroom is permanently demolished.",
+      "The restroom is temporarily shut while cleaners wash it; wait or use another.",
+      "Soap and towels are being sold inside."
+    ],
+    "ans": "C",
+    "trap": "Closed for cleaning = Đang tạm đóng để nhân viên vệ sinh lau dọn.",
+    "confuse": [
+      "PUB.102"
+    ]
+  },
+  {
+    "code": "PUB.200",
+    "group": "PUB",
+    "sub": "door_office",
+    "vi": "VUI LÒNG BẤM CHUÔNG ĐỂ ĐƯỢC PHỤC VỤ",
+    "en": "PLEASE RING BELL FOR ASSISTANCE",
+    "syn": [
+      "Press bell for service",
+      "Call staff here",
+      "Ring for help"
+    ],
+    "freq": 3,
+    "level": 1,
+    "tpl": "ISO_NOTICE",
+    "glyph": "ico_bell",
+    "param": "RECEPTION|RING BELL FOR|ASSISTANCE",
+    "stem": "What should a visitor do if nobody is standing at a reception desk with this sign?",
+    "opts": [
+      "Walk into the back office without permission.",
+      "Shout loudly until someone runs out.",
+      "Leave the building immediately without asking.",
+      "Press the desk bell to call a staff member for help."
+    ],
+    "ans": "D",
+    "trap": "Ring bell for assistance = Bấm chuông gọi nhân viên hỗ trợ.",
+    "confuse": []
+  }
+]
