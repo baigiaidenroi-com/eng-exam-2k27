@@ -285,6 +285,14 @@ def run_audit():
                     if wc < 2 or wc > 3:
                         errors.append(f"[GATE 2c] {e['id']} Q{qi+1} answer '{qobj.get('a')}' has {wc} words (must be 2-3)")
 
+
+    # --- GATE 2d: SVG XML Entity Safety Audit (no HTML named entities in SVG glyph/renderer JS) ---
+    for svg_js in sorted((ROOT / "frontend" / "js").glob("09[ef]*.js")):
+        for ln_i, ln_s in enumerate(svg_js.read_text(encoding="utf-8").splitlines(), 1):
+            for em in re.finditer(r"&([a-zA-Z]+);", ln_s):
+                if em.group(1) not in ("amp", "lt", "gt", "quot", "apos"):
+                    errors.append(f"[GATE 2d] Invalid XML entity &{em.group(1)}; in SVG file {svg_js.name}:{ln_i}")
+
     # --- GATE 3: Event Delegation, 0 Native Dialogs, 0 Inline HTML Events ---
     used_acts, used_inps, used_chgs = set(), set(), set()
     reg_acts, reg_inps, reg_chgs = {"modal_stop", "modal_backdrop_close"}, set(), set()

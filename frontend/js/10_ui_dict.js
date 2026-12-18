@@ -105,7 +105,7 @@ const UiDict = (function () {
       return;
     }
     if (flt.mode === 'oxford' && window.UiDictLib) {
-      main.innerHTML = renderModeBar(data.dictQuestions.length) + UiDictLib.renderHtml();
+      main.innerHTML = UiDictLib.renderHtml();
       return;
     }
     const eMap = PerfCache.getEntryMap(data);

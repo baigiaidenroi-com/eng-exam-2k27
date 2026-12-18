@@ -1,12 +1,16 @@
 /**
- * 10i_ui_weekly_plan.js - Giao diện Lộ Trình Tuần 1 Tờ A4 (2 Mặt Màu: Mặt 1 Biển báo + Mặt 2 Từ điển)
- * Mặc định mở sẵn Học Kỳ 2 (Unit 7–12 · 12 Tuần) để phát ngay đầu kỳ 2; năm học sau chuyển 1-Click sang HK1!
+ * 10i_ui_weekly_plan.js - TAB CHÍNH: Phát Bài Hàng Tuần — 1 Tờ A4 Hai Mặt Màu (v4.5)
+ * Thiết kế trực quan 3 bước siêu gọn:
+ *   Bước 1: Chọn Khối (6/7/8/9) · Học kỳ (HK2/HK1) · Thẻ Tuần (có dấu ✓ Đã in)
+ *   Bước 2: Bấm 3 nút Xuất lớn (Phiếu HS 2 Mặt A4 · Bản GV Đỏ · 4 Ảnh Giải Zalo)
+ *   Bước 3: Xem trước song song Mặt 1 (15 Biển FULL 6 nhóm) & Mặt 2 (5 Từ Oxford nửa Unit)
  */
 
 const UiWeeklyPlan = (function () {
+  const DONE_KEY = 'ees_weekly_done_v1';
   const st = {
     grade: 9,
-    sem: 2, // Default HK2 right now!
+    sem: 2,
     weekInSem: 1,
     classTag: '',
     wordCountBlanks: true,
@@ -19,6 +23,25 @@ const UiWeeklyPlan = (function () {
     exportMsg: ''
   };
 
+  function loadDoneMap() {
+    try {
+      const raw = localStorage.getItem(DONE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (err) {
+      ObsLogger.logError('WK_DONE_LOAD', err);
+      return {};
+    }
+  }
+
+  function markWeekDone(grade, sem, weekInSem, val) {
+    const m = loadDoneMap();
+    const key = `G${grade}_S${sem}_W${weekInSem}`;
+    if (val) m[key] = nowGmt7();
+    else delete m[key];
+    localStorage.setItem(DONE_KEY, JSON.stringify(m));
+  }
+
   async function ensureDataLoaded() {
     if (st.loading) return;
     st.loading = true;
@@ -26,10 +49,9 @@ const UiWeeklyPlan = (function () {
     try {
       if (!st.dictManifest) {
         const rm = await fetch('./data/dict_manifest.json?v=' + APP_CONFIG.VERSION);
-        if (!rm.ok) throw new Error('Không tải được dict_manifest.json');
+        if (!rm.ok) throw new Error('Không tải được danh mục Từ điển');
         st.dictManifest = await rm.json();
       }
-      // Ensure all 6 sign groups are loaded for full-6-group weekly balance
       if (!st.signCache.P || !st.signCache.PUB) {
         const rq = await fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION);
         const qm = await rq.json();
@@ -45,11 +67,10 @@ const UiWeeklyPlan = (function () {
           st.signCache[g.id] = all;
         }
       }
-      // Load active grade dictionary
       const gObj = (st.dictManifest.grades || []).find((x) => x.grade === st.grade);
       if (gObj && gObj.ready && !st.dictCache[st.grade]) {
         const rd = await fetch('./' + gObj.file + '?v=' + APP_CONFIG.VERSION);
-        if (!rd.ok) throw new Error('Không tải được ' + gObj.file);
+        if (!rd.ok) throw new Error('Không tải được dữ liệu Từ điển Lớp ' + st.grade);
         st.dictCache[st.grade] = await rd.json();
       }
     } catch (err) {
@@ -65,12 +86,13 @@ const UiWeeklyPlan = (function () {
     if (!st.dictManifest || !st.signCache.P || !st.dictCache[st.grade]) {
       if (!st.loading && !st.loadError) ensureDataLoaded();
       if (st.loadError) {
-        return `<div class="panel" style="border-color:var(--err)"><strong>Lỗi tải Lộ trình Tuần:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="wk_retry">Thử lại</button></div>`;
+        return `<div class="panel" style="border-color:var(--err)"><strong>Lỗi tải dữ liệu:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="wk_retry">Thử lại</button></div>`;
       }
-      return '<div class="panel">Đang chuẩn bị Lộ trình Tuần 1 Tờ A4 (2 Mặt: 15 Biển báo FULL 6 nhóm + 5 Từ điển Oxford)...</div>';
+      return '<div class="panel">Đang chuẩn bị Phiếu Phát Bài Tuần (1 Tờ A4 Hai Mặt Màu)...</div>';
     }
 
     const cfg = loadLocalCfg();
+    const doneMap = loadDoneMap();
     const grades = st.dictManifest.grades || [];
     const curGObj = grades.find((x) => x.grade === st.grade) || grades[0];
     const plan = WeeklyCombo.buildSemesterPlan(st.sem);
@@ -78,78 +100,132 @@ const UiWeeklyPlan = (function () {
     const signs = WeeklyCombo.pickWeeklySigns(st.signCache, activeW.globalWeekIdx);
     const dicts = WeeklyCombo.pickWeeklyDictEntries(st.dictCache[st.grade], activeW.unit, activeW.part);
     const unitTitle = (curGObj.units && curGObj.units[activeW.unit - 1]) || ('Unit ' + activeW.unit);
+    const activeKey = `G${st.grade}_S${st.sem}_W${activeW.weekInSem}`;
+    const isDone = Boolean(doneMap[activeKey]);
+    const stamps = window.QcvnHistory ? QcvnHistory.getActiveStamps() : [];
 
     return `
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h3 class="panel-title">&#x1F4C5; Lộ Trình Phát Phiếu Tuần — 1 Tờ A4 (2 Mặt Màu) · Học Kỳ ${st.sem}</h3>
-            <div class="kpi-sub">Mỗi Unit (10 từ chuẩn Global Success) chia gọn 2 Tuần (5 từ/tuần) · Mặt 1: 15 Biển báo FULL 6 nhóm · Mặt 2: 5 Từ điển Oxford (10 câu)</div>
+      <div class="panel wk-hero">
+        <div class="wk-step-row">
+          <div class="wk-step-badge">BƯỚC 1</div>
+          <div style="flex:1">
+            <div class="wk-step-title">Chọn Khối Lớp, Học Kỳ &amp; Tuần Phát Bài</div>
+            <div class="kpi-sub">Mỗi Unit học 2–3 tuần được chia gọn thành 2 Phiếu (Phần A: 5 từ đầu · Phần B: 5 từ sau). Mỗi tuần in đúng <strong>1 tờ A4 (2 mặt màu)</strong>.</div>
           </div>
-          <div class="toolbar" style="margin:0">
-            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (Unit 7–12 · Dùng ngay)</button>
-            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (Unit 1–6 · Năm sau)</button>
+          <div class="toolbar" style="margin:0;gap:6px">
+            <button type="button" class="btn btn-sm ${st.sem === 2 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="2">Học kỳ 2 (Unit 7–12)</button>
+            <button type="button" class="btn btn-sm ${st.sem === 1 ? 'btn-primary' : ''}" data-act="wk_set_sem" data-val="1">Học kỳ 1 (Unit 1–6)</button>
           </div>
         </div>
 
-        <div class="qcvn-group-bar">
-          ${grades.map((g) => {
-            if (!g.ready) return `<span class="qcvn-gpill disabled">${escHtml(g.name)} (${escHtml(g.eta || '')})</span>`;
-            return `<button type="button" class="qcvn-gpill ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">${escHtml(g.name)} (${g.count} từ)</button>`;
-          }).join('')}
-        </div>
-
-        <div class="qcvn-group-bar" style="margin-top:6px">
-          ${plan.map((w) => `
-            <button type="button" class="btn btn-sm ${w.weekInSem === activeW.weekInSem ? 'btn-primary' : ''}" data-act="wk_set_week" data-val="${w.weekInSem}">
-              Tuần ${w.weekInSem} (U${w.unit}${w.part})
+        <div class="wk-grade-bar">
+          ${grades.map((g) => `
+            <button type="button" class="wk-grade-btn ${st.grade === g.grade ? 'active' : ''}" data-act="wk_set_grade" data-val="${g.grade}">
+              Lớp ${g.grade}
+              <span>Global Success ${g.grade}</span>
             </button>`).join('')}
         </div>
 
-        <div class="qcvn-export-bar" style="margin-top:8px">
-          <div style="font-weight:800;color:#0f172a;margin-bottom:6px">
-            Đang xem: Khối ${st.grade} · HK${st.sem} · Tuần ${activeW.weekInSem} — Unit ${escHtml(unitTitle)} (${escHtml(activeW.partLabel)})
+        <div class="wk-grid">
+          ${plan.map((w) => {
+            const k = `G${st.grade}_S${st.sem}_W${w.weekInSem}`;
+            const done = Boolean(doneMap[k]);
+            const cur = w.weekInSem === activeW.weekInSem;
+            return `
+              <button type="button" class="wk-card ${cur ? 'active' : ''} ${done ? 'done' : ''}" data-act="wk_set_week" data-val="${w.weekInSem}">
+                <div class="wk-card-top">
+                  <strong>Tuần ${w.weekInSem}</strong>
+                  ${done ? '<span class="wk-done-tag">&#x2713; Đã in</span>' : ''}
+                </div>
+                <div class="wk-card-sub">Unit ${w.unit} · Phần ${w.part}</div>
+              </button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="panel wk-action-panel">
+        <div class="wk-step-row" style="margin-bottom:8px">
+          <div class="wk-step-badge">BƯỚC 2</div>
+          <div style="flex:1">
+            <div class="wk-step-title">
+              Khối ${st.grade} · HK${st.sem} · Tuần ${activeW.weekInSem} — Unit ${escHtml(unitTitle)} (Phần ${activeW.part})
+            </div>
+            <div class="kpi-sub">${escHtml(activeW.partLabel)} · Mặt 1: 15 Biển FULL 6 nhóm + Mặt 2: 5 Từ Oxford (10 câu)</div>
           </div>
-          <div class="toolbar" style="margin:0;gap:6px">
-            <input class="input" style="flex:1 1 200px;padding:5px 8px;font-size:12.5px" placeholder="Thương hiệu chống photo (VD: Lớp Tiếng Anh Thầy Tiến...)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
-            <input class="input" style="width:120px;padding:5px 7px;font-size:12px" placeholder="Tên lớp (VD: 7A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ</label>
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark nhạt</label>
-          </div>
-          <div class="toolbar" style="margin:7px 0 0;gap:6px">
-            <button type="button" class="btn btn-primary btn-sm" data-act="wk_exp_student" ${st.exporting ? 'disabled' : ''}>&#x2B07; Xuất Phiếu HS 1 Tờ A4 (2 Mặt Màu)</button>
-            <button type="button" class="btn btn-err btn-sm" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>&#x1F469;&#x200D;&#x1F3EB; Xuất Bản GV 1 Tờ A4 (Đáp Án Đỏ)</button>
-            <button type="button" class="btn btn-ok btn-sm" data-act="wk_exp_zalo" ${st.exporting ? 'disabled' : ''}>&#x1F4F1; Xuất Ảnh Giải Zalo Tuần ${activeW.weekInSem} (4 Ảnh HD)</button>
-          </div>
-          ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
+          <button type="button" class="btn btn-sm ${isDone ? 'btn-ok' : ''}" data-act="wk_toggle_done">
+            ${isDone ? '&#x2713; Đã phát tuần này' : 'Đánh dấu đã in'}
+          </button>
         </div>
 
-        <div class="form-grid cols-2" style="margin-top:10px">
-          <div class="panel" style="margin:0;background:#f8fafc">
-            <h4 style="margin:0 0 8px;color:#0f172a">Mặt 1 · 15 Biển báo FULL 6 nhóm (3 Cột × 5 biển/cột)</h4>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-              ${signs.map((s, idx) => `
-                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
-                  <div style="width:52px;height:52px;margin:0 auto">${QcvnSvg.renderSvg(s)}</div>
-                  <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-top:3px">Câu ${idx + 1} · ${escHtml(s.code)}</div>
-                  <div style="font-size:10.5px;color:#334155;line-height:1.25">${escHtml(s.vi)}</div>
-                </div>`).join('')}
+        <div class="wk-big-btns">
+          <button type="button" class="wk-big-btn primary" data-act="wk_exp_student" ${st.exporting ? 'disabled' : ''}>
+            <div class="wk-big-ico">&#x2B07;</div>
+            <div>
+              <strong>1. Tải Phiếu Học Sinh (1 Tờ A4 · 2 Mặt Màu)</strong>
+              <span>Mặt 1: 15 Biển báo 3 cột · Mặt 2: 5 Từ điển Oxford 2 cột</span>
             </div>
-          </div>
+          </button>
+          <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
+            <div class="wk-big-ico">&#x1F469;&#x200D;&#x1F3EB;</div>
+            <div>
+              <strong>2. Tải Bản Giáo Viên (Đáp Án Đỏ Full)</strong>
+              <span>Bố cục 2 mặt y hệt HS · Đáp án ĐỎ + Chú thích kế bên</span>
+            </div>
+          </button>
+          <button type="button" class="wk-big-btn zalo" data-act="wk_exp_zalo" ${st.exporting ? 'disabled' : ''}>
+            <div class="wk-big-ico">&#x1F4F1;</div>
+            <div>
+              <strong>3. Tải 4 Ảnh Giải Zalo (Gửi Nhóm Lớp)</strong>
+              <span>3 ảnh Biển báo + 1 ảnh Từ điển HD · Chống lộ đề</span>
+            </div>
+          </button>
+        </div>
 
-          <div class="panel" style="margin:0;background:#f8fafc">
-            <h4 style="margin:0 0 8px;color:#0f172a">Mặt 2 · 5 Mục Từ điển Oxford Unit ${activeW.unit} (${activeW.part}) = 10 Câu</h4>
-            <div class="card-list" style="gap:6px">
-              ${dicts.map((e, idx) => `
-                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <strong>${idx + 1}. ${escHtml(e.word.toUpperCase())} <em style="font-weight:400">(${escHtml(e.pos)})</em></strong>
-                    <span class="chip ${e.level === 1 ? 'chip-ok' : (e.level === 2 ? 'chip-warn' : 'chip-err')}">Mức ${e.level}</span>
-                  </div>
-                  <div class="kpi-sub" style="color:#1d4ed8;font-weight:700">${escHtml(e.vi)} · BrE ${escHtml(e.bre)}</div>
-                  ${(e.q || []).map((qObj, qi) => `<div style="font-size:12px;margin-top:3px"><strong>${idx * 2 + qi + 1}.</strong> ${OxIcons.renderWebSentence(qObj, st.wordCountBlanks, false)}</div>`).join('')}
-                </div>`).join('')}
-            </div>
+        ${st.exporting ? `<div class="kpi-sub" style="margin-top:8px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
+
+        <details class="adv-mini" style="margin-top:10px">
+          <summary>&#x2699; Tùy chọn in &amp; Chống photocopy (Thương hiệu, Tên lớp, Watermark, Định danh HS)</summary>
+          <div class="toolbar" style="margin:8px 0 0;gap:6px">
+            <input class="input" style="flex:1 1 220px;padding:6px 8px;font-size:12.5px" placeholder="Thương hiệu in vào phiếu (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+            <input class="input" style="width:125px;padding:6px 8px;font-size:12.5px" placeholder="Tên lớp (VD: 9A1)" value="${escHtml(st.classTag)}" data-in="wk_class_tag" />
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.wordCountBlanks ? 'checked' : ''} data-chg="wk_wcblank" /> Gạch chân đếm từ (___ ___)</label>
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${cfg.watermarkOn ? 'checked' : ''} data-chg="qcvn_exp_wm" /> Watermark chéo nhạt</label>
+            <button type="button" class="btn btn-sm ${stamps.length ? 'btn-primary' : ''}" data-act="seat_open_modal">Định danh HS (${stamps.length})</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div class="panel" style="margin:0">
+          <div class="panel-head" style="margin-bottom:8px">
+            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · 15 Biển báo FULL 6 nhóm (3 Cột × 5 biển)</h4>
+            <span class="chip chip-blue">3 Cấm · 3 Nguy hiểm · 2 Hiệu lệnh · 2 Chỉ dẫn · 1 Phụ · 4 Công cộng</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+            ${signs.map((s, idx) => `
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
+                <div style="width:50px;height:50px;margin:0 auto">${QcvnSvg.renderSvg(s)}</div>
+                <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-top:3px">Câu ${idx + 1} · ${escHtml(s.code)}</div>
+                <div style="font-size:10.5px;color:#334155;line-height:1.25">${escHtml(s.vi)}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="panel" style="margin:0">
+          <div class="panel-head" style="margin-bottom:8px">
+            <h4 class="panel-title" style="font-size:14px">&#x1F4D6; MẶT 2 · 5 Mục Từ điển Oxford Unit ${activeW.unit} (${activeW.part})</h4>
+            <span class="chip chip-ok">10 câu điền 2–3 từ</span>
+          </div>
+          <div class="card-list" style="gap:7px">
+            ${dicts.map((e, idx) => `
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                  <strong style="font-size:13.5px">${idx + 1}. ${escHtml(e.word.toUpperCase())} <em style="font-weight:400;color:#475569">(${escHtml(e.pos)})</em></strong>
+                  <span class="chip ${e.level === 1 ? 'chip-ok' : (e.level === 2 ? 'chip-warn' : 'chip-err')}">Mức ${e.level}</span>
+                </div>
+                <div class="kpi-sub" style="color:#1d4ed8;font-weight:700">${escHtml(e.vi)} · BrE ${escHtml(e.bre)}</div>
+                ${(e.q || []).map((qObj, qi) => `<div style="font-size:12.5px;margin-top:3px"><strong>${idx * 2 + qi + 1}.</strong> ${OxIcons.renderWebSentence(qObj, st.wordCountBlanks, false)}</div>`).join('')}
+              </div>`).join('')}
           </div>
         </div>
       </div>`;
@@ -169,7 +245,7 @@ const UiWeeklyPlan = (function () {
     try {
       const onStep = (i, tot, msg) => {
         st.exportMsg = `Đang xử lý ${i}/${tot} (${msg})...`;
-        const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
+        const el = document.querySelector('.wk-action-panel .kpi-sub strong');
         if (el) el.textContent = st.exportMsg;
       };
       const opts = {
@@ -187,7 +263,8 @@ const UiWeeklyPlan = (function () {
         AppShell.toast(`Đã tải Bản Giáo Viên 2 Mặt ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
       } else {
         const info = await WeeklyCombo.exportWeeklySheetDocx(activeW, signs, dicts, opts, false, onStep);
-        AppShell.toast(`Đã tải Phiếu HS 1 Tờ A4 (2 Mặt) ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
+        markWeekDone(st.grade, st.sem, activeW.weekInSem, true);
+        AppShell.toast(`Đã tải Phiếu HS 1 Tờ A4 (2 Mặt) ${info.fileName} & đánh dấu Đã in!`, 'ok');
       }
     } finally {
       st.exporting = false;
@@ -196,14 +273,21 @@ const UiWeeklyPlan = (function () {
     }
   }
 
+  AppShell.registerRoute('weekly', (main) => { main.innerHTML = renderHtml(); });
   AppShell.registerHandlers({
     inp: { wk_class_tag: (el) => { st.classTag = el.value; } },
     chg: { wk_wcblank: (el) => { st.wordCountBlanks = el.checked; AppShell.renderCurrentRoute(); } },
     act: {
       wk_retry: () => { st.loadError = ''; ensureDataLoaded(); },
       wk_set_sem: (el) => { st.sem = Number(el.getAttribute('data-val')) || 2; st.weekInSem = 1; AppShell.renderCurrentRoute(); },
-      wk_set_grade: (el) => { st.grade = Number(el.getAttribute('data-val')) || 7; st.weekInSem = 1; AppShell.renderCurrentRoute(); },
+      wk_set_grade: (el) => { st.grade = Number(el.getAttribute('data-val')) || 9; st.weekInSem = 1; AppShell.renderCurrentRoute(); },
       wk_set_week: (el) => { st.weekInSem = Number(el.getAttribute('data-val')) || 1; AppShell.renderCurrentRoute(); },
+      wk_toggle_done: () => {
+        const m = loadDoneMap();
+        const k = `G${st.grade}_S${st.sem}_W${st.weekInSem}`;
+        markWeekDone(st.grade, st.sem, st.weekInSem, !m[k]);
+        AppShell.renderCurrentRoute();
+      },
       wk_exp_student: () => runWeeklyExport('student'),
       wk_exp_teacher: () => runWeeklyExport('teacher'),
       wk_exp_zalo: () => runWeeklyExport('zalo')

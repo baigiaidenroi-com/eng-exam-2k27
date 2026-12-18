@@ -10,7 +10,7 @@ import pathlib
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_VERSION = "4.4.0"
+APP_VERSION = "4.5.0"
 APP_NAME = "ENG-EXAM STUDIO"
 APP_SHORT = "EngExam"
 
@@ -69,10 +69,9 @@ def build_all():
 
   <nav class="pc-nav no-print" aria-label="Dieu huong chinh">
     <div class="pc-nav-inner">
-      <button type="button" class="pc-tab active" data-route-btn="signs" data-act="nav_go" data-val="signs">&#x1F6A7; Biển báo &amp; Thông báo</button>
-      <button type="button" class="pc-tab" data-route-btn="dict" data-act="nav_go" data-val="dict">&#x1F4D6; Từ điển (2–3 từ)</button>
-      <button type="button" class="pc-tab" data-route-btn="ingest" data-act="nav_go" data-val="ingest">&#x26A1; Nhập &amp; Radar</button>
-      <button type="button" class="pc-tab" data-route-btn="export" data-act="nav_go" data-val="export">&#x1F5A8; Xuất In Kho riêng</button>
+      <button type="button" class="pc-tab active" data-route-btn="weekly" data-act="nav_go" data-val="weekly">&#x1F4C5; Phát Bài Tuần (1 Tờ A4)</button>
+      <button type="button" class="pc-tab" data-route-btn="signs" data-act="nav_go" data-val="signs">&#x1F6A7; Kho 485 Biển Báo</button>
+      <button type="button" class="pc-tab" data-route-btn="dict" data-act="nav_go" data-val="dict">&#x1F4D6; Kho 480 Từ Điển</button>
       <button type="button" class="pc-tab" data-route-btn="system" data-act="nav_go" data-val="system">&#x2699; Hệ Thống</button>
     </div>
   </nav>
@@ -82,10 +81,9 @@ def build_all():
   </main>
 
   <nav class="bottom-nav no-print" aria-label="Dieu huong di dong">
-    <button type="button" class="bnav-btn active" data-route-btn="signs" data-act="nav_go" data-val="signs"><span class="ico">&#x1F6A7;</span><span>Biển báo</span></button>
+    <button type="button" class="bnav-btn active" data-route-btn="weekly" data-act="nav_go" data-val="weekly"><span class="ico">&#x1F4C5;</span><span>Phát Tuần</span></button>
+    <button type="button" class="bnav-btn" data-route-btn="signs" data-act="nav_go" data-val="signs"><span class="ico">&#x1F6A7;</span><span>Biển báo</span></button>
     <button type="button" class="bnav-btn" data-route-btn="dict" data-act="nav_go" data-val="dict"><span class="ico">&#x1F4D6;</span><span>Từ điển</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="ingest" data-act="nav_go" data-val="ingest"><span class="ico">&#x26A1;</span><span>Nhập</span></button>
-    <button type="button" class="bnav-btn" data-route-btn="export" data-act="nav_go" data-val="export"><span class="ico">&#x1F5A8;</span><span>Xuất In</span></button>
     <button type="button" class="bnav-btn" data-route-btn="system" data-act="nav_go" data-val="system"><span class="ico">&#x2699;</span><span>Hệ Thống</span></button>
   </nav>
 

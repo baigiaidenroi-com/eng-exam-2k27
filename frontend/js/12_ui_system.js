@@ -109,6 +109,15 @@ const UiSystem = (function () {
                 </span>`).join('') : '<span class="kpi-sub">Chua co Gemini API Key (Thu vien 254 bien bao QCVN van chay 100% khong can Key).</span>'}
             </div>
           </div>
+          <div style="padding-top:12px;margin-top:12px;border-top:1px solid var(--border)">
+            <h4 style="margin:0 0 8px">C. Công cụ Kho Sưu Tầm Riêng (Nhập PDF/AI &amp; Xuất Kho riêng)</h4>
+            <div class="toolbar" style="margin:0">
+              <button type="button" class="btn btn-sm" data-act="sys_open_my_signs">Kho Biển báo riêng (${d.signQuestions.length})</button>
+              <button type="button" class="btn btn-sm" data-act="sys_open_my_dict">Kho Từ điển riêng (${d.dictQuestions.length})</button>
+              <button type="button" class="btn btn-sm" data-act="nav_go" data-val="ingest">&#x26A1; Nhập PDF/DOCX &amp; Radar</button>
+              <button type="button" class="btn btn-sm" data-act="nav_go" data-val="export">&#x1F5A8; Xuất In Kho riêng</button>
+            </div>
+          </div>
         </div>
       </details>
 
@@ -186,6 +195,8 @@ const UiSystem = (function () {
       sys_toggle_wm: (el) => { saveLocalCfg({ watermarkOn: el.checked }); AppShell.toast(el.checked ? 'Đã bật Watermark chống photo!' : 'Đã tắt Watermark.', 'ok'); }
     },
     act: {
+      sys_open_my_signs: () => { if (window.UiSigns && UiSigns.setFilter) UiSigns.setFilter({ mode: 'mine' }); AppShell.setRoute('signs'); },
+      sys_open_my_dict: () => { if (window.UiDict && UiDict.setFilter) UiDict.setFilter({ mode: 'mine' }); AppShell.setRoute('dict'); },
       sys_save_brand: () => {
         const inp = document.getElementById('sys-brand-text');
         saveLocalCfg({ brandText: inp ? inp.value.trim() : '' });

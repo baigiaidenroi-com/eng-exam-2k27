@@ -226,30 +226,28 @@ const UiDictLib = (function () {
 
         <div class="qcvn-export-bar">
           <div class="toolbar" style="margin:0;gap:6px">
-            <span class="chip chip-blue">
-              ${selCount > 0 ? `Đã tick chọn: <strong>${selCount}</strong> mục từ (${selCount * 2} câu)` : `Sẵn sàng xuất: <strong>${list.length}</strong> mục từ đang lọc (${list.length * 2} câu)`}
-            </span>
-            <button type="button" class="btn btn-sm" data-act="ox_pick_filtered">Chọn tất cả đang lọc (${list.length})</button>
-            ${selCount ? `<button type="button" class="btn btn-sm" data-act="ox_pick_clear">Bỏ chọn hết</button>` : ''}
-            <select class="select" data-chg="ox_exp_cols">
-              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cột A4 chuẩn mẫu Oxford</option>
-              <option value="2" ${st.expCols === 2 ? 'selected' : ''}>2 Cột A4 tiết kiệm giấy</option>
-            </select>
+            <span class="chip chip-blue">${selCount > 0 ? `Đã chọn: <strong>${selCount}</strong> từ` : `Xuất nhanh: <strong>${list.length}</strong> từ đang lọc`}</span>
+            <button type="button" class="btn btn-primary btn-sm" data-act="ox_export_student" ${st.exporting ? 'disabled' : ''}>&#x2B07; Xuất Đề HS (${expCount} từ)</button>
+            <button type="button" class="btn btn-err btn-sm" data-act="ox_export_teacher" ${st.exporting ? 'disabled' : ''}>&#x1F469;&#x200D;&#x1F3EB; Xuất Bản GV (${expCount} từ)</button>
+            <button type="button" class="btn btn-ok btn-sm" data-act="ox_export_zalo" ${st.exporting ? 'disabled' : ''}>&#x1F4F1; Ảnh Giải Zalo (${expCount} từ)</button>
+            ${selCount ? `<button type="button" class="btn btn-sm" data-act="ox_pick_clear">Bỏ chọn</button>` : `<button type="button" class="btn btn-sm" data-act="ox_pick_filtered">Chọn tất cả (${list.length})</button>`}
           </div>
-          <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <input class="input" style="flex:1 1 190px;padding:5px 8px;font-size:12.5px" placeholder="Thương hiệu chống photo (VD: Lớp Tiếng Anh Thầy Tiến...)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
-            <input class="input" style="width:120px;padding:5px 7px;font-size:12px" placeholder="Tên lớp (VD: 6A1)" value="${escHtml(st.classTag)}" data-in="ox_class_tag" />
-            <select class="select" data-chg="ox_excl_class">
-              <option value="NONE" ${st.excludeClass === 'NONE' ? 'selected' : ''}>Hiện tất cả (không ẩn đã in)</option>
-              ${classes.map((c) => `<option value="${escHtml(c)}" ${st.excludeClass === c ? 'selected' : ''}>Ẩn mục đã in lớp ${escHtml(c)}</option>`).join('')}
-            </select>
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.autoRecPrint ? 'checked' : ''} data-chg="ox_auto_rec" /> Tự lưu lịch sử in</label>
-          </div>
-          <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <button type="button" class="btn btn-primary btn-sm" data-act="ox_export_student" ${st.exporting ? 'disabled' : ''}>&#x2B07; Xuất Đề Học Sinh (${expCount} từ)</button>
-            <button type="button" class="btn btn-err btn-sm" data-act="ox_export_teacher" ${st.exporting ? 'disabled' : ''}>&#x1F469;&#x200D;&#x1F3EB; Xuất Bản Giáo Viên (${expCount} từ)</button>
-            <button type="button" class="btn btn-ok btn-sm" data-act="ox_export_zalo" ${st.exporting ? 'disabled' : ''}>&#x1F4F1; Xuất Ảnh Giải Zalo (${expCount} từ)</button>
-          </div>
+          <details class="adv-mini" style="margin-top:6px">
+            <summary>&#x2699; Tùy chọn in nâng cao (Số cột, Thương hiệu, Lịch sử in theo lớp)</summary>
+            <div class="toolbar" style="margin:6px 0 0;gap:6px">
+              <select class="select" data-chg="ox_exp_cols">
+                <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cột A4 chuẩn mẫu Oxford</option>
+                <option value="2" ${st.expCols === 2 ? 'selected' : ''}>2 Cột A4 tiết kiệm giấy</option>
+              </select>
+              <input class="input" style="flex:1 1 190px;padding:5px 8px;font-size:12.5px" placeholder="Thương hiệu chống photo (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+              <input class="input" style="width:120px;padding:5px 7px;font-size:12px" placeholder="Tên lớp (VD: 6A1)" value="${escHtml(st.classTag)}" data-in="ox_class_tag" />
+              <select class="select" data-chg="ox_excl_class">
+                <option value="NONE" ${st.excludeClass === 'NONE' ? 'selected' : ''}>Hiện tất cả (không ẩn đã in)</option>
+                ${classes.map((c) => `<option value="${escHtml(c)}" ${st.excludeClass === c ? 'selected' : ''}>Ẩn mục đã in lớp ${escHtml(c)}</option>`).join('')}
+              </select>
+              <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.autoRecPrint ? 'checked' : ''} data-chg="ox_auto_rec" /> Tự lưu lịch sử in</label>
+            </div>
+          </details>
           ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
         </div>
 

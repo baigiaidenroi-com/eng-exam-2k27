@@ -108,7 +108,7 @@ const UiSigns = (function () {
     const data = appState.data;
     if (appState.qaMode === 'signs') { renderQaStage(main, data); return; }
     if (flt.mode === 'qcvn' && window.UiQcvnLib) {
-      main.innerHTML = renderModeBar(data.signQuestions.length) + UiQcvnLib.renderHtml();
+      main.innerHTML = UiQcvnLib.renderHtml();
       return;
     }
     const total = data.signQuestions.length;

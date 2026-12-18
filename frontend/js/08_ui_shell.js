@@ -4,7 +4,7 @@
 
 const AppShell = (function () {
   const state = {
-    route: 'signs',
+    route: 'weekly',
     dataRev: 0,
     data: { signAssets: [], signQuestions: [], dictEntries: [], dictQuestions: [], vocabSyllabus: [], sourceHub: [] },
     qaMode: null,
@@ -43,7 +43,7 @@ const AppShell = (function () {
         <div class="modal-box" data-act="modal_stop">
           <div class="modal-head">
             <strong>${escHtml(title)}</strong>
-            <button type="button" class="btn btn-sm" data-act="close_modal">Dong</button>
+            <button type="button" class="btn btn-sm" data-act="close_modal">Đóng</button>
           </div>
           <div class="modal-body">${bodyHtml}</div>
           ${footHtml ? `<div class="modal-foot">${footHtml}</div>` : ''}

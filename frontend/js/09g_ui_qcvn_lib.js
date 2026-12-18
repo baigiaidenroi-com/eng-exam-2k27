@@ -181,37 +181,35 @@ const UiQcvnLib = (function () {
 
         <div class="qcvn-export-bar">
           <div class="toolbar" style="margin:0;gap:6px">
-            <span class="chip chip-blue">
-              ${selCount > 0 ? `Đã tick chọn: <strong>${selCount}</strong> biển` : `Sẵn sàng xuất: <strong>${list.length}</strong> biển đang hiển thị`}
-            </span>
-            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chọn tất cả đang hiện (${list.length})</button>
-            ${selCount ? `<button type="button" class="btn btn-sm" data-act="qcvn_pick_clear">Bỏ chọn hết</button>` : ''}
-            <button type="button" class="btn btn-sm" data-act="qcvn_export_cheatsheet" ${st.exporting ? 'disabled' : ''}>&#x1F525; Tóm Tắt 36 Biển (1 Tờ A4 Màu)</button>
+            <span class="chip chip-blue">${selCount > 0 ? `Đã chọn: <strong>${selCount}</strong> biển` : `Xuất nhanh: <strong>${list.length}</strong> biển đang lọc`}</span>
+            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_student" ${st.exporting ? 'disabled' : ''}>&#x2B07; Xuất Đề HS (${exportCount})</button>
+            <button type="button" class="btn btn-err btn-sm" data-act="qcvn_export_teacher" ${st.exporting ? 'disabled' : ''}>&#x1F469;&#x200D;&#x1F3EB; Xuất Bản GV (${exportCount})</button>
+            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_zalo" ${st.exporting ? 'disabled' : ''}>&#x1F4F1; Ảnh Giải Zalo (${exportCount})</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_export_flash" ${st.exporting ? 'disabled' : ''}>&#x1F4CB; Sổ Tay Song Ngữ</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_export_cheatsheet" ${st.exporting ? 'disabled' : ''}>&#x1F525; Tờ Tóm Tắt 36 Biển</button>
+            ${selCount ? `<button type="button" class="btn btn-sm" data-act="qcvn_pick_clear">Bỏ chọn</button>` : `<button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chọn tất cả (${list.length})</button>`}
           </div>
-          <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <input class="input" style="flex:1 1 200px;padding:5px 8px;font-size:12.5px" placeholder="Thương hiệu chống photo (VD: Lớp Tiếng Anh Thầy Tiến - 09xx...)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
-            <select class="select" data-chg="qcvn_exp_layout" title="Chọn bố cục cột khi xuất Đề HS & Bản GV">
-              <option value="3P" ${st.expLayout === '3P' ? 'selected' : ''}>3 Cột A4 Dọc (4–5 biển/cột · Mặc định)</option>
-              <option value="3L" ${st.expLayout === '3L' ? 'selected' : ''}>3 Cột A4 Ngang (Chữ to, rộng)</option>
-              <option value="2P" ${st.expLayout === '2P' ? 'selected' : ''}>2 Cột A4 Dọc</option>
-            </select>
-            <select class="select" data-chg="qcvn_exp_codes">
-              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Mã đề' : `Trộn ${n} Mã đề`}</option>`).join('')}
-            </select>
-            <select class="select" data-chg="qcvn_exp_ansmode">
-              <option value="NONE" ${st.expAnsMode === 'NONE' ? 'selected' : ''}>Tờ HS: Không in đáp án (Chống lộ)</option>
-              <option value="UPSIDE_DOWN" ${st.expAnsMode === 'UPSIDE_DOWN' ? 'selected' : ''}>Tờ HS: Đáp án chữ ngược 180° cuối trang</option>
-            </select>
-          </div>
-          ${window.QcvnHistory ? QcvnHistory.renderProtectionRowHtml(st, cfg) : ''}
-          <div class="toolbar" style="margin:6px 0 0;gap:6px">
-            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expFormula ? 'checked' : ''} data-chg="qcvn_exp_formula" /> Kèm Hộp Công thức đầu bài</label>
-            <label class="chip chip-warn" style="cursor:pointer"><input type="checkbox" ${st.expGuidedBlank ? 'checked' : ''} data-chg="qcvn_exp_blank" /> Khuyết từ khóa (Sổ tay)</label>
-            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_student" ${st.exporting ? 'disabled' : ''}>&#x2B07; Xuất Đề Học Sinh (${exportCount})</button>
-            <button type="button" class="btn btn-err btn-sm" data-act="qcvn_export_teacher" ${st.exporting ? 'disabled' : ''}>&#x1F469;&#x200D;&#x1F3EB; Xuất Bản Giáo Viên (${exportCount})</button>
-            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_zalo" ${st.exporting ? 'disabled' : ''}>&#x1F4F1; Xuất Ảnh Giải Zalo (${exportCount})</button>
-            <button type="button" class="btn btn-sm" data-act="qcvn_export_flash" ${st.exporting ? 'disabled' : ''}>&#x1F4CB; Xuất Sổ Tay Song Ngữ</button>
-          </div>
+          <details class="adv-mini" style="margin-top:6px">
+            <summary>&#x2699; Tùy chọn in nâng cao (Cột, Mã đề, Thương hiệu, Watermark, Lịch sử in)</summary>
+            <div class="toolbar" style="margin:6px 0 0;gap:6px">
+              <input class="input" style="flex:1 1 200px;padding:5px 8px;font-size:12.5px" placeholder="Thương hiệu chống photo (VD: Lớp Tiếng Anh Thầy Tiến)" value="${escHtml(cfg.brandText || '')}" data-in="qcvn_brand_input" />
+              <select class="select" data-chg="qcvn_exp_layout">
+                <option value="3P" ${st.expLayout === '3P' ? 'selected' : ''}>3 Cột A4 Dọc (4–5 biển/cột)</option>
+                <option value="3L" ${st.expLayout === '3L' ? 'selected' : ''}>3 Cột A4 Ngang (Chữ to)</option>
+                <option value="2P" ${st.expLayout === '2P' ? 'selected' : ''}>2 Cột A4 Dọc</option>
+              </select>
+              <select class="select" data-chg="qcvn_exp_codes">
+                ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Mã đề' : `Trộn ${n} Mã đề`}</option>`).join('')}
+              </select>
+              <select class="select" data-chg="qcvn_exp_ansmode">
+                <option value="NONE" ${st.expAnsMode === 'NONE' ? 'selected' : ''}>Tờ HS: Không in đáp án</option>
+                <option value="UPSIDE_DOWN" ${st.expAnsMode === 'UPSIDE_DOWN' ? 'selected' : ''}>Tờ HS: Đáp án chữ ngược 180°</option>
+              </select>
+              <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expFormula ? 'checked' : ''} data-chg="qcvn_exp_formula" /> Kèm Hộp Công thức</label>
+              <label class="chip chip-warn" style="cursor:pointer"><input type="checkbox" ${st.expGuidedBlank ? 'checked' : ''} data-chg="qcvn_exp_blank" /> Khuyết từ khóa</label>
+            </div>
+            ${window.QcvnHistory ? QcvnHistory.renderProtectionRowHtml(st, cfg) : ''}
+          </details>
           ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
         </div>
 

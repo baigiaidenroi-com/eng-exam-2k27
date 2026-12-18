@@ -1,0 +1,22 @@
+[APP: eng-exam-studio]
+[VERSION: 4.5.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v4.5.0 — GIAO DIỆN TỐI GIẢN PHÁT BÀI TUẦN + VÁ LỖI PNG BIỂN P.120
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+CẢI TIẾN CHÍNH TRONG v4.5.0:
+1. Mở App lên hiện NGAY Màn hình "Phát Bài Tuần (1 Tờ A4 Hai Mặt)" làm Tab 1 mặc định:
+   - Thanh điều hướng tinh gọn xuống đúng 4 Tab rõ ràng:
+     [Phát Bài Tuần (1 Tờ A4)] · [Kho 485 Biển Báo] · [Kho 480 Từ Điển] · [Hệ Thống]
+   - 3 Bước trực quan: (1) Chọn Khối 6/7/8/9 · HK2/HK1 · 12 Thẻ Tuần có dấu tick xanh "✓ Đã in" ->
+     (2) Bấm 3 nút to nổi bật (Tải Phiếu HS 1 Tờ A4 · Tải Bản GV Đỏ · Tải 4 Ảnh Giải Zalo) ->
+     (3) Xem trước song song Mặt 1 (15 Biển FULL 6 nhóm) & Mặt 2 (5 Từ Oxford).
+2. Dọn sạch thanh công cụ rối mắt ở Kho Biển báo & Kho Từ điển: gập các tùy chọn phụ vào nút
+   "⚙ Tùy chọn in nâng cao"; đưa các công cụ Kho sưu tầm/Nhập PDF cũ vào ngăn nâng cao trong Hệ Thống.
+3. Vá triệt để lỗi "Không kết xuất được PNG cho biển P.120" (thay entity &larr;/&rarr; sang mũi tên
+   Unicode chuẩn XML ← →) & thêm Chốt 2d vào qa_auditor.py chặn vĩnh viễn lỗi tương tự.

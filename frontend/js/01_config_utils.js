@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '4.4.0',
-  BUILD_LABEL: 'v4.4.0 FINAL (485 Biển Màu QCVN + 480 Từ Oxford Lớp 6–9 = 960 Câu + Combo Tuần HK2 1 Tờ A4 + Zalo HD)',
+  VERSION: '4.5.0',
+  BUILD_LABEL: 'v4.5.0 (Giao diện Tối giản 4 Tab · Mở App là Phát Bài Tuần 1 Tờ A4 + Vá lỗi PNG biển P.120)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

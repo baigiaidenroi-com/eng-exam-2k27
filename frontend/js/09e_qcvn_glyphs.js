@@ -123,7 +123,7 @@ const QcvnGlyphs = (function () {
       case 'limit_length':
         return truckBody(ink, -10, 0.72, '') + `<line x1="25" y1="68" x2="75" y2="68" stroke="${ink}" stroke-width="3"/><polygon points="22,68 30,63 30,73" fill="${ink}"/><polygon points="78,68 70,63 70,73" fill="${ink}"/><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10m'}</text>`;
       case 'limit_trailer_len':
-        return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">&larr; ${p || '12m'} &rarr;</text>`;
+        return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">← ${p || '12m'} →</text>`;
       case 'min_dist':
         return carBody(ink, -18, 0.5) + carBody(ink, 18, 0.5) + `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '50m'}</text>`;
       case 'night_speed':
