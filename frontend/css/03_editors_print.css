@@ -228,3 +228,6 @@
 .wk-big-btn strong { display: block; font-size: 13.5px; line-height: 1.25; }
 .wk-big-btn span { display: block; font-size: 11px; opacity: 0.9; margin-top: 2px; }
 .adv-mini summary { font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; user-select: none; }
+
+.wk-sign-svg { width: 58px; height: 58px; margin: 0 auto 4px; }
+.wk-sign-svg svg { width: 100%; height: 100%; display: block; }

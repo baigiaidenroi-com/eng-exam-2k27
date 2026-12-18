@@ -1,0 +1,20 @@
+[APP: eng-exam-studio]
+[VERSION: 4.6.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+HOTFIX v4.6.0 — KHÓA CỨNG PHIẾU TUẦN CHUẨN KHÍT 2 MẶT A4 (HS & GV)
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+LỖI ĐÃ SỬA TRIỆT ĐỂ TRONG v4.6.0:
+1. Vá dứt điểm lỗi mất trang Từ điển / tạo trang trắng trên LibreOffice Writer & Word:
+   - Loại bỏ hoàn toàn nhiều <w:sectPr> đổi cột gây nhảy sang trang 3/4 ở v4.5.
+   - Dùng DUY NHẤT 1 Section chuẩn A4 + bảng phẳng 3 cột (HS) / 6 cột gridSpan (GV) cho Mặt 1
+     + 1 dấu ngắt trang tường minh + bảng phẳng 2 cột cho Mặt 2 -> 100% đúng 2 trang (Pages 1 and 2 of 2)!
+2. Căn chỉnh chuẩn khít 2 mặt A4 không bao giờ lố trang (cho cả Bản HS lẫn Bản GV):
+   - Mặt 1: 12 Biển báo FULL 6 nhóm (3 cột x 4 hàng: 2 Cấm + 2 Nguy hiểm + 2 Hiệu lệnh + 2 Chỉ dẫn + 1 Phụ + 3 Công cộng).
+   - Mặt 2: 5 Mục Từ điển Oxford nửa Unit (10 câu) + Ô số 6 đối xứng (Góc tự chấm Zalo cho HS / Bảng chấm nhanh đáp án đỏ cho GV).
+3. Vá lỗi ảnh xem trước 12 biển báo trên Web bị tràn chữ (.wk-sign-svg).

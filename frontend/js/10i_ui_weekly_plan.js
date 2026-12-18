@@ -150,7 +150,7 @@ const UiWeeklyPlan = (function () {
             <div class="wk-step-title">
               Khối ${st.grade} · HK${st.sem} · Tuần ${activeW.weekInSem} — Unit ${escHtml(unitTitle)} (Phần ${activeW.part})
             </div>
-            <div class="kpi-sub">${escHtml(activeW.partLabel)} · Mặt 1: 15 Biển FULL 6 nhóm + Mặt 2: 5 Từ Oxford (10 câu)</div>
+            <div class="kpi-sub">${escHtml(activeW.partLabel)} · Mặt 1: 12 Biển FULL 6 nhóm (khít 2 mặt A4) + Mặt 2: 5 Từ Oxford (10 câu)</div>
           </div>
           <button type="button" class="btn btn-sm ${isDone ? 'btn-ok' : ''}" data-act="wk_toggle_done">
             ${isDone ? '&#x2713; Đã phát tuần này' : 'Đánh dấu đã in'}
@@ -162,7 +162,7 @@ const UiWeeklyPlan = (function () {
             <div class="wk-big-ico">&#x2B07;</div>
             <div>
               <strong>1. Tải Phiếu Học Sinh (1 Tờ A4 · 2 Mặt Màu)</strong>
-              <span>Mặt 1: 15 Biển báo 3 cột · Mặt 2: 5 Từ điển Oxford 2 cột</span>
+              <span>Mặt 1: 12 Biển báo (3 cột × 4 hàng) · Mặt 2: 5 Từ điển Oxford 2 cột</span>
             </div>
           </button>
           <button type="button" class="wk-big-btn teacher" data-act="wk_exp_teacher" ${st.exporting ? 'disabled' : ''}>
@@ -198,13 +198,13 @@ const UiWeeklyPlan = (function () {
       <div class="form-grid cols-2">
         <div class="panel" style="margin:0">
           <div class="panel-head" style="margin-bottom:8px">
-            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · 15 Biển báo FULL 6 nhóm (3 Cột × 5 biển)</h4>
-            <span class="chip chip-blue">3 Cấm · 3 Nguy hiểm · 2 Hiệu lệnh · 2 Chỉ dẫn · 1 Phụ · 4 Công cộng</span>
+            <h4 class="panel-title" style="font-size:14px">&#x1F6A7; MẶT 1 · 12 Biển báo FULL 6 nhóm (3 Cột × 4 hàng)</h4>
+            <span class="chip chip-blue">2 Cấm · 2 Nguy hiểm · 2 Hiệu lệnh · 2 Chỉ dẫn · 1 Phụ · 3 Công cộng</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
             ${signs.map((s, idx) => `
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px;text-align:center">
-                <div style="width:50px;height:50px;margin:0 auto">${QcvnSvg.renderSvg(s)}</div>
+                <div class="wk-sign-svg">${QcvnSvg.renderSvg(s)}</div>
                 <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-top:3px">Câu ${idx + 1} · ${escHtml(s.code)}</div>
                 <div style="font-size:10.5px;color:#334155;line-height:1.25">${escHtml(s.vi)}</div>
               </div>`).join('')}
