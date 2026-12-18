@@ -227,14 +227,16 @@ const ImgProcessor = (function () {
     AppShell.toast('Da cap nhat anh cat lai sac net!', 'ok');
   }
 
-  AppShell.registerHandlers({
-    act: {
-      sign_quick_recrop: (el) => openQuickRecropModal(el.getAttribute('data-asset')),
-      recrop_apply: () => applyRecrop()
-    }
-  });
+  function registerHandlers() {
+    AppShell.registerHandlers({
+      act: {
+        sign_quick_recrop: (el) => openQuickRecropModal(el.getAttribute('data-asset')),
+        recrop_apply: () => applyRecrop()
+      }
+    });
+  }
 
-  return { cropAndEnhanceBbox, enhanceDataUrlToBw, openQuickRecropModal };
+  return { cropAndEnhanceBbox, enhanceDataUrlToBw, openQuickRecropModal, registerHandlers };
 })();
 
 window.ImgProcessor = ImgProcessor;

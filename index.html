@@ -320,7 +320,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v1.4.0</span>
+      <span class="brand-ver">v1.4.1</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyen che do Gon/Full">Full</button>
@@ -362,6 +362,14 @@ body.full-width { --max-w: 100%; }
   <div class="toast-stack" id="toast-stack"></div>
 
   <script>
+    window.__EES_BOOTED = false;
+    window.addEventListener('error', function (ev) {
+      if (window.__EES_BOOTED) return;
+      var m = document.getElementById('app-main');
+      if (m) m.innerHTML = '<div class="panel" style="border-color:#dc2626"><strong>Loi khoi dong JS:</strong> ' + String(ev.message || 'Unknown') + ' (dong ' + (ev.lineno || '?') + ')</div>';
+    });
+  </script>
+  <script>
 /* === 01_config_utils.js === */
 /**
  * 01_config_utils.js - App Constants, GMT+7 Time, Secret Scrubber, Hashing & Safe Render
@@ -370,8 +378,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '1.4.0',
-  BUILD_LABEL: 'v1.4 FINAL (Full 5 Giai doan - Health Check, Restore ZIP & Scale-Up 10K+)',
+  VERSION: '1.4.1',
+  BUILD_LABEL: 'v1.4.1 (Hotfix Boot TDZ 07b -> AppShell + Failsafe Boot Guard)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -1753,14 +1761,16 @@ const ImgProcessor = (function () {
     AppShell.toast('Da cap nhat anh cat lai sac net!', 'ok');
   }
 
-  AppShell.registerHandlers({
-    act: {
-      sign_quick_recrop: (el) => openQuickRecropModal(el.getAttribute('data-asset')),
-      recrop_apply: () => applyRecrop()
-    }
-  });
+  function registerHandlers() {
+    AppShell.registerHandlers({
+      act: {
+        sign_quick_recrop: (el) => openQuickRecropModal(el.getAttribute('data-asset')),
+        recrop_apply: () => applyRecrop()
+      }
+    });
+  }
 
-  return { cropAndEnhanceBbox, enhanceDataUrlToBw, openQuickRecropModal };
+  return { cropAndEnhanceBbox, enhanceDataUrlToBw, openQuickRecropModal, registerHandlers };
 })();
 
 window.ImgProcessor = ImgProcessor;
@@ -6356,6 +6366,7 @@ window.HealthBackup = HealthBackup;
   ObsLogger.state.onUpdate = () => AppShell.updateLogBadges();
 
   async function boot() {
+    if (window.ImgProcessor && ImgProcessor.registerHandlers) ImgProcessor.registerHandlers();
     AppShell.applyLayoutPref();
     AppShell.bindGlobalDelegation();
 
@@ -6363,6 +6374,7 @@ window.HealthBackup = HealthBackup;
       await IDBStore.openDb();
       await AppShell.refreshFromStore();
       await IDBStore.pruneRawPages(40);
+      window.__EES_BOOTED = true;
       ObsLogger.logActivity('BOOT', `Khoi dong ${APP_CONFIG.VERSION} thanh cong (0ms SWR).`);
 
       const pending = await BatchEngine.checkPendingResume();

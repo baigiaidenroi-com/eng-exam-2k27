@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ees-cache-v1.4.0';
+const CACHE_NAME = 'ees-cache-v1.4.1';
 const PRECACHE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (ev) => {

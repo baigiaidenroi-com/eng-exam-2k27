@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '1.4.0',
-  BUILD_LABEL: 'v1.4 FINAL (Full 5 Giai doan - Health Check, Restore ZIP & Scale-Up 10K+)',
+  VERSION: '1.4.1',
+  BUILD_LABEL: 'v1.4.1 (Hotfix Boot TDZ 07b -> AppShell + Failsafe Boot Guard)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

@@ -7,6 +7,7 @@
   ObsLogger.state.onUpdate = () => AppShell.updateLogBadges();
 
   async function boot() {
+    if (window.ImgProcessor && ImgProcessor.registerHandlers) ImgProcessor.registerHandlers();
     AppShell.applyLayoutPref();
     AppShell.bindGlobalDelegation();
 
@@ -14,6 +15,7 @@
       await IDBStore.openDb();
       await AppShell.refreshFromStore();
       await IDBStore.pruneRawPages(40);
+      window.__EES_BOOTED = true;
       ObsLogger.logActivity('BOOT', `Khoi dong ${APP_CONFIG.VERSION} thanh cong (0ms SWR).`);
 
       const pending = await BatchEngine.checkPendingResume();

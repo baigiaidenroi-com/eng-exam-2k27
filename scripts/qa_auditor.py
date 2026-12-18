@@ -236,6 +236,24 @@ def run_audit():
                 else:
                     scope[fn_name] = f.name
 
+
+    # --- GATE 2b: Frontend Load-Order / TDZ Check ---
+    fe_js_list = sorted((ROOT / "frontend" / "js").glob("*.js"))
+    sym_order = {}
+    for idx_f, ff in enumerate(fe_js_list):
+        raw_f = ff.read_text(encoding="utf-8")
+        for sm in re.finditer(r"^(?:const|let|var)\s+([A-Z][A-Za-z0-9_$]*)\s*=", raw_f, re.MULTILINE):
+            sym_order[sm.group(1)] = (idx_f, ff.name)
+    for idx_f, ff in enumerate(fe_js_list):
+        for ln_no, ln_txt in enumerate(ff.read_text(encoding="utf-8").splitlines(), 1):
+            m_call = re.match(r"^(?:  )?([A-Z][A-Za-z0-9_$]*)\.", ln_txt)
+            if m_call:
+                sym = m_call.group(1)
+                if sym in sym_order and sym_order[sym][0] > idx_f:
+                    errors.append(
+                        f"[GATE 2b] Load-order TDZ crash: {ff.name}:{ln_no} calls '{sym}' before {sym_order[sym][1]} loads"
+                    )
+
     # --- GATE 3: Event Delegation, 0 Native Dialogs, 0 Inline HTML Events ---
     used_acts, used_inps, used_chgs = set(), set(), set()
     reg_acts, reg_inps, reg_chgs = {"modal_stop", "modal_backdrop_close"}, set(), set()

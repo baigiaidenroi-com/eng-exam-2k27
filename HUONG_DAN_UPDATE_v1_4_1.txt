@@ -1,0 +1,23 @@
+[APP: eng-exam-studio]
+[VERSION: 1.4.1]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+HOTFIX v1.4.1 - SUA LOI TREO "Dang khoi dong ENG-EXAM STUDIO..."
+========================================================================
+TRANG THAI BACKEND GAS:
+-> KHONG CAN DUNG VAO GOOGLE APPS SCRIPT! 5 tep backend/*.gs giu nguyen 100%.
+
+NGUYEN NHAN DA SUA:
+- Tep frontend/js/07b_img_processor.js goi AppShell.registerHandlers() o thoi diem nap file
+  truoc khi frontend/js/08_ui_shell.js khoi tao const AppShell -> gay ReferenceError (TDZ)
+  lam dung script truoc khi ham boot() chay.
+- Da chuyen viec dang ky handler cua ImgProcessor vao ham registerHandlers() goi trong
+  13_app_boot.js, bo sung Failsafe Boot Error Guard vao index.html, va them Gate 2b (Load-Order TDZ)
+  vao scripts/qa_auditor.py de chan vinh vien loi tuong tu.
+
+CACH CAP NHAT NHANH TREN PC (30 GIAY):
+1. Giai nen eng-exam-studio-v1.4.1.zip de vao thu muc du an tren PC.
+2. Bam dup 1_CLICK_DAY_LEN_GITHUB.bat (da luu san cau hinh baigiaidenroi-com/eng-exam-2k27).
+3. Doi ~30 giay cho Vercel tu build xong -> Mo eng-exam-2k27.vercel.app bam Ctrl + Shift + R.

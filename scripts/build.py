@@ -10,7 +10,7 @@ import pathlib
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 APP_NAME = "ENG-EXAM STUDIO"
 APP_SHORT = "EngExam"
 
@@ -93,6 +93,14 @@ def build_all():
   <div id="confirm-host"></div>
   <div class="toast-stack" id="toast-stack"></div>
 
+  <script>
+    window.__EES_BOOTED = false;
+    window.addEventListener('error', function (ev) {{
+      if (window.__EES_BOOTED) return;
+      var m = document.getElementById('app-main');
+      if (m) m.innerHTML = '<div class="panel" style="border-color:#dc2626"><strong>Loi khoi dong JS:</strong> ' + String(ev.message || 'Unknown') + ' (dong ' + (ev.lineno || '?') + ')</div>';
+    }});
+  </script>
   <script>
 {js_bundle}
   </script>
