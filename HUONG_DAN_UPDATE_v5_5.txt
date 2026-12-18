@@ -1,0 +1,30 @@
+[APP: eng-exam-studio]
+[VERSION: 5.5.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+CẬP NHẬT v5.5.0 — PHÂN TÍCH SÂU SỐ ÍT/KHÔNG CHIA THÌ · ⇒ CHỌN! · BAIGIAIDENROI.COM
+========================================================================
+TRẠNG THÁI BACKEND GAS:
+-> KHÔNG CẦN ĐỤNG VÀO GOOGLE APPS SCRIPT!
+
+CẢI TIẾN CHI TIẾT TRONG v5.5.0:
+1. TỪ ĐIỂN OXFORD — GIẢI THÍCH TẬN GỐC, KHÔNG NÓI KHƠI KHƠI (10c2_pedagogy_engine.js):
+   - ① Nhìn thấy & Dự đoán: Giải thích NHANH & RÕ VÌ SAO số ít/số nhiều/không đếm được
+     (VD: số ít vì có "a" / so sánh nhất chỉ 1 đối tượng / ngữ cảnh chỉ 1 địa điểm cụ thể)
+     VÀ VÌ SAO KHÔNG chia thì (vì là Danh từ — chỉ Động từ mới chia thì).
+   - ① & ③ Manh mối thông minh (extractSmartAnchor): Ưu tiên trích manh mối ngữ nghĩa thật
+     (VD: "Fansipan, at 3,143 metres, is the highest" thay vì chỉ "in Indochina";
+     "After six hours on the coach, we finally arrived" thay vì chỉ "in Da Lat").
+   - ③ Chốt đáp án: Bỏ chữ thừa "giữ nguyên cụm in đậm", phân tích rõ manh mối khớp nghĩa nào
+     và chốt gọn bằng "⇒ CHỌN!".
+2. BIỂN BÁO — ĐÚNG THỨ TỰ A/B/C/D · BỎ "BẪY SAI HAY GẶP / NÓI" (10c3_sign_pedagogy.js, 10h3_weekly_zalo.js):
+   - Xóa sạch "Bẫy sai hay gặp:" & "nói" — đi thẳng vào từng câu sai theo đúng thứ tự A → B → C → D:
+     ❌ A: "..." (<dịch chuẩn>) → <lý do sai cụ thể>.
+   - Sửa lỗi cắt cụt cụm tiếng Anh ở Phần B Lớp 9 (VD: I.418 dùng "LOOP ROUTE TO TURN" thay vì cắt cụt "WHERE TURNING").
+   - Bổ sung từ vựng dịch chuẩn cho "dead ends", "U-turns", "permitted directly", "at 3,143 metres"...
+3. THƯƠNG HIỆU ZALO CHUẨN CHUYÊN NGHIỆP GỬI PHỤ HUYNH:
+   - Xóa sạch mọi dòng chữ "(chống lộ đề)" / "(chống lộ đề trống)" trên ảnh Zalo.
+   - Dải trên (Header): Tiếng Anh Thầy Tiến (hoặc tên thương hiệu bạn cấu hình).
+   - Dải dưới (Footer): BaiGiaiDenRoi.com | Hướng dẫn tự học & sửa bài | <Ngày giờ>.

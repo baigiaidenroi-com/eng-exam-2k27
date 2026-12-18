@@ -35,7 +35,7 @@ const WeeklyZalo = (function () {
     if (partB.mode === 'MATCH_EN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
     if (partB.mode === 'MATCH_SYN') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.answerLetter} (${ansObj.answerText})`;
     if (partB.mode === 'REVERSE_IMG') return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: HÌNH [${ansObj.answerLetter}] (${ansObj.sign.code})`;
-    return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐIỀN: ${ansObj.phrase} (Câu hỏi A/B/C/D: CÂU ${ansObj.sign.ans})`;
+    return `★ CÂU ${ansObj.qNum} → ĐÁP ÁN ĐÚNG: CÂU ${ansObj.sign.ans} · ĐIỀN: ${ansObj.phrase}`;
   }
 
   function buildPartBData(partB, a) {
@@ -49,12 +49,8 @@ const WeeklyZalo = (function () {
       glossLine = PedagogyEngine.glossChunkSentence(a.phrase, a.phrase, String(a.sign.vi || '').toLowerCase());
     }
     const synLine = info.synEq ? ('Đồng nghĩa: ' + info.synEq) : '';
-    // For RECALL_FILL, show the 3 specific traps cleanly as bullet reasons without confusing paper letters
-    const trapLines = (info.wrongReasons || []).map((w) =>
-      partB.mode === 'RECALL_FILL'
-        ? `❌ Bẫy sai hay gặp: nói "${w.snippet}"` + (w.vi ? ` (${w.vi})` : '') + ` → ${w.why}.`
-        : w.line
-    );
+    // Direct A -> B -> C -> D wrong-option analysis (zero filler words!)
+    const trapLines = (info.wrongReasons || []).map((w) => w.line);
     return { info, glossLine, synLine, trapLines };
   }
 
@@ -98,10 +94,10 @@ const WeeklyZalo = (function () {
   async function renderPartBZaloPng(packet, answersSlice, partPageIdx, partTotalPages, opts) {
     const partB = packet.partB;
     const wk = packet.weekInfo;
-    const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
+    const brand = String(opts.brandText || '').trim() || 'Tiếng Anh Thầy Tiến';
     const cls = String(opts.classTag || '').trim();
     const hdrTitle = `GIẢI PHẦN B (${packet.tierInfo.shortName.toUpperCase()})${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (${partPageIdx}/${partTotalPages})`;
-    const hdrSub = `Khối ${packet.grade} · HK${wk.sem} · Tuần ${wk.weekInSem} (Unit ${wk.unit}${wk.part}) · ${brand}`;
+    const hdrSub = `${brand}  ·  Khối ${packet.grade} · HK${wk.sem} · Tuần ${wk.weekInSem} (Unit ${wk.unit}${wk.part})`;
 
     const probe = document.createElement('canvas');
     probe.width = IMG_W;
@@ -240,7 +236,7 @@ const WeeklyZalo = (function () {
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold 18px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Giải Phần B (Tầng ${packet.tierInfo.tier})  |  ${nowGmt7()}`, 30, totalH - 21);
+    ctx.fillText(`BaiGiaiDenRoi.com   |   Hướng dẫn tự học Phần B (Tầng ${packet.tierInfo.tier})   |   ${nowGmt7()}`, 30, totalH - 21);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');

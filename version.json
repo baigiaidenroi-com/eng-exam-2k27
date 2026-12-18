@@ -1,7 +1,7 @@
 {
   "app": "eng-exam-studio",
-  "version": "5.4.0",
-  "build_time": "18/12/2026 19:57",
+  "version": "5.5.0",
+  "build_time": "18/12/2026 20:15",
   "modules_css": [
     "01_base_layout.css",
     "02_components.css",

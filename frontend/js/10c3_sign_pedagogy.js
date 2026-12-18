@@ -1,8 +1,8 @@
 /**
- * 10c3_sign_pedagogy.js - Phân Tích Biển Báo Súc Tích & Loại Trừ Đích Danh Từng Câu Sai A/B/C/D (v5.4)
- * - Xóa sạch câu chung chung ("loại câu suy diễn ngược").
- * - Phân tích cụ thể từng đáp án sai (Loại A vì..., Loại B vì..., Loại D vì...) ngắn gọn, súc tích, không lộ nguyên đề.
- * - Các cụm ĐỒNG NGHĨA ngăn cách bằng dấu BẰNG (=) trực quan.
+ * 10c3_sign_pedagogy.js - Phân Tích Biển Báo Súc Tích & Loại Đích Danh A/B/C/D Đúng Thứ Tự Đề (v5.5)
+ * - Phân tích trực tiếp từng câu sai A/B/C/D theo đúng thứ tự đề.
+ * - Đi thẳng: ❌ A: "<cụm sai>" (<dịch>) → <lý do sai cụ thể>.
+ * - Các cụm Đồng nghĩa ngăn cách bằng dấu bằng (=).
  */
 
 const SignPedagogy = (function () {
@@ -22,7 +22,7 @@ const SignPedagogy = (function () {
   const TRAP_BOOST = new Set([
     'prohibited', 'banned', 'forbidden', 'allowed', 'permitted', 'free', 'discount', 'half', 'double',
     'stop', 'park', 'parking', 'speed', 'faster', 'slower', 'lowered', 'increase', 'left', 'right',
-    'straight', 'u-turn', 'reverse', 'overtake', 'overtaking', 'merge', 'closed', 'open', 'broken',
+    'straight', 'u-turn', 'u-turns', 'reverse', 'overtake', 'overtaking', 'merge', 'closed', 'open', 'broken',
     'repair', 'workshop', 'hospital', 'school', 'shop', 'market', 'museum', 'airport', 'railway', 'train',
     'bus', 'buses', 'taxi', 'taxis', 'truck', 'trucks', 'bicycle', 'bicycles', 'motorbike', 'motorbikes',
     'pedestrians', 'children', 'dogs', 'pets', 'swim', 'swimming', 'fish', 'fishing', 'camp', 'camping',
@@ -31,7 +31,7 @@ const SignPedagogy = (function () {
     'summer', 'bridge', 'tunnel', 'narrow', 'wide', 'steep', 'flat', 'zigzag', 'racing', 'priority',
     'yield', 'give', 'horn', 'honk', 'loud', 'quiet', 'silent', 'never', 'always', 'throw', 'leave',
     'buy', 'sell', 'sold', 'departures', 'arrivals', 'security', 'runway', 'stand', 'sweep', 'wrappers',
-    'decorate', 'markers', 'compulsory', 'triangle', 'island', 'emergency'
+    'decorate', 'markers', 'compulsory', 'triangle', 'island', 'emergency', 'dead', 'ends'
   ]);
 
   function getVisualFormula(sign) {
@@ -41,18 +41,18 @@ const SignPedagogy = (function () {
       return 'Gạch chéo HẾT HIỆU LỰC → Công thức: End of ... / lifted / permitted again (Hết cấm / Hết hạn chế).';
     }
     if (tpl === 'R_STOP') return 'Bát giác ĐỎ chữ STOP → Công thức: must come to a complete stop (Bắt buộc DỪNG HẲN).';
-    if (tpl === 'W_YIELD') return 'Tam giác LỘN NGƯỢC → Công thức: Give way / Yield (NHƯỜNG ĐƯỜNG cho tuyến ưu tiên).';
+    if (tpl === 'W_YIELD') return 'Tam giác LỘN NGƯỢC → Công thức: Give way / Yield (NHƯỜNG ĐƯỜNG).';
     if (g === 'P' || tpl === 'P_CIRCLE' || tpl === 'P_CIRCLE_NO_SLASH' || tpl === 'P_NO_ENTRY' || tpl === 'P_STOP_PARK' || tpl === 'ISO_PROHIBIT_TXT') {
       return 'Tròn viền ĐỎ (Biển CẤM) → Công thức: No + V-ing/N · mustn\'t / cannot · not allowed · prohibited / banned.';
     }
     if (g === 'W' || tpl === 'W_TRI' || tpl === 'ISO_CAUTION') {
-      return 'Tam giác / Dải VÀNG (CẢNH BÁO) → Công thức: Caution / Beware / Watch out / Slow down / ... ahead (CHỈ cảnh báo, KHÔNG cấm).';
+      return 'Tam giác / Dải VÀNG (CẢNH BÁO) → Caution / Beware / Watch out / Slow down / ... ahead (CHỈ cảnh báo, KHÔNG cấm).';
     }
     if (g === 'R' || tpl === 'R_CIRCLE' || tpl === 'R_RECT') {
-      return 'Nền XANH DƯƠNG (HIỆU LỆNH) → Công thức: must / have to · ONLY · reserved / dedicated exclusively for.';
+      return 'Nền XANH DƯƠNG (HIỆU LỆNH) → must / have to · ONLY · reserved / dedicated exclusively for.';
     }
     if (g === 'I' || tpl === 'I_RECT' || tpl === 'I_GREEN' || tpl === 'I_DIAMOND') {
-      return 'Vuông / Chữ nhật XANH (CHỈ DẪN / CAO TỐC) → Công thức: available nearby · permitted here · priority / one-way / dead end.';
+      return 'Vuông / Chữ nhật XANH (CHỈ DẪN / CAO TỐC) → available nearby · permitted here · priority / one-way / dead end.';
     }
     if (g === 'S' || tpl === 'S_PANEL') {
       return 'Bảng TRẮNG (BIỂN PHỤ) → applies ONLY to... · 2 mũi tên (↑↓) = kéo dài FOR, không mũi tên = cách AHEAD.';
@@ -91,8 +91,9 @@ const SignPedagogy = (function () {
       }
     }
 
-    // Extend 1 word right if ending on a weak modifier/preposition/article
     let end = bestStart + bestLen;
+    // Don't split "dead ends" or end on a weak word!
+    if (end < words.length && words[end - 1].toLowerCase() === 'dead' && /^ends?$/i.test(words[end])) end++;
     while (end < words.length && end - bestStart < 5) {
       const tail = words[end - 1].toLowerCase().replace(/[^a-z0-9-]/g, '');
       if (WEAK_EDGE.has(tail)) end++;
@@ -103,9 +104,11 @@ const SignPedagogy = (function () {
 
   function classifyWhyWrong(opt, sign) {
     const low = String(opt || '').toLowerCase();
+    const enLow = String(sign.en || '').toLowerCase();
+    const viShort = String(sign.vi || '').toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
     const g = sign.group || 'P';
     const tpl = sign.tpl || '';
-    const isBanSign = g === 'P' && tpl !== 'P_END' || tpl === 'ISO_PROHIBIT_TXT';
+    const isBanSign = (g === 'P' && tpl !== 'P_END') || tpl === 'ISO_PROHIBIT_TXT';
     const isWarnSign = g === 'W' || tpl === 'ISO_CAUTION';
     const isEndSign = tpl === 'P_END' || tpl === 'R_CIRCLE_END' || tpl === 'R_RECT_END' || tpl === 'I_GREEN_END' || tpl === 'I_DIAMOND_END';
 
@@ -121,19 +124,34 @@ const SignPedagogy = (function () {
     if ((g === 'I' || g === 'R' || tpl === 'ISO_NOTICE' || tpl === 'ISO_SAFETY') && /\b(forbidden|banned|prohibited)\b/.test(low)) {
       return 'ngược nghĩa biển xanh chỉ dẫn/hiệu lệnh';
     }
-    if (/\b(speed up|increase speed|faster)\b/.test(low)) return 'ngược nguyên tắc an toàn';
-    if (/\b(left|right|straight|u-turn|reverse)\b/.test(low) && /\b(left|right|straight|u-turn|turn)\b/.test(String(sign.en || '').toLowerCase())) {
-      return 'sai hướng đi';
+    if (/\bdead ends?\b|\bno outlet\b/.test(low) && !enLow.includes('dead end')) {
+      return `không phải biển đường cụt (biển này là "${viShort}")`;
+    }
+    if (/\bu-turns?\b/.test(low) && !enLow.includes('u-turn')) {
+      return `biển không nói về quay đầu xe (biển này là "${viShort}")`;
+    }
+    if (/\bonly (buses|trucks|taxis|cars|pedestrians|teachers|children|adults|cyclists)\b/.test(low) && !enLow.includes('only')) {
+      return 'giới hạn sai đối tượng (biển không chỉ dành riêng nhóm này)';
+    }
+    if (/\b(speed up|increase speed|faster)\b/.test(low)) {
+      return 'ngược nguyên tắc an toàn giao thông';
+    }
+    if (/\b(free|half price|discount|sold|buy|rent|pay)\b/.test(low) && !/\b(free|sale|price|cash|card|refund|ticket|toll)\b/.test(enLow)) {
+      return 'sai vì biển không nói về giá cả / mua bán';
+    }
+    if (/\b(left|right|straight|reverse)\b/.test(low) && /\b(left|right|straight|turn)\b/.test(enLow)) {
+      return 'sai hướng mũi tên trên biển';
     }
     if (/\d/.test(low) && sign.param && !low.includes(String(sign.param).toLowerCase().split('|')[0])) {
-      return 'sai con số / mức quy định';
+      return 'sai con số / mức quy định trên biển';
     }
-    if (/\b(repair|workshop|shop|store|museum|hospital|school|playground|market|hotel|cinema|zoo|restaurant)\b/.test(low)) {
+    if (/\b(repair|workshop|shop|store|museum|hospital|school|playground|market|hotel|cinema|zoo|restaurant)\b/.test(low) && !enLow.includes('hospital') && !enLow.includes('market')) {
       return 'lạc sang địa điểm/dịch vụ khác';
     }
-    return 'sai nghĩa của biển báo';
+    return `sai vì biển này báo "${viShort}"`;
   }
 
+  // Strictly returns wrong options in exact A -> B -> C -> D order matching the exam!
   function analyzeWrongOptions(sign) {
     const keys = ['A', 'B', 'C', 'D'];
     const ansIdx = keys.indexOf(sign.ans);
@@ -152,7 +170,7 @@ const SignPedagogy = (function () {
         snippet: snip,
         vi,
         why,
-        line: `❌ Loại ${k}: nói "${snip}"` + (vi ? ` (${vi})` : '') + ` → ${why}.`
+        line: `❌ ${k}: "${snip}"` + (vi ? ` (${vi})` : '') + ` → ${why}.`
       });
     });
     return out;
@@ -160,8 +178,7 @@ const SignPedagogy = (function () {
 
   function formatSynonymsEq(sign) {
     const arr = Array.isArray(sign.syn) ? sign.syn.filter(Boolean) : [];
-    if (!arr.length) return '';
-    return arr.join(' = ');
+    return arr.length ? arr.join(' = ') : '';
   }
 
   function analyzeSignFull(sign) {

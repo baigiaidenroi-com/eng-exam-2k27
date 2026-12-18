@@ -87,7 +87,7 @@ const ZaloExporter = (function () {
 
   async function renderSinglePagePng(chunk, startNum, pageIdx, totalPages, opts) {
     if (window.PedagogyEngine) await PedagogyEngine.ensureGlossLoaded();
-    const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
+    const brand = String(opts.brandText || '').trim() || 'Tiếng Anh Thầy Tiến';
     const cls = String(opts.classTag || '').trim();
     const headerTitle = `GIẢI CHI TIẾT BIỂN BÁO${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
 
@@ -131,7 +131,7 @@ const ZaloExporter = (function () {
     ctx.fillText(headerTitle, 30, 46);
     ctx.fillStyle = '#93c5fd';
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText(`Chốt A/B/C/D · Dịch chi tiết · Loại đích danh từng câu sai · ${brand}`, 30, 86);
+    ctx.fillText(`${brand}  ·  Chốt đáp án A/B/C/D · Dịch chi tiết · Phân tích từng câu sai`, 30, 86);
 
     let y = topH + 18;
     const topW = IMG_W - 256;
@@ -233,7 +233,7 @@ const ZaloExporter = (function () {
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold 18px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Giải chi tiết Zalo (chống lộ đề)  |  ${nowGmt7()}`, 30, totalH - 21);
+    ctx.fillText(`BaiGiaiDenRoi.com   |   Hướng dẫn tự học & sửa bài   |   ${nowGmt7()}`, 30, totalH - 21);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');

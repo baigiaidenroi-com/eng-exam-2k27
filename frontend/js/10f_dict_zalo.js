@@ -44,7 +44,7 @@ const OxDictZalo = (function () {
   }
 
   function renderPage(chunk, startQNum, pageIdx, totalPages, opts) {
-    const brand = String(opts.brandText || '').trim() || 'ENG-EXAM STUDIO · TÀI LIỆU LƯU HÀNH NỘI BỘ';
+    const brand = String(opts.brandText || '').trim() || 'Tiếng Anh Thầy Tiến';
     const cls = String(opts.classTag || '').trim();
     const gNum = (chunk[0] && chunk[0].grade) || 9;
     const title = `PHÂN TÍCH TƯ DUY TỪ ĐIỂN LỚP ${gNum}${cls ? (' · LỚP ' + cls.toUpperCase()) : ''} (Ảnh ${pageIdx}/${totalPages})`;
@@ -90,7 +90,7 @@ const OxDictZalo = (function () {
     ctx.fillText(title, 30, 46);
     ctx.fillStyle = '#93c5fd';
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText(`Phương pháp 4 bước tự suy luận (Học cách làm, không học vẹt) · ${brand}`, 30, 86);
+    ctx.fillText(`${brand}  ·  Phương pháp tư duy 4 bước (Học cách làm, không học vẹt)`, 30, 86);
 
     ctx.fillStyle = '#dbeafe';
     ctx.fillRect(0, topH, IMG_W, bannerH);
@@ -170,7 +170,7 @@ const OxDictZalo = (function () {
     ctx.fillRect(0, totalH - botH, IMG_W, botH);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold 18px Arial, sans-serif';
-    ctx.fillText(`${brand}  |  Giải Tư Duy Từ Điển Zalo (chống lộ đề trống)  |  ${nowGmt7()}`, 30, totalH - 20);
+    ctx.fillText(`BaiGiaiDenRoi.com   |   Hướng dẫn tự học Từ điển Oxford   |   ${nowGmt7()}`, 30, totalH - 20);
 
     const dataUrl = cv.toDataURL('image/png');
     const bytes = ZipEngine.base64ToBytes(dataUrl.split(',')[1] || '');

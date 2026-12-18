@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '5.4.0',
-  BUILD_LABEL: 'v5.4.0 (Word-Form Chi Tiết + Loại Cụm Dịch Rõ + Biển Báo Loại Đích Danh A/B/C/D & Đồng Nghĩa =)',
+  VERSION: '5.5.0',
+  BUILD_LABEL: 'v5.5.0 (Phân Tích Số Ít/Không Chia Thì · Chốt ⇒ CHỌN! · Loại Trực Tiếp A/B/C/D · Branding BaiGiaiDenRoi.com)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

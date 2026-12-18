@@ -73,12 +73,15 @@ const WeeklyEngine = (function () {
     let s = String(sign.en || '').toUpperCase();
     s = s.split(/\s*[/—(]\s*/)[0].trim();
     s = s.replace(/^(DANGER|CAUTION|WARNING|NOTICE|PLEASE|FOR)\s*:\s*/i, '').trim();
-    if (s.length < 4 && Array.isArray(sign.syn) && sign.syn.length) {
-      s = String(sign.syn[0]).toUpperCase().trim();
-    }
     const words = s.split(/\s+/).filter(Boolean);
-    const trimmed = words.length > 4 && s.length > 26 ? words.slice(0, 4) : words.slice(0, 4);
-    return trimmed.join(' ');
+    if ((s.length < 4 || words.length > 4) && Array.isArray(sign.syn) && sign.syn.length) {
+      const cleanSyn = sign.syn.find((x) => {
+        const w = String(x || '').trim().split(/\s+/).filter(Boolean);
+        return w.length >= 2 && w.length <= 4 && String(x).length <= 28;
+      });
+      if (cleanSyn) return String(cleanSyn).toUpperCase().trim();
+    }
+    return words.slice(0, 4).join(' ');
   }
 
   // Split first-letter cues into 1 or 2 crisp balanced lines so handwriting NEVER collides!
