@@ -1,29 +1,25 @@
-# HANDOFF CONTINUITY - ENG-EXAM STUDIO v1.4.1 (FINAL - FULL 5 PHASES COMPLETE)
+# HANDOFF CONTINUITY - ENG-EXAM STUDIO v2.2.0 (FINAL - FULL 6-GROUP QCVN 41:2024 + FULL EXAM STUDIO)
 
-## 1. Tong quan Du an & Ha tang
-- **Ten ma:** `eng-exam-studio` | **Phien ban hien tai:** `1.4.1` (Hoan tat 100% 5 Giai doan).
-- **Tang ha tang:** **Tier B (0 Dong Ben Vung)**: PWA Client + Vercel + IndexedDB v2 SWR + `/api/deploy.js` (PIN-protected) + Google Apps Script (5 tep `backend/00..04*.gs`, 7 bang `COL_MAP` + `Meta_Json`) + Google Drive Vault.
-- **Quy tac bat bien:** Moi tep nguon cot loi `<= 420` dong; GMT+7 `dd/MM/yyyy HH:mm`; 100% Event Delegation (`data-act`/`data-in`/`data-chg`); 0 native `alert/confirm/prompt`; 0 silent `catch`; PASS 100% 6 chot `scripts/qa_auditor.py`.
+## 1. Trang thai hien tai
+- **App:** `eng-exam-studio` (`baigiaidenroi-com/eng-exam-2k27`, live tai `eng-exam-2k27.vercel.app`).
+- **Phien ban:** `2.2.0` (Hoan tat 100% ca 5 Giai doan nen tang v1.x + ca 3 Dot Thu vien Bien bao v2.x).
+- **Backend GAS:** 5 tep `backend/00..04*.gs` (7 bang `COL_MAP` + `Meta_Json`) giu nguyen 100% tu v1.0.
 
-## 2. Tong hop Toan bo 5 Giai doan da Hoan thanh
-1. **Giai doan 1 (v1.0.0) — Khung nen Bat tu & MVP 2 Phan khu Song song:**
-   - Backend GAS 7 bang bat bien (`SIGN_ASSETS`, `SIGN_QUESTIONS`, `DICT_ENTRIES`, `DICT_QUESTIONS`, `VOCAB_SYLLABUS`, `SOURCE_HUB`, `SERVER_LOGS`), Delta Sync + Soft Delete, Drive Media Vault (Base64 cache 0 CORS), RSS Radar Cron Lease Lock, Piggyback 45 Server Logs.
-   - PC 1-Click Deploy (`1_CLICK_DAY_LEN_GITHUB.bat` + `deploy_github.ps1`) & Mobile 1-Click Update tu `.ZIP` qua `/api/deploy.js` (`DecompressionStream('deflate-raw')` thuan JS).
-   - AI Key Hub xoay vong nhieu Gemini Key + tu do model song; Observability 0 diem mu (`🔔` Hoat dong + `🐞` Loi + Copy Bug Report Full).
-2. **Giai doan 2 (v1.1.0) — Nhap Lieu Hang Loat, AI Smart Slicer & Checkpoint:**
-   - `07b_img_processor.js`, `07c_file_parsers.js`, `07d_ingest_saver.js`, `07e_batch_engine.js`, `11b_ui_ingest.js`.
-   - Bulk Drop-Zone (PDF/DOCX/PNG/JPG/WEBP/ZIP), loc trang PDF theo tu khoa tiet kiem >80% quota AI, render 1 trang/luot 160 DPI giai phong RAM ngay, doc anh goc trong lõi `.docx`, AI Vision Smart Slicer + tu giai xac minh dap an (`CONFLICT`), Quick Re-Crop 2s (`C`), Hang doi Checkpoint ben vung + Auto-Resume + Khu Cach Ly Loi, Web Clipper Bookmarklet & Google Dorks 1-Click.
-3. **Giai doan 3 (v1.2.0) — Khung Global Success 6-9, Master Vault & Merge Queue:**
-   - `07f_syllabus_data.js` (240 tu khung 48 Unit), `10c_ui_dict_coverage.js` (Ban do Phu song 4x12 Unit + Tu sinh bu + auto-retry 1 luot), Bo loc phan cap 3 truc (`07_dict_validator.js`), `09c_sign_vault.js` (Master Sign Vault 24 Icon Vector SVG->PNG + Sinh bien the Muc 1/2/3), `09d_ui_sign_merge.js` (Phan xu Ca Nghi Trung >=75%).
-4. **Giai doan 4 (v1.3.0) — Xuat File Nhi Phan `.DOCX` 2 Cot OpenXML:**
-   - `11a_exam_shuffler.js` (3 Preset san + Preset rieng, Tron 1-4 Ma de co khoa shuffle cho "All are correct"), `11c_docx_xml_parts.js` + `11d_docx_builder.js` (OpenXML thuan JS 0 thu vien ngoai, 0 bang long bang, 0 textbox noi, `w:cantSplit`, A4 le 1.27cm, 2 cot co duong ke giua / 1 cot, anh 3.2cm sac net, 3-in-1 De HS + Bang Dap An + Ban GV, khoa lich su da in).
-5. **Giai doan 5 (v1.4.1) — Health Check, Restore `.ZIP` & Scale-Up 10K+:**
-   - `08b_perf_cache.js`: Memoization Cache (`assetMap`, `entryMap`, `signSearchIndex`, `dictSearchIndex`, `dictValMap`, `nearDupPairs`) tu dong invalidate theo `dataRev`, giu Focus/Caret khi go tim kiem + Debounce 180ms + LSH Bucketing O(N) trong `09d_ui_sign_merge.js` cho >400 tai nguyen.
-   - `12b_health_backup.js`: Bang Kiem Tra Suc Khoe Kho De (thieu anh, trung phuong an A-D, lech dap an `CONFLICT`, dap an dung qua dai, thieu `Key_Trap`, ty le phan bo A/B/C/D, Tu dien rot 4 lop, vuot cap 3 truc, phu song 48 Unit) kem nut nhay 1-click sua ngay; Sao luu `.ZIP` kem anh offline & Khoi phuc (Merge / Replace + dong bo chia lo 50 dong/luot len GAS).
+## 2. Tron bo 194 Bien bao Chuan QCVN 41:2024 + Cong cong (Tai luoi JSON, 0 lag / 0 tran RAM)
+- `data/qcvn_manifest.json`: Danh muc 6 nhom (`ready: true` toan bo) + **22 Cap bien de nham**.
+- `data/qcvn_p.json`: 48 bien Nhom 1 Cam & Het Cam (`P.101`-`P.140`, `DP.133`-`DP.135`).
+- `data/qcvn_w.json`: 57 bien Nhom 2 Nguy hiem & Canh bao (`W.201`-`W.247`).
+- `data/qcvn_r.json`: 27 bien Nhom 3 Hieu Lenh (`R.122`, `R.301`-`R.310`, `R.403`-`R.421`).
+- `data/qcvn_i.json`: 26 bien Nhom 4 Chi dan & Duong Cao toc (`I.401`-`I.443`, `IE.452`-`IE.465`).
+- `data/qcvn_s.json`: 10 bien Nhom 5 Bien phu & Thuyet minh (`S.501`-`S.509a`).
+- `data/qcvn_pub.json`: 26 bien Nhom 6 Cong cong, Truong hoc & An toan Quoc te hay thi THCS (`PUB.01`-`PUB.26`).
+- **Dong co Vector SVG & DOCX:**
+  - `09e_qcvn_glyphs.js` (P & R), `09e_qcvn_glyphs_w.js` (W), `09e_qcvn_glyphs_isp.js` (I, S & PUB), `09f_qcvn_svg.js` (Khuon mau QCVN <-> Den-Trang + 1-Canvas PNG tuan tu).
+  - `09g_ui_qcvn_lib.js`: Giao dien Thu vien mac dinh tai Tab 1 (phan trang 20 bien/trang, An dap an chieu lop, So sanh 22 cap de nham, Chon nhanh 24 bien ★★★ hon hop du 6 nhom, Luu Kho rieng).
+  - `11e_qcvn_docx.js`: Xuat 1-Click 2 loai `.DOCX`: De Trac Nghiem A/B/C/D & Bang Tra Cuu Song Ngu (Hinh + Ma + Anh + Viet) co cong tac In Den-Trang / In Mau.
 
-## 3. Huong mo rong tuong lai (neu nguoi dung can sau khi van hanh thuc te)
-- Bo sung them icon vao `SignVault.ICONS` hoac tu vung bo sung vao `VOCAB_SYLLABUS`.
-- Xuat de dang PDF Vector truc tiep hoac tich hop thong ke ket qua cham bai lop hoc.
-
-## 4. Hotfix v1.4.1
-- Sua triet de loi TDZ load-order tai `07b_img_processor.js` (defer `ImgProcessor.registerHandlers()` sang `13_app_boot.js`), them Failsafe Boot Guard vao `index.html` va Gate 2b vao `qa_auditor.py`.
+## 3. Cac he thong song song da hoan thien
+- **Kho Suu tam & De cua toi (Tab 1 - che do 2):** CRUD, Master Vault, Phan xu trung LSH O(N), Quick Re-Crop 2s, Sinh bien the AI, Duyet nhanh phim tat.
+- **Kho Tu dien 2-3 tu TP.HCM (Tab 2):** 240 tu khung Global Success 6-9 (48 Unit), Ban do Phu song 4x12 Unit + Tu sinh bu + Kiem duyet cung 4 lop + Bo loc phan cap 3 truc.
+- **Nhap & Radar 0d (Tab 3):** Bulk Drop-Zone PDF/DOCX/Anh/ZIP, Loc trang PDF tiet kiem >80% quota AI, Checkpoint/Auto-Resume, Khu Cach Ly Loi, Web Clipper Bookmarklet, Google Dorks, RSS Radar.
+- **Xuat In 2 Cot (Tab 4) & He Thong (Tab 5):** OpenXML `.DOCX` 3-in-1, Presets 1-Click, AI Key Hub, Mobile 1-Click ZIP Update (`/api/deploy.js`), Health Check Dashboard, Backup & Restore `.ZIP`.

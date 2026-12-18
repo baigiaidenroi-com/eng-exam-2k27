@@ -1,0 +1,272 @@
+{
+  "standard": "QCVN 41:2024/BGTVT",
+  "version": "2.2.0",
+  "groups": [
+    {
+      "id": "P",
+      "name_vi": "Nhóm 1: Biển báo Cấm & Hết cấm",
+      "name_en": "Prohibitory & End of Prohibition Signs",
+      "code_range": "P.101–P.140, DP.133–DP.135",
+      "ready": true,
+      "file": "data/qcvn_p.json",
+      "color": "#dc2626",
+      "subs": [
+        {
+          "id": "vehicle",
+          "label": "Cấm phương tiện"
+        },
+        {
+          "id": "direction",
+          "label": "Cấm hướng đi & quay đầu"
+        },
+        {
+          "id": "limit",
+          "label": "Giới hạn tốc độ / tải trọng / kích thước"
+        },
+        {
+          "id": "stop_park",
+          "label": "Cấm dừng đỗ & hành vi"
+        },
+        {
+          "id": "end",
+          "label": "Hết lệnh cấm (DP)"
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "name_vi": "Nhóm 2: Biển Nguy hiểm & Cảnh báo",
+      "name_en": "Warning & Danger Signs",
+      "code_range": "W.201–W.247",
+      "ready": true,
+      "file": "data/qcvn_w.json",
+      "color": "#d97706",
+      "subs": [
+        {
+          "id": "curve_slope",
+          "label": "Chỗ ngoặt, đường hẹp & dốc"
+        },
+        {
+          "id": "junction_rail",
+          "label": "Giao nhau, vòng xuyến & đường sắt"
+        },
+        {
+          "id": "people_animal",
+          "label": "Người đi bộ, trẻ em, xe đạp & gia súc"
+        },
+        {
+          "id": "hazard_env",
+          "label": "Cầu, phà, công trường, đá lở & thời tiết"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "name_vi": "Nhóm 3: Biển Hiệu lệnh (Bắt buộc)",
+      "name_en": "Mandatory & Regulatory Signs",
+      "code_range": "R.122, R.301–R.310, R.403–R.421",
+      "ready": true,
+      "file": "data/qcvn_r.json",
+      "color": "#1d4ed8",
+      "subs": [
+        {
+          "id": "mandatory_dir",
+          "label": "Hướng đi bắt buộc"
+        },
+        {
+          "id": "dedicated",
+          "label": "Đường / Làn dành riêng"
+        },
+        {
+          "id": "priority_stop",
+          "label": "Dừng lại, vòng xuyến & tốc độ tối thiểu"
+        },
+        {
+          "id": "zone",
+          "label": "Khu dân cư & tổ chức làn đường"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "name_vi": "Nhóm 4: Biển Chỉ dẫn & Cao tốc",
+      "name_en": "Informational & Expressway Signs",
+      "code_range": "I.401–I.449, IE.452–IE.474",
+      "ready": true,
+      "file": "data/qcvn_i.json",
+      "color": "#0284c7",
+      "subs": [
+        {
+          "id": "priority_way",
+          "label": "Ưu tiên, một chiều, đường cụt & qua đường"
+        },
+        {
+          "id": "services",
+          "label": "Tiện ích (Bệnh viện, Xăng, Bus, Sửa xe, WC)"
+        },
+        {
+          "id": "expressway",
+          "label": "Đường cao tốc (IE / ETC / SOS)"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name_vi": "Nhóm 5: Biển phụ & Thuyết minh",
+      "name_en": "Supplementary Panels",
+      "code_range": "S.501–S.510",
+      "ready": true,
+      "file": "data/qcvn_s.json",
+      "color": "#475569",
+      "subs": [
+        {
+          "id": "dist_scope",
+          "label": "Khoảng cách & Phạm vi tác dụng"
+        },
+        {
+          "id": "dir_time",
+          "label": "Hướng tác dụng & Làn đường"
+        },
+        {
+          "id": "vehicle_time",
+          "label": "Loại xe, Khung giờ & Thuyết minh"
+        }
+      ]
+    },
+    {
+      "id": "PUB",
+      "name_vi": "Nhóm 6: Biển Công cộng & Trường học (Thi THCS)",
+      "name_en": "Public, School & Safety Signs",
+      "code_range": "PUB.01–PUB.26",
+      "ready": true,
+      "file": "data/qcvn_pub.json",
+      "color": "#0f766e",
+      "subs": [
+        {
+          "id": "prohibit_pub",
+          "label": "Biển Cấm nơi công cộng & trường học"
+        },
+        {
+          "id": "safety_pub",
+          "label": "Cảnh báo an toàn, cháy nổ & khẩn cấp"
+        },
+        {
+          "id": "public_school",
+          "label": "Tiện ích trường học, môi trường & thông báo"
+        }
+      ]
+    }
+  ],
+  "confusion_pairs": [
+    {
+      "a": "P.101",
+      "b": "P.102",
+      "note": "P.101 (tròn trắng viền đỏ) cấm TẤT CẢ phương tiện cả 2 chiều; P.102 (nền đỏ vạch trắng) chỉ cấm đi ngược chiều từ phía đặt biển."
+    },
+    {
+      "a": "P.130",
+      "b": "P.131a",
+      "note": "P.130 (gạch chéo X) cấm cả DỪNG lẫn ĐỖ (No stopping and parking); P.131a (1 gạch chéo) chỉ cấm ĐỖ (No parking), vẫn được dừng ngắn."
+    },
+    {
+      "a": "P.123a",
+      "b": "P.124a",
+      "note": "P.123a cấm RẼ TRÁI (No left turn) nhưng vẫn được quay đầu theo QCVN 41:2024; P.124a chỉ cấm QUAY ĐẦU (No U-turn), vẫn được rẽ trái."
+    },
+    {
+      "a": "P.124a",
+      "b": "P.124c",
+      "note": "P.124a chỉ cấm quay đầu; P.124c cấm CẢ rẽ trái VÀ quay đầu xe."
+    },
+    {
+      "a": "P.127",
+      "b": "R.306",
+      "note": "P.127 (viền đỏ nền trắng) là tốc độ TỐI ĐA (Maximum speed); R.306 (nền xanh chữ trắng) là tốc độ TỐI THIỂU (Minimum speed)."
+    },
+    {
+      "a": "P.112",
+      "b": "R.305",
+      "note": "P.112 (viền đỏ gạch chéo) là CẤM người đi bộ; R.305 (nền xanh) là đường DÀNH RIÊNG cho người đi bộ."
+    },
+    {
+      "a": "P.110a",
+      "b": "R.304",
+      "note": "P.110a (viền đỏ gạch chéo) là CẤM xe đạp; R.304 (nền xanh) là đường dành cho xe thô sơ/xe đạp."
+    },
+    {
+      "a": "P.125",
+      "b": "DP.133",
+      "note": "P.125 (viền đỏ) bắt đầu đoạn đường CẤM VƯỢT; DP.133 (nền trắng gạch đen chéo) báo HẾT cấm vượt."
+    },
+    {
+      "a": "W.224",
+      "b": "R.305",
+      "note": "W.224 (tam giác vàng) CẢNH BÁO có người đi bộ cắt ngang để lái xe giảm tốc; R.305 (tròn xanh) là đường DÀNH RIÊNG cho người đi bộ (cấm xe đi vào)."
+    },
+    {
+      "a": "W.224",
+      "b": "W.225",
+      "note": "W.224 (1 người trên vạch ngựa vằn) là nơi người đi bộ cắt ngang; W.225 (2 em nhỏ chạy) là khu vực có TRẺ EM / trường học."
+    },
+    {
+      "a": "W.226",
+      "b": "R.304",
+      "note": "W.226 (tam giác vàng) CẢNH BÁO xe đạp cắt ngang; R.304 (tròn xanh) là đường dành riêng cho xe đạp; P.110a (tròn đỏ) là CẤM xe đạp."
+    },
+    {
+      "a": "W.206",
+      "b": "R.303",
+      "note": "W.206 (tam giác vàng) báo TRƯỚC sắp đến vòng xuyến; R.303 (tròn xanh) là HIỆU LỆNH bắt buộc chạy theo vòng xuyến."
+    },
+    {
+      "a": "W.208",
+      "b": "R.122",
+      "note": "W.208 (tam giác lộn ngược) là NHƯỜNG ĐƯỜNG (Give way/Yield - giảm tốc, nhường nếu có xe); R.122 (bát giác STOP) là bắt buộc DỪNG HẲN."
+    },
+    {
+      "a": "W.210",
+      "b": "W.211a",
+      "note": "W.210 (hình hàng rào) là đường sắt CÓ rào chắn; W.211a (hình đầu tàu hỏa) là đường sắt KHÔNG có rào chắn (nguy hiểm hơn)."
+    },
+    {
+      "a": "W.219",
+      "b": "W.220",
+      "note": "Đọc từ trái sang phải: W.219 nghiêng XUỐNG là dốc xuống nguy hiểm (Downwards); W.220 nghiêng LÊN là dốc lên nguy hiểm (Upwards)."
+    },
+    {
+      "a": "W.235",
+      "b": "W.236",
+      "note": "W.235 (vật phân cách ở TRÊN) là BẮT ĐẦU đường đôi; W.236 (vật phân cách ở DƯỚI) là HẾT đường đôi."
+    },
+    {
+      "a": "I.401",
+      "b": "W.208",
+      "note": "I.401 (hình thoi vàng) báo bạn đang ở trên ĐƯỜNG ƯU TIÊN; W.208 (tam giác lộn ngược) bắt bạn NHƯỜNG ĐƯỜNG cho đường ưu tiên."
+    },
+    {
+      "a": "I.407a",
+      "b": "R.301a",
+      "note": "I.407a (hình VUÔNG xanh) báo ĐƯỜNG MỘT CHIỀU (One-way street); R.301a (hình TRÒN xanh) là hiệu lệnh CHỈ ĐƯỢC ĐI THẲNG (Go straight only)."
+    },
+    {
+      "a": "I.423a",
+      "b": "W.224",
+      "note": "I.423a (vuông xanh) đặt NGAY TẠI vạch người đi bộ sang ngang; W.224 (tam giác vàng) đặt TRƯỚC để cảnh báo sắp có người đi bộ cắt ngang."
+    },
+    {
+      "a": "I.408",
+      "b": "P.131a",
+      "note": "I.408 (chữ P nền xanh) là NƠI ĐƯỢC ĐỖ XE (Parking); P.131a (tròn xanh viền đỏ 1 gạch chéo) là CẤM ĐỖ XE (No parking)."
+    },
+    {
+      "a": "I.409",
+      "b": "P.124a",
+      "note": "I.409 (nền xanh mũi tên quay đầu) là NƠI ĐƯỢC QUAY ĐẦU XE; P.124a (tròn đỏ gạch chéo) là CẤM QUAY ĐẦU XE (No U-turn)."
+    },
+    {
+      "a": "S.501",
+      "b": "S.502",
+      "note": "S.501 có 2 mũi tên dọc (↑ 500m ↑) chỉ PHẠM VI kéo dài 500m; S.502 không có mũi tên (200m) chỉ KHOẢNG CÁCH còn 200m nữa mới tới."
+    }
+  ]
+}

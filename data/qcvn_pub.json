@@ -1,0 +1,600 @@
+[
+  {
+    "code": "PUB.01",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm hút thuốc lá",
+    "en": "No smoking",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_smoke",
+    "param": "",
+    "stem": "What does this sign say?",
+    "opts": [
+      "Smoking is allowed only near the entrance.",
+      "You can buy cigarettes at the counter inside.",
+      "Smoking is strictly prohibited in this area.",
+      "Firefighters are training in this building."
+    ],
+    "ans": "C",
+    "trap": "No smoking / Smoking is prohibited = Cấm hút thuốc lá.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.02",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm sử dụng điện thoại di động",
+    "en": "No mobile phones / Switch off phones",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_phone",
+    "param": "",
+    "stem": "What does this sign tell visitors?",
+    "opts": [
+      "Free mobile phone charging is available here.",
+      "You can call your friends quietly in this room.",
+      "Mobile phones are sold at a discount inside.",
+      "You must not use mobile phones in this area."
+    ],
+    "ans": "D",
+    "trap": "No mobile phones / Do not use cell phones = Cấm dùng điện thoại (thường ở trạm xăng, phòng thi, bệnh viện).",
+    "confuse": [
+      "I.430"
+    ]
+  },
+  {
+    "code": "PUB.03",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm ăn uống",
+    "en": "No food or drink allowed",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_food",
+    "param": "",
+    "stem": "What does this sign mean in a library or museum?",
+    "opts": [
+      "Visitors are not allowed to eat or drink inside.",
+      "Free snacks and drinks are served at the desk.",
+      "You must finish your lunch before 12:00 PM.",
+      "Only bottled water is sold in this room."
+    ],
+    "ans": "A",
+    "trap": "No food or drink = Không được mang đồ ăn thức uống vào trong.",
+    "confuse": [
+      "I.431"
+    ]
+  },
+  {
+    "code": "PUB.04",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm chụp ảnh / quay phim",
+    "en": "No photography / Do not take photos",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_cam",
+    "param": "",
+    "stem": "What does this sign prohibit?",
+    "opts": [
+      "You must use a flash when taking pictures here.",
+      "Taking photographs is not permitted in this area.",
+      "Cameras can be rented at the ticket booth.",
+      "Security cameras are out of order today."
+    ],
+    "ans": "B",
+    "trap": "No photography / No cameras = Cấm chụp ảnh.",
+    "confuse": [
+      "PUB.16"
+    ]
+  },
+  {
+    "code": "PUB.05",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm xả rác bừa bãi",
+    "en": "Do not litter / No littering",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_litter",
+    "param": "",
+    "stem": "What does this environmental sign say?",
+    "opts": [
+      "Leave your rubbish on the ground for cleaners.",
+      "Recycling bins are closed on weekends.",
+      "Do not throw trash or litter on the ground here.",
+      "You must bring your own plastic bags."
+    ],
+    "ans": "C",
+    "trap": "Do not litter / No littering = Không xả rác bừa bãi.",
+    "confuse": [
+      "PUB.22"
+    ]
+  },
+  {
+    "code": "PUB.06",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm mang thú cưng / vật nuôi",
+    "en": "No pets / No dogs allowed",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_pets",
+    "param": "",
+    "stem": "What does this sign tell people?",
+    "opts": [
+      "Dogs must be kept on a short leash inside.",
+      "A pet shop and veterinary clinic are open here.",
+      "Wild animals are living inside this park.",
+      "Pets and dogs are not allowed to enter this place."
+    ],
+    "ans": "D",
+    "trap": "No pets / No dogs allowed = Không cho phép mang vật nuôi vào.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.07",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Cấm bơi lội",
+    "en": "No swimming",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_swim",
+    "param": "",
+    "stem": "What does this sign warn visitors at a lake or river?",
+    "opts": [
+      "Swimming is forbidden here because the water may be dangerous.",
+      "Swimming lessons are offered here every morning.",
+      "Only experienced swimmers may dive without a lifeguard.",
+      "The swimming pool is open until 9:00 PM."
+    ],
+    "ans": "A",
+    "trap": "No swimming / Swimming is forbidden = Cấm bơi lội.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.08",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Không giẫm lên cỏ",
+    "en": "Keep off the grass",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_grass",
+    "param": "",
+    "stem": "What does this park sign mean?",
+    "opts": [
+      "Visitors are encouraged to have picnics on the lawn.",
+      "You must not walk or step on the grass.",
+      "Gardeners are selling fresh grass seeds here.",
+      "Dogs are allowed to play on the green lawn."
+    ],
+    "ans": "B",
+    "trap": "Keep off the grass = Không giẫm lên cỏ (cụm cực hay thi Global Success).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.09",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Không chạm vào hiện vật / máy móc",
+    "en": "Do not touch",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pub_no_touch",
+    "param": "",
+    "stem": "What does this sign instruct visitors in a museum or lab?",
+    "opts": [
+      "Press the button gently to start the display.",
+      "Wash your hands before touching the exhibits.",
+      "Do not touch the objects or equipment with your hands.",
+      "Raise your hand if you need help from staff."
+    ],
+    "ans": "C",
+    "trap": "Do not touch = Không được chạm tay vào.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.10",
+    "group": "PUB",
+    "sub": "prohibit_pub",
+    "vi": "Khu vực nội bộ — Không phận sự miễn vào",
+    "en": "Authorized personnel only / Staff only",
+    "freq": 3,
+    "level": 2,
+    "tpl": "PUB_NOTICE",
+    "glyph": "pub_staff",
+    "param": "STAFF ONLY",
+    "stem": "Who is allowed to go through a door with this sign?",
+    "opts": [
+      "Any visitor who has bought an entrance ticket.",
+      "Students looking for a quiet place to study.",
+      "Customers waiting to pay at the cashier.",
+      "Only staff members or authorized personnel."
+    ],
+    "ans": "D",
+    "trap": "Staff only / Authorized personnel only = Chỉ nhân viên có nhiệm vụ mới được vào.",
+    "confuse": [
+      "P.102"
+    ]
+  },
+  {
+    "code": "PUB.11",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Cẩn thận sàn trơn ướt",
+    "en": "Caution: Wet floor / Slippery surface",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_wet_floor",
+    "param": "",
+    "stem": "What does this yellow warning sign tell pedestrians?",
+    "opts": [
+      "Walk carefully because the floor is wet and slippery.",
+      "The restroom is temporarily closed for painting.",
+      "Running is encouraged along this hallway.",
+      "Please mop the floor before leaving the room."
+    ],
+    "ans": "A",
+    "trap": "Caution: Wet floor = Cẩn thận sàn ướt trơn trượt (cực hay thi lớp 6–9).",
+    "confuse": [
+      "W.222a"
+    ]
+  },
+  {
+    "code": "PUB.12",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Nguy hiểm: Điện cao áp (Chết người)",
+    "en": "Danger: High voltage",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "pub_high_volt",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "You can plug in your laptop charger here.",
+      "Stay away — there is a high risk of electric shock.",
+      "The power is turned off for energy saving.",
+      "A lightning storm is approaching the building."
+    ],
+    "ans": "B",
+    "trap": "High voltage / Risk of electric shock = Nguy hiểm điện cao thế.",
+    "confuse": [
+      "W.239a"
+    ]
+  },
+  {
+    "code": "PUB.13",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Cảnh báo chất dễ cháy",
+    "en": "Danger: Flammable materials",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "pub_fire",
+    "param": "",
+    "stem": "What does this flame warning sign tell you?",
+    "opts": [
+      "Campfires and barbecues are allowed in this area.",
+      "A fireplace is burning to warm up the room.",
+      "Keep open flames and sparks away; materials here catch fire easily.",
+      "Fireworks are on sale inside this warehouse."
+    ],
+    "ans": "C",
+    "trap": "Flammable / Inflammable = Dễ cháy (tránh xa lửa và tia lửa).",
+    "confuse": [
+      "PUB.01",
+      "PUB.15"
+    ]
+  },
+  {
+    "code": "PUB.14",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Lối thoát hiểm khẩn cấp",
+    "en": "Emergency exit",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_GREEN",
+    "glyph": "pub_exit",
+    "param": "EXIT",
+    "stem": "What does this green running-person sign show?",
+    "opts": [
+      "A jogging track for morning exercise.",
+      "The main entrance for checking movie tickets.",
+      "A prohibited area where running is banned.",
+      "The way out in case of a fire or emergency."
+    ],
+    "ans": "D",
+    "trap": "Emergency exit (nền XANH LÁ người chạy ra cửa) = Lối thoát hiểm khẩn cấp.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.15",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Bình chữa cháy",
+    "en": "Fire extinguisher located here",
+    "freq": 2,
+    "level": 2,
+    "tpl": "PUB_RED",
+    "glyph": "pub_extinguisher",
+    "param": "",
+    "stem": "What does this red sign indicate?",
+    "opts": [
+      "A fire extinguisher is kept here for fighting small fires.",
+      "Spray paint cans are stored in this cabinet.",
+      "Smoking is permitted next to this red box.",
+      "Water bottles can be refilled at this station."
+    ],
+    "ans": "A",
+    "trap": "Fire extinguisher = Bình chữa cháy.",
+    "confuse": [
+      "PUB.13"
+    ]
+  },
+  {
+    "code": "PUB.16",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Khu vực có camera giám sát 24/7",
+    "en": "CCTV in operation / Security cameras",
+    "freq": 3,
+    "level": 2,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_cctv",
+    "param": "CCTV",
+    "stem": "What does this sign inform people?",
+    "opts": [
+      "Visitors are invited to record videos freely.",
+      "Security cameras are monitoring and recording this area.",
+      "Photography classes are held in this hallway.",
+      "All cameras must be handed to the guard."
+    ],
+    "ans": "B",
+    "trap": "CCTV in operation = Khu vực có camera an ninh theo dõi.",
+    "confuse": [
+      "PUB.04"
+    ]
+  },
+  {
+    "code": "PUB.17",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Bắt buộc đội mũ bảo hộ / mũ bảo hiểm",
+    "en": "Safety helmet must be worn",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "pub_helmet",
+    "param": "",
+    "stem": "What must people do when entering an area with this blue sign?",
+    "opts": [
+      "Remove their hats before walking through the gate.",
+      "Buy a souvenir cap at the construction office.",
+      "Wear a safety helmet to protect their head.",
+      "Only cyclists are allowed to enter this site."
+    ],
+    "ans": "C",
+    "trap": "Biển tròn XANH mũ bảo hộ = Mandatory: Safety helmet must be worn.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.18",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Hàng dễ vỡ — Xin nhẹ tay",
+    "en": "Fragile — Handle with care",
+    "freq": 3,
+    "level": 2,
+    "tpl": "PUB_NOTICE",
+    "glyph": "pub_fragile",
+    "param": "FRAGILE",
+    "stem": "What does this cracked-glass symbol on a box mean?",
+    "opts": [
+      "The box contains free drinking glasses.",
+      "The package is waterproof and can be left in the rain.",
+      "You should stack heavy boxes directly on top of it.",
+      "The contents break easily, so carry the box carefully."
+    ],
+    "ans": "D",
+    "trap": "Fragile / Handle with care (hình ly thủy tinh) = Hàng dễ vỡ, xin nhẹ tay.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.19",
+    "group": "PUB",
+    "sub": "safety_pub",
+    "vi": "Cảnh báo độc hại / Hóa chất nguy hiểm",
+    "en": "Danger: Toxic / Poisonous substance",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "pub_toxic",
+    "param": "",
+    "stem": "What does this skull-and-crossbones warning sign mean?",
+    "opts": [
+      "The substance is poisonous or deadly; keep out of reach.",
+      "A pirate-themed cinema is showing movies nearby.",
+      "This bottle contains safe drinking water.",
+      "Medical supplies are stored inside this container."
+    ],
+    "ans": "A",
+    "trap": "Toxic / Poisonous = Độc hại nguy hiểm tính mạng.",
+    "confuse": [
+      "PUB.13"
+    ]
+  },
+  {
+    "code": "PUB.20",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Xin giữ im lặng",
+    "en": "Please keep quiet / Silence",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_quiet",
+    "param": "QUIET",
+    "stem": "What does this sign ask students to do in a library or exam room?",
+    "opts": [
+      "Read aloud so everyone can hear clearly.",
+      "Keep silent and avoid making noise.",
+      "Leave the room immediately without speaking.",
+      "Turn up the volume on your headphones."
+    ],
+    "ans": "B",
+    "trap": "Keep quiet / Silence please = Xin giữ im lặng (thư viện, phòng thi, bệnh viện).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.21",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Có Wi-Fi miễn phí",
+    "en": "Free Wi-Fi available here",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_wifi",
+    "param": "Wi-Fi",
+    "stem": "What does this sign let customers know?",
+    "opts": [
+      "Internet access is blocked inside this cafe.",
+      "You have to pay an hourly fee to go online.",
+      "Free wireless internet is available in this area.",
+      "Radio stations are broadcast from this building."
+    ],
+    "ans": "C",
+    "trap": "Free Wi-Fi available = Có mạng Wi-Fi miễn phí.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.22",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Thùng rác tái chế / Hãy tái chế",
+    "en": "Recycle / Recyclable waste",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_GREEN",
+    "glyph": "pub_recycle",
+    "param": "",
+    "stem": "What does this green three-arrow triangle sign encourage?",
+    "opts": [
+      "Burn all plastic and paper waste immediately.",
+      "Follow the roundabout direction when driving.",
+      "Throw food leftovers into this dry container.",
+      "Sort and place recyclable items like paper and plastic here."
+    ],
+    "ans": "D",
+    "trap": "3 mũi tên khép kín màu xanh = Recycle (Tái chế rác thải).",
+    "confuse": [
+      "PUB.05",
+      "R.303"
+    ]
+  },
+  {
+    "code": "PUB.23",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Lối đi / Khu vực dành cho người khuyết tật",
+    "en": "Wheelchair accessible / Disabled priority",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_disabled",
+    "param": "",
+    "stem": "What does this blue wheelchair sign indicate?",
+    "opts": [
+      "Facilities, ramps, or seats are reserved for people with disabilities.",
+      "Wheelchairs are not allowed to enter this elevator.",
+      "A hospital sells wheelchairs at this counter.",
+      "Only elderly drivers may park in this lane."
+    ],
+    "ans": "A",
+    "trap": "Wheelchair accessible / Disabled access = Lối đi hoặc chỗ ưu tiên người khuyết tật.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.24",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Đang hỏng / Ngừng hoạt động",
+    "en": "Out of order",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_NOTICE",
+    "glyph": "pub_broken",
+    "param": "OUT OF ORDER",
+    "stem": "What does an 'OUT OF ORDER' sign on a lift or vending machine mean?",
+    "opts": [
+      "The machine is working faster than usual today.",
+      "The machine is broken and cannot be used right now.",
+      "The products inside are arranged neatly in order.",
+      "You must stand in a straight line to use it."
+    ],
+    "ans": "B",
+    "trap": "Out of order = Bị hỏng / Ngừng hoạt động (bẫy kinh điển trong đề Tuyển sinh 10).",
+    "confuse": []
+  },
+  {
+    "code": "PUB.25",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Rửa tay sạch sẽ",
+    "en": "Please wash your hands",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_INFO",
+    "glyph": "pub_wash",
+    "param": "",
+    "stem": "What does this hygiene sign remind people to do?",
+    "opts": [
+      "Do not waste water by turning on the tap.",
+      "Drink directly from the bathroom faucet.",
+      "Wash your hands thoroughly with soap and water.",
+      "Wear rubber gloves before entering the restroom."
+    ],
+    "ans": "C",
+    "trap": "Wash your hands = Rửa tay sạch sẽ.",
+    "confuse": []
+  },
+  {
+    "code": "PUB.26",
+    "group": "PUB",
+    "sub": "public_school",
+    "vi": "Tiết kiệm điện — Tắt đèn khi ra khỏi phòng",
+    "en": "Save energy — Switch off lights when leaving",
+    "freq": 3,
+    "level": 1,
+    "tpl": "PUB_GREEN",
+    "glyph": "pub_power_off",
+    "param": "TURN OFF",
+    "stem": "What does this sign remind students to do before leaving the classroom?",
+    "opts": [
+      "Leave all fans and lights running for the next class.",
+      "Replace broken light bulbs by themselves.",
+      "Keep all classroom windows tightly locked.",
+      "Turn off lights and electrical devices to save energy."
+    ],
+    "ans": "D",
+    "trap": "Switch off / Turn off lights = Tắt đèn, tiết kiệm điện năng (Unit 10 Global Success).",
+    "confuse": []
+  }
+]

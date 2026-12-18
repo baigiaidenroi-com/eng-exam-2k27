@@ -1,0 +1,240 @@
+[
+  {
+    "code": "S.501",
+    "group": "S",
+    "sub": "dist_scope",
+    "vi": "Phạm vi tác dụng của biển (VD: ↑ 500m ↑)",
+    "en": "Length of road section affected (e.g., for 500m)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_scope",
+    "param": "500m",
+    "stem": "Placed beneath a main sign, what does this panel with two vertical arrows mean?",
+    "opts": [
+      "The hazard or rule starts 500 meters ahead.",
+      "The main sign applies along the next 500 meters of road.",
+      "Drivers must drive at 500 meters per minute.",
+      "There are 500 parking spaces available ahead."
+    ],
+    "ans": "B",
+    "trap": "CÓ 2 mũi tên dọc hai bên (↑ 500m ↑) = Phạm vi tác dụng kéo dài suốt 500m (for 500m).",
+    "confuse": [
+      "S.502"
+    ]
+  },
+  {
+    "code": "S.502",
+    "group": "S",
+    "sub": "dist_scope",
+    "vi": "Khoảng cách đến đối tượng báo hiệu (VD: 200m)",
+    "en": "Distance to the hazard or sign ahead (e.g., 200m ahead)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_dist",
+    "param": "200m",
+    "stem": "Placed beneath a warning sign, what does '200m' (without arrows) mean?",
+    "opts": [
+      "The hazard or rule begins 200 meters ahead from this sign.",
+      "The rule continues for the next 200 meters from here.",
+      "Only vehicles shorter than 200 meters may pass.",
+      "The speed limit drops after 200 minutes."
+    ],
+    "ans": "A",
+    "trap": "KHÔNG có 2 mũi tên (200m) = Còn cách đối tượng 200m phía trước (200m ahead).",
+    "confuse": [
+      "S.501"
+    ]
+  },
+  {
+    "code": "S.503a",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "Hướng tác dụng của biển (Sang phải →)",
+    "en": "Direction of application (To the right)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_arr_right",
+    "param": "",
+    "stem": "Placed below a 'No Parking' sign, what does this horizontal arrow mean?",
+    "opts": [
+      "Drivers must turn right immediately.",
+      "Parking is allowed on the right side only.",
+      "The prohibition applies to the area on the right of the sign.",
+      "One-way traffic flows from right to left."
+    ],
+    "ans": "C",
+    "trap": "Biển phụ mũi tên ngang = Hiệu lực của biển chính áp dụng về phía mũi tên chỉ.",
+    "confuse": [
+      "S.503d"
+    ]
+  },
+  {
+    "code": "S.503d",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "Hướng tác dụng của biển (Cả hai phía ← →)",
+    "en": "Direction of application (Both sides)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_arr_both",
+    "param": "",
+    "stem": "Placed under a 'No Stopping' sign, what does this double-headed arrow show?",
+    "opts": [
+      "Two-way traffic is permitted ahead.",
+      "Drivers may turn either left or right here.",
+      "The road widens on both the left and right sides.",
+      "The main sign applies in both directions (before and after the sign)."
+    ],
+    "ans": "D",
+    "trap": "Mũi tên 2 đầu (← →) = Biển chính có hiệu lực cả hai bên (trước và sau biển).",
+    "confuse": [
+      "S.503a"
+    ]
+  },
+  {
+    "code": "S.504",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "Làn đường áp dụng biển báo (↓)",
+    "en": "Applies to this specific lane only",
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_lane_down",
+    "param": "",
+    "stem": "When placed above a road lane beneath a speed limit sign, what does this downward arrow mean?",
+    "opts": [
+      "The sign above applies only to the lane directly beneath the arrow.",
+      "Drivers must move down into an underground tunnel.",
+      "This lane is closed for road repairs.",
+      "All lanes must reduce speed immediately."
+    ],
+    "ans": "A",
+    "trap": "Mũi tên chỉ XUỐNG (↓) = Biển chính chỉ áp dụng cho đúng làn đường bên dưới.",
+    "confuse": []
+  },
+  {
+    "code": "S.505a",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "Loại xe áp dụng (VD: Chỉ áp dụng cho xe tải)",
+    "en": "Applies only to the vehicle type shown (e.g., Trucks)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_only_truck",
+    "param": "",
+    "stem": "Placed below a 'No Parking' sign, what does this truck sub-panel mean?",
+    "opts": [
+      "All vehicles except trucks are banned from parking.",
+      "The main sign above applies only to trucks.",
+      "Trucks have exclusive priority to park here.",
+      "Trucks must unload goods within 10 minutes."
+    ],
+    "ans": "B",
+    "trap": "Biển phụ vẽ hình loại xe = Biển chính phía trên CHỈ áp dụng cho loại xe đó.",
+    "confuse": [
+      "P.106a"
+    ]
+  },
+  {
+    "code": "S.506a",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "Hướng đường ưu tiên",
+    "en": "Course of the priority road at intersection",
+    "freq": 2,
+    "level": 3,
+    "tpl": "S_PANEL",
+    "glyph": "s_prio_course",
+    "param": "",
+    "stem": "What does the thick black line on this supplementary sign show?",
+    "opts": [
+      "The prohibited turning direction at the junction.",
+      "A closed road under heavy construction.",
+      "The path of the priority road turning right at the intersection.",
+      "A bicycle track crossing the main street."
+    ],
+    "ans": "C",
+    "trap": "Nét ĐẬM trên biển phụ = Hướng đi của đường ưu tiên tại giao lộ.",
+    "confuse": [
+      "I.401"
+    ]
+  },
+  {
+    "code": "S.507",
+    "group": "S",
+    "sub": "dir_time",
+    "vi": "Hướng rẽ (Bảng chevron chỉ hướng khúc cua)",
+    "en": "Sharp deviation / Curve direction chevron",
+    "freq": 2,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_chevron",
+    "param": "",
+    "stem": "Placed at the outside of a sharp bend, what does this red-and-white chevron sign show?",
+    "opts": [
+      "A railway barrier closing across the road.",
+      "A mandatory lane for heavy container trucks.",
+      "A pedestrian zebra crossing right ahead.",
+      "The exact direction of a sharp curve to guide drivers safely."
+    ],
+    "ans": "D",
+    "trap": "Mũi tên chevron lặp lại = Chỉ rõ hướng rẽ gấp ở khúc cua nguy hiểm.",
+    "confuse": [
+      "W.201b"
+    ]
+  },
+  {
+    "code": "S.508",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "Biểu thị thời gian áp dụng (VD: 06h–09h, 16h–19h)",
+    "en": "Time restriction panel (e.g., 6–9 AM, 4–7 PM)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "S_PANEL",
+    "glyph": "s_time",
+    "param": "06h-09h",
+    "stem": "Placed below a 'No Cars' sign, what does '06h–09h / 16h–19h' mean?",
+    "opts": [
+      "The restriction applies only during those rush-hour times.",
+      "Cars are allowed to drive here only during those hours.",
+      "The road is open 24 hours a day to all vehicles.",
+      "Parking costs extra outside those hours."
+    ],
+    "ans": "A",
+    "trap": "Biển phụ ghi khung giờ = Biển chính CHỈ có hiệu lực trong khung giờ quy định (giờ cao điểm).",
+    "confuse": [
+      "P.127a"
+    ]
+  },
+  {
+    "code": "S.509a",
+    "group": "S",
+    "sub": "vehicle_time",
+    "vi": "Thuyết minh biển chính (Chiều cao an toàn / Ghi chú)",
+    "en": "Explanatory text panel (e.g., Safe clearance)",
+    "freq": 1,
+    "level": 2,
+    "tpl": "S_PANEL",
+    "glyph": "s_text",
+    "param": "AN TOÀN 4.5m",
+    "stem": "What is the purpose of a white rectangular text panel placed under a traffic sign?",
+    "opts": [
+      "To advertise local businesses near the highway.",
+      "To provide additional explanation or conditions for the main sign.",
+      "To cancel all traffic rules on the road ahead.",
+      "To show the name of the next city only."
+    ],
+    "ans": "B",
+    "trap": "Biển phụ thuyết minh chữ = Giải thích bổ sung điều kiện áp dụng cho biển chính.",
+    "confuse": [
+      "S.501"
+    ]
+  }
+]

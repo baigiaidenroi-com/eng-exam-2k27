@@ -313,6 +313,26 @@ body.full-width { --max-w: 100%; }
 .dist-fill { height: 100%; background: var(--primary); }
 .dist-fill.warn { background: #f59e0b; }
 
+/* v2.0: QCVN 41:2024 Smart Library */
+.qcvn-group-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.qcvn-gpill {
+  border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.qcvn-gpill.active { background: var(--gp-col, var(--primary)); border-color: var(--gp-col, var(--primary)); color: #fff; }
+.qcvn-gpill.disabled { background: #f1f5f9; color: #94a3b8; border-style: dashed; cursor: not-allowed; }
+.qcvn-export-bar {
+  background: #f0f9ff; border: 1px solid #7dd3fc; border-radius: 8px; padding: 9px 11px;
+}
+.qcvn-svg-wrap {
+  width: 92px; min-width: 92px; height: 92px; border: 1px solid var(--border);
+  border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 3px;
+}
+.qcvn-svg-wrap svg { width: 100%; height: 100%; display: block; }
+.qcvn-en { font-size: 13.5px; font-weight: 800; color: #1e3a8a; line-height: 1.28; }
+.qcvn-vi { font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 2px; }
+.qcvn-picked { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #f8fbff; }
+
   </style>
 </head>
 <body>
@@ -320,7 +340,7 @@ body.full-width { --max-w: 100%; }
     <div class="brand-wrap">
       <div class="brand-logo">EE</div>
       <div class="brand-title">ENG-EXAM STUDIO</div>
-      <span class="brand-ver">v1.4.1</span>
+      <span class="brand-ver">v2.2.0</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="icon-btn pc-only" id="btn-width-toggle" data-act="toggle_width" title="Chuyen che do Gon/Full">Full</button>
@@ -378,8 +398,8 @@ body.full-width { --max-w: 100%; }
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '1.4.1',
-  BUILD_LABEL: 'v1.4.1 (Hotfix Boot TDZ 07b -> AppShell + Failsafe Boot Guard)',
+  VERSION: '2.2.0',
+  BUILD_LABEL: 'v2.2.0 FINAL (Tron bo 194 Bien bao QCVN 41:2024 6 Nhom + Xuat DOCX Trac nghiem & Bang Tra Cuu Song Ngu)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };
@@ -3071,7 +3091,7 @@ window.PerfCache = PerfCache;
  */
 
 const UiSigns = (function () {
-  const flt = { q: '', cat: 'ALL', level: 'ALL', state: 'ALL', type: 'ALL', page: 1 };
+  const flt = { q: '', cat: 'ALL', level: 'ALL', state: 'ALL', type: 'ALL', page: 1, mode: 'qcvn' };
   let qaIdx = 0;
 
   function parseMeta(str) {
@@ -3163,9 +3183,21 @@ const UiSigns = (function () {
     hydrateImages(main);
   }
 
+  function renderModeBar(myTotal) {
+    return `
+      <div class="toolbar" style="margin-bottom:10px">
+        <button type="button" class="btn ${flt.mode === 'qcvn' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="qcvn">&#x1F4DA; Thu vien Bien bao QCVN 41:2024 (San dung ngay)</button>
+        <button type="button" class="btn ${flt.mode === 'mine' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="mine">&#x1F4C2; Kho Suu tam &amp; De cua toi (${myTotal})</button>
+      </div>`;
+  }
+
   function render(main, appState) {
     const data = appState.data;
     if (appState.qaMode === 'signs') { renderQaStage(main, data); return; }
+    if (flt.mode === 'qcvn' && window.UiQcvnLib) {
+      main.innerHTML = renderModeBar(data.signQuestions.length) + UiQcvnLib.renderHtml();
+      return;
+    }
     const total = data.signQuestions.length;
     const verified = data.signQuestions.filter((q) => q.Verify_State === 'VERIFIED').length;
     const conflicts = data.signQuestions.filter((q) => q.Verify_State === 'CONFLICT').length;
@@ -3180,7 +3212,7 @@ const UiSigns = (function () {
     const aMap = PerfCache.getAssetMap(data);
     const variantsCount = PerfCache.getSignVariantsCount(data);
 
-    main.innerHTML = `
+    main.innerHTML = renderModeBar(total) + `
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Tong cau Bien bao</div><div class="kpi-val">${total}</div><div class="kpi-sub">${data.signAssets.length} tai nguyen goc</div></div>
         <div class="kpi-card"><div class="kpi-label">Da duyet (San in)</div><div class="kpi-val" style="color:var(--ok)">${verified}</div><div class="kpi-sub">Dat chuan kiem dinh</div></div>
@@ -3301,6 +3333,7 @@ const UiSigns = (function () {
       sign_flt_state: (el) => { flt.state = el.value; flt.page = 1; AppShell.renderCurrentRoute(); }
     },
     act: {
+      sign_switch_mode: (el) => { flt.mode = el.getAttribute('data-val') || 'qcvn'; AppShell.renderCurrentRoute(); },
       sign_quick_verify: (el) => quickVerify(el.getAttribute('data-id')),
       sign_delete: (el) => removeQuestion(el.getAttribute('data-id')),
       sign_page_prev: () => { if (flt.page > 1) { flt.page--; AppShell.renderCurrentRoute(); } },
@@ -3313,7 +3346,7 @@ const UiSigns = (function () {
   });
 
   return {
-    setFilter: (patch) => { Object.assign(flt, { page: 1 }, patch || {}); },
+    setFilter: (patch) => { Object.assign(flt, { page: 1, mode: 'mine' }, patch || {}); },
     handleKey: (ev) => {
       if (AppShell.state.qaMode !== 'signs' || AppShell.state.modalOpen) return;
       const drafts = AppShell.state.data.signQuestions.filter((q) => q.Verify_State !== 'VERIFIED');
@@ -3906,6 +3939,1081 @@ const UiSignMerge = (function () {
 })();
 
 window.UiSignMerge = UiSignMerge;
+
+
+/* === 09e_qcvn_glyphs.js === */
+/**
+ * 09e_qcvn_glyphs.js - High-Contrast Vector Glyph Library for QCVN 41:2024/BGTVT Road Signs
+ * All coordinates normalized on a 100x100 viewBox for razor-sharp rendering at any print DPI.
+ */
+
+const QcvnGlyphs = (function () {
+  function carBody(c, yOff, scale) {
+    const sc = scale || 1;
+    const ty = yOff || 0;
+    return `<g transform="translate(50,${50 + ty}) scale(${sc}) translate(-50,-50)" fill="${c}">
+      <path d="M27,54 L33,38 H67 L73,54 H78 V66 H72 V71 H64 V66 H36 V71 H28 V66 H22 V54 Z"/>
+      <rect x="35" y="42" width="30" height="10" rx="2" fill="#fff"/>
+      <circle cx="31" cy="59" r="3" fill="#fff"/><circle cx="69" cy="59" r="3" fill="#fff"/>
+    </g>`;
+  }
+
+  function truckBody(c, yOff, scale, label) {
+    const sc = scale || 1;
+    const ty = yOff || 0;
+    return `<g transform="translate(50,${50 + ty}) scale(${sc}) translate(-50,-50)">
+      <rect x="20" y="34" width="39" height="27" rx="2" fill="${c}"/>
+      <path d="M61,42 H74 L80,52 V61 H61 Z" fill="${c}"/>
+      <rect x="64" y="45" width="9" height="7" fill="#fff"/>
+      <circle cx="32" cy="64" r="6" fill="${c}"/><circle cx="32" cy="64" r="2.5" fill="#fff"/>
+      <circle cx="70" cy="64" r="6" fill="${c}"/><circle cx="70" cy="64" r="2.5" fill="#fff"/>
+      ${label ? `<text x="39" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="#fff">${label}</text>` : ''}
+    </g>`;
+  }
+
+  function motoBody(c, yOff, scale) {
+    const sc = scale || 1;
+    const ty = yOff || 0;
+    return `<g transform="translate(50,${50 + ty}) scale(${sc}) translate(-50,-50)" fill="none" stroke="${c}">
+      <circle cx="30" cy="62" r="9" stroke-width="4.5"/><circle cx="70" cy="62" r="9" stroke-width="4.5"/>
+      <path d="M30,62 L44,44 H62 L70,62 M44,44 L54,60 H34" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="50" cy="31" r="5" fill="${c}" stroke="none"/>
+      <path d="M44,43 L52,36 L63,40" stroke-width="5" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  function bikeBody(c, yOff, scale) {
+    const sc = scale || 1;
+    const ty = yOff || 0;
+    return `<g transform="translate(50,${50 + ty}) scale(${sc}) translate(-50,-50)" fill="none" stroke="${c}">
+      <circle cx="30" cy="60" r="10" stroke-width="4"/><circle cx="70" cy="60" r="10" stroke-width="4"/>
+      <polyline points="30,60 46,42 66,42 50,60 30,60" stroke-width="3.8" stroke-linejoin="round"/>
+      <line x1="63" y1="36" x2="70" y2="60" stroke-width="3.8"/><line x1="59" y1="36" x2="68" y2="36" stroke-width="3.8"/>
+      <line x1="42" y1="40" x2="50" y2="40" stroke-width="4"/>
+    </g>`;
+  }
+
+  function busBody(c, yOff, scale) {
+    const sc = scale || 1;
+    const ty = yOff || 0;
+    return `<g transform="translate(50,${50 + ty}) scale(${sc}) translate(-50,-50)">
+      <rect x="22" y="34" width="56" height="28" rx="4" fill="${c}"/>
+      <rect x="26" y="39" width="11" height="10" fill="#fff"/><rect x="40" y="39" width="11" height="10" fill="#fff"/>
+      <rect x="54" y="39" width="11" height="10" fill="#fff"/><rect x="68" y="39" width="7" height="13" fill="#fff"/>
+      <circle cx="34" cy="64" r="5.5" fill="${c}"/><circle cx="34" cy="64" r="2.2" fill="#fff"/>
+      <circle cx="66" cy="64" r="5.5" fill="${c}"/><circle cx="66" cy="64" r="2.2" fill="#fff"/>
+    </g>`;
+  }
+
+  function pedBody(c) {
+    return `<g fill="${c}" stroke="${c}">
+      <circle cx="52" cy="26" r="6" stroke="none"/>
+      <path d="M51,34 L48,54 L38,74 M49,54 L60,74 M50,38 L37,50 M51,38 L64,48" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>`;
+  }
+
+  function hornBody(c) {
+    return `<g fill="${c}">
+      <path d="M24,52 Q24,46 34,46 H50 L69,34 V66 L50,54 H34 Q24,54 24,52 Z"/>
+      <path d="M35,54 Q40,66 52,62" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74,42 Q79,50 74,58" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  function getGlyph(name, param, pal) {
+    const ink = pal.ink;
+    const red = pal.red;
+    const white = pal.white;
+    const p = String(param || '');
+
+    switch (name) {
+      case 'empty': return '';
+      case 'bar': return `<rect x="19" y="42" width="62" height="16" rx="2" fill="${white}"/>`;
+      case 'car': return carBody(ink, 0, 1);
+      case 'car_turn_right':
+        return carBody(ink, 14, 0.62) + `<path d="M40,42 V30 H62" fill="none" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/><polygon points="72,30 59,22 59,38" fill="${ink}"/>`;
+      case 'car_turn_left':
+        return carBody(ink, 14, 0.62) + `<path d="M60,42 V30 H38" fill="none" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/><polygon points="28,30 41,22 41,38" fill="${ink}"/>`;
+      case 'motorbike': return motoBody(ink, 0, 1);
+      case 'car_and_moto': return carBody(ink, -13, 0.62) + motoBody(ink, 17, 0.62);
+      case 'truck': return truckBody(ink, 0, 1, '');
+      case 'truck_weight': return truckBody(ink, 0, 1, p || '2.5t');
+      case 'truck_hazard':
+        return truckBody(ink, 8, 0.85, '') + `<rect x="30" y="25" width="30" height="12" fill="${red}" stroke="${ink}" stroke-width="2"/><text x="45" y="34" text-anchor="middle" font-family="Arial" font-weight="900" font-size="9" fill="#fff">HAZ</text>`;
+      case 'bus_truck': return busBody(ink, -14, 0.62) + truckBody(ink, 15, 0.62, '');
+      case 'bus': return busBody(ink, 0, 1);
+      case 'taxi':
+        return carBody(ink, 4, 0.92) + `<rect x="39" y="28" width="22" height="9" rx="2" fill="${ink}"/><text x="50" y="35.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7.5" fill="#fff">TAXI</text>`;
+      case 'trailer':
+        return `<rect x="18" y="38" width="28" height="20" fill="${ink}"/><line x1="46" y1="53" x2="53" y2="53" stroke="${ink}" stroke-width="4"/><rect x="53" y="42" width="22" height="16" fill="${ink}"/><path d="M75,46 H82 V58 H75 Z" fill="${ink}"/><circle cx="28" cy="62" r="5" fill="${ink}"/><circle cx="62" cy="62" r="5" fill="${ink}"/><circle cx="77" cy="62" r="5" fill="${ink}"/>`;
+      case 'tractor':
+        return `<g fill="${ink}"><rect x="38" y="34" width="18" height="18"/><rect x="56" y="42" width="18" height="14"/><rect x="65" y="31" width="4" height="12"/><circle cx="38" cy="60" r="11"/><circle cx="38" cy="60" r="5" fill="#fff"/><circle cx="68" cy="64" r="6.5"/><circle cx="68" cy="64" r="2.5" fill="#fff"/></g>`;
+      case 'bicycle': return bikeBody(ink, 0, 1);
+      case 'moped': return bikeBody(ink, 2, 0.95) + `<rect x="44" y="49" width="12" height="8" rx="2" fill="${ink}"/>`;
+      case 'trike': return motoBody(ink, -2, 0.85) + `<rect x="18" y="45" width="16" height="13" fill="${ink}"/>`;
+      case 'pedestrian': return pedBody(ink);
+      case 'handcart':
+        return `<path d="M26,44 H58 L54,58 H30 Z" fill="${ink}"/><line x1="58" y1="46" x2="72" y2="38" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="64" r="7" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="72" cy="30" r="4.5" fill="${ink}"/><path d="M72,36 L70,56 L64,70 M70,56 L77,70" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      case 'animal_cart':
+        return `<rect x="20" y="44" width="24" height="14" fill="${ink}"/><circle cx="32" cy="63" r="6" fill="none" stroke="${ink}" stroke-width="3.5"/><line x1="44" y1="52" x2="56" y2="48" stroke="${ink}" stroke-width="3.5"/><rect x="54" y="42" width="22" height="12" rx="3" fill="${ink}"/><circle cx="77" cy="40" r="5" fill="${ink}"/><path d="M57,54 V68 M63,54 V68 M71,54 V68 M75,54 V68" stroke="${ink}" stroke-width="3.5"/>`;
+      case 'text_big':
+        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${p.length > 3 ? 28 : 38}" fill="${ink}">${p}</text>`;
+      case 'axle_weight':
+        return `<text x="50" y="47" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="${ink}">${p || '7t'}</text><line x1="30" y1="64" x2="70" y2="64" stroke="${ink}" stroke-width="4"/><circle cx="30" cy="64" r="6" fill="${ink}"/><circle cx="70" cy="64" r="6" fill="${ink}"/>`;
+      case 'limit_height':
+        return `<polygon points="50,18 42,28 58,28" fill="${ink}"/><polygon points="50,82 42,72 58,72" fill="${ink}"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${ink}">${p || '3.5m'}</text>`;
+      case 'limit_width':
+        return `<polygon points="18,50 28,42 28,58" fill="${ink}"/><polygon points="82,50 72,42 72,58" fill="${ink}"/><text x="50" y="58" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="${ink}">${p || '2.5m'}</text>`;
+      case 'limit_length':
+        return truckBody(ink, -10, 0.72, '') + `<line x1="25" y1="68" x2="75" y2="68" stroke="${ink}" stroke-width="3"/><polygon points="22,68 30,63 30,73" fill="${ink}"/><polygon points="78,68 70,63 70,73" fill="${ink}"/><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10m'}</text>`;
+      case 'limit_trailer_len':
+        return `<rect x="22" y="34" width="24" height="14" fill="${ink}"/><rect x="52" y="36" width="22" height="12" fill="${ink}"/><line x1="46" y1="44" x2="52" y2="44" stroke="${ink}" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">&larr; ${p || '12m'} &rarr;</text>`;
+      case 'min_dist':
+        return carBody(ink, -18, 0.5) + carBody(ink, 18, 0.5) + `<text x="50" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">${p || '50m'}</text>`;
+      case 'night_speed':
+        return `<text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="${white}">${p || '60'}</text><text x="50" y="72" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="${white}">22h - 05h</text>`;
+      case 'turn_left':
+        return `<path d="M62,74 V44 H35" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><polygon points="24,44 40,32 40,56" fill="${ink}"/>`;
+      case 'turn_right':
+        return `<path d="M38,74 V44 H65" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><polygon points="76,44 60,32 60,56" fill="${ink}"/>`;
+      case 'uturn_left':
+        return `<path d="M64,74 V42 A14,14 0 0 0 36,42 V60" fill="none" stroke="${ink}" stroke-width="8.5"/><polygon points="36,72 25,56 47,56" fill="${ink}"/>`;
+      case 'uturn_car':
+        return `<path d="M66,76 V42 A14,14 0 0 0 38,42 V54" fill="none" stroke="${ink}" stroke-width="7"/><polygon points="38,63 29,50 47,50" fill="${ink}"/>` + carBody(ink, 18, 0.48);
+      case 'no_left_uturn':
+        return `<path d="M64,76 V42 A12,12 0 0 0 40,42 V58" fill="none" stroke="${ink}" stroke-width="6.5"/><polygon points="40,68 31,54 49,54" fill="${ink}"/><path d="M64,44 H32" fill="none" stroke="${ink}" stroke-width="6.5"/><polygon points="22,44 35,35 35,53" fill="${ink}"/>`;
+      case 'no_right_uturn':
+        return `<path d="M36,76 V42 A12,12 0 0 1 60,42 V58" fill="none" stroke="${ink}" stroke-width="6.5"/><polygon points="60,68 51,54 69,54" fill="${ink}"/><path d="M36,44 H68" fill="none" stroke="${ink}" stroke-width="6.5"/><polygon points="78,44 65,35 65,53" fill="${ink}"/>`;
+      case 'no_overtake':
+        return `<g transform="translate(-14,0)">${carBody(red, 2, 0.65)}</g><g transform="translate(15,0)">${carBody(ink, 2, 0.65)}</g>`;
+      case 'no_truck_overtake':
+        return `<g transform="translate(-15,0)">${truckBody(red, 2, 0.6, '')}</g><g transform="translate(16,0)">${carBody(ink, 2, 0.62)}</g>`;
+      case 'horn': return hornBody(ink);
+      case 'horn_white': return hornBody(white);
+      case 'checkpoint':
+        return `<line x1="20" y1="50" x2="80" y2="50" stroke="${ink}" stroke-width="5"/><text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">TRAM</text><text x="50" y="67" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || 'STOP'}</text>`;
+      case 'yield_narrow':
+        return `<path d="M37,72 V34" stroke="${red}" stroke-width="8"/><polygon points="37,24 27,38 47,38" fill="${red}"/><path d="M63,28 V66" stroke="${ink}" stroke-width="8"/><polygon points="63,76 53,62 73,62" fill="${ink}"/>`;
+      case 'end_overtake':
+        return `<g opacity="0.55"><g transform="translate(-14,0)">${carBody(ink, 2, 0.62)}</g><g transform="translate(15,0)">${carBody(ink, 2, 0.62)}</g></g>`;
+      case 'end_speed':
+        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="36" fill="${ink}" opacity="0.55">${p || '50'}</text>`;
+      case 'stop_text':
+        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="${white}">${p || 'STOP'}</text>`;
+      case 'text_white':
+        return `<text x="50" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="38" fill="${white}">${p || '60'}</text>`;
+      case 'roundabout':
+        return `<g fill="none" stroke="${white}" stroke-width="5.5" stroke-linecap="round"><path d="M50,24 A26,26 0 0 1 73,38"/><path d="M74,56 A26,26 0 0 1 46,76"/><path d="M30,66 A26,26 0 0 1 36,28"/></g><polygon points="76,42 66,35 76,29" fill="${white}"/><polygon points="41,76 52,70 50,82" fill="${white}"/><polygon points="39,24 28,28 36,36" fill="${white}"/>`;
+      case 'arrow_up':
+        return `<line x1="50" y1="76" x2="50" y2="34" stroke="${white}" stroke-width="10"/><polygon points="50,20 35,40 65,40" fill="${white}"/>`;
+      case 'arrow_right':
+        return `<line x1="24" y1="50" x2="66" y2="50" stroke="${white}" stroke-width="10"/><polygon points="80,50 60,35 60,65" fill="${white}"/>`;
+      case 'arrow_left':
+        return `<line x1="76" y1="50" x2="34" y2="50" stroke="${white}" stroke-width="10"/><polygon points="20,50 40,35 40,65" fill="${white}"/>`;
+      case 'arrow_turn_right':
+        return `<path d="M36,76 V46 H65" fill="none" stroke="${white}" stroke-width="9" stroke-linejoin="round"/><polygon points="78,46 61,34 61,58" fill="${white}"/>`;
+      case 'arrow_turn_left':
+        return `<path d="M64,76 V46 H35" fill="none" stroke="${white}" stroke-width="9" stroke-linejoin="round"/><polygon points="22,46 39,34 39,58" fill="${white}"/>`;
+      case 'arrow_up_right':
+        return `<line x1="38" y1="76" x2="38" y2="34" stroke="${white}" stroke-width="8"/><polygon points="38,22 27,38 49,38" fill="${white}"/><path d="M38,54 H66" stroke="${white}" stroke-width="8"/><polygon points="78,54 63,44 63,64" fill="${white}"/>`;
+      case 'arrow_up_left':
+        return `<line x1="62" y1="76" x2="62" y2="34" stroke="${white}" stroke-width="8"/><polygon points="62,22 51,38 73,38" fill="${white}"/><path d="M62,54 H34" stroke="${white}" stroke-width="8"/><polygon points="22,54 37,44 37,64" fill="${white}"/>`;
+      case 'arrow_left_right':
+        return `<path d="M50,76 V46 M32,46 H68" stroke="${white}" stroke-width="8"/><polygon points="20,46 35,36 35,56" fill="${white}"/><polygon points="80,46 65,36 65,56" fill="${white}"/>`;
+      case 'arrow_down_right':
+        return `<line x1="32" y1="32" x2="64" y2="64" stroke="${white}" stroke-width="9"/><polygon points="74,74 68,54 54,68" fill="${white}"/>`;
+      case 'arrow_down_left':
+        return `<line x1="68" y1="32" x2="36" y2="64" stroke="${white}" stroke-width="9"/><polygon points="26,74 46,68 32,54" fill="${white}"/>`;
+      case 'arrow_down_both':
+        return `<line x1="50" y1="28" x2="32" y2="64" stroke="${white}" stroke-width="7"/><polygon points="26,74 41,65 27,57" fill="${white}"/><line x1="50" y1="28" x2="68" y2="64" stroke="${white}" stroke-width="7"/><polygon points="74,74 73,57 59,65" fill="${white}"/>`;
+      case 'overpass_left':
+        return `<line x1="54" y1="76" x2="54" y2="32" stroke="${white}" stroke-width="6"/><polygon points="54,22 46,34 62,34" fill="${white}"/><path d="M54,60 C72,60 72,38 54,38 H32" fill="none" stroke="${white}" stroke-width="5.5"/><polygon points="22,38 35,31 35,45" fill="${white}"/>`;
+      case 'bike_white': return bikeBody(white, 0, 1);
+      case 'ped_white': return pedBody(white);
+      case 'hazard_right':
+        return truckBody(white, -12, 0.7, '') + `<line x1="28" y1="68" x2="64" y2="68" stroke="${white}" stroke-width="6"/><polygon points="76,68 61,59 61,77" fill="${white}"/>`;
+      case 'rect_car': return carBody(white, 0, 0.95);
+      case 'rect_bus': return busBody(white, 0, 0.95);
+      case 'rect_car_moto': return carBody(white, -15, 0.62) + motoBody(white, 16, 0.62);
+      case 'lanes_3':
+        return `<g stroke="${white}" stroke-width="4.5" fill="none"><line x1="36" y1="20" x2="36" y2="80" stroke-dasharray="6,5"/><line x1="64" y1="20" x2="64" y2="80" stroke-dasharray="6,5"/><path d="M26,74 V46 H18"/><line x1="50" y1="74" x2="50" y2="34"/><path d="M74,74 V46 H82"/></g><polygon points="13,46 21,40 21,52" fill="${white}"/><polygon points="50,24 43,36 57,36" fill="${white}"/><polygon points="87,46 79,40 79,52" fill="${white}"/>`;
+      case 'city_in':
+        return `<g fill="${ink}"><rect x="16" y="48" width="14" height="24"/><rect x="33" y="34" width="16" height="38"/><polygon points="31,34 41,24 51,34"/><rect x="52" y="42" width="14" height="30"/><rect x="69" y="50" width="15" height="22"/><rect x="14" y="72" width="72" height="4"/></g>`;
+      default:
+        return `<text x="50" y="56" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">${p || name}</text>`;
+    }
+  }
+
+  return { getGlyph };
+})();
+
+window.QcvnGlyphs = QcvnGlyphs;
+
+
+/* === 09e_qcvn_glyphs_isp.js === */
+/**
+ * 09e_qcvn_glyphs_isp.js - High-Contrast Vector Glyphs for QCVN Groups I (Informational),
+ * S (Supplementary Panels) & PUB (Public/School/International Safety Signs).
+ */
+
+const QcvnGlyphsISP = (function () {
+  function whiteCard(inner) {
+    return `<rect x="20" y="20" width="60" height="60" rx="4" fill="#fff"/>` + inner;
+  }
+
+  function getGlyph(name, param, pal) {
+    const ink = pal.ink;
+    const red = pal.red;
+    const white = pal.white;
+    const blue = pal.blue;
+    const green = pal.green;
+    const p = String(param || '');
+
+    switch (name) {
+      /* === GROUP I: INFORMATIONAL & EXPRESSWAY === */
+      case 'i_dead_right':
+        return `<line x1="36" y1="78" x2="36" y2="24" stroke="${white}" stroke-width="11"/><line x1="36" y1="50" x2="66" y2="50" stroke="${white}" stroke-width="9"/><rect x="65" y="38" width="9" height="24" fill="${red}"/>`;
+      case 'i_dead_up':
+        return `<line x1="50" y1="80" x2="50" y2="34" stroke="${white}" stroke-width="12"/><rect x="30" y="24" width="40" height="11" fill="${red}"/>`;
+      case 'i_prio_narrow':
+        return `<path d="M62,76 V34" stroke="${white}" stroke-width="9"/><polygon points="62,22 50,37 74,37" fill="${white}"/><path d="M36,26 V64" stroke="${red}" stroke-width="7"/><polygon points="36,75 27,61 45,61" fill="${red}"/>`;
+      case 'i_one_way':
+        return `<line x1="50" y1="80" x2="50" y2="36" stroke="${white}" stroke-width="12"/><polygon points="50,18 32,40 68,40" fill="${white}"/>`;
+      case 'i_parking':
+        return `<text x="50" y="69" text-anchor="middle" font-family="Arial" font-weight="900" font-size="56" fill="${white}">${p || 'P'}</text>`;
+      case 'i_uturn':
+        return `<path d="M64,76 V42 A14,14 0 0 0 36,42 V60" fill="none" stroke="${white}" stroke-width="8.5"/><polygon points="36,74 24,57 48,57" fill="${white}"/>`;
+      case 'i_crosswalk':
+        return `<polygon points="50,18 82,78 18,78" fill="#fff"/><circle cx="50" cy="40" r="4.5" fill="${ink}"/><path d="M50,45 L48,59 L42,69 M48,59 L55,69 M49,49 L41,56 M49,49 L57,55" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/><g fill="${ink}"><rect x="30" y="72" width="7" height="3.5"/><rect x="41" y="72" width="7" height="3.5"/><rect x="52" y="72" width="7" height="3.5"/><rect x="63" y="72" width="7" height="3.5"/></g>`;
+      case 'i_footbridge':
+        return whiteCard(`<path d="M24,68 H34 V58 H44 V48 H56 V58 H66 V68 H76" fill="none" stroke="${ink}" stroke-width="4.5"/><circle cx="50" cy="30" r="4.5" fill="${ink}"/><path d="M50,35 L48,47 M50,38 L42,43 M50,38 L58,43" stroke="${ink}" stroke-width="3.8" fill="none"/>`);
+      case 'i_underpass_ped':
+        return whiteCard(`<path d="M24,36 H34 V46 H44 V56 H56 V46 H66 V36 H76" fill="none" stroke="${ink}" stroke-width="4.5"/><circle cx="50" cy="63" r="4" fill="${ink}"/><path d="M50,67 V76 M44,72 H56" stroke="${ink}" stroke-width="3.5" fill="none"/>`);
+      case 'i_hospital':
+        return `<text x="50" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${white}">H</text><rect x="24" y="54" width="52" height="10" rx="2" fill="${white}"/><rect x="24" y="46" width="8" height="26" fill="${white}"/><rect x="68" y="56" width="8" height="16" fill="${white}"/><circle cx="38" cy="49" r="4" fill="${white}"/><rect x="47" y="42" width="6" height="12" fill="${red}"/><rect x="44" y="45" width="12" height="6" fill="${red}"/>`;
+      case 'i_firstaid':
+        return whiteCard(`<rect x="43" y="28" width="14" height="44" fill="${red}"/><rect x="28" y="43" width="44" height="14" fill="${red}"/>`);
+      case 'i_repair':
+        return whiteCard(`<path d="M36,68 L62,42 A11,11 0 1 0 56,36 L30,62 A6,6 0 1 0 36,68 Z" fill="${ink}"/><circle cx="64" cy="34" r="4" fill="#fff"/>`);
+      case 'i_fuel':
+        return whiteCard(`<rect x="31" y="30" width="26" height="42" rx="3" fill="${ink}"/><rect x="35" y="34" width="18" height="12" fill="#fff"/><path d="M57,38 H65 V62 A4,4 0 0 1 57,62" fill="none" stroke="${ink}" stroke-width="4"/><rect x="27" y="70" width="34" height="4" fill="${ink}"/>`);
+      case 'i_carwash':
+        return whiteCard(`<path d="M30,58 L35,47 H65 L70,58 H73 V67 H27 V58 Z" fill="${ink}"/><rect x="37" y="50" width="26" height="6" fill="#fff"/><g stroke="${blue}" stroke-width="2.5" stroke-dasharray="4,3"><line x1="36" y1="26" x2="36" y2="43"/><line x1="50" y1="24" x2="50" y2="43"/><line x1="64" y1="26" x2="64" y2="43"/></g>`);
+      case 'i_phone':
+        return whiteCard(`<path d="M36,28 C28,36 28,64 36,72 L45,65 L41,57 C39,53 39,47 41,43 L45,35 Z" fill="${ink}"/><path d="M52,42 Q60,50 52,58 M58,36 Q70,50 58,64" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`);
+      case 'i_food':
+        return whiteCard(`<path d="M36,27 V46 M40,27 V46 M44,27 V46 M36,46 Q40,51 44,46 M40,50 V73" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M60,27 V73 M60,27 Q67,38 60,50" fill="${ink}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`);
+      case 'i_hotel':
+        return whiteCard(`<rect x="25" y="42" width="5" height="28" fill="${ink}"/><rect x="70" y="50" width="5" height="20" fill="${ink}"/><rect x="25" y="56" width="50" height="7" fill="${ink}"/><circle cx="36" cy="50" r="4.5" fill="${ink}"/><rect x="43" y="48" width="25" height="7" rx="3" fill="${ink}"/>`);
+      case 'i_busstop':
+        return whiteCard(`<rect x="28" y="34" width="44" height="24" rx="4" fill="${ink}"/><rect x="32" y="38" width="9" height="8" fill="#fff"/><rect x="44" y="38" width="9" height="8" fill="#fff"/><rect x="56" y="38" width="12" height="8" fill="#fff"/><circle cx="37" cy="61" r="4.5" fill="${ink}"/><circle cx="63" cy="61" r="4.5" fill="${ink}"/>`);
+      case 'i_wc':
+        return whiteCard(`<text x="50" y="60" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="${ink}">WC</text>`);
+      case 'i_expressway':
+        return `<polygon points="24,80 42,24 47,24 38,80" fill="${white}"/><polygon points="76,80 58,24 53,24 62,80" fill="${white}"/><rect x="20" y="42" width="60" height="8" fill="${white}"/><rect x="20" y="44" width="60" height="4" fill="${green}"/><line x1="50" y1="54" x2="50" y2="78" stroke="${white}" stroke-width="3" stroke-dasharray="5,4"/>`;
+      case 'i_etc':
+        return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${white}">${p || 'ETC'}</text><path d="M32,60 Q50,48 68,60 M39,69 Q50,60 61,69" fill="none" stroke="${white}" stroke-width="4" stroke-linecap="round"/>`;
+      case 'i_sos':
+        return `<text x="50" y="48" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${white}">${p || 'SOS'}</text><text x="50" y="70" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="${white}">KHAN CAP</text>`;
+      case 'i_exit_hwy':
+        return `<text x="46" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${white}">${p || 'EXIT'}</text><path d="M30,74 L66,46" stroke="${white}" stroke-width="8" stroke-linecap="round"/><polygon points="76,38 56,42 68,57" fill="${white}"/>`;
+
+      /* === GROUP S: SUPPLEMENTARY PANELS === */
+      case 's_scope':
+        return `<line x1="20" y1="74" x2="20" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="20,22 14,32 26,32" fill="${ink}"/><line x1="80" y1="74" x2="80" y2="30" stroke="${ink}" stroke-width="4"/><polygon points="80,22 74,32 86,32" fill="${ink}"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="${ink}">${p || '500m'}</text>`;
+      case 's_dist':
+        return `<text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${ink}">${p || '200m'}</text>`;
+      case 's_arr_right':
+        return `<line x1="22" y1="50" x2="66" y2="50" stroke="${ink}" stroke-width="9"/><polygon points="80,50 61,36 61,64" fill="${ink}"/>`;
+      case 's_arr_both':
+        return `<line x1="30" y1="50" x2="70" y2="50" stroke="${ink}" stroke-width="8"/><polygon points="18,50 34,38 34,62" fill="${ink}"/><polygon points="82,50 66,38 66,62" fill="${ink}"/>`;
+      case 's_lane_down':
+        return `<line x1="50" y1="24" x2="50" y2="64" stroke="${ink}" stroke-width="10"/><polygon points="50,78 34,58 66,58" fill="${ink}"/>`;
+      case 's_only_truck':
+        return `<rect x="22" y="36" width="36" height="24" rx="2" fill="${ink}"/><path d="M60,44 H73 L79,53 V60 H60 Z" fill="${ink}"/><rect x="63" y="47" width="8" height="6" fill="#fff"/><circle cx="33" cy="63" r="5.5" fill="${ink}"/><circle cx="69" cy="63" r="5.5" fill="${ink}"/>`;
+      case 's_prio_course':
+        return `<path d="M50,78 V50 H78" fill="none" stroke="${ink}" stroke-width="10" stroke-linejoin="round"/><path d="M50,24 V50 H24" fill="none" stroke="${ink}" stroke-width="3.5"/>`;
+      case 's_chevron':
+        return `<g fill="${red}"><polygon points="22,22 36,22 50,50 36,78 22,78 36,50"/><polygon points="50,22 64,22 78,50 64,78 50,78 64,50"/></g>`;
+      case 's_time':
+        return `<text x="50" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">06h - 09h</text><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="${ink}">16h - 19h</text>`;
+      case 's_text':
+        return `<text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">CHIỀU CAO</text><text x="50" y="65" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || 'AN TOÀN 4.5m'}</text>`;
+
+      /* === GROUP PUB: PUBLIC, SCHOOL & INTERNATIONAL SAFETY === */
+      case 'pub_no_smoke':
+        return `<rect x="24" y="54" width="44" height="10" fill="${ink}"/><rect x="70" y="54" width="6" height="10" fill="${red}"/><path d="M72,48 Q77,42 72,36 M66,48 Q70,42 66,37" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+      case 'pub_no_phone':
+        return `<rect x="37" y="25" width="26" height="48" rx="4" fill="none" stroke="${ink}" stroke-width="5"/><rect x="42" y="32" width="16" height="28" fill="${ink}" opacity="0.2"/><circle cx="50" cy="66" r="2.8" fill="${ink}"/>`;
+      case 'pub_no_food':
+        return `<path d="M28,44 H48 L45,68 H31 Z" fill="${ink}"/><line x1="38" y1="32" x2="43" y2="44" stroke="${ink}" stroke-width="3.5"/><path d="M55,50 Q64,38 73,50 Z" fill="${ink}"/><rect x="54" y="53" width="20" height="5" rx="2" fill="${ink}"/><rect x="55" y="61" width="18" height="6" rx="2" fill="${ink}"/>`;
+      case 'pub_no_cam':
+        return `<rect x="26" y="39" width="48" height="28" rx="4" fill="${ink}"/><rect x="40" y="32" width="20" height="7" rx="2" fill="${ink}"/><circle cx="50" cy="53" r="9" fill="#fff"/><circle cx="50" cy="53" r="5" fill="${ink}"/>`;
+      case 'pub_no_litter':
+        return `<rect x="44" y="48" width="24" height="24" fill="none" stroke="${ink}" stroke-width="4.5"/><circle cx="34" cy="34" r="5" fill="${ink}"/><path d="M34,40 L34,58 L28,72 M34,58 L40,72 M34,44 L48,46" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="40" r="3" fill="${ink}"/>`;
+      case 'pub_no_pets':
+        return `<g fill="${ink}"><rect x="34" y="48" width="28" height="14" rx="4"/><circle cx="64" cy="42" r="7"/><polygon points="62,34 67,38 60,40"/><path d="M38,62 V74 M44,62 V74 M54,62 V74 M60,62 V74 M34,50 L26,44" stroke="${ink}" stroke-width="4" stroke-linecap="round"/></g>`;
+      case 'pub_no_swim':
+        return `<path d="M22,64 Q32,56 42,64 T62,64 T78,64" fill="none" stroke="${ink}" stroke-width="5"/><circle cx="58" cy="40" r="6.5" fill="${ink}"/><path d="M32,54 L48,46 L62,55" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`;
+      case 'pub_no_grass':
+        return `<path d="M28,70 L32,52 L38,70 L44,50 L50,70 L56,50 L62,70 L68,52 L72,70" fill="none" stroke="${ink}" stroke-width="3.5"/><path d="M36,36 C46,32 58,36 60,44 C56,48 42,48 34,44 Z" fill="${ink}"/>`;
+      case 'pub_no_touch':
+        return `<g fill="${ink}"><rect x="36" y="46" width="28" height="24" rx="6"/><rect x="36" y="29" width="5.5" height="20" rx="2.5"/><rect x="43.5" y="25" width="5.5" height="23" rx="2.5"/><rect x="51" y="27" width="5.5" height="21" rx="2.5"/><rect x="58.5" y="32" width="5.5" height="17" rx="2.5"/></g>`;
+      case 'pub_staff':
+        return `<rect x="14" y="20" width="72" height="24" fill="${red}"/><text x="50" y="37" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">NO ENTRY</text><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">STAFF</text><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">ONLY</text>`;
+      case 'pub_wet_floor':
+        return `<circle cx="52" cy="40" r="4.5" fill="${ink}"/><path d="M50,45 L46,59 L34,72 M46,59 L60,70 M49,49 L38,53 M49,49 L62,51" fill="none" stroke="${ink}" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="50" cy="77" rx="22" ry="3.5" fill="${ink}"/>`;
+      case 'pub_high_volt':
+        return `<polygon points="54,34 39,58 49,58 45,78 63,52 52,52" fill="${ink}"/>`;
+      case 'pub_fire':
+        return `<path d="M50,36 C60,48 64,58 61,68 C58,76 42,76 39,68 C36,59 42,50 45,46 C46,52 48,54 50,36 Z" fill="${ink}"/><path d="M50,55 C55,61 54,70 50,72 C46,70 45,61 50,55 Z" fill="#fff"/>`;
+      case 'pub_exit':
+        return `<rect x="18" y="22" width="24" height="54" fill="${white}"/><circle cx="56" cy="34" r="6" fill="${white}"/><path d="M54,42 L48,56 L38,68 M50,54 L64,66 M52,45 L68,48 M52,45 L40,48" fill="none" stroke="${white}" stroke-width="5" stroke-linecap="round"/><text x="68" y="28" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${white}">EXIT</text>`;
+      case 'pub_extinguisher':
+        return `<rect x="38" y="38" width="24" height="40" rx="6" fill="${white}"/><rect x="46" y="28" width="8" height="10" fill="${white}"/><path d="M40,30 H62 L68,38" fill="none" stroke="${white}" stroke-width="4"/><rect x="43" y="48" width="14" height="14" fill="${red}"/>`;
+      case 'pub_cctv':
+        return `<rect x="24" y="34" width="38" height="18" rx="3" fill="${white}" transform="rotate(14,43,43)"/><polygon points="62,43 76,48 72,58 58,52" fill="${white}"/><path d="M36,52 V68 H24" fill="none" stroke="${white}" stroke-width="4.5"/><text x="50" y="80" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${white}">CCTV 24/7</text>`;
+      case 'pub_helmet':
+        return `<path d="M26,56 A24,24 0 0 1 74,56 Z" fill="${white}"/><rect x="21" y="54" width="58" height="7" rx="3" fill="${white}"/><rect x="46" y="29" width="8" height="16" rx="2" fill="${white}"/>`;
+      case 'pub_fragile':
+        return `<path d="M36,24 H64 L61,44 A11,11 0 0 1 39,44 Z" fill="${ink}"/><path d="M50,24 L47,33 L53,37 L49,44" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="50" y1="53" x2="50" y2="70" stroke="${ink}" stroke-width="5"/><line x1="37" y1="70" x2="63" y2="70" stroke="${ink}" stroke-width="5"/><text x="50" y="82" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="${ink}">FRAGILE</text>`;
+      case 'pub_toxic':
+        return `<circle cx="50" cy="52" r="10" fill="${ink}"/><circle cx="46" cy="51" r="2.2" fill="#fff"/><circle cx="54" cy="51" r="2.2" fill="#fff"/><line x1="35" y1="68" x2="65" y2="78" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/><line x1="65" y1="68" x2="35" y2="78" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+      case 'pub_quiet':
+        return `<circle cx="50" cy="36" r="13" fill="${white}"/><rect x="47" y="40" width="6" height="22" rx="3" fill="${blue}" stroke="${white}" stroke-width="2"/><text x="50" y="79" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${white}">QUIET</text>`;
+      case 'pub_wifi':
+        return `<path d="M22,44 Q50,20 78,44" fill="none" stroke="${white}" stroke-width="6.5" stroke-linecap="round"/><path d="M32,55 Q50,38 68,55" fill="none" stroke="${white}" stroke-width="6.5" stroke-linecap="round"/><path d="M41,65 Q50,56 59,65" fill="none" stroke="${white}" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="75" r="4.5" fill="${white}"/>`;
+      case 'pub_recycle':
+        return `<g fill="none" stroke="${white}" stroke-width="6" stroke-linecap="round"><line x1="36" y1="36" x2="64" y2="36"/><line x1="68" y1="42" x2="54" y2="68"/><line x1="46" y1="68" x2="32" y2="42"/></g><polygon points="70,36 58,29 58,43" fill="${white}"/><polygon points="50,74 62,68 51,60" fill="${white}"/><polygon points="29,36 28,49 40,42" fill="${white}"/>`;
+      case 'pub_disabled':
+        return `<circle cx="48" cy="28" r="6" fill="${white}"/><path d="M48,36 V54 H64 L70,70" fill="none" stroke="${white}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38,48 A14,14 0 1 0 58,64" fill="none" stroke="${white}" stroke-width="5.5"/>`;
+      case 'pub_broken':
+        return `<rect x="14" y="20" width="72" height="24" fill="${red}"/><text x="50" y="37" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">OUT OF</text><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="${ink}">ORDER</text><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10" fill="${ink}">SORRY</text>`;
+      case 'pub_wash':
+        return `<path d="M30,28 H58 V38 H50 V34 H30 Z" fill="${white}"/><circle cx="54" cy="45" r="3" fill="${white}"/><circle cx="54" cy="54" r="3" fill="${white}"/><path d="M26,64 Q42,58 58,64 L74,60 V70 L56,74 Q40,74 26,70 Z" fill="${white}"/>`;
+      case 'pub_power_off':
+        return `<circle cx="50" cy="46" r="19" fill="none" stroke="${white}" stroke-width="6.5" stroke-dasharray="92 28" transform="rotate(-68,50,46)"/><line x1="50" y1="24" x2="50" y2="46" stroke="${white}" stroke-width="6.5" stroke-linecap="round"/><text x="50" y="80" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${white}">TURN OFF</text>`;
+      default:
+        return null;
+    }
+  }
+
+  return { getGlyph };
+})();
+
+window.QcvnGlyphsISP = QcvnGlyphsISP;
+
+
+/* === 09e_qcvn_glyphs_w.js === */
+/**
+ * 09e_qcvn_glyphs_w.js - High-Contrast Vector Glyphs for QCVN 41:2024 Group W (W.201-W.247)
+ * Fitted cleanly inside the equilateral triangle (50,8 - 93,86 - 7,86).
+ */
+
+const QcvnGlyphsW = (function () {
+  function miniCar(c, tx, ty, sc) {
+    return `<g transform="translate(${tx},${ty}) scale(${sc || 0.42}) translate(-50,-50)" fill="${c}">
+      <path d="M25,54 L32,38 H68 L75,54 H80 V66 H73 V72 H63 V66 H37 V72 H27 V66 H20 V54 Z"/>
+      <rect x="35" y="42" width="30" height="10" rx="2" fill="#fff"/>
+    </g>`;
+  }
+
+  function getGlyph(name, param, pal) {
+    const ink = pal.ink;
+    const red = pal.red;
+    const p = String(param || '');
+
+    switch (name) {
+      case 'w_bend_left':
+        return `<path d="M56,80 V56 L42,42" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="34,34 49,38 38,49" fill="${ink}"/>`;
+      case 'w_bend_right':
+        return `<path d="M44,80 V56 L58,42" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="66,34 62,49 51,38" fill="${ink}"/>`;
+      case 'w_double_left':
+        return `<path d="M57,80 V66 L43,54 V40" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linejoin="round"/><polygon points="43,31 35,43 51,43" fill="${ink}"/>`;
+      case 'w_double_right':
+        return `<path d="M43,80 V66 L57,54 V40" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linejoin="round"/><polygon points="57,31 49,43 65,43" fill="${ink}"/>`;
+      case 'w_narrow_both':
+        return `<path d="M37,80 V64 L44,54 V36 M63,80 V64 L56,54 V36" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>`;
+      case 'w_narrow_left':
+        return `<path d="M36,80 V64 L44,54 V36 M60,80 V36" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>`;
+      case 'w_narrow_right':
+        return `<path d="M40,80 V36 M64,80 V64 L56,54 V36" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>`;
+      case 'w_two_way':
+        return `<line x1="41" y1="78" x2="41" y2="48" stroke="${ink}" stroke-width="5.5"/><polygon points="41,38 33,50 49,50" fill="${ink}"/><line x1="59" y1="42" x2="59" y2="70" stroke="${ink}" stroke-width="5.5"/><polygon points="59,80 51,68 67,68" fill="${ink}"/>`;
+      case 'w_two_way_cross':
+        return `<line x1="35" y1="54" x2="67" y2="54" stroke="${ink}" stroke-width="5"/><polygon points="75,54 64,47 64,61" fill="${ink}"/><line x1="65" y1="70" x2="33" y2="70" stroke="${ink}" stroke-width="5"/><polygon points="25,70 36,63 36,77" fill="${ink}"/>`;
+      case 'w_slope_down':
+        return `<polygon points="24,80 76,80 24,54" fill="${ink}"/><text x="56" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10%'}</text>`;
+      case 'w_slope_up':
+        return `<polygon points="24,80 76,80 76,54" fill="${ink}"/><text x="44" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="${ink}">${p || '10%'}</text>`;
+      case 'w_bumpy':
+        return `<path d="M22,76 H30 Q39,58 48,76 Q57,58 66,76 H78 V80 H22 Z" fill="${ink}"/>`;
+      case 'w_hump':
+        return `<path d="M24,76 H36 Q50,55 64,76 H76 V80 H24 Z" fill="${ink}"/>`;
+      case 'w_slippery':
+        return miniCar(ink, 50, 48, 0.45) + `<path d="M39,60 Q32,68 42,76 M61,60 Q54,68 64,76" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
+      case 'w_shoulder':
+        return `<path d="M22,78 H54 L70,82 H78" fill="none" stroke="${ink}" stroke-width="4"/>` + `<g transform="rotate(14,52,62)">${miniCar(ink, 52, 60, 0.48)}</g>`;
+      case 'w_dual_start':
+        return `<path d="M39,80 V62 L44,50 V40 M61,80 V62 L56,50 V40" fill="none" stroke="${ink}" stroke-width="4.5"/><rect x="47" y="42" width="6" height="18" rx="3" fill="${ink}"/>`;
+      case 'w_dual_end':
+        return `<path d="M44,80 V66 L39,54 V40 M56,80 V66 L61,54 V40" fill="none" stroke="${ink}" stroke-width="4.5"/><rect x="47" y="62" width="6" height="17" rx="3" fill="${ink}"/>`;
+      case 'w_cross_4':
+        return `<line x1="50" y1="38" x2="50" y2="79" stroke="${ink}" stroke-width="7.5"/><line x1="30" y1="59" x2="70" y2="59" stroke="${ink}" stroke-width="7.5"/>`;
+      case 'w_side_right':
+        return `<line x1="45" y1="38" x2="45" y2="79" stroke="${ink}" stroke-width="7.5"/><line x1="45" y1="59" x2="68" y2="59" stroke="${ink}" stroke-width="7.5"/>`;
+      case 'w_side_left':
+        return `<line x1="55" y1="38" x2="55" y2="79" stroke="${ink}" stroke-width="7.5"/><line x1="32" y1="59" x2="55" y2="59" stroke="${ink}" stroke-width="7.5"/>`;
+      case 'w_t_junc':
+        return `<line x1="50" y1="54" x2="50" y2="80" stroke="${ink}" stroke-width="7.5"/><line x1="28" y1="54" x2="72" y2="54" stroke="${ink}" stroke-width="7.5"/>`;
+      case 'w_y_junc':
+        return `<path d="M50,80 V60 L35,44 M50,60 L65,44" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round"/>`;
+      case 'w_roundabout':
+        return `<g fill="none" stroke="${ink}" stroke-width="4.2"><path d="M50,43 A16,16 0 0 1 64,53"/><path d="M64,64 A16,16 0 0 1 46,75"/><path d="M36,66 A16,16 0 0 1 42,46"/></g><polygon points="66,56 59,51 67,48" fill="${ink}"/><polygon points="42,75 49,71 48,79" fill="${ink}"/><polygon points="44,43 37,46 42,51" fill="${ink}"/>`;
+      case 'w_minor_cross':
+        return `<line x1="50" y1="42" x2="50" y2="79" stroke="${ink}" stroke-width="8"/><polygon points="50,32 42,44 58,44" fill="${ink}"/><line x1="32" y1="60" x2="68" y2="60" stroke="${ink}" stroke-width="4"/>`;
+      case 'w_lights':
+        return `<rect x="42" y="38" width="16" height="41" rx="3" fill="${ink}"/><circle cx="50" cy="46" r="4" fill="${red}"/><circle cx="50" cy="58.5" r="4" fill="#facc15"/><circle cx="50" cy="71" r="4" fill="#16a34a"/>`;
+      case 'w_rail_gate':
+        return `<g stroke="${ink}" stroke-width="4"><line x1="28" y1="56" x2="72" y2="56"/><line x1="28" y1="70" x2="72" y2="70"/><line x1="34" y1="49" x2="34" y2="77"/><line x1="45" y1="49" x2="45" y2="77"/><line x1="55" y1="49" x2="55" y2="77"/><line x1="66" y1="49" x2="66" y2="77"/></g>`;
+      case 'w_rail_train':
+        return `<g fill="${ink}"><rect x="30" y="55" width="38" height="15" rx="2"/><rect x="33" y="45" width="14" height="10"/><rect x="57" y="46" width="6" height="9"/><circle cx="37" cy="74" r="4.5"/><circle cx="50" cy="74" r="4.5"/><circle cx="62" cy="74" r="4.5"/><circle cx="61" cy="39" r="3.5" opacity="0.5"/><circle cx="67" cy="34" r="4" opacity="0.35"/></g>`;
+      case 'w_tram':
+        return `<rect x="37" y="47" width="26" height="27" rx="3" fill="${ink}"/><rect x="41" y="51" width="18" height="9" fill="#fff"/><path d="M50,47 L44,39 L56,39 Z" fill="none" stroke="${ink}" stroke-width="2.5"/><line x1="40" y1="77" x2="60" y2="77" stroke="${ink}" stroke-width="3"/>`;
+      case 'w_zebra':
+        return `<circle cx="50" cy="40" r="4.5" fill="${ink}"/><path d="M50,46 L48,60 L41,72 M48,60 L56,72 M49,50 L40,57 M49,50 L58,56" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><g fill="${ink}"><rect x="26" y="75" width="8" height="4"/><rect x="39" y="75" width="8" height="4"/><rect x="53" y="75" width="8" height="4"/><rect x="66" y="75" width="8" height="4"/></g>`;
+      case 'w_children':
+        return `<circle cx="42" cy="47" r="4.5" fill="${ink}"/><path d="M42,52 L41,66 L35,78 M41,66 L48,78 M41,56 L34,62 M42,56 L51,60" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="52" r="4" fill="${ink}"/><path d="M58,57 L57,68 L52,78 M57,68 L63,78 M57,60 L51,60" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`;
+      case 'w_cyclist':
+        return `<g fill="none" stroke="${ink}" stroke-width="3.4"><circle cx="38" cy="69" r="8"/><circle cx="62" cy="69" r="8"/><polyline points="38,69 49,56 60,56 50,69 38,69"/><line x1="58" y1="51" x2="62" y2="69"/></g>`;
+      case 'w_cattle':
+        return `<g fill="${ink}"><rect x="35" y="55" width="28" height="13" rx="3"/><circle cx="66" cy="54" r="5.5"/><path d="M68,49 L73,45 M65,49 L62,45" stroke="${ink}" stroke-width="2.5"/><path d="M38,68 V79 M44,68 V79 M55,68 V79 M61,68 V79" stroke="${ink}" stroke-width="3.5"/></g>`;
+      case 'w_deer':
+        return `<g fill="${ink}"><path d="M35,64 L54,56 L62,46 L68,47 L63,56 L59,66 L66,78 L61,78 L54,67 L42,68 L34,78 L29,78 Z"/><path d="M62,46 L59,37 M64,46 L67,38 M60,41 L55,40" stroke="${ink}" stroke-width="2.5"/></g>`;
+      case 'w_parked_car':
+        return `<text x="50" y="53" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="${ink}">P</text>` + miniCar(ink, 50, 70, 0.44);
+      case 'w_narrow_bridge':
+        return `<path d="M35,44 L42,50 V68 L35,76 M65,44 L58,50 V68 L65,76" fill="none" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+      case 'w_temp_bridge':
+        return `<line x1="25" y1="74" x2="75" y2="74" stroke="${ink}" stroke-width="4.5"/><path d="M30,74 L40,56 L50,74 L60,56 L70,74 M40,56 H60" fill="none" stroke="${ink}" stroke-width="3.5"/>`;
+      case 'w_drawbridge':
+        return `<rect x="22" y="69" width="22" height="6" fill="${ink}"/><rect x="58" y="69" width="20" height="6" fill="${ink}"/><line x1="42" y1="69" x2="62" y2="48" stroke="${ink}" stroke-width="5"/><path d="M24,79 Q37,75 50,79 T76,79" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
+      case 'w_river_bank':
+        return `<rect x="22" y="66" width="24" height="12" fill="${ink}"/>` + `<g transform="rotate(24,55,58)">${miniCar(ink, 55, 58, 0.42)}</g>` + `<path d="M46,77 Q54,73 62,77 T78,77" fill="none" stroke="${ink}" stroke-width="3"/>`;
+      case 'w_cliff_right':
+        return `<polygon points="24,78 52,78 52,58 24,58" fill="${ink}"/>` + `<g transform="rotate(20,56,50)">${miniCar(ink, 56, 50, 0.36)}</g>` + `<path d="M54,77 Q62,73 70,77 T78,77" fill="none" stroke="${ink}" stroke-width="3"/>`;
+      case 'w_ford':
+        return miniCar(ink, 50, 56, 0.46) + `<path d="M24,70 Q33,66 42,70 T60,70 T76,70 M24,77 Q33,73 42,77 T60,77 T76,77" fill="none" stroke="${ink}" stroke-width="3"/>`;
+      case 'w_ferry':
+        return miniCar(ink, 50, 52, 0.36) + `<polygon points="28,63 72,63 66,73 34,73" fill="${ink}"/><path d="M24,78 Q37,74 50,78 T76,78" fill="none" stroke="${ink}" stroke-width="3"/>`;
+      case 'w_underpass':
+        return `<path d="M28,78 V52 H72 V78 H62 V62 A12,12 0 0 0 38,62 V78 Z" fill="${ink}"/>`;
+      case 'w_cliff_wall':
+        return `<polygon points="24,79 24,42 46,42 38,56 44,68 38,79" fill="${ink}"/>` + miniCar(ink, 60, 70, 0.36);
+      case 'w_roadworks':
+        return `<circle cx="48" cy="43" r="4.5" fill="${ink}"/><path d="M47,48 L43,62 L37,76 M44,62 L51,76 M46,52 L58,61" fill="none" stroke="${ink}" stroke-width="4.2" stroke-linecap="round"/><line x1="52" y1="56" x2="64" y2="73" stroke="${ink}" stroke-width="3.2"/><polygon points="56,78 73,78 66,65" fill="${ink}"/>`;
+      case 'w_rocks':
+        return `<polygon points="56,79 76,79 76,42 62,56" fill="${ink}"/><circle cx="51" cy="54" r="3.5" fill="${ink}"/><circle cx="44" cy="64" r="4" fill="${ink}"/><circle cx="52" cy="70" r="3.5" fill="${ink}"/><circle cx="38" cy="74" r="4.5" fill="${ink}"/>`;
+      case 'w_gravel':
+        return miniCar(ink, 42, 58, 0.48) + `<circle cx="62" cy="58" r="2.8" fill="${ink}"/><circle cx="67" cy="64" r="3" fill="${ink}"/><circle cx="60" cy="69" r="2.5" fill="${ink}"/><circle cx="69" cy="73" r="3" fill="${ink}"/>`;
+      case 'w_plane':
+        return `<g fill="${ink}" transform="rotate(-22,50,60)"><path d="M26,60 L44,57 L52,42 L57,42 L53,57 L68,55 L73,50 L76,50 L73,58 L76,65 L73,65 L68,61 L53,63 L57,78 L52,78 L44,63 Z"/></g>`;
+      case 'w_wind':
+        return `<line x1="33" y1="45" x2="33" y2="79" stroke="${ink}" stroke-width="4"/><polygon points="35,47 68,54 68,61 35,58" fill="${red}" stroke="${ink}" stroke-width="2"/><line x1="46" y1="49" x2="46" y2="59" stroke="#fff" stroke-width="4"/><line x1="58" y1="52" x2="58" y2="60" stroke="#fff" stroke-width="4"/>`;
+      case 'w_exclaim':
+        return `<rect x="46" y="38" width="8" height="26" rx="3" fill="${ink}"/><circle cx="50" cy="73" r="5" fill="${ink}"/>`;
+      case 'w_volt':
+        return `<polygon points="54,36 39,60 49,60 45,79 62,54 51,54" fill="${ink}"/>`;
+      case 'w_tunnel':
+        return `<path d="M26,79 V58 A24,24 0 0 1 74,58 V79 H62 V61 A12,12 0 0 0 38,61 V79 Z" fill="${ink}"/><path d="M40,79 L45,65 H55 L60,79 Z" fill="${ink}" opacity="0.35"/>`;
+      case 'w_jam':
+        return miniCar(ink, 36, 68, 0.34) + miniCar(ink, 50, 60, 0.34) + miniCar(ink, 64, 52, 0.34);
+      case 'w_accident':
+        return `<g transform="rotate(14,40,65)">${miniCar(ink, 40, 65, 0.36)}</g><g transform="rotate(-14,61,65)">${miniCar(ink, 61, 65, 0.36)}</g><polygon points="50,42 53,51 61,48 55,55 60,60 50,56 40,60 45,55 39,48 47,51" fill="${red}"/>`;
+      case 'w_slow':
+        return `<text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">ĐI</text><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${ink}">CHẬM</text>`;
+      case 'w_obs_both':
+        return `<rect x="44" y="42" width="12" height="12" rx="2" fill="${ink}"/><path d="M50,79 V64 L36,56 M50,64 L64,56" fill="none" stroke="${ink}" stroke-width="4.5"/><polygon points="29,52 40,51 35,61" fill="${ink}"/><polygon points="71,52 65,61 60,51" fill="${ink}"/>`;
+      default:
+        return null;
+    }
+  }
+
+  return { getGlyph };
+})();
+
+window.QcvnGlyphsW = QcvnGlyphsW;
+
+
+/* === 09f_qcvn_svg.js === */
+/**
+ * 09f_qcvn_svg.js - Parametric QCVN 41:2024/BGTVT & Public Safety SVG Renderer + 1-Canvas PNG Rasterizer
+ * Supports full QCVN Color mode (screen/classroom) & High-Contrast B&W Ink-Saver mode (printing).
+ */
+
+const QcvnSvg = (function () {
+  function getPalette(bwMode) {
+    if (bwMode) {
+      return {
+        red: '#000000',
+        blue: '#333333',
+        yellow: '#ffffff',
+        green: '#333333',
+        ink: '#000000',
+        white: '#ffffff',
+        gray: '#555555'
+      };
+    }
+    return {
+      red: '#d91c1c',
+      blue: '#0052a5',
+      yellow: '#ffcf00',
+      green: '#15803d',
+      ink: '#111827',
+      white: '#ffffff',
+      gray: '#4b5563'
+    };
+  }
+
+  function resolveGlyph(name, param, pal) {
+    const n = String(name || 'empty');
+    if (n.startsWith('w_') && window.QcvnGlyphsW) {
+      const wg = QcvnGlyphsW.getGlyph(n, param, pal);
+      if (wg !== null) return wg;
+    }
+    if ((n.startsWith('i_') || n.startsWith('s_') || n.startsWith('pub_')) && window.QcvnGlyphsISP) {
+      const ig = QcvnGlyphsISP.getGlyph(n, param, pal);
+      if (ig !== null) return ig;
+    }
+    return QcvnGlyphs.getGlyph(n, param || '', pal);
+  }
+
+  function renderSvg(sign, bwMode) {
+    const bw = Boolean(bwMode);
+    const pal = getPalette(bw);
+    const tpl = sign.tpl || 'P_CIRCLE';
+    const inner = resolveGlyph(sign.glyph || 'empty', sign.param || '', pal);
+    let body = '';
+
+    if (tpl === 'P_CIRCLE') {
+      body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="${pal.red}" stroke-width="9"/>` +
+        inner +
+        `<line x1="20" y1="20" x2="80" y2="80" stroke="${pal.red}" stroke-width="8"/>`;
+    } else if (tpl === 'P_CIRCLE_NO_SLASH') {
+      body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="${pal.red}" stroke-width="9"/>` + inner;
+    } else if (tpl === 'P_NO_ENTRY') {
+      body = `<circle cx="50" cy="50" r="45" fill="${pal.red}" stroke="#000" stroke-width="${bw ? 2 : 0}"/>` + inner;
+    } else if (tpl === 'P_NIGHT_SPEED') {
+      body = `<circle cx="50" cy="50" r="44" fill="#111827" stroke="${pal.red}" stroke-width="9"/>` + inner;
+    } else if (tpl === 'P_STOP_PARK') {
+      const fillBg = bw ? '#4b5563' : pal.blue;
+      const g = sign.glyph;
+      let marks = '';
+      if (g === 'slash_odd') marks = '<rect x="46" y="28" width="8" height="44" fill="#fff"/>';
+      if (g === 'slash_even') marks = '<rect x="38" y="28" width="7" height="44" fill="#fff"/><rect x="55" y="28" width="7" height="44" fill="#fff"/>';
+      const slash1 = `<line x1="21" y1="21" x2="79" y2="79" stroke="${pal.red}" stroke-width="8.5"/>`;
+      const slash2 = g === 'cross' ? `<line x1="79" y1="21" x2="21" y2="79" stroke="${pal.red}" stroke-width="8.5"/>` : '';
+      body = `<circle cx="50" cy="50" r="44" fill="${fillBg}" stroke="${pal.red}" stroke-width="9"/>${marks}${slash1}${slash2}`;
+    } else if (tpl === 'P_END') {
+      body = `<circle cx="50" cy="50" r="44" fill="#fff" stroke="#111827" stroke-width="3.5"/>` +
+        inner +
+        `<g stroke="#111827" stroke-width="3"><line x1="20" y1="73" x2="73" y2="20"/><line x1="25" y1="78" x2="78" y2="25"/><line x1="30" y1="83" x2="83" y2="30"/></g>`;
+    } else if (tpl === 'R_STOP') {
+      body = `<polygon points="31,7 69,7 93,31 93,69 69,93 31,93 7,69 7,31" fill="${pal.red}"/>` +
+        `<polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#fff" stroke-width="2.5"/>` +
+        inner;
+    } else if (tpl === 'R_CIRCLE') {
+      body = `<circle cx="50" cy="50" r="45" fill="${pal.blue}"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="2"/>` + inner;
+    } else if (tpl === 'R_CIRCLE_END') {
+      body = `<circle cx="50" cy="50" r="45" fill="${pal.blue}"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="2"/>` +
+        inner + `<line x1="20" y1="80" x2="80" y2="20" stroke="${pal.red}" stroke-width="8"/>`;
+    } else if (tpl === 'R_RECT' || tpl === 'R_RECT_END' || tpl === 'I_RECT' || tpl === 'PUB_INFO') {
+      body = `<rect x="8" y="8" width="84" height="84" rx="7" fill="${pal.blue}"/><rect x="13" y="13" width="74" height="74" rx="4" fill="none" stroke="#fff" stroke-width="2"/>` +
+        inner + (tpl === 'R_RECT_END' ? `<line x1="16" y1="84" x2="84" y2="16" stroke="${pal.red}" stroke-width="8"/>` : '');
+    } else if (tpl === 'I_GREEN' || tpl === 'I_GREEN_END' || tpl === 'PUB_GREEN') {
+      body = `<rect x="8" y="8" width="84" height="84" rx="7" fill="${pal.green}"/><rect x="13" y="13" width="74" height="74" rx="4" fill="none" stroke="#fff" stroke-width="2"/>` +
+        inner + (tpl === 'I_GREEN_END' ? `<line x1="16" y1="84" x2="84" y2="16" stroke="${pal.red}" stroke-width="8"/>` : '');
+    } else if (tpl === 'PUB_RED') {
+      body = `<rect x="8" y="8" width="84" height="84" rx="7" fill="${pal.red}"/><rect x="13" y="13" width="74" height="74" rx="4" fill="none" stroke="#fff" stroke-width="2"/>` + inner;
+    } else if (tpl === 'I_DIAMOND' || tpl === 'I_DIAMOND_END') {
+      body = `<polygon points="50,6 94,50 50,94 6,50" fill="#fff" stroke="#111827" stroke-width="3.5"/>` +
+        `<polygon points="50,18 82,50 50,82 18,50" fill="${pal.yellow}" stroke="#111827" stroke-width="2.5"/>` +
+        (tpl === 'I_DIAMOND_END' ? `<g stroke="#111827" stroke-width="3.5"><line x1="25" y1="71" x2="71" y2="25"/><line x1="30" y1="76" x2="76" y2="30"/></g>` : '');
+    } else if (tpl === 'R_ZONE' || tpl === 'R_ZONE_END' || tpl === 'S_PANEL' || tpl === 'PUB_NOTICE') {
+      body = `<rect x="8" y="12" width="84" height="76" rx="5" fill="#fff" stroke="#111827" stroke-width="4"/>` +
+        inner + (tpl === 'R_ZONE_END' ? `<line x1="12" y1="80" x2="88" y2="20" stroke="${pal.red}" stroke-width="8"/>` : '');
+    } else if (tpl === 'W_TRI') {
+      body = `<polygon points="50,8 93,86 7,86" fill="${pal.yellow}" stroke="${pal.red}" stroke-width="8" stroke-linejoin="round"/>` + inner;
+    } else if (tpl === 'W_YIELD') {
+      body = `<polygon points="7,14 93,14 50,90" fill="${pal.yellow}" stroke="${pal.red}" stroke-width="8" stroke-linejoin="round"/>` + inner;
+    } else if (tpl === 'W_CROSS') {
+      body = `<g stroke="${pal.red}" stroke-width="18" stroke-linecap="butt"><line x1="16" y1="18" x2="84" y2="82"/><line x1="84" y1="18" x2="16" y2="82"/></g>` +
+        `<g stroke="#ffffff" stroke-width="10" stroke-linecap="butt"><line x1="18" y1="20" x2="82" y2="80"/><line x1="82" y1="20" x2="18" y2="80"/></g>`;
+    } else {
+      body = `<rect x="8" y="14" width="84" height="72" rx="5" fill="#fff" stroke="#111827" stroke-width="4"/>` + inner;
+    }
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="#ffffff"/>${body}</svg>`;
+  }
+
+  let sharedCanvas = null;
+
+  function renderSignToPng(sign, bwMode, pxSize) {
+    const size = pxSize || 280;
+    const svgStr = renderSvg(sign, bwMode);
+    return new Promise((resolve, reject) => {
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          if (!sharedCanvas) sharedCanvas = document.createElement('canvas');
+          sharedCanvas.width = size;
+          sharedCanvas.height = size;
+          const ctx = sharedCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          const dataUrl = sharedCanvas.toDataURL('image/png');
+          const b64 = dataUrl.split(',')[1] || '';
+          const bytes = ZipEngine.base64ToBytes(b64);
+          sharedCanvas.width = 0;
+          sharedCanvas.height = 0;
+          URL.revokeObjectURL(url);
+          resolve({ bytes, dataUrl, w: size, h: size });
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Khong ket xuat duoc PNG cho bien ' + (sign.code || '')));
+      };
+      img.src = url;
+    });
+  }
+
+  return { renderSvg, renderSignToPng };
+})();
+
+window.QcvnSvg = QcvnSvg;
+
+
+/* === 09g_ui_qcvn_lib.js === */
+/**
+ * 09g_ui_qcvn_lib.js - QCVN 41:2024/BGTVT Smart Sign Library UI
+ * Lazy-loads JSON per group (0 RAM bloat), 20-card pagination, Color/B&W toggle,
+ * Classroom Quiz Mode (Hide/Show Answer), Confusion Pairs Modal, Selection Basket & Direct .DOCX Export.
+ */
+
+const UiQcvnLib = (function () {
+  const PAGE_SZ = 20;
+  const st = {
+    manifest: null,
+    cacheByGroup: {},
+    loading: false,
+    loadError: '',
+    group: 'ALL',
+    sub: 'ALL',
+    freq: 'ALL',
+    level: 'ALL',
+    q: '',
+    page: 1,
+    bwPreview: false,
+    classroomMode: false,
+    selectedCodes: new Set(),
+    expBw: true,
+    expCols: 2,
+    expCodes: 1,
+    exporting: false,
+    exportMsg: ''
+  };
+
+  async function ensureLoaded() {
+    if (st.loading) return;
+    if (!st.manifest) {
+      st.loading = true;
+      st.loadError = '';
+      try {
+        const res = await fetch('./data/qcvn_manifest.json?v=' + APP_CONFIG.VERSION);
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' khi tai qcvn_manifest.json');
+        st.manifest = await res.json();
+      } catch (err) {
+        st.loadError = err.message || String(err);
+        ObsLogger.logError('QCVN_MANIFEST', err);
+        st.loading = false;
+        AppShell.renderCurrentRoute();
+        return;
+      }
+    }
+
+    const groupsToLoad = (st.manifest.groups || []).filter((g) => g.ready && !st.cacheByGroup[g.id]);
+    const targets = st.group === 'ALL'
+      ? groupsToLoad
+      : groupsToLoad.filter((g) => g.id === st.group);
+
+    if (targets.length) {
+      st.loading = true;
+      try {
+        for (let i = 0; i < targets.length; i++) {
+          const g = targets[i];
+          const r = await fetch('./' + g.file + '?v=' + APP_CONFIG.VERSION);
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' khi tai ' + g.file);
+          st.cacheByGroup[g.id] = await r.json();
+        }
+      } catch (err) {
+        st.loadError = err.message || String(err);
+        ObsLogger.logError('QCVN_LOAD_GROUP', err);
+      } finally {
+        st.loading = false;
+        AppShell.renderCurrentRoute();
+      }
+      return;
+    }
+    st.loading = false;
+  }
+
+  function getAllLoadedSigns() {
+    const out = [];
+    if (!st.manifest) return out;
+    (st.manifest.groups || []).forEach((g) => {
+      if (st.cacheByGroup[g.id]) out.push(...st.cacheByGroup[g.id]);
+    });
+    return out;
+  }
+
+  function getSignByCode(code) {
+    return getAllLoadedSigns().find((s) => s.code === code) || null;
+  }
+
+  function getFiltered() {
+    const term = st.q.trim().toLowerCase();
+    return getAllLoadedSigns().filter((s) => {
+      if (st.group !== 'ALL' && s.group !== st.group) return false;
+      if (st.sub !== 'ALL' && s.sub !== st.sub) return false;
+      if (st.freq !== 'ALL' && String(s.freq) !== st.freq) return false;
+      if (st.level !== 'ALL' && String(s.level) !== st.level) return false;
+      if (term) {
+        const hay = [s.code, s.vi, s.en, s.trap, (s.opts || []).join(' ')].join(' ').toLowerCase();
+        if (!hay.includes(term)) return false;
+      }
+      return true;
+    });
+  }
+
+  function getSelectedSignObjects() {
+    const all = getAllLoadedSigns();
+    return all.filter((s) => st.selectedCodes.has(s.code));
+  }
+
+  function starsText(freq) {
+    if (freq === 3) return '★★★ Hay thi';
+    if (freq === 2) return '★★ Hay gap';
+    return '★ Mo rong';
+  }
+
+  function renderHtml() {
+    if (!st.manifest && !st.loadError) {
+      ensureLoaded();
+      return '<div class="panel">Dang tai thu vien bien bao chuan QCVN 41:2024/BGTVT...</div>';
+    }
+    if (st.loadError) {
+      return `<div class="panel" style="border-color:var(--err)"><strong>Loi tai du lieu QCVN:</strong> ${escHtml(st.loadError)} <button type="button" class="btn btn-sm" data-act="qcvn_retry_load">Thu lai</button></div>`;
+    }
+
+    const groups = st.manifest.groups || [];
+    const activeGroupObj = groups.find((g) => g.id === st.group);
+    if (st.group !== 'ALL' && activeGroupObj && activeGroupObj.ready && !st.cacheByGroup[st.group]) {
+      ensureLoaded();
+      return `<div class="panel">Dang tai ${escHtml(activeGroupObj.name_vi)}...</div>`;
+    }
+
+    const allLoaded = getAllLoadedSigns();
+    const list = getFiltered();
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SZ));
+    if (st.page > totalPages) st.page = totalPages;
+    const slice = list.slice((st.page - 1) * PAGE_SZ, st.page * PAGE_SZ);
+    const selCount = st.selectedCodes.size;
+    const subs = activeGroupObj ? (activeGroupObj.subs || []) : [];
+
+    return `
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Thu Vien Bien Bao Giao Thong Viet Nam (${escHtml(st.manifest.standard)})</h3>
+            <div class="kpi-sub">Da san sang <strong>${allLoaded.length} bien bao chuan</strong> (Hinh Vector sac net + Tieng Anh + Dich Tieng Viet + 4 dap an A/B/C/D)</div>
+          </div>
+          <div class="toolbar" style="margin:0">
+            <button type="button" class="btn btn-sm ${st.bwPreview ? 'btn-primary' : ''}" data-act="qcvn_toggle_bw">
+              ${st.bwPreview ? 'Xem Den-Trang (In an)' : 'Xem Mau QCVN'}
+            </button>
+            <button type="button" class="btn btn-sm ${st.classroomMode ? 'btn-primary' : ''}" data-act="qcvn_toggle_class">
+              ${st.classroomMode ? 'Dang An Dap An (Chieu lop)' : 'An Dap An (Chieu lop)'}
+            </button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_open_confuse_all">Cap De Nham (${(st.manifest.confusion_pairs || []).length})</button>
+          </div>
+        </div>
+
+        <div class="qcvn-group-bar">
+          <button type="button" class="qcvn-gpill ${st.group === 'ALL' ? 'active' : ''}" data-act="qcvn_set_group" data-val="ALL">
+            Tat ca san co (${allLoaded.length})
+          </button>
+          ${groups.map((g) => {
+            const cnt = st.cacheByGroup[g.id] ? st.cacheByGroup[g.id].length : 0;
+            if (!g.ready) {
+              return `<span class="qcvn-gpill disabled" title="Se bo sung trong ${escHtml(g.eta || 'ban sau')}">${escHtml(g.name_vi)} (${escHtml(g.eta || '')})</span>`;
+            }
+            return `<button type="button" class="qcvn-gpill ${st.group === g.id ? 'active' : ''}" style="--gp-col:${escHtml(g.color)}" data-act="qcvn_set_group" data-val="${escHtml(g.id)}">
+              ${escHtml(g.name_vi)} (${cnt})
+            </button>`;
+          }).join('')}
+        </div>
+
+        <div class="toolbar" style="margin-top:8px">
+          <input class="input input-grow" placeholder="Tim ma bien (VD: P.130, R.301), ten tieng Viet hoac tieng Anh..." value="${escHtml(st.q)}" data-in="qcvn_search" />
+          ${subs.length ? `
+            <select class="select" data-chg="qcvn_flt_sub">
+              <option value="ALL" ${st.sub === 'ALL' ? 'selected' : ''}>Moi phan nhom con</option>
+              ${subs.map((sb) => `<option value="${escHtml(sb.id)}" ${st.sub === sb.id ? 'selected' : ''}>${escHtml(sb.label)}</option>`).join('')}
+            </select>` : ''}
+          <select class="select" data-chg="qcvn_flt_freq">
+            <option value="ALL" ${st.freq === 'ALL' ? 'selected' : ''}>Moi tan suat thi</option>
+            <option value="3" ${st.freq === '3' ? 'selected' : ''}>★★★ Rat hay thi THCS</option>
+            <option value="2" ${st.freq === '2' ? 'selected' : ''}>★★ Hay gap</option>
+            <option value="1" ${st.freq === '1' ? 'selected' : ''}>★ Mo rong</option>
+          </select>
+          <select class="select" data-chg="qcvn_flt_lvl">
+            <option value="ALL" ${st.level === 'ALL' ? 'selected' : ''}>Moi cap do</option>
+            <option value="1" ${st.level === '1' ? 'selected' : ''}>Muc 1 (L6-7)</option>
+            <option value="2" ${st.level === '2' ? 'selected' : ''}>Muc 2 (L7-8)</option>
+            <option value="3" ${st.level === '3' ? 'selected' : ''}>Muc 3 (L8-9)</option>
+          </select>
+        </div>
+
+        <div class="qcvn-export-bar">
+          <div class="toolbar" style="margin:0;gap:6px">
+            <span class="chip chip-blue">Gio xuat .DOCX: <strong>${selCount}</strong> bien</span>
+            <button type="button" class="btn btn-sm" data-act="qcvn_pick_top20">Chon nhanh 24 bien ★★★ (Hon hop 6 nhom)</button>
+            <button type="button" class="btn btn-sm" data-act="qcvn_pick_filtered">Chon ca danh sach loc (${list.length})</button>
+            ${selCount ? `<button type="button" class="btn btn-sm" data-act="qcvn_pick_clear">Bo chon het</button>` : ''}
+          </div>
+          <div class="toolbar" style="margin:6px 0 0;gap:6px">
+            <label class="chip" style="cursor:pointer"><input type="checkbox" ${st.expBw ? 'checked' : ''} data-chg="qcvn_exp_bw" /> In Den-Trang tiet kiem muc (bo tick = In Mau)</label>
+            <select class="select" data-chg="qcvn_exp_cols">
+              <option value="2" ${st.expCols === 2 ? 'selected' : ''}>2 Cot A4</option>
+              <option value="1" ${st.expCols === 1 ? 'selected' : ''}>1 Cot chu to</option>
+            </select>
+            <select class="select" data-chg="qcvn_exp_codes">
+              ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${st.expCodes === n ? 'selected' : ''}>${n === 1 ? '1 Ma de' : `Tron ${n} Ma de`}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" data-act="qcvn_export_quiz" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
+              &#x2B07; Xuat De Trac Nghiem A/B/C/D (.DOCX)
+            </button>
+            <button type="button" class="btn btn-ok btn-sm" data-act="qcvn_export_flash" ${(selCount === 0 || st.exporting) ? 'disabled' : ''}>
+              &#x1F4CB; Xuat Bang Tra Cuu Song Ngu (.DOCX)
+            </button>
+          </div>
+          ${st.exporting ? `<div class="kpi-sub" style="margin-top:5px;color:var(--primary)"><strong>${escHtml(st.exportMsg)}</strong></div>` : ''}
+        </div>
+
+        <div class="card-list two-col" style="margin-top:10px">
+          ${slice.length ? slice.map((s) => {
+            const picked = st.selectedCodes.has(s.code);
+            const hide = st.classroomMode;
+            return `
+              <div class="item-card ${picked ? 'qcvn-picked' : ''}">
+                <div class="item-meta">
+                  <div class="item-tags">
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:800">
+                      <input type="checkbox" ${picked ? 'checked' : ''} data-chg="qcvn_toggle_pick" data-code="${escHtml(s.code)}" />
+                      <span class="chip chip-blue">${escHtml(s.code)}</span>
+                    </label>
+                    <span class="chip ${s.freq === 3 ? 'chip-err' : (s.freq === 2 ? 'chip-warn' : '')}">${starsText(s.freq)}</span>
+                    <span class="chip">Muc ${escHtml(s.level)}</span>
+                    ${(s.confuse && s.confuse.length) ? `<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px" data-act="qcvn_compare_pair" data-a="${escHtml(s.code)}" data-b="${escHtml(s.confuse[0])}">De nham: ${escHtml(s.confuse[0])}</button>` : ''}
+                  </div>
+                  <button type="button" class="btn btn-sm" data-act="qcvn_clone_mine" data-code="${escHtml(s.code)}" title="Luu ban sao vao Kho rieng Google Sheets de tuy chinh/tao bien the AI">+ Luu Kho rieng</button>
+                </div>
+
+                <div class="sign-body">
+                  <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
+                  <div style="flex:1;min-width:0">
+                    ${hide
+                      ? '<div class="chip chip-warn">Che do chieu lop: Dang an ten Anh-Viet &amp; dap an</div>'
+                      : `<div class="qcvn-en">${escHtml(s.en)}</div><div class="qcvn-vi">${escHtml(s.vi)}</div>`}
+                    <div style="margin-top:5px"><strong>${escHtml(s.stem)}</strong></div>
+                    <div class="opts-grid" style="margin-top:3px">
+                      ${['A', 'B', 'C', 'D'].map((k, idx) => `<div class="${(!hide && s.ans === k) ? 'opt-correct' : ''}">${k}. ${escHtml(s.opts[idx] || '')}</div>`).join('')}
+                    </div>
+                  </div>
+                </div>
+                ${!hide && s.trap ? `<div class="kpi-sub">Ghi chu / Bay tu vung: ${escHtml(s.trap)}</div>` : ''}
+              </div>`;
+          }).join('') : '<div class="kpi-sub">Khong tim thay bien bao nao khop tu khoa loc.</div>'}
+        </div>
+
+        <div class="pager">
+          <button type="button" class="btn btn-sm" data-act="qcvn_page_prev" ${st.page <= 1 ? 'disabled' : ''}>Trang truoc</button>
+          <span class="kpi-sub">Trang ${st.page} / ${totalPages} (${list.length} bien)</span>
+          <button type="button" class="btn btn-sm" data-act="qcvn_page_next" ${st.page >= totalPages ? 'disabled' : ''}>Trang sau</button>
+        </div>
+      </div>`;
+  }
+
+  function openCompareModal(codeA, codeB) {
+    const sa = getSignByCode(codeA);
+    const sb = getSignByCode(codeB);
+    const pairNote = ((st.manifest && st.manifest.confusion_pairs) || []).find(
+      (p) => (p.a === codeA && p.b === codeB) || (p.a === codeB && p.b === codeA)
+    );
+    const renderOne = (s, code) => s ? `
+      <div class="merge-side">
+        <div class="qcvn-svg-wrap">${QcvnSvg.renderSvg(s, st.bwPreview)}</div>
+        <div style="flex:1">
+          <span class="chip chip-blue">${escHtml(s.code)}</span>
+          <div class="qcvn-en" style="margin-top:4px">${escHtml(s.en)}</div>
+          <div class="qcvn-vi">${escHtml(s.vi)}</div>
+          <div class="kpi-sub" style="margin-top:4px">${escHtml(s.trap || '')}</div>
+        </div>
+      </div>` : `<div class="merge-side"><div class="kpi-sub">Bien ${escHtml(code)} se co trong dot cap nhat tiep theo.</div></div>`;
+
+    const body = `
+      ${pairNote ? `<div class="panel" style="background:#fef3c7;border-color:#f59e0b;margin-bottom:10px"><strong>Diem khac biet cot loi:</strong> ${escHtml(pairNote.note)}</div>` : ''}
+      <div class="merge-pair">${renderOne(sa, codeA)}${renderOne(sb, codeB)}</div>`;
+    AppShell.openModal(`So Sanh Cap Bien De Nham: ${codeA} vs ${codeB}`, body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  function openAllConfusionModal() {
+    const pairs = (st.manifest && st.manifest.confusion_pairs) || [];
+    const body = pairs.map((p) => {
+      const sa = getSignByCode(p.a);
+      const sb = getSignByCode(p.b);
+      return `
+        <div class="merge-pair">
+          <div style="grid-column:1/-1;font-size:12.5px"><strong>${escHtml(p.a)} vs ${escHtml(p.b)}:</strong> ${escHtml(p.note)}</div>
+          <div class="merge-side">
+            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sa ? QcvnSvg.renderSvg(sa, st.bwPreview) : ''}</div>
+            <div><strong>${escHtml(p.a)}</strong><div class="qcvn-en">${escHtml(sa ? sa.en : '')}</div><div class="qcvn-vi">${escHtml(sa ? sa.vi : '')}</div></div>
+          </div>
+          <div class="merge-side">
+            <div class="qcvn-svg-wrap" style="width:68px;min-width:68px;height:68px">${sb ? QcvnSvg.renderSvg(sb, st.bwPreview) : ''}</div>
+            <div><strong>${escHtml(p.b)}</strong><div class="qcvn-en">${escHtml(sb ? sb.en : '')}</div><div class="qcvn-vi">${escHtml(sb ? sb.vi : '')}</div></div>
+          </div>
+        </div>`;
+    }).join('');
+    AppShell.openModal('Cac Cap Bien Bao Hoc Sinh THCS Cuc De Nham', body, '<button type="button" class="btn" data-act="close_modal">Dong</button>');
+  }
+
+  async function cloneToPersonalBank(code) {
+    const s = getSignByCode(code);
+    if (!s) return;
+    AppShell.toast(`Dang luu ${s.code} vao Kho rieng...`, 'info');
+    const png = await QcvnSvg.renderSignToPng(s, true, 320);
+    const driveId = await ApiSync.uploadSignImage(png.dataUrl, `qcvn_${s.code.replace(/[^a-zA-Z0-9]/g, '_')}.png`);
+    const ts = nowGmt7();
+    const aId = uid('SA');
+    const assetObj = {
+      Asset_ID: aId, Asset_Type: 'IMAGE_SIGN', Category: 'Traffic',
+      Drive_Image_ID: driveId, Notice_Title: '', Notice_Body: '',
+      Core_Meaning: `${s.en} (${s.vi})`, Image_PHash: '', Is_Vault_Std: '1',
+      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code, vi: s.vi })
+    };
+    const qObj = {
+      Q_ID: uid('SQ'), Asset_ID: aId, Level_Tier: String(s.level || 2),
+      Stem: s.stem, Opt_A: s.opts[0], Opt_B: s.opts[1], Opt_C: s.opts[2], Opt_D: s.opts[3],
+      Answer: s.ans, Key_Trap: `${s.code}: ${s.vi} — ${s.trap}`,
+      Verify_State: 'VERIFIED', Printed_Tags: '', Source_Ref: 'QCVN_41_2024_' + s.code,
+      Updated_At: ts, Is_Deleted: '0', Meta_Json: JSON.stringify({ qcvn_code: s.code })
+    };
+    await ApiSync.upsertAndCache('SIGN_ASSETS', [assetObj]);
+    await ApiSync.upsertAndCache('SIGN_QUESTIONS', [qObj]);
+    await AppShell.refreshFromStore();
+    AppShell.toast(`Da luu ${s.code} (${s.vi}) vao Kho rieng!`, 'ok');
+  }
+
+  async function runDocxExport(mode) {
+    const picked = getSelectedSignObjects();
+    if (!picked.length) { AppShell.toast('Hay chon it nhat 1 bien bao truoc khi xuat.', 'warn'); return; }
+    st.exporting = true;
+    st.exportMsg = `Dang ket xuat 0/${picked.length} hinh bien bao...`;
+    AppShell.renderCurrentRoute();
+    try {
+      const onStep = (i, tot, code) => {
+        st.exportMsg = `Dang ket xuat anh ${i}/${tot} (${code})...`;
+        const el = document.querySelector('.qcvn-export-bar .kpi-sub strong');
+        if (el) el.textContent = st.exportMsg;
+      };
+      const opts = { bwMode: st.expBw, columns: st.expCols, codeCount: st.expCodes };
+      const info = mode === 'flash'
+        ? await QcvnDocx.exportBilingualFlashSheetDocx(picked, opts, onStep)
+        : await QcvnDocx.exportQuizDocx(picked, opts, onStep);
+      AppShell.toast(`Da tai ${info.fileName} (${formatBytes(info.bytes)})!`, 'ok');
+    } finally {
+      st.exporting = false;
+      st.exportMsg = '';
+      AppShell.renderCurrentRoute();
+    }
+  }
+
+  AppShell.registerHandlers({
+    inp: {
+      qcvn_search: (el) => {
+        st.q = el.value;
+        st.page = 1;
+        PerfCache.debounce('qcvn_search', () => AppShell.renderCurrentRoute(), 180);
+      }
+    },
+    chg: {
+      qcvn_flt_sub: (el) => { st.sub = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_flt_freq: (el) => { st.freq = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_flt_lvl: (el) => { st.level = el.value; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_toggle_pick: (el) => {
+        const c = el.getAttribute('data-code');
+        if (el.checked) st.selectedCodes.add(c);
+        else st.selectedCodes.delete(c);
+        AppShell.renderCurrentRoute();
+      },
+      qcvn_exp_bw: (el) => { st.expBw = el.checked; },
+      qcvn_exp_cols: (el) => { st.expCols = Number(el.value) || 2; },
+      qcvn_exp_codes: (el) => { st.expCodes = Number(el.value) || 1; }
+    },
+    act: {
+      qcvn_retry_load: () => { st.manifest = null; st.loadError = ''; AppShell.renderCurrentRoute(); },
+      qcvn_set_group: (el) => { st.group = el.getAttribute('data-val'); st.sub = 'ALL'; st.page = 1; AppShell.renderCurrentRoute(); },
+      qcvn_toggle_bw: () => { st.bwPreview = !st.bwPreview; AppShell.renderCurrentRoute(); },
+      qcvn_toggle_class: () => { st.classroomMode = !st.classroomMode; AppShell.renderCurrentRoute(); },
+      qcvn_pick_top20: () => {
+        const quotas = { P: 5, W: 5, R: 4, I: 3, S: 2, PUB: 5 };
+        const picked = [];
+        Object.keys(quotas).forEach((gid) => {
+          const arr = (st.cacheByGroup[gid] || []).filter((s) => s.freq === 3);
+          arr.slice(0, quotas[gid]).forEach((s) => { st.selectedCodes.add(s.code); picked.push(s); });
+        });
+        AppShell.renderCurrentRoute();
+        AppShell.toast(`Da chon ${picked.length} bien ★★★ hon hop du 6 nhom vao Gio xuat!`, 'ok');
+      },
+      qcvn_pick_filtered: () => {
+        const list = getFiltered();
+        list.forEach((s) => st.selectedCodes.add(s.code));
+        AppShell.renderCurrentRoute();
+        AppShell.toast(`Da them ${list.length} bien vao Gio xuat!`, 'ok');
+      },
+      qcvn_pick_clear: () => { st.selectedCodes.clear(); AppShell.renderCurrentRoute(); },
+      qcvn_compare_pair: (el) => openCompareModal(el.getAttribute('data-a'), el.getAttribute('data-b')),
+      qcvn_open_confuse_all: () => openAllConfusionModal(),
+      qcvn_clone_mine: (el) => cloneToPersonalBank(el.getAttribute('data-code')),
+      qcvn_export_quiz: () => runDocxExport('quiz'),
+      qcvn_export_flash: () => runDocxExport('flash'),
+      qcvn_page_prev: () => { if (st.page > 1) { st.page--; AppShell.renderCurrentRoute(); } },
+      qcvn_page_next: () => { st.page++; AppShell.renderCurrentRoute(); }
+    }
+  });
+
+  return { renderHtml, ensureLoaded };
+})();
+
+window.UiQcvnLib = UiQcvnLib;
 
 
 /* === 10_ui_dict.js === */
@@ -5843,6 +6951,242 @@ const DocxBuilder = (function () {
 })();
 
 window.DocxBuilder = DocxBuilder;
+
+
+/* === 11e_qcvn_docx.js === */
+/**
+ * 11e_qcvn_docx.js - Direct QCVN 41:2024 .DOCX Exporter (Quiz A/B/C/D & Bilingual Reference Flash-Sheet)
+ * Sequential 1-Canvas rasterization (0 RAM overflow), supports Ink-Saver B&W (default) & Full QCVN Color.
+ */
+
+const QcvnDocx = (function () {
+  const PG_SZ = '<w:pgSz w:w="11906" w:h="16838"/>';
+  const PG_MAR = '<w:pgMar w:top="680" w:right="720" w:bottom="680" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>';
+  const FOOTER_REF = '<w:footerReference w:type="default" r:id="rIdFooter1"/>';
+
+  function sectPrXml(cols, continuous) {
+    const typeTag = continuous ? '<w:type w:val="continuous"/>' : '';
+    const colTag = cols === 2 ? '<w:cols w:num="2" w:space="368" w:sep="1"/>' : '<w:cols w:num="1"/>';
+    return `<w:sectPr>${FOOTER_REF}${typeTag}${PG_SZ}${PG_MAR}${colTag}</w:sectPr>`;
+  }
+
+  function shuffleArr(arr) {
+    const cp = arr.slice();
+    for (let i = cp.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = cp[i]; cp[i] = cp[j]; cp[j] = t;
+    }
+    return cp;
+  }
+
+  function shuffleOneSign(s) {
+    const keys = ['A', 'B', 'C', 'D'];
+    const pairs = keys.map((k, i) => ({ text: s.opts[i] || '', ok: s.ans === k }));
+    const mixed = shuffleArr(pairs);
+    let newAns = 'A';
+    const newOpts = mixed.map((p, idx) => {
+      if (p.ok) newAns = keys[idx];
+      return p.text;
+    });
+    return Object.assign({}, s, { opts: newOpts, ans: newAns });
+  }
+
+  async function rasterizeSequentially(signs, bwMode, pxSize, onStep) {
+    const mediaMap = {};
+    const mediaList = [];
+    for (let i = 0; i < signs.length; i++) {
+      const s = signs[i];
+      if (mediaMap[s.code]) continue;
+      if (onStep) onStep(i + 1, signs.length, s.code);
+      const png = await QcvnSvg.renderSignToPng(s, bwMode, pxSize || 280);
+      const rId = 'rIdQ' + (mediaList.length + 1);
+      const fileName = `qcvn_${mediaList.length + 1}.png`;
+      const entry = { rId, fileName, bytes: png.bytes, w: png.w, h: png.h };
+      mediaMap[s.code] = entry;
+      mediaList.push(entry);
+    }
+    return { mediaMap, mediaList };
+  }
+
+  function downloadBlob(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+  }
+
+  async function exportQuizDocx(signs, opts, onStep) {
+    if (!signs || !signs.length) throw new Error('Chua chon bien bao nao de xuat.');
+    const P = DocxXmlParts;
+    const cols = Number(opts.columns) === 1 ? 1 : 2;
+    const colW = cols === 2 ? 5049 : 10466;
+    const bwMode = opts.bwMode !== false;
+    const codeCount = Math.max(1, Math.min(4, Number(opts.codeCount || 1)));
+
+    const { mediaMap, mediaList } = await rasterizeSequentially(signs, bwMode, 280, onStep);
+    const variants = [];
+    for (let c = 0; c < codeCount; c++) {
+      variants.push({
+        code: String(101 + c),
+        list: c === 0 ? signs.slice() : shuffleArr(signs).map(shuffleOneSign)
+      });
+    }
+
+    const docPrRef = { next: 1 };
+    const body = [];
+    const title = String(opts.title || 'BAI TAP TRAC NGHIEM BIEN BAO GIAO THONG (QCVN 41:2024)').toUpperCase();
+    const sub = 'Tieng Anh THCS Global Success 6-9 · ' + (bwMode ? 'Ban In Den-Trang Tiet Kiem Muc' : 'Ban In Mau Chuan QCVN');
+
+    for (let vi = 0; vi < variants.length; vi++) {
+      const v = variants[vi];
+      if (vi > 0) body.push(P.pageBreakXml());
+      const codeTxt = variants.length > 1 ? `   |   MA DE: ${v.code}` : '';
+      body.push(
+        P.pXml(P.runXml(title, { bold: true, sz: 23 }), { align: 'center', before: 0, after: 25, line: 240 }),
+        P.pXml(P.runXml(sub, { italic: true, sz: 18, color: '333333' }), { align: 'center', before: 0, after: 55, line: 240 }),
+        P.pXml(P.runXml('Ho va ten: .......................................................   Lop: ..........   Diem: .........' + codeTxt, { bold: true, sz: 19 }), {
+          before: 0, after: 80, line: 240, bottomRule: true, sectPr: sectPrXml(1, false)
+        })
+      );
+
+      for (let i = 0; i < v.list.length; i++) {
+        const s = v.list[i];
+        const m = mediaMap[s.code];
+        const block = [];
+        block.push(P.pXml(
+          P.runXml(`Question ${i + 1}. `, { bold: true, sz: 20 }) + P.runXml(s.stem || 'What does this traffic sign mean?', { sz: 20 }),
+          { before: 20, after: 30, line: 248 }
+        ));
+        if (m) block.push(P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 3.0));
+        ['A', 'B', 'C', 'D'].forEach((k, idx) => {
+          block.push(P.pXml(
+            P.runXml(`${k}. `, { bold: true, sz: 20 }) + P.runXml(s.opts[idx] || '', { sz: 20 }),
+            { before: 10, after: 18, line: 248, indentLeft: 100 }
+          ));
+        });
+        body.push(P.atomicBlockTableXml(block.join(''), colW));
+      }
+
+      body.push(P.pXml('', { before: 0, after: 0, sectPr: sectPrXml(cols, true) }));
+    }
+
+    // Answer Key + Bilingual Teacher Guide
+    body.push(P.pageBreakXml());
+    body.push(P.pXml(P.runXml('BANG DAP AN & DICH NGHIA SONG NGU (BAN GIAO VIEN)', { bold: true, sz: 22 }), { align: 'center', before: 20, after: 90 }));
+
+    variants.forEach((v) => {
+      body.push(P.pXml(P.runXml(`MA DE ${v.code} (${v.list.length} cau)`, { bold: true, sz: 20 }), { before: 70, after: 35, bottomRule: true }));
+      v.list.forEach((s, idx) => {
+        body.push(P.pXml(
+          P.runXml(`Q${idx + 1}: ${s.ans} `, { bold: true, sz: 19 }) +
+          P.runXml(`[${s.code}] ${s.en} — `, { bold: true, sz: 18, color: '1e3a8a' }) +
+          P.runXml(`${s.vi}`, { sz: 18 }) +
+          (s.trap ? P.runXml(` (${s.trap})`, { italic: true, sz: 17, color: '444444' }) : ''),
+          { before: 12, after: 20, line: 235 }
+        ));
+      });
+    });
+    body.push(sectPrXml(1, false));
+
+    const zipFiles = [
+      { path: '[Content_Types].xml', text: P.buildContentTypesXml(false) },
+      { path: '_rels/.rels', text: P.buildRootRelsXml() },
+      { path: 'word/_rels/document.xml.rels', text: P.buildDocRelsXml(mediaList) },
+      { path: 'word/styles.xml', text: P.buildStylesXml() },
+      { path: 'word/footer1.xml', text: P.buildFooterXml('ENG-EXAM STUDIO · QCVN 41:2024') },
+      { path: 'word/document.xml', text: P.wrapDocumentXml(body.join('')) }
+    ];
+    mediaList.forEach((m) => zipFiles.push({ path: 'word/media/' + m.fileName, bytes: m.bytes }));
+
+    const blob = ZipEngine.buildStoreZip(zipFiles, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
+    const fname = `QCVN_TracNghiem_${signs.length}Bien_${bwMode ? 'BW' : 'Mau'}_${cols}Cot_${stamp}.docx`;
+    downloadBlob(blob, fname);
+    ObsLogger.logActivity('QCVN_DOCX_QUIZ', `Xuat ${fname} (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size };
+  }
+
+  async function exportBilingualFlashSheetDocx(signs, opts, onStep) {
+    if (!signs || !signs.length) throw new Error('Chua chon bien bao nao de xuat Bang Tra Cuu.');
+    const P = DocxXmlParts;
+    const bwMode = opts.bwMode !== false;
+    const { mediaMap, mediaList } = await rasterizeSequentially(signs, bwMode, 240, onStep);
+    const docPrRef = { next: 1 };
+
+    const title = String(opts.title || 'BANG TRA CUU BIEN BAO GIAO THONG SONG NGU ANH - VIET (QCVN 41:2024)').toUpperCase();
+    const sub = `Tong so: ${signs.length} bien bao chuan QCVN 41:2024/BGTVT · Phieu hoc thuoc tiet kiem giay 2 cot`;
+
+    const body = [
+      P.pXml(P.runXml(title, { bold: true, sz: 22 }), { align: 'center', before: 0, after: 25, line: 235 }),
+      P.pXml(P.runXml(sub, { italic: true, sz: 18, color: '333333' }), { align: 'center', before: 0, after: 70, line: 235 })
+    ];
+
+    // 4-column compact table (2 signs per row: Img 1500 | Text 3733 | Img 1500 | Text 3733 = 10466 dxa)
+    const rows = [];
+    const hdrCell = (txt, w) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/></w:tcPr>${P.pXml(P.runXml(txt, { bold: true, sz: 18 }), { align: 'center', before: 20, after: 20, line: 220 })}</w:tc>`;
+    rows.push(
+      '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' +
+      hdrCell('Hinh', 1500) + hdrCell('Ma · Tieng Anh · Dich Tieng Viet', 3733) +
+      hdrCell('Hinh', 1500) + hdrCell('Ma · Tieng Anh · Dich Tieng Viet', 3733) +
+      '</w:tr>'
+    );
+
+    const makeSignCells = (s) => {
+      if (!s) {
+        return `<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>` +
+          `<w:tc><w:tcPr><w:tcW w:w="3733" w:type="dxa"/></w:tcPr>${P.pXml('', { after: 0 })}</w:tc>`;
+      }
+      const m = mediaMap[s.code];
+      const imgP = m ? P.inlineImageParagraphXml(m.rId, docPrRef.next++, m.w, m.h, 2.2) : P.pXml('', { after: 0 });
+      const stars = s.freq === 3 ? ' [Hay thi]' : '';
+      const txtPs = [
+        P.pXml(P.runXml(s.code + stars, { bold: true, sz: 18, color: '1e3a8a' }), { before: 15, after: 15, line: 220 }),
+        P.pXml(P.runXml(s.en, { bold: true, sz: 19 }), { before: 10, after: 20, line: 230 }),
+        P.pXml(P.runXml(s.vi, { italic: true, sz: 18, color: '333333' }), { before: 10, after: 15, line: 230 })
+      ].join('');
+      return `<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${imgP}</w:tc>` +
+        `<w:tc><w:tcPr><w:tcW w:w="3733" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${txtPs}</w:tc>`;
+    };
+
+    for (let i = 0; i < signs.length; i += 2) {
+      rows.push('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + makeSignCells(signs[i]) + makeSignCells(signs[i + 1] || null) + '</w:tr>');
+    }
+
+    body.push(
+      '<w:tbl><w:tblPr><w:tblW w:w="10466" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+      '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="333333"/><w:left w:val="single" w:sz="6" w:color="333333"/>' +
+      '<w:bottom w:val="single" w:sz="6" w:color="333333"/><w:right w:val="single" w:sz="6" w:color="333333"/>' +
+      '<w:insideH w:val="single" w:sz="4" w:color="999999"/><w:insideV w:val="single" w:sz="4" w:color="999999"/></w:tblBorders>' +
+      '<w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="55" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="55" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblGrid><w:gridCol w:w="1500"/><w:gridCol w:w="3733"/><w:gridCol w:w="1500"/><w:gridCol w:w="3733"/></w:tblGrid>' +
+      rows.join('') + '</w:tbl>'
+    );
+    body.push(sectPrXml(1, false));
+
+    const zipFiles = [
+      { path: '[Content_Types].xml', text: P.buildContentTypesXml(false) },
+      { path: '_rels/.rels', text: P.buildRootRelsXml() },
+      { path: 'word/_rels/document.xml.rels', text: P.buildDocRelsXml(mediaList) },
+      { path: 'word/styles.xml', text: P.buildStylesXml() },
+      { path: 'word/footer1.xml', text: P.buildFooterXml('ENG-EXAM STUDIO · Bang Tra Cuu Song Ngu QCVN 41:2024') },
+      { path: 'word/document.xml', text: P.wrapDocumentXml(body.join('')) }
+    ];
+    mediaList.forEach((m) => zipFiles.push({ path: 'word/media/' + m.fileName, bytes: m.bytes }));
+
+    const blob = ZipEngine.buildStoreZip(zipFiles, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    const stamp = nowGmt7().slice(0, 10).replace(/\//g, '-');
+    const fname = `QCVN_BangTraCuu_SongNgu_${signs.length}Bien_${bwMode ? 'BW' : 'Mau'}_${stamp}.docx`;
+    downloadBlob(blob, fname);
+    ObsLogger.logActivity('QCVN_DOCX_FLASH', `Xuat ${fname} (${formatBytes(blob.size)})`);
+    return { fileName: fname, bytes: blob.size };
+  }
+
+  return { exportQuizDocx, exportBilingualFlashSheetDocx };
+})();
+
+window.QcvnDocx = QcvnDocx;
 
 
 /* === 12_ui_system.js === */

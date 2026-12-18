@@ -1,0 +1,27 @@
+[APP: eng-exam-studio]
+[VERSION: 2.2.0]
+[BACKEND_REQUIRED: NO]
+[BACKEND_FILES_CHANGED: NONE]
+
+========================================================================
+BAN FINAL v2.2.0 - TRON BO 194 BIEN BAO QCVN 41:2024 (6 NHOM) + FULL APP
+========================================================================
+TRANG THAI BACKEND GAS:
+-> KHONG CAN DUNG VAO GOOGLE APPS SCRIPT! 5 tep backend/*.gs giu nguyen 100% tu v1.0.
+(Neu ban chua tung cai GAS: van dung ngay duoc 100% Thu vien 194 Bien bao + Xuat DOCX 2 cot khong can GAS!)
+
+TONG QUAN 194 BIEN BAO CO SAN NGAY TRONG v2.2.0:
+- Nhom 1 (P/DP): 48 Bien bao Cam & Het Cam (P.101 - P.140, DP.133 - DP.135)
+- Nhom 2 (W)   : 57 Bien bao Nguy hiem & Canh bao (W.201 - W.247)
+- Nhom 3 (R)   : 27 Bien Hieu Lenh (R.122, R.301 - R.310, R.403 - R.421)
+- Nhom 4 (I/IE): 26 Bien Chi dan & Duong Cao toc (I.401 - I.443, IE.452 - IE.465)
+- Nhom 5 (S)   : 10 Bien phu & Thuyet minh (S.501 - S.509a)
+- Nhom 6 (PUB) : 26 Bien Cong cong, Truong hoc & An toan Quoc te hay thi THCS
+- 22 Cap Bien De Nham + Nut Chon nhanh 24 bien ★★★ hon hop du 6 nhom.
+- Xuat 1-Click 2 loai tep .DOCX:
+  1) De Trac Nghiem A/B/C/D (2 cot / 1 cot, tron 1-4 ma de, In Den-Trang hoac In Mau QCVN)
+  2) Bang Tra Cuu Song Ngu (Hinh + Ma + Tieng Anh + Dich Tieng Viet) 2 cot tiet kiem giay.
+
+CACH CAP NHAT 1-CLICK (30 GIAY):
+- PC Windows: Giai nen eng-exam-studio-v2.2.zip de vao thu muc du an cu -> Bam dup 1_CLICK_DAY_LEN_GITHUB.bat -> doi ~30s -> Ctrl+Shift+R.
+- Mobile    : He Thong -> Muc 3 -> chon thang tep eng-exam-studio-v2.2.zip -> nhap GH_DEPLOY_PIN -> Day 1 Commit -> doi 35s tu tai lai.

@@ -10,7 +10,7 @@ import pathlib
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_VERSION = "1.4.1"
+APP_VERSION = "2.2.0"
 APP_NAME = "ENG-EXAM STUDIO"
 APP_SHORT = "EngExam"
 
@@ -130,7 +130,7 @@ def build_all():
     (ROOT / "version.json").write_text(json.dumps(version_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     sw_js = f"""const CACHE_NAME = 'ees-cache-v{APP_VERSION}';
-const PRECACHE = ['./', './index.html', './manifest.json'];
+const PRECACHE = ['./', './index.html', './manifest.json', './data/qcvn_manifest.json'];
 
 self.addEventListener('install', (ev) => {{
   ev.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -174,7 +174,7 @@ self.addEventListener('fetch', (ev) => {{
     vercel_cfg = {
         "headers": [
             {
-                "source": "/(index.html|version.json|sw.js|manifest.json)",
+                "source": "/(index.html|version.json|sw.js|manifest.json|data/.*\\.json)",
                 "headers": [
                     {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"},
                     {"key": "Pragma", "value": "no-cache"},

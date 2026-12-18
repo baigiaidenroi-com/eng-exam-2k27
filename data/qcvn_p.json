@@ -1,0 +1,1187 @@
+[
+  {
+    "code": "P.101",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Đường cấm",
+    "en": "Road closed to all vehicles",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What does this traffic sign mean?",
+    "opts": [
+      "All vehicles are prohibited from entering this road in both directions.",
+      "Only buses and emergency vehicles can park along this street.",
+      "Drivers must slow down to 20 km/h when entering this area.",
+      "Cars are allowed to drive straight ahead during daytime only."
+    ],
+    "ans": "A",
+    "trap": "Road closed / All vehicles prohibited = Đường cấm mọi phương tiện (trừ xe ưu tiên).",
+    "confuse": [
+      "P.102"
+    ]
+  },
+  {
+    "code": "P.102",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm đi ngược chiều",
+    "en": "No entry (One-way street)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_NO_ENTRY",
+    "glyph": "bar",
+    "param": "",
+    "stem": "What does the sign say?",
+    "opts": [
+      "You can drive into this road if there is no oncoming traffic.",
+      "Vehicles are not allowed to enter this street from this direction.",
+      "Motorbikes must stop here and wait for the green light.",
+      "Pedestrians are forbidden to cross this narrow road."
+    ],
+    "ans": "B",
+    "trap": "No entry = Cấm đi ngược chiều; not allowed to enter = cấm đi vào.",
+    "confuse": [
+      "P.101"
+    ]
+  },
+  {
+    "code": "P.103a",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô",
+    "en": "No motor vehicles / No cars",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "car",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "Cars can drive here at a low speed.",
+      "Car parking is available just ahead.",
+      "Cars and other four-wheeled motor vehicles cannot enter.",
+      "Drivers must turn on their headlights in this area."
+    ],
+    "ans": "C",
+    "trap": "No cars / motor vehicles = Cấm xe ô tô (kể cả mô tô 3 bánh).",
+    "confuse": [
+      "P.104",
+      "P.106a"
+    ]
+  },
+  {
+    "code": "P.103b",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô rẽ phải",
+    "en": "No right turn for cars",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "car_turn_right",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Cars must turn right at the next intersection.",
+      "Motorbikes are not allowed to turn right here.",
+      "Drivers can only park their cars on the right side.",
+      "Cars are not permitted to turn right at this junction."
+    ],
+    "ans": "D",
+    "trap": "not permitted to turn right = cấm rẽ phải (chỉ áp dụng cho ô tô).",
+    "confuse": [
+      "P.103c",
+      "P.123b"
+    ]
+  },
+  {
+    "code": "P.103c",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô rẽ trái",
+    "en": "No left turn for cars",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "car_turn_left",
+    "param": "",
+    "stem": "What does the sign mean?",
+    "opts": [
+      "Cars are forbidden from turning left ahead.",
+      "Cars have to turn left to avoid traffic jams.",
+      "Bicycles cannot turn left at this traffic light.",
+      "Drivers should stay in the left lane for safety."
+    ],
+    "ans": "A",
+    "trap": "forbidden from turning left = cấm rẽ trái (cho xe ô tô).",
+    "confuse": [
+      "P.103b",
+      "P.123a"
+    ]
+  },
+  {
+    "code": "P.104",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe máy (Mô tô)",
+    "en": "No motorcycles / No motorbikes",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "motorbike",
+    "param": "",
+    "stem": "What does this road sign mean?",
+    "opts": [
+      "Motorbikes must be parked in a single line here.",
+      "Motorcycles are not allowed on this road.",
+      "This lane is reserved exclusively for motorbikes.",
+      "Motorbike riders must wear helmets ahead."
+    ],
+    "ans": "B",
+    "trap": "No motorcycles = Cấm xe mô tô / xe máy.",
+    "confuse": [
+      "P.103a",
+      "P.110a",
+      "P.111a"
+    ]
+  },
+  {
+    "code": "P.105",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô và xe máy",
+    "en": "No cars and motorcycles",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "car_and_moto",
+    "param": "",
+    "stem": "What does this traffic sign say?",
+    "opts": [
+      "Cars and motorbikes can share this narrow lane.",
+      "Only bicycles and cars are permitted on this bridge.",
+      "Both cars and motorcycles are banned from entering.",
+      "Motorbikes must give way to cars at this point."
+    ],
+    "ans": "C",
+    "trap": "Both cars and motorcycles are banned = Cấm cả xe ô tô và xe máy.",
+    "confuse": [
+      "P.103a",
+      "P.104"
+    ]
+  },
+  {
+    "code": "P.106a",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô tải",
+    "en": "No trucks / No lorries",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "truck",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Trucks must use this route to deliver goods.",
+      "Truck drivers can rest in the area ahead.",
+      "Heavy trucks must overtake on the left side.",
+      "Trucks are not permitted to travel on this road."
+    ],
+    "ans": "D",
+    "trap": "truck / lorry = xe tải; not permitted = bị cấm.",
+    "confuse": [
+      "P.106b",
+      "P.103a"
+    ]
+  },
+  {
+    "code": "P.106b",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô tải vượt quá khối lượng chuyên chở (VD: 2.5t)",
+    "en": "No trucks exceeding weight limit (e.g., 2.5t)",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_CIRCLE",
+    "glyph": "truck_weight",
+    "param": "2.5t",
+    "stem": "What does this sign warn truck drivers?",
+    "opts": [
+      "Trucks with a payload over 2.5 tons cannot enter this road.",
+      "Every truck must carry at least 2.5 tons of cargo here.",
+      "Passenger cars heavier than 2.5 tons must stop immediately.",
+      "The road ahead is 2.5 kilometers long for heavy trucks."
+    ],
+    "ans": "A",
+    "trap": "payload / weight exceeding 2.5t = vượt quá khối lượng chuyên chở 2,5 tấn.",
+    "confuse": [
+      "P.106a",
+      "P.115"
+    ]
+  },
+  {
+    "code": "P.106c",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe chở hàng nguy hiểm",
+    "en": "No vehicles carrying dangerous goods",
+    "freq": 1,
+    "level": 3,
+    "tpl": "P_CIRCLE",
+    "glyph": "truck_hazard",
+    "param": "",
+    "stem": "What does this traffic sign prohibit?",
+    "opts": [
+      "Trucks carrying fresh food cannot pass this gate.",
+      "Vehicles transporting hazardous or flammable goods are banned.",
+      "Fire trucks are not allowed to drive through this tunnel.",
+      "Drivers must unload their cargo before entering the city."
+    ],
+    "ans": "B",
+    "trap": "dangerous / hazardous goods = hàng nguy hiểm, dễ cháy nổ.",
+    "confuse": [
+      "P.106a"
+    ]
+  },
+  {
+    "code": "P.107",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô khách và xe ô tô tải",
+    "en": "No buses and trucks",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "bus_truck",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Buses and trucks have priority at this crossing.",
+      "Only buses and trucks are allowed to park here.",
+      "Neither buses nor trucks are allowed on this street.",
+      "Buses must stop to let trucks pass first."
+    ],
+    "ans": "C",
+    "trap": "Neither buses nor trucks = Cấm cả xe khách (xe buýt) và xe tải.",
+    "confuse": [
+      "P.106a",
+      "P.107a"
+    ]
+  },
+  {
+    "code": "P.107a",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô khách",
+    "en": "No buses / No coaches",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "bus",
+    "param": "",
+    "stem": "What does the sign indicate?",
+    "opts": [
+      "There is a bus stop right behind this sign.",
+      "School buses must pick up students here.",
+      "Cars must stay behind buses in this lane.",
+      "Passenger buses and coaches cannot enter this road."
+    ],
+    "ans": "D",
+    "trap": "No buses / coaches = Cấm xe ô tô khách.",
+    "confuse": [
+      "P.107",
+      "R.412a"
+    ]
+  },
+  {
+    "code": "P.107b",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ô tô taxi",
+    "en": "No taxis",
+    "freq": 2,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "taxi",
+    "param": "",
+    "stem": "What does this road sign say?",
+    "opts": [
+      "Taxis are prohibited from entering this street.",
+      "Passengers can easily catch a taxi right here.",
+      "Taxis are allowed to park here free of charge.",
+      "Drivers must pay a taxi fare before leaving."
+    ],
+    "ans": "A",
+    "trap": "No taxis = Cấm xe taxi đi vào.",
+    "confuse": [
+      "P.103a"
+    ]
+  },
+  {
+    "code": "P.108",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe kéo rơ-moóc",
+    "en": "No vehicles towing trailers",
+    "freq": 1,
+    "level": 3,
+    "tpl": "P_CIRCLE",
+    "glyph": "trailer",
+    "param": "",
+    "stem": "What does this sign forbid?",
+    "opts": [
+      "Cars must tow broken vehicles away from here.",
+      "Vehicles pulling a trailer are not allowed on this road.",
+      "Only container trucks can use this expressway lane.",
+      "Tractors must move faster than 40 km/h here."
+    ],
+    "ans": "B",
+    "trap": "towing / pulling a trailer = kéo rơ-moóc.",
+    "confuse": [
+      "P.106a",
+      "P.109"
+    ]
+  },
+  {
+    "code": "P.109",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm máy kéo",
+    "en": "No tractors",
+    "freq": 1,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "tractor",
+    "param": "",
+    "stem": "What does this traffic sign mean?",
+    "opts": [
+      "Farm vehicles should cross the road slowly.",
+      "Construction workers are repairing the road ahead.",
+      "Tractors and agricultural machines are banned here.",
+      "Only tractors are permitted on this rural path."
+    ],
+    "ans": "C",
+    "trap": "No tractors = Cấm máy kéo (xe nông nghiệp).",
+    "confuse": [
+      "P.108"
+    ]
+  },
+  {
+    "code": "P.110a",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm đi xe đạp",
+    "en": "No bicycles / Cycling prohibited",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "bicycle",
+    "param": "",
+    "stem": "What does this sign tell cyclists?",
+    "opts": [
+      "Cyclists must ride in the middle of the road.",
+      "There is a free bicycle rental shop nearby.",
+      "Bicycle riders should watch out for pedestrians.",
+      "You are not allowed to ride a bicycle here."
+    ],
+    "ans": "D",
+    "trap": "Cycling prohibited / No bicycles = Cấm đi xe đạp.",
+    "confuse": [
+      "R.304",
+      "P.104"
+    ]
+  },
+  {
+    "code": "P.111a",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe gắn máy (dưới 50cc)",
+    "en": "No mopeds",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "moped",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Mopeds and light scooters are prohibited on this road.",
+      "Students can ride mopeds here without a helmet.",
+      "Mopeds must stay in the rightmost lane ahead.",
+      "Bicycle riders must give way to mopeds."
+    ],
+    "ans": "A",
+    "trap": "moped = xe gắn máy (dung tích nhỏ dưới 50cc).",
+    "confuse": [
+      "P.104",
+      "P.110a"
+    ]
+  },
+  {
+    "code": "P.111b",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe ba bánh loại có động cơ",
+    "en": "No motorized three-wheelers",
+    "freq": 1,
+    "level": 3,
+    "tpl": "P_CIRCLE",
+    "glyph": "trike",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Motorized three-wheeled vehicles can park here.",
+      "Motorized three-wheelers are not permitted to enter.",
+      "Only delivery trikes are allowed in this market.",
+      "Drivers must reduce speed for three-wheeled carts."
+    ],
+    "ans": "B",
+    "trap": "motorized three-wheelers = xe ba bánh có động cơ.",
+    "confuse": [
+      "P.104"
+    ]
+  },
+  {
+    "code": "P.112",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm người đi bộ",
+    "en": "No pedestrians",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "pedestrian",
+    "param": "",
+    "stem": "What does this sign say?",
+    "opts": [
+      "Pedestrians must cross the street at the zebra crossing.",
+      "Drivers must stop and let pedestrians walk first.",
+      "People are not allowed to walk in this area.",
+      "This footpath is designed only for walking."
+    ],
+    "ans": "C",
+    "trap": "No pedestrians = Cấm người đi bộ.",
+    "confuse": [
+      "R.305"
+    ]
+  },
+  {
+    "code": "P.113",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe người kéo, đẩy",
+    "en": "No handcarts",
+    "freq": 1,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "handcart",
+    "param": "",
+    "stem": "What does this road sign prohibit?",
+    "opts": [
+      "Shopping trolleys are provided free near the entrance.",
+      "Pedestrians must push their carts carefully uphill.",
+      "Delivery vans cannot stop along this sidewalk.",
+      "Hand-pulled or hand-pushed carts are forbidden here."
+    ],
+    "ans": "D",
+    "trap": "handcart = xe người kéo, đẩy (xe thô sơ kéo tay).",
+    "confuse": [
+      "P.112",
+      "P.114"
+    ]
+  },
+  {
+    "code": "P.114",
+    "group": "P",
+    "sub": "vehicle",
+    "vi": "Cấm xe súc vật kéo",
+    "en": "No animal-drawn vehicles",
+    "freq": 1,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "animal_cart",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Animal-drawn carts are not allowed on this road.",
+      "Drivers should watch out for wild animals crossing.",
+      "Horses and cows can walk freely along this street.",
+      "Animal food is sold at the farm ahead."
+    ],
+    "ans": "A",
+    "trap": "animal-drawn vehicles = xe súc vật kéo.",
+    "confuse": [
+      "P.113"
+    ]
+  },
+  {
+    "code": "P.115",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế trọng tải toàn bộ xe (VD: 10t)",
+    "en": "Weight limit (e.g., 10 tons)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "text_big",
+    "param": "10t",
+    "stem": "What does this traffic sign tell drivers?",
+    "opts": [
+      "Vehicles must carry at least 10 passengers to cross.",
+      "Vehicles with a total weight over 10 tons cannot pass.",
+      "The bridge ahead can hold up to 10 cars at once.",
+      "Trucks must drive at 10 km/h on this bridge."
+    ],
+    "ans": "B",
+    "trap": "Weight limit 10t = Hạn chế tổng trọng lượng xe không vượt quá 10 tấn.",
+    "confuse": [
+      "P.116",
+      "P.106b"
+    ]
+  },
+  {
+    "code": "P.116",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế tải trọng trên trục xe (VD: 7t)",
+    "en": "Axle weight limit (e.g., 7 tons)",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "axle_weight",
+    "param": "7t",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Only vehicles with 7 wheels can use this road.",
+      "The tunnel ahead is 7 meters high for trucks.",
+      "Vehicles with an axle load exceeding 7 tons are banned.",
+      "Drivers must keep a 7-meter gap between axles."
+    ],
+    "ans": "C",
+    "trap": "axle load / axle weight = tải trọng phân bổ trên 1 trục xe.",
+    "confuse": [
+      "P.115"
+    ]
+  },
+  {
+    "code": "P.117",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế chiều cao (VD: 3.5m)",
+    "en": "Height limit (e.g., 3.5m)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "limit_height",
+    "param": "3.5m",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "The road ahead becomes 3.5 meters wide.",
+      "Vehicles longer than 3.5 meters cannot turn around.",
+      "Cars must stay 3.5 meters away from the barrier.",
+      "Vehicles taller than 3.5 meters are not allowed to pass."
+    ],
+    "ans": "D",
+    "trap": "Height limit (2 mũi tên trên-dưới) = Hạn chế chiều cao xe.",
+    "confuse": [
+      "P.118",
+      "P.119"
+    ]
+  },
+  {
+    "code": "P.118",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế chiều ngang (VD: 2.5m)",
+    "en": "Width limit (e.g., 2.5m)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "limit_width",
+    "param": "2.5m",
+    "stem": "What does this road sign indicate?",
+    "opts": [
+      "Vehicles wider than 2.5 meters cannot enter this road.",
+      "Vehicles higher than 2.5 meters must take another route.",
+      "The sidewalk on each side is 2.5 meters wide.",
+      "Drivers must keep 2.5 meters apart from each other."
+    ],
+    "ans": "A",
+    "trap": "Width limit (2 mũi tên trái-phải) = Hạn chế chiều ngang xe.",
+    "confuse": [
+      "P.117",
+      "P.119"
+    ]
+  },
+  {
+    "code": "P.119",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế chiều dài xe (VD: 10m)",
+    "en": "Length limit (e.g., 10m)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "limit_length",
+    "param": "10m",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "The road ahead is closed for the next 10 meters.",
+      "Vehicles longer than 10 meters are not permitted here.",
+      "Drivers must keep a minimum distance of 10 meters.",
+      "Parking spaces here are 10 meters long."
+    ],
+    "ans": "B",
+    "trap": "Length limit (xe + mũi tên ngang) = Hạn chế chiều dài xe.",
+    "confuse": [
+      "P.118",
+      "P.121"
+    ]
+  },
+  {
+    "code": "P.120",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Hạn chế chiều dài xe kéo moóc (VD: 12m)",
+    "en": "Length limit for towed combinations (e.g., 12m)",
+    "freq": 1,
+    "level": 3,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "limit_trailer_len",
+    "param": "12m",
+    "stem": "What does this traffic sign forbid?",
+    "opts": [
+      "Trailers must drive at 12 km/h in this zone.",
+      "Only trucks carrying 12 tons can pull a trailer.",
+      "Vehicle-and-trailer combinations longer than 12m cannot pass.",
+      "Parking is banned within 12 meters of this sign."
+    ],
+    "ans": "C",
+    "trap": "combination / towed trailer length limit = hạn chế chiều dài ô tô kéo moóc.",
+    "confuse": [
+      "P.119"
+    ]
+  },
+  {
+    "code": "P.121",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Cự ly tối thiểu giữa hai xe (VD: 50m)",
+    "en": "Minimum safe distance between vehicles (e.g., 50m)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "min_dist",
+    "param": "50m",
+    "stem": "What must drivers do when seeing this sign?",
+    "opts": [
+      "Stop completely within 50 meters of this sign.",
+      "Drive at a maximum speed of 50 km/h ahead.",
+      "Turn right after driving 50 meters straight.",
+      "Keep at least 50 meters away from the vehicle in front."
+    ],
+    "ans": "D",
+    "trap": "minimum distance / keep at least 50m = giữ khoảng cách tối thiểu giữa 2 xe.",
+    "confuse": [
+      "P.127"
+    ]
+  },
+  {
+    "code": "P.127",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Tốc độ tối đa cho phép (VD: 50 km/h)",
+    "en": "Maximum speed limit (e.g., 50 km/h)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "text_big",
+    "param": "50",
+    "stem": "What does this sign say?",
+    "opts": [
+      "You must not drive faster than 50 km/h on this road.",
+      "You must drive at least 50 km/h to keep traffic moving.",
+      "The next gas station is 50 kilometers away.",
+      "Only 50 cars are allowed to park in this lot."
+    ],
+    "ans": "A",
+    "trap": "Maximum speed limit = Tốc độ tối đa (must not drive faster than / exceed).",
+    "confuse": [
+      "R.306",
+      "DP.134"
+    ]
+  },
+  {
+    "code": "P.127a",
+    "group": "P",
+    "sub": "limit",
+    "vi": "Tốc độ tối đa cho phép về ban đêm (VD: 60 km/h)",
+    "en": "Nighttime maximum speed limit (e.g., 60 km/h)",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_NIGHT_SPEED",
+    "glyph": "night_speed",
+    "param": "60",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "The road is closed to all cars between 10 PM and 5 AM.",
+      "Drivers must not exceed 60 km/h during nighttime hours.",
+      "Drivers have to speed up to 60 km/h at night.",
+      "Headlights must be turned off after 10 PM."
+    ],
+    "ans": "B",
+    "trap": "Nighttime speed limit (nền đen/ghi giờ đêm) = Giới hạn tốc độ ban đêm.",
+    "confuse": [
+      "P.127"
+    ]
+  },
+  {
+    "code": "P.123a",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm rẽ trái",
+    "en": "No left turn",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "turn_left",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "You must turn left at the next corner.",
+      "You can only turn left if the road is clear.",
+      "Drivers are not allowed to turn left here.",
+      "Left-hand traffic starts from this point."
+    ],
+    "ans": "C",
+    "trap": "No left turn = Cấm rẽ trái (vẫn được đi thẳng, rẽ phải hoặc quay đầu).",
+    "confuse": [
+      "P.123b",
+      "P.124a",
+      "R.301e"
+    ]
+  },
+  {
+    "code": "P.123b",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm rẽ phải",
+    "en": "No right turn",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "turn_right",
+    "param": "",
+    "stem": "What does this traffic sign say?",
+    "opts": [
+      "Drivers should turn right to enter the parking lot.",
+      "Turning right is compulsory at this intersection.",
+      "Only motorbikes can turn right at this junction.",
+      "Turning right is prohibited at this intersection."
+    ],
+    "ans": "D",
+    "trap": "No right turn / Turning right is prohibited = Cấm rẽ phải.",
+    "confuse": [
+      "P.123a",
+      "P.124b",
+      "R.301d"
+    ]
+  },
+  {
+    "code": "P.124a",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm quay đầu xe",
+    "en": "No U-turn",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "uturn_left",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Drivers are forbidden to make a U-turn here.",
+      "Drivers must turn back immediately due to roadworks.",
+      "Turning left is strictly banned at this corner.",
+      "Cars should slow down for a sharp curve ahead."
+    ],
+    "ans": "A",
+    "trap": "No U-turn = Cấm quay đầu xe (vẫn được rẽ trái).",
+    "confuse": [
+      "P.123a",
+      "P.124c"
+    ]
+  },
+  {
+    "code": "P.124b",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm ô tô quay đầu xe",
+    "en": "No U-turn for cars",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "uturn_car",
+    "param": "",
+    "stem": "What does this sign tell road users?",
+    "opts": [
+      "Motorbikes cannot make a U-turn on this road.",
+      "Cars are not allowed to make a U-turn here.",
+      "Cars must make a U-turn before the bridge.",
+      "All vehicles must stop and turn around."
+    ],
+    "ans": "B",
+    "trap": "No U-turn for cars = Cấm xe ô tô quay đầu (xe máy vẫn được phép).",
+    "confuse": [
+      "P.124a",
+      "P.124d"
+    ]
+  },
+  {
+    "code": "P.124c",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm rẽ trái và quay đầu xe",
+    "en": "No left turn and no U-turn",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "no_left_uturn",
+    "param": "",
+    "stem": "What does this sign prohibit?",
+    "opts": [
+      "Drivers cannot go straight or turn right here.",
+      "Only U-turns are permitted at this traffic light.",
+      "Both turning left and making a U-turn are banned.",
+      "Drivers must turn left to avoid a dead end."
+    ],
+    "ans": "C",
+    "trap": "No left turn and no U-turn = Cấm cả rẽ trái lẫn quay đầu xe.",
+    "confuse": [
+      "P.123a",
+      "P.124a"
+    ]
+  },
+  {
+    "code": "P.124d",
+    "group": "P",
+    "sub": "direction",
+    "vi": "Cấm rẽ phải và quay đầu xe",
+    "en": "No right turn and no U-turn",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE",
+    "glyph": "no_right_uturn",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Drivers must turn right or make a U-turn here.",
+      "Turning left is forbidden at this intersection.",
+      "Parking on the right side is prohibited.",
+      "Drivers are not permitted to turn right or make a U-turn."
+    ],
+    "ans": "D",
+    "trap": "No right turn and no U-turn = Cấm cả rẽ phải lẫn quay đầu xe.",
+    "confuse": [
+      "P.123b",
+      "P.124c"
+    ]
+  },
+  {
+    "code": "P.125",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm vượt",
+    "en": "No overtaking / No passing",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "no_overtake",
+    "param": "",
+    "stem": "What does this road sign mean?",
+    "opts": [
+      "Vehicles are not allowed to overtake other vehicles ahead.",
+      "Two cars can drive side by side on this narrow lane.",
+      "Red cars have priority over black cars on this street.",
+      "Drivers should change to the left lane immediately."
+    ],
+    "ans": "A",
+    "trap": "No overtaking / No passing = Cấm vượt xe khác.",
+    "confuse": [
+      "P.126",
+      "DP.133"
+    ]
+  },
+  {
+    "code": "P.126",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm xe ô tô tải vượt",
+    "en": "No overtaking by trucks",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "no_truck_overtake",
+    "param": "",
+    "stem": "What does this sign tell truck drivers?",
+    "opts": [
+      "Cars are forbidden to overtake slow trucks here.",
+      "Trucks are prohibited from overtaking other vehicles.",
+      "Trucks must drive faster than cars in this lane.",
+      "Both cars and trucks are banned from this highway."
+    ],
+    "ans": "B",
+    "trap": "No overtaking by trucks = Cấm ô tô tải vượt (xe con vẫn được vượt).",
+    "confuse": [
+      "P.125"
+    ]
+  },
+  {
+    "code": "P.128",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm sử dụng còi",
+    "en": "No honking / Do not use horn",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_CIRCLE",
+    "glyph": "horn",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Drivers must honk their horn before turning.",
+      "Musical instruments are not allowed in this building.",
+      "Drivers are forbidden to use their horns in this area.",
+      "Loudspeakers must be turned on for announcements."
+    ],
+    "ans": "C",
+    "trap": "No honking / Do not sound horn = Cấm bóp còi (thường gần bệnh viện, trường học).",
+    "confuse": []
+  },
+  {
+    "code": "P.129",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Kiểm tra (Trạm kiểm soát)",
+    "en": "Customs / Checkpoint — Stop for inspection",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "checkpoint",
+    "param": "STOP",
+    "stem": "What must drivers do when they see this sign?",
+    "opts": [
+      "Speed up to pass the checkpoint quickly.",
+      "Turn around and use a different highway.",
+      "Sound the horn to signal the officers.",
+      "Stop at the checkpoint for inspection before continuing."
+    ],
+    "ans": "D",
+    "trap": "Checkpoint / inspection = Trạm kiểm tra bắt buộc dừng lại.",
+    "confuse": [
+      "R.122"
+    ]
+  },
+  {
+    "code": "P.130",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm dừng xe và đỗ xe",
+    "en": "No stopping and no parking",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_STOP_PARK",
+    "glyph": "cross",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Vehicles are neither allowed to stop nor to park here.",
+      "Drivers can park here for up to 15 minutes.",
+      "Only taxis are allowed to stop and drop off passengers.",
+      "Crossroads ahead; drivers must yield to traffic."
+    ],
+    "ans": "A",
+    "trap": "Gạch chéo X (P.130) = No stopping and no parking (Cấm cả dừng lẫn đỗ).",
+    "confuse": [
+      "P.131a",
+      "P.131b"
+    ]
+  },
+  {
+    "code": "P.131a",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm đỗ xe",
+    "en": "No parking",
+    "freq": 3,
+    "level": 1,
+    "tpl": "P_STOP_PARK",
+    "glyph": "slash",
+    "param": "",
+    "stem": "What does this traffic sign say?",
+    "opts": [
+      "You cannot stop your car here even for one second.",
+      "Parking is prohibited, though brief stopping is allowed.",
+      "Free public parking is available on this side.",
+      "Only motorbikes can park along this pavement."
+    ],
+    "ans": "B",
+    "trap": "1 gạch chéo (P.131a) = No parking (Cấm đỗ xe, vẫn được dừng ngắn).",
+    "confuse": [
+      "P.130",
+      "P.131b",
+      "P.131c"
+    ]
+  },
+  {
+    "code": "P.131b",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm đỗ xe ngày lẻ",
+    "en": "No parking on odd-numbered days",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_STOP_PARK",
+    "glyph": "slash_odd",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "You can park here for only one hour a day.",
+      "Parking is banned every day of the week.",
+      "Parking is not permitted on odd-numbered days of the month.",
+      "Only one vehicle is allowed to park in this space."
+    ],
+    "ans": "C",
+    "trap": "1 vạch trắng dọc = ngày lẻ (odd-numbered days: 1, 3, 5...).",
+    "confuse": [
+      "P.131a",
+      "P.131c"
+    ]
+  },
+  {
+    "code": "P.131c",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Cấm đỗ xe ngày chẵn",
+    "en": "No parking on even-numbered days",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_STOP_PARK",
+    "glyph": "slash_even",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "You may park two cars side by side here.",
+      "Parking is allowed only for two hours.",
+      "Parking is forbidden on odd-numbered days.",
+      "Vehicles must not park here on even-numbered days."
+    ],
+    "ans": "D",
+    "trap": "2 vạch trắng dọc = ngày chẵn (even-numbered days: 2, 4, 6...).",
+    "confuse": [
+      "P.131a",
+      "P.131b"
+    ]
+  },
+  {
+    "code": "P.132",
+    "group": "P",
+    "sub": "stop_park",
+    "vi": "Nhường đường cho xe cơ giới đi ngược chiều qua đường hẹp",
+    "en": "Give way to oncoming vehicles",
+    "freq": 2,
+    "level": 3,
+    "tpl": "P_CIRCLE_NO_SLASH",
+    "glyph": "yield_narrow",
+    "param": "",
+    "stem": "What must you do at this narrow bridge/road?",
+    "opts": [
+      "Give way to oncoming motor vehicles before entering.",
+      "Drive through first because you have priority.",
+      "Stop and turn back because the road is blocked.",
+      "Overtake slow vehicles quickly before the bridge."
+    ],
+    "ans": "A",
+    "trap": "Mũi tên đỏ hướng đi của mình = nhường đường (give way to oncoming vehicles).",
+    "confuse": []
+  },
+  {
+    "code": "DP.133",
+    "group": "P",
+    "sub": "end",
+    "vi": "Hết cấm vượt",
+    "en": "End of no-overtaking zone",
+    "freq": 2,
+    "level": 2,
+    "tpl": "P_END",
+    "glyph": "end_overtake",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Drivers must stop overtaking immediately.",
+      "Overtaking is now permitted again if it is safe.",
+      "Trucks are still banned from entering this lane.",
+      "The speed limit drops to 30 km/h ahead."
+    ],
+    "ans": "B",
+    "trap": "Biển tròn trắng gạch đen chéo (DP) = Hết lệnh cấm vượt (End of no-overtaking).",
+    "confuse": [
+      "P.125",
+      "DP.135"
+    ]
+  },
+  {
+    "code": "DP.134",
+    "group": "P",
+    "sub": "end",
+    "vi": "Hết hạn chế tốc độ tối đa (VD: 50)",
+    "en": "End of maximum speed limit (e.g., 50)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_END",
+    "glyph": "end_speed",
+    "param": "50",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "You must not drive faster than 50 km/h from here.",
+      "The minimum speed limit of 50 km/h begins here.",
+      "The previous 50 km/h maximum speed limit has ended.",
+      "Drivers must stop after 50 meters."
+    ],
+    "ans": "C",
+    "trap": "End of speed limit = Hết giới hạn tốc độ tối đa 50 km/h.",
+    "confuse": [
+      "P.127",
+      "DP.135"
+    ]
+  },
+  {
+    "code": "DP.135",
+    "group": "P",
+    "sub": "end",
+    "vi": "Hết tất cả các lệnh cấm",
+    "en": "End of all prohibitions",
+    "freq": 3,
+    "level": 2,
+    "tpl": "P_END",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What does this traffic sign tell drivers?",
+    "opts": [
+      "All vehicles are banned from going any further.",
+      "Parking and stopping are strictly forbidden ahead.",
+      "Drivers must prepare for a dangerous road ahead.",
+      "All previous speed and prohibition restrictions end here."
+    ],
+    "ans": "D",
+    "trap": "Biển trắng có gạch đen chéo trống = Hết tất cả các lệnh cấm trước đó.",
+    "confuse": [
+      "P.101",
+      "DP.133",
+      "DP.134"
+    ]
+  }
+]

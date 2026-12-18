@@ -1,0 +1,628 @@
+[
+  {
+    "code": "I.401",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Bắt đầu đường ưu tiên",
+    "en": "Priority road begins",
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_DIAMOND",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What does this yellow diamond sign tell drivers?",
+    "opts": [
+      "You are entering a priority road where you have the right of way.",
+      "You must stop and give way to traffic from all side streets.",
+      "Only yellow taxis are allowed to drive on this road.",
+      "The road ahead is closed for emergency repairs."
+    ],
+    "ans": "A",
+    "trap": "Hình THOI VÀNG viền trắng = Bắt đầu đường ưu tiên (Priority road).",
+    "confuse": [
+      "I.402",
+      "W.208"
+    ]
+  },
+  {
+    "code": "I.402",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Hết đoạn đường ưu tiên",
+    "en": "End of priority road",
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_DIAMOND_END",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "A new priority highway starts right ahead.",
+      "Your priority on this road ends here; be ready to yield.",
+      "Parking is strictly banned on both sides.",
+      "Overtaking is permitted again from this point."
+    ],
+    "ans": "B",
+    "trap": "Hình thoi vàng có gạch ĐEN chéo = Hết đoạn đường ưu tiên.",
+    "confuse": [
+      "I.401"
+    ]
+  },
+  {
+    "code": "I.405a",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Đường cụt (rẽ phải)",
+    "en": "Dead end on the right (No through road)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_dead_right",
+    "param": "",
+    "stem": "What does this rectangular blue sign mean?",
+    "opts": [
+      "Drivers must turn right to reach the expressway.",
+      "Turning right is strictly prohibited at this junction.",
+      "The side road on the right is a dead end with no exit.",
+      "A hospital parking lot is located on the right."
+    ],
+    "ans": "C",
+    "trap": "Vạch ĐỎ chặn ngang đầu nhánh = Đường cụt (Dead end / No through road).",
+    "confuse": [
+      "I.405b",
+      "P.123b"
+    ]
+  },
+  {
+    "code": "I.405b",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Đường cụt phía trước",
+    "en": "Dead end ahead (No through road)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_dead_up",
+    "param": "",
+    "stem": "What does this sign inform drivers?",
+    "opts": [
+      "There is a T-junction ahead leading to two main roads.",
+      "Drivers must go straight ahead without turning.",
+      "A bus station is situated at the end of this street.",
+      "This road has no outlet ahead; you cannot drive through."
+    ],
+    "ans": "D",
+    "trap": "Hình chữ T đầu vạch ĐỎ = Đường cụt phía trước (Dead end / Cul-de-sac).",
+    "confuse": [
+      "I.405a",
+      "W.205d"
+    ]
+  },
+  {
+    "code": "I.406",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Được ưu tiên qua đường hẹp",
+    "en": "Priority over oncoming vehicles",
+    "freq": 2,
+    "level": 3,
+    "tpl": "I_RECT",
+    "glyph": "i_prio_narrow",
+    "param": "",
+    "stem": "What does this sign mean at a narrow bridge or road?",
+    "opts": [
+      "You have priority over oncoming vehicles through the narrow section.",
+      "You must give way to oncoming vehicles before entering.",
+      "Two-way traffic is prohibited on this bridge.",
+      "Only red cars may pass through this narrow lane."
+    ],
+    "ans": "A",
+    "trap": "Biển vuông XANH, mũi tên TRẮNG hướng mình đi = Được ưu tiên qua đường hẹp (ngược với P.132).",
+    "confuse": [
+      "P.132"
+    ]
+  },
+  {
+    "code": "I.407a",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Đường một chiều",
+    "en": "One-way street",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_one_way",
+    "param": "",
+    "stem": "What does this square blue sign indicate?",
+    "opts": [
+      "Vehicles must go straight and cannot change lanes.",
+      "This is a one-way street; traffic flows in one direction only.",
+      "There is a steep upward hill directly ahead.",
+      "Only emergency vehicles may enter this road."
+    ],
+    "ans": "B",
+    "trap": "Biển VUÔNG xanh mũi tên thẳng = Đường một chiều (One-way street), khác R.301a tròn xanh.",
+    "confuse": [
+      "R.301a",
+      "P.102"
+    ]
+  },
+  {
+    "code": "I.408",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Nơi đỗ xe",
+    "en": "Parking area / Car park",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_parking",
+    "param": "P",
+    "stem": "What does this blue sign with the letter P mean?",
+    "opts": [
+      "Parking is strictly prohibited along this street.",
+      "Only police vehicles are permitted to stop here.",
+      "This area is designated for vehicle parking.",
+      "Pedestrians must cross the street at this point."
+    ],
+    "ans": "C",
+    "trap": "Chữ P trắng trên nền xanh = Parking area (Nơi được phép đỗ xe).",
+    "confuse": [
+      "P.131a",
+      "P.130"
+    ]
+  },
+  {
+    "code": "I.409",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Chỗ quay xe",
+    "en": "U-turn permitted here",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_uturn",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "Making a U-turn is strictly forbidden at this location.",
+      "Drivers must turn left at the next intersection.",
+      "A sharp winding curve starts right ahead.",
+      "Drivers are allowed to make a U-turn at this spot."
+    ],
+    "ans": "D",
+    "trap": "Mũi tên quay đầu trên nền XANH = Nơi được phép quay đầu xe (ngược P.124a).",
+    "confuse": [
+      "P.124a"
+    ]
+  },
+  {
+    "code": "I.423a",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Đường người đi bộ sang ngang",
+    "en": "Pedestrian crossing (Zebra crossing here)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_crosswalk",
+    "param": "",
+    "stem": "What does this blue square sign show?",
+    "opts": [
+      "The exact location of a pedestrian crossing; drivers must yield.",
+      "Pedestrians are not allowed to walk across this street.",
+      "A school playground is located 500 meters away.",
+      "Only runners may use this white-striped lane."
+    ],
+    "ans": "A",
+    "trap": "Biển vuông XANH có tam giác trắng = Vị trí vạch người đi bộ sang ngang ngay tại đây.",
+    "confuse": [
+      "W.224",
+      "R.305"
+    ]
+  },
+  {
+    "code": "I.424a",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Cầu vượt qua đường cho người đi bộ",
+    "en": "Pedestrian footbridge / Overpass",
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i_footbridge",
+    "param": "",
+    "stem": "What facility does this sign point to?",
+    "opts": [
+      "An underground subway station for commuters.",
+      "An overhead footbridge for pedestrians to cross safely.",
+      "A staircase leading up to a parking garage.",
+      "A cycling bridge for bicycles only."
+    ],
+    "ans": "B",
+    "trap": "Người đi LÊN cầu thang = Cầu vượt đi bộ (Footbridge / Overpass).",
+    "confuse": [
+      "I.424c"
+    ]
+  },
+  {
+    "code": "I.424c",
+    "group": "I",
+    "sub": "priority_way",
+    "vi": "Hầm chui qua đường cho người đi bộ",
+    "en": "Pedestrian underpass / Subway",
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i_underpass_ped",
+    "param": "",
+    "stem": "What does this blue sign indicate?",
+    "opts": [
+      "A pedestrian bridge above the highway.",
+      "A steep downhill slope for motorbikes.",
+      "An underground pedestrian underpass for crossing the street.",
+      "An emergency exit leading to the rooftop."
+    ],
+    "ans": "C",
+    "trap": "Người đi XUỐNG cầu thang = Hầm chui đi bộ (Pedestrian underpass).",
+    "confuse": [
+      "I.424a"
+    ]
+  },
+  {
+    "code": "I.425",
+    "group": "I",
+    "sub": "services",
+    "vi": "Bệnh viện",
+    "en": "Hospital",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_hospital",
+    "param": "",
+    "stem": "What facility is nearby when you see this sign?",
+    "opts": [
+      "A five-star hotel with free breakfast.",
+      "A highway rest stop with sleeping beds.",
+      "A pharmacy selling only herbal medicine.",
+      "A hospital is located nearby; drive quietly and do not honk."
+    ],
+    "ans": "D",
+    "trap": "Chữ H + giường bệnh + chữ thập đỏ = Hospital (Bệnh viện).",
+    "confuse": [
+      "I.426"
+    ]
+  },
+  {
+    "code": "I.426",
+    "group": "I",
+    "sub": "services",
+    "vi": "Trạm cấp cứu (Y tế)",
+    "en": "First-aid station / Medical aid",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_firstaid",
+    "param": "",
+    "stem": "What does this sign with a red cross indicate?",
+    "opts": [
+      "A first-aid or emergency medical station is nearby.",
+      "A four-way crossroads is coming up ahead.",
+      "A church or historic monument is located here.",
+      "Emergency vehicles are prohibited from entering."
+    ],
+    "ans": "A",
+    "trap": "Chữ thập ĐỎ trên nền trắng khung xanh = First-aid station (Trạm cấp cứu).",
+    "confuse": [
+      "I.425",
+      "W.205a"
+    ]
+  },
+  {
+    "code": "I.427a",
+    "group": "I",
+    "sub": "services",
+    "vi": "Trạm sửa chữa xe",
+    "en": "Vehicle repair / Mechanic workshop",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_repair",
+    "param": "",
+    "stem": "What service is indicated by this wrench sign?",
+    "opts": [
+      "Road construction workers are repairing the bridge.",
+      "A vehicle repair garage or mechanic station is ahead.",
+      "Drivers must tighten their seatbelts immediately.",
+      "A hardware store selling garden tools is open."
+    ],
+    "ans": "B",
+    "trap": "Hình CỜ-LÊ = Trạm sửa chữa xe (Repair garage / Breakdown service).",
+    "confuse": [
+      "W.227"
+    ]
+  },
+  {
+    "code": "I.428",
+    "group": "I",
+    "sub": "services",
+    "vi": "Cửa hàng xăng dầu",
+    "en": "Petrol station / Gas station",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_fuel",
+    "param": "",
+    "stem": "What does this traffic sign tell drivers?",
+    "opts": [
+      "Electric vehicles cannot enter this street.",
+      "Parking is charged by the hour at a meter.",
+      "A petrol or gas station is available ahead.",
+      "Flammable liquids are banned on this highway."
+    ],
+    "ans": "C",
+    "trap": "Hình TRỤ BƠM XĂNG = Petrol / Gas station (Trạm xăng dầu).",
+    "confuse": []
+  },
+  {
+    "code": "I.429",
+    "group": "I",
+    "sub": "services",
+    "vi": "Nơi rửa xe",
+    "en": "Car wash",
+    "freq": 1,
+    "level": 2,
+    "tpl": "I_RECT",
+    "glyph": "i_carwash",
+    "param": "",
+    "stem": "What service does this sign show?",
+    "opts": [
+      "Heavy rain and flooding are expected ahead.",
+      "The road ahead is slippery when wet.",
+      "Fire trucks are spraying water near this street.",
+      "A car wash facility is available nearby."
+    ],
+    "ans": "D",
+    "trap": "Ô tô dưới vòi phun nước = Car wash (Nơi rửa xe).",
+    "confuse": [
+      "W.216a"
+    ]
+  },
+  {
+    "code": "I.430",
+    "group": "I",
+    "sub": "services",
+    "vi": "Điện thoại công cộng / Khẩn cấp",
+    "en": "Public / Emergency telephone",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_phone",
+    "param": "",
+    "stem": "What does this sign inform road users?",
+    "opts": [
+      "A public or emergency telephone is available here.",
+      "Using mobile phones is strictly banned in this building.",
+      "A smartphone repair shop is located ahead.",
+      "Drivers must call the police before entering."
+    ],
+    "ans": "A",
+    "trap": "Ống nghe điện thoại trên nền xanh = Điện thoại công cộng/khẩn cấp (ngược PUB cấm điện thoại).",
+    "confuse": [
+      "PUB.02"
+    ]
+  },
+  {
+    "code": "I.431",
+    "group": "I",
+    "sub": "services",
+    "vi": "Trạm dừng nghỉ / Nhà hàng ăn uống",
+    "en": "Restaurant / Refreshments ahead",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_food",
+    "param": "",
+    "stem": "What service is indicated by the knife-and-fork sign?",
+    "opts": [
+      "Eating and drinking are forbidden in this area.",
+      "A restaurant or dining area is available ahead.",
+      "A supermarket selling kitchenware is nearby.",
+      "Drivers must not throw food waste out the window."
+    ],
+    "ans": "B",
+    "trap": "Dao và nĩa trên khung xanh = Restaurant / Food service (Nhà hàng ăn uống).",
+    "confuse": [
+      "PUB.03"
+    ]
+  },
+  {
+    "code": "I.432",
+    "group": "I",
+    "sub": "services",
+    "vi": "Khách sạn / Nhà nghỉ",
+    "en": "Hotel / Lodging",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_hotel",
+    "param": "",
+    "stem": "What does this bed symbol sign mean?",
+    "opts": [
+      "A hospital emergency ward is right ahead.",
+      "Drivers are not allowed to sleep in their cars.",
+      "A hotel or overnight accommodation is available nearby.",
+      "A furniture store is located at the next exit."
+    ],
+    "ans": "C",
+    "trap": "Hình CHIẾC GIƯỜNG (không có chữ thập đỏ) = Hotel / Accommodation (Khách sạn).",
+    "confuse": [
+      "I.425"
+    ]
+  },
+  {
+    "code": "I.434a",
+    "group": "I",
+    "sub": "services",
+    "vi": "Bến xe buýt",
+    "en": "Bus stop",
+    "freq": 3,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_busstop",
+    "param": "",
+    "stem": "What does this sign mark?",
+    "opts": [
+      "Buses are prohibited from entering this street.",
+      "A dedicated bus lane along the entire highway.",
+      "A bus repair garage for city coaches.",
+      "A bus stop where passengers can get on and off."
+    ],
+    "ans": "D",
+    "trap": "Khung xanh + ô trắng hình xe buýt = Bus stop (Điểm dừng / bến xe buýt).",
+    "confuse": [
+      "R.412a",
+      "P.107a"
+    ]
+  },
+  {
+    "code": "I.443",
+    "group": "I",
+    "sub": "services",
+    "vi": "Nhà vệ sinh công cộng",
+    "en": "Public restrooms / Toilets",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_RECT",
+    "glyph": "i_wc",
+    "param": "",
+    "stem": "What facility does this sign indicate?",
+    "opts": [
+      "Public restrooms / toilets are located here.",
+      "A pedestrian crossing for men and women.",
+      "A clothing shop for adults is open ahead.",
+      "Only two people may walk side by side here."
+    ],
+    "ans": "A",
+    "trap": "WC / Nam-Nữ trên nền xanh = Public restrooms (Nhà vệ sinh công cộng).",
+    "confuse": []
+  },
+  {
+    "code": "IE.452",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "Bắt đầu đường cao tốc (I.437 / IE.452)",
+    "en": "Expressway / Motorway begins",
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i_expressway",
+    "param": "",
+    "stem": "What does this green sign tell drivers?",
+    "opts": [
+      "You are leaving the expressway and entering a town.",
+      "You are entering an expressway; motorbikes and pedestrians are banned.",
+      "Only buses and bicycles are allowed on this bridge.",
+      "You must stop immediately to pay a parking fee."
+    ],
+    "ans": "B",
+    "trap": "Biển XANH LÁ hình 2 làn cầu vượt = Bắt đầu đường cao tốc (Expressway begins).",
+    "confuse": [
+      "IE.453"
+    ]
+  },
+  {
+    "code": "IE.453",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "Hết đường cao tốc (I.438 / IE.453)",
+    "en": "End of expressway / motorway",
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_GREEN_END",
+    "glyph": "i_expressway",
+    "param": "",
+    "stem": "What does this sign with a red diagonal stripe mean?",
+    "opts": [
+      "The expressway is closed for construction today.",
+      "Drivers must increase their speed to 120 km/h.",
+      "The expressway ends here; reduce speed for normal roads.",
+      "Cars are forbidden to overtake on the bridge."
+    ],
+    "ans": "C",
+    "trap": "Biển cao tốc XANH LÁ có gạch ĐỎ chéo = Hết đường cao tốc.",
+    "confuse": [
+      "IE.452"
+    ]
+  },
+  {
+    "code": "IE.459",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "Trạm thu phí không dừng (ETC)",
+    "en": "Electronic toll collection (ETC) lane",
+    "freq": 2,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i_etc",
+    "param": "ETC",
+    "stem": "What does this expressway sign indicate?",
+    "opts": [
+      "This expressway is completely free of charge.",
+      "Drivers must stop and pay cash to a toll collector.",
+      "Only electric vehicles may enter this lane.",
+      "An electronic toll collection lane for vehicles with ETC tags."
+    ],
+    "ans": "D",
+    "trap": "ETC = Electronic Toll Collection (Làn thu phí tự động không dừng).",
+    "confuse": []
+  },
+  {
+    "code": "IE.463",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "Làn dừng xe khẩn cấp",
+    "en": "Emergency stopping lane / Lay-by",
+    "freq": 3,
+    "level": 2,
+    "tpl": "I_GREEN",
+    "glyph": "i_sos",
+    "param": "SOS",
+    "stem": "When may drivers use the lane marked by this sign?",
+    "opts": [
+      "Only in an emergency or vehicle breakdown, not for normal driving.",
+      "Whenever they want to overtake slower cars quickly.",
+      "To park overnight and rest during long journeys.",
+      "To let motorbikes travel faster on the expressway."
+    ],
+    "ans": "A",
+    "trap": "SOS / Emergency lane = Làn dừng xe khẩn cấp (chỉ dùng khi xe gặp sự cố).",
+    "confuse": [
+      "I.408"
+    ]
+  },
+  {
+    "code": "IE.465",
+    "group": "I",
+    "sub": "expressway",
+    "vi": "Lối ra đường cao tốc (EXIT)",
+    "en": "Expressway exit ahead",
+    "freq": 2,
+    "level": 1,
+    "tpl": "I_GREEN",
+    "glyph": "i_exit_hwy",
+    "param": "EXIT",
+    "stem": "What does this green arrow sign show?",
+    "opts": [
+      "The entrance to a high-speed expressway.",
+      "An exit ramp leading off the expressway to the right.",
+      "A mandatory right turn for all expressway traffic.",
+      "A U-turn lane across the expressway median."
+    ],
+    "ans": "B",
+    "trap": "EXIT + mũi tên chéo lên = Lối ra khỏi đường cao tốc.",
+    "confuse": [
+      "IE.452"
+    ]
+  }
+]

@@ -107,3 +107,23 @@
 .dist-track { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
 .dist-fill { height: 100%; background: var(--primary); }
 .dist-fill.warn { background: #f59e0b; }
+
+/* v2.0: QCVN 41:2024 Smart Library */
+.qcvn-group-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.qcvn-gpill {
+  border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.qcvn-gpill.active { background: var(--gp-col, var(--primary)); border-color: var(--gp-col, var(--primary)); color: #fff; }
+.qcvn-gpill.disabled { background: #f1f5f9; color: #94a3b8; border-style: dashed; cursor: not-allowed; }
+.qcvn-export-bar {
+  background: #f0f9ff; border: 1px solid #7dd3fc; border-radius: 8px; padding: 9px 11px;
+}
+.qcvn-svg-wrap {
+  width: 92px; min-width: 92px; height: 92px; border: 1px solid var(--border);
+  border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 3px;
+}
+.qcvn-svg-wrap svg { width: 100%; height: 100%; display: block; }
+.qcvn-en { font-size: 13.5px; font-weight: 800; color: #1e3a8a; line-height: 1.28; }
+.qcvn-vi { font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 2px; }
+.qcvn-picked { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #f8fbff; }

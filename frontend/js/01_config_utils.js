@@ -5,8 +5,8 @@
 const APP_CONFIG = {
   APP_ID: 'eng-exam-studio',
   APP_NAME: 'ENG-EXAM STUDIO',
-  VERSION: '1.4.1',
-  BUILD_LABEL: 'v1.4.1 (Hotfix Boot TDZ 07b -> AppShell + Failsafe Boot Guard)',
+  VERSION: '2.2.0',
+  BUILD_LABEL: 'v2.2.0 FINAL (Tron bo 194 Bien bao QCVN 41:2024 6 Nhom + Xuat DOCX Trac nghiem & Bang Tra Cuu Song Ngu)',
   PAGE_SIZE: 30,
   STORAGE_KEY: 'ees_local_cfg_v1'
 };

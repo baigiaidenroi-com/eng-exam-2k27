@@ -3,7 +3,7 @@
  */
 
 const UiSigns = (function () {
-  const flt = { q: '', cat: 'ALL', level: 'ALL', state: 'ALL', type: 'ALL', page: 1 };
+  const flt = { q: '', cat: 'ALL', level: 'ALL', state: 'ALL', type: 'ALL', page: 1, mode: 'qcvn' };
   let qaIdx = 0;
 
   function parseMeta(str) {
@@ -95,9 +95,21 @@ const UiSigns = (function () {
     hydrateImages(main);
   }
 
+  function renderModeBar(myTotal) {
+    return `
+      <div class="toolbar" style="margin-bottom:10px">
+        <button type="button" class="btn ${flt.mode === 'qcvn' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="qcvn">&#x1F4DA; Thu vien Bien bao QCVN 41:2024 (San dung ngay)</button>
+        <button type="button" class="btn ${flt.mode === 'mine' ? 'btn-primary' : ''}" data-act="sign_switch_mode" data-val="mine">&#x1F4C2; Kho Suu tam &amp; De cua toi (${myTotal})</button>
+      </div>`;
+  }
+
   function render(main, appState) {
     const data = appState.data;
     if (appState.qaMode === 'signs') { renderQaStage(main, data); return; }
+    if (flt.mode === 'qcvn' && window.UiQcvnLib) {
+      main.innerHTML = renderModeBar(data.signQuestions.length) + UiQcvnLib.renderHtml();
+      return;
+    }
     const total = data.signQuestions.length;
     const verified = data.signQuestions.filter((q) => q.Verify_State === 'VERIFIED').length;
     const conflicts = data.signQuestions.filter((q) => q.Verify_State === 'CONFLICT').length;
@@ -112,7 +124,7 @@ const UiSigns = (function () {
     const aMap = PerfCache.getAssetMap(data);
     const variantsCount = PerfCache.getSignVariantsCount(data);
 
-    main.innerHTML = `
+    main.innerHTML = renderModeBar(total) + `
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Tong cau Bien bao</div><div class="kpi-val">${total}</div><div class="kpi-sub">${data.signAssets.length} tai nguyen goc</div></div>
         <div class="kpi-card"><div class="kpi-label">Da duyet (San in)</div><div class="kpi-val" style="color:var(--ok)">${verified}</div><div class="kpi-sub">Dat chuan kiem dinh</div></div>
@@ -233,6 +245,7 @@ const UiSigns = (function () {
       sign_flt_state: (el) => { flt.state = el.value; flt.page = 1; AppShell.renderCurrentRoute(); }
     },
     act: {
+      sign_switch_mode: (el) => { flt.mode = el.getAttribute('data-val') || 'qcvn'; AppShell.renderCurrentRoute(); },
       sign_quick_verify: (el) => quickVerify(el.getAttribute('data-id')),
       sign_delete: (el) => removeQuestion(el.getAttribute('data-id')),
       sign_page_prev: () => { if (flt.page > 1) { flt.page--; AppShell.renderCurrentRoute(); } },
@@ -245,7 +258,7 @@ const UiSigns = (function () {
   });
 
   return {
-    setFilter: (patch) => { Object.assign(flt, { page: 1 }, patch || {}); },
+    setFilter: (patch) => { Object.assign(flt, { page: 1, mode: 'mine' }, patch || {}); },
     handleKey: (ev) => {
       if (AppShell.state.qaMode !== 'signs' || AppShell.state.modalOpen) return;
       const drafts = AppShell.state.data.signQuestions.filter((q) => q.Verify_State !== 'VERIFIED');

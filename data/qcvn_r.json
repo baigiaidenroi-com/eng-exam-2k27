@@ -1,0 +1,664 @@
+[
+  {
+    "code": "R.122",
+    "group": "R",
+    "sub": "priority_stop",
+    "vi": "Dừng lại (STOP)",
+    "en": "Stop and give way",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_STOP",
+    "glyph": "stop_text",
+    "param": "STOP",
+    "stem": "What must all drivers do at this sign?",
+    "opts": [
+      "Come to a complete stop and check for traffic before proceeding.",
+      "Slow down slightly without stopping if the road looks empty.",
+      "Honk the horn twice and drive straight through quickly.",
+      "Park the vehicle immediately on the right side."
+    ],
+    "ans": "A",
+    "trap": "STOP (Bát giác đỏ) = Bắt buộc dừng lại hoàn toàn trước vạch dừng.",
+    "confuse": [
+      "P.129"
+    ]
+  },
+  {
+    "code": "R.303",
+    "group": "R",
+    "sub": "priority_stop",
+    "vi": "Nơi giao nhau chạy theo vòng xuyến",
+    "en": "Roundabout ahead — follow rotary direction",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "roundabout",
+    "param": "",
+    "stem": "What does this mandatory sign mean?",
+    "opts": [
+      "Drivers must make a U-turn at the next junction.",
+      "Vehicles must travel counterclockwise around the roundabout.",
+      "Recycling bins are located around this corner.",
+      "Cars are not allowed to enter the traffic circle."
+    ],
+    "ans": "B",
+    "trap": "Roundabout / traffic circle = Đi theo vòng xuyến (ngược chiều kim đồng hồ).",
+    "confuse": []
+  },
+  {
+    "code": "R.306",
+    "group": "R",
+    "sub": "priority_stop",
+    "vi": "Tốc độ tối thiểu cho phép (VD: 60 km/h)",
+    "en": "Minimum speed limit (e.g., 60 km/h)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "text_white",
+    "param": "60",
+    "stem": "What does this blue sign require drivers to do?",
+    "opts": [
+      "Do not drive faster than 60 km/h on this road.",
+      "Exit the highway after driving 60 kilometers.",
+      "Drive at a speed of at least 60 km/h under normal conditions.",
+      "Keep a 60-meter distance from the car ahead."
+    ],
+    "ans": "C",
+    "trap": "Biển tròn XANH số trắng = Tốc độ TỐI THIỂU (at least / minimum speed).",
+    "confuse": [
+      "P.127",
+      "R.307"
+    ]
+  },
+  {
+    "code": "R.307",
+    "group": "R",
+    "sub": "priority_stop",
+    "vi": "Hết hạn chế tốc độ tối thiểu (VD: 60)",
+    "en": "End of minimum speed limit (e.g., 60)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE_END",
+    "glyph": "text_white",
+    "param": "60",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "The maximum speed limit is now 60 km/h.",
+      "Cars must maintain a speed above 60 km/h.",
+      "Road repairs start 60 meters ahead.",
+      "You are no longer required to drive at least 60 km/h."
+    ],
+    "ans": "D",
+    "trap": "Biển xanh có gạch đỏ chéo = Hết hạn chế tốc độ tối thiểu.",
+    "confuse": [
+      "R.306",
+      "DP.134"
+    ]
+  },
+  {
+    "code": "R.301a",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được đi thẳng",
+    "en": "Go straight ahead only",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_up",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "Vehicles must go straight ahead only; no turning is allowed.",
+      "Drivers can turn left or right at the next junction.",
+      "This is a dead-end street; turn back now.",
+      "Pedestrians must walk straight across the bridge."
+    ],
+    "ans": "A",
+    "trap": "Go straight ahead only = Chỉ được đi thẳng (không được rẽ).",
+    "confuse": [
+      "R.301d",
+      "R.301e"
+    ]
+  },
+  {
+    "code": "R.301b",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được rẽ phải (đặt sau ngã ba/tư)",
+    "en": "Turn right only",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_right",
+    "param": "",
+    "stem": "What does this blue sign mean?",
+    "opts": [
+      "Turning right is strictly prohibited here.",
+      "Drivers are required to turn right only.",
+      "Cars should park on the right side of the road.",
+      "You may go straight or turn left freely."
+    ],
+    "ans": "B",
+    "trap": "Turn right only = Bắt buộc rẽ phải.",
+    "confuse": [
+      "P.123b",
+      "R.301c",
+      "R.301d"
+    ]
+  },
+  {
+    "code": "R.301c",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được rẽ trái (đặt sau ngã ba/tư)",
+    "en": "Turn left only",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_left",
+    "param": "",
+    "stem": "What does this traffic sign instruct?",
+    "opts": [
+      "Left turns are banned at this intersection.",
+      "Only buses can use the left lane.",
+      "All vehicles must turn left only.",
+      "Drivers must keep to the right side."
+    ],
+    "ans": "C",
+    "trap": "Turn left only = Bắt buộc rẽ trái.",
+    "confuse": [
+      "P.123a",
+      "R.301b",
+      "R.301e"
+    ]
+  },
+  {
+    "code": "R.301d",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được rẽ phải (đặt trước ngã ba/tư)",
+    "en": "Turn right ahead only",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_turn_right",
+    "param": "",
+    "stem": "What must drivers do at the intersection ahead?",
+    "opts": [
+      "Drive straight through the intersection.",
+      "Avoid turning right because the road is closed.",
+      "Make a U-turn before reaching the traffic light.",
+      "Turn right at the intersection ahead."
+    ],
+    "ans": "D",
+    "trap": "Turn right ahead only = Chỉ được rẽ phải ở giao lộ phía trước.",
+    "confuse": [
+      "R.301b",
+      "P.123b"
+    ]
+  },
+  {
+    "code": "R.301e",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được rẽ trái (đặt trước ngã ba/tư)",
+    "en": "Turn left ahead only",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_turn_left",
+    "param": "",
+    "stem": "What does this sign require?",
+    "opts": [
+      "Drivers must turn left at the junction ahead.",
+      "Drivers must not turn left at the next corner.",
+      "Only bicycles can turn left ahead.",
+      "Vehicles should overtake on the left."
+    ],
+    "ans": "A",
+    "trap": "Turn left ahead only = Chỉ được rẽ trái ở giao lộ phía trước.",
+    "confuse": [
+      "R.301c",
+      "P.123a"
+    ]
+  },
+  {
+    "code": "R.301f",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được đi thẳng và rẽ phải",
+    "en": "Go straight or turn right only",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_up_right",
+    "param": "",
+    "stem": "Which directions are permitted by this sign?",
+    "opts": [
+      "Drivers can only turn left or make a U-turn.",
+      "Vehicles may only go straight ahead or turn right.",
+      "Drivers must stop and yield to traffic from the right.",
+      "Only trucks can go straight; cars must turn right."
+    ],
+    "ans": "B",
+    "trap": "Go straight or turn right only = Chỉ được đi thẳng hoặc rẽ phải (cấm rẽ trái).",
+    "confuse": [
+      "R.301g",
+      "R.301h"
+    ]
+  },
+  {
+    "code": "R.301g",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được đi thẳng và rẽ trái",
+    "en": "Go straight or turn left only",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_up_left",
+    "param": "",
+    "stem": "What does this mandatory sign allow?",
+    "opts": [
+      "Drivers are allowed to turn right at the junction.",
+      "Vehicles must stop before turning left.",
+      "Drivers may only go straight ahead or turn left.",
+      "Only motorbikes can go straight here."
+    ],
+    "ans": "C",
+    "trap": "Go straight or turn left only = Chỉ được đi thẳng hoặc rẽ trái (cấm rẽ phải).",
+    "confuse": [
+      "R.301f",
+      "R.301h"
+    ]
+  },
+  {
+    "code": "R.301h",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Các xe chỉ được rẽ trái và rẽ phải",
+    "en": "Turn left or turn right only",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_left_right",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "You must continue straight ahead without turning.",
+      "Both turning left and turning right are prohibited.",
+      "Two-way traffic begins right after this sign.",
+      "Going straight is not allowed; you must turn left or right."
+    ],
+    "ans": "D",
+    "trap": "Turn left or right only = Chỉ được rẽ trái hoặc rẽ phải (không được đi thẳng).",
+    "confuse": [
+      "R.301a",
+      "R.301f"
+    ]
+  },
+  {
+    "code": "R.302a",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Hướng phải đi vòng chướng ngại vật sang bên phải",
+    "en": "Keep right (Pass obstacle on the right)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_down_right",
+    "param": "",
+    "stem": "What does this sign instruct drivers to do?",
+    "opts": [
+      "Keep to the right to pass the obstacle or median ahead.",
+      "Turn sharply to the left to avoid roadworks.",
+      "Park your vehicle diagonally on the right.",
+      "Reverse your car back to the main road."
+    ],
+    "ans": "A",
+    "trap": "Keep right = Đi vòng chướng ngại vật sang bên phải.",
+    "confuse": [
+      "R.302b",
+      "R.302c"
+    ]
+  },
+  {
+    "code": "R.302b",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Hướng phải đi vòng chướng ngại vật sang bên trái",
+    "en": "Keep left (Pass obstacle on the left)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_down_left",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "Vehicles must stay on the right side of the divider.",
+      "Drivers must pass the obstacle ahead on the left side.",
+      "Left turns are forbidden on this bridge.",
+      "The road slopes steeply down to the left."
+    ],
+    "ans": "B",
+    "trap": "Keep left = Đi vòng chướng ngại vật sang bên trái.",
+    "confuse": [
+      "R.302a",
+      "R.302c"
+    ]
+  },
+  {
+    "code": "R.302c",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Hướng phải đi vòng chướng ngại vật (trái hoặc phải)",
+    "en": "Pass obstacle on either side",
+    "freq": 1,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "arrow_down_both",
+    "param": "",
+    "stem": "How should drivers pass the obstacle ahead?",
+    "opts": [
+      "Stop completely because the road is blocked.",
+      "Wait for a police officer to direct traffic.",
+      "Drivers may pass the obstacle on either the left or the right.",
+      "Only buses can drive around the divider."
+    ],
+    "ans": "C",
+    "trap": "Pass on either side = Được đi vòng qua chướng ngại vật sang cả bên trái hoặc phải.",
+    "confuse": [
+      "R.302a",
+      "R.302b"
+    ]
+  },
+  {
+    "code": "R.308a",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Tuyến đường cầu vượt cắt qua (đi thẳng hoặc rẽ trái qua cầu vượt)",
+    "en": "Use overpass to turn left",
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "overpass_left",
+    "param": "",
+    "stem": "What does this sign guide drivers to do?",
+    "opts": [
+      "Make a sharp left turn directly across oncoming lanes.",
+      "Stop before entering the underground tunnel.",
+      "Only pedestrians can use the footbridge ahead.",
+      "Go straight or use the overpass loop to turn left."
+    ],
+    "ans": "D",
+    "trap": "overpass = cầu vượt (đi thẳng hoặc rẽ trái trên cầu vượt).",
+    "confuse": []
+  },
+  {
+    "code": "R.309",
+    "group": "R",
+    "sub": "mandatory_dir",
+    "vi": "Ấn còi",
+    "en": "Sound horn",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_CIRCLE",
+    "glyph": "horn_white",
+    "param": "",
+    "stem": "What does this blue sign tell drivers?",
+    "opts": [
+      "Drivers should honk their horn to warn others ahead.",
+      "Using the horn is strictly forbidden in this zone.",
+      "A music concert is taking place nearby.",
+      "Drivers must turn off their car radio."
+    ],
+    "ans": "A",
+    "trap": "Biển tròn XANH hình kèn = Bắt buộc/hiệu lệnh Ấn còi (trái ngược P.128 Cấm còi).",
+    "confuse": [
+      "P.128"
+    ]
+  },
+  {
+    "code": "R.304",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Đường dành cho xe thô sơ (xe đạp)",
+    "en": "Route for non-motorized vehicles / bicycles",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "bike_white",
+    "param": "",
+    "stem": "Who is this road/lane designated for?",
+    "opts": [
+      "Bicycles are forbidden from using this path.",
+      "This path is dedicated to bicycles and non-motorized vehicles.",
+      "Motorbikes and cars have priority on this track.",
+      "Bicycle repairs are available at the end of the road."
+    ],
+    "ans": "B",
+    "trap": "Biển tròn XANH xe đạp = Đường dành riêng cho xe thô sơ/xe đạp.",
+    "confuse": [
+      "P.110a",
+      "R.305"
+    ]
+  },
+  {
+    "code": "R.305",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Đường dành cho người đi bộ",
+    "en": "Pedestrian path only",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_CIRCLE",
+    "glyph": "ped_white",
+    "param": "",
+    "stem": "What does this blue circular sign mean?",
+    "opts": [
+      "Pedestrians are not allowed to walk on this street.",
+      "Drivers should slow down for a school ahead.",
+      "This path is reserved exclusively for pedestrians.",
+      "Cyclists must ride quickly through this zone."
+    ],
+    "ans": "C",
+    "trap": "Pedestrian path only = Đường dành riêng cho người đi bộ (cấm xe cơ giới & xe đạp).",
+    "confuse": [
+      "P.112",
+      "R.304"
+    ]
+  },
+  {
+    "code": "R.310a",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Hướng đi phải theo cho các xe chở hàng nguy hiểm (rẽ phải)",
+    "en": "Mandatory route for dangerous goods vehicles",
+    "freq": 1,
+    "level": 3,
+    "tpl": "R_CIRCLE",
+    "glyph": "hazard_right",
+    "param": "",
+    "stem": "What does this sign instruct?",
+    "opts": [
+      "All tourist buses must turn right here.",
+      "Dangerous goods vehicles are banned from turning right.",
+      "Normal cars cannot turn right at this junction.",
+      "Vehicles carrying dangerous goods must turn right here."
+    ],
+    "ans": "D",
+    "trap": "Mandatory route for hazardous goods = Hướng bắt buộc cho xe chở hàng nguy hiểm.",
+    "confuse": [
+      "P.106c"
+    ]
+  },
+  {
+    "code": "R.403a",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Đường dành cho xe ô tô",
+    "en": "Road reserved for cars / motor vehicles",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "rect_car",
+    "param": "",
+    "stem": "What does this rectangular blue sign mean?",
+    "opts": [
+      "This road is reserved exclusively for cars and motor vehicles.",
+      "Cars are not allowed to enter this street.",
+      "Free car parking is located right ahead.",
+      "Pedestrians and bicycles must use this road."
+    ],
+    "ans": "A",
+    "trap": "Biển chữ nhật xanh hình ô tô = Bắt đầu đường dành riêng cho xe ô tô.",
+    "confuse": [
+      "P.103a",
+      "R.404a"
+    ]
+  },
+  {
+    "code": "R.404a",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Hết đường dành cho xe ô tô",
+    "en": "End of road reserved for cars",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT_END",
+    "glyph": "rect_car",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "Cars are prohibited from driving any further.",
+      "The road reserved exclusively for cars ends here.",
+      "A new car-only expressway starts right ahead.",
+      "Car drivers must park and walk from here."
+    ],
+    "ans": "B",
+    "trap": "Biển chữ nhật xanh có gạch đỏ chéo = Hết đường dành riêng cho xe ô tô.",
+    "confuse": [
+      "R.403a"
+    ]
+  },
+  {
+    "code": "R.412a",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Làn đường dành riêng cho xe buýt",
+    "en": "Bus lane only",
+    "freq": 3,
+    "level": 1,
+    "tpl": "R_RECT",
+    "glyph": "rect_bus",
+    "param": "",
+    "stem": "What does this sign say?",
+    "opts": [
+      "Buses are not allowed to drive in this lane.",
+      "All vehicles can stop here to pick up passengers.",
+      "This lane is reserved exclusively for buses.",
+      "The bus station is closed today."
+    ],
+    "ans": "C",
+    "trap": "Bus lane only = Làn đường dành riêng cho xe buýt.",
+    "confuse": [
+      "P.107a"
+    ]
+  },
+  {
+    "code": "R.412f",
+    "group": "R",
+    "sub": "dedicated",
+    "vi": "Làn đường dành riêng cho xe ô tô, mô tô, xe máy",
+    "en": "Dedicated lane for cars and motorbikes",
+    "freq": 2,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "rect_car_moto",
+    "param": "",
+    "stem": "Which vehicles should use this lane?",
+    "opts": [
+      "Only bicycles and pedestrians are permitted here.",
+      "Cars and motorbikes are banned from this lane.",
+      "Only heavy trucks may drive in this lane.",
+      "This lane is designated for cars and motorcycles."
+    ],
+    "ans": "D",
+    "trap": "Dedicated lane = Làn đường dành riêng (xe ô tô & xe máy).",
+    "confuse": [
+      "P.105"
+    ]
+  },
+  {
+    "code": "R.411",
+    "group": "R",
+    "sub": "zone",
+    "vi": "Hướng đi trên mỗi làn đường phải theo",
+    "en": "Mandatory lane directions ahead",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_RECT",
+    "glyph": "lanes_3",
+    "param": "",
+    "stem": "What does this sign show drivers?",
+    "opts": [
+      "The required direction of travel for each lane at the junction.",
+      "Drivers can change lanes freely right inside the intersection.",
+      "All three lanes must turn left at the next traffic light.",
+      "Parking is allowed in the middle lane only."
+    ],
+    "ans": "A",
+    "trap": "Mandatory lane directions = Hướng đi bắt buộc trên từng làn đường.",
+    "confuse": [
+      "R.301f"
+    ]
+  },
+  {
+    "code": "R.420",
+    "group": "R",
+    "sub": "zone",
+    "vi": "Bắt đầu khu đông dân cư",
+    "en": "Entering built-up / populated area",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_ZONE",
+    "glyph": "city_in",
+    "param": "",
+    "stem": "What does this sign inform drivers?",
+    "opts": [
+      "You are leaving the city and entering an expressway.",
+      "You are entering a densely populated area; follow urban speed limits.",
+      "This area is a construction site closed to traffic.",
+      "Hotels and restaurants are closed ahead."
+    ],
+    "ans": "B",
+    "trap": "Built-up / populated area = Bắt đầu khu đông dân cư (áp dụng tốc độ đô thị).",
+    "confuse": [
+      "R.421"
+    ]
+  },
+  {
+    "code": "R.421",
+    "group": "R",
+    "sub": "zone",
+    "vi": "Hết khu đông dân cư",
+    "en": "Leaving built-up / populated area",
+    "freq": 3,
+    "level": 2,
+    "tpl": "R_ZONE_END",
+    "glyph": "city_in",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "You are entering a busy residential neighborhood.",
+      "All vehicles must stop before entering the town.",
+      "You are leaving the built-up area; urban speed limits end.",
+      "No buildings or houses are allowed in this area."
+    ],
+    "ans": "C",
+    "trap": "Gạch đỏ chéo hình thành phố = Hết khu đông dân cư.",
+    "confuse": [
+      "R.420"
+    ]
+  }
+]

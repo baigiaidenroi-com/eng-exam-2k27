@@ -1,0 +1,1390 @@
+[
+  {
+    "code": "W.201a",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
+    "en": "Dangerous bend to the left",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_bend_left",
+    "param": "",
+    "stem": "What does this warning sign tell drivers?",
+    "opts": [
+      "There is a sharp curve to the left ahead; slow down.",
+      "Drivers are prohibited from turning left at this point.",
+      "Only buses are allowed to turn left here.",
+      "You must make a U-turn to the left immediately."
+    ],
+    "ans": "A",
+    "trap": "Tam giác vàng viền đỏ = Cảnh báo (Dangerous bend/curve to the left), KHÔNG phải cấm rẽ.",
+    "confuse": [
+      "P.123a",
+      "W.201b"
+    ]
+  },
+  {
+    "code": "W.201b",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Chỗ ngoặt nguy hiểm vòng bên phải",
+    "en": "Dangerous bend to the right",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_bend_right",
+    "param": "",
+    "stem": "What does this traffic sign warn about?",
+    "opts": [
+      "Turning right is strictly forbidden ahead.",
+      "A sharp bend to the right is coming up ahead.",
+      "Drivers must park on the right side of the street.",
+      "The road ends right after this sign."
+    ],
+    "ans": "B",
+    "trap": "Dangerous bend to the right = Chỗ ngoặt nguy hiểm sang phải.",
+    "confuse": [
+      "P.123b",
+      "W.201a"
+    ]
+  },
+  {
+    "code": "W.202a",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Nhiều chỗ ngoặt nguy hiểm liên tiếp (đầu tiên sang trái)",
+    "en": "Double bend / Winding road (first to the left)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_double_left",
+    "param": "",
+    "stem": "What should drivers expect ahead?",
+    "opts": [
+      "A straight highway with no intersections.",
+      "A slippery surface covered with oil.",
+      "A series of sharp curves ahead, starting to the left.",
+      "A roundabout with four exits coming up."
+    ],
+    "ans": "C",
+    "trap": "Winding road / Double bend = Nhiều chỗ ngoặt nguy hiểm liên tiếp.",
+    "confuse": [
+      "W.202b",
+      "W.222a"
+    ]
+  },
+  {
+    "code": "W.202b",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Nhiều chỗ ngoặt nguy hiểm liên tiếp (đầu tiên sang phải)",
+    "en": "Double bend / Winding road (first to the right)",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_double_right",
+    "param": "",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "Vehicles must drive in a zigzag line to park.",
+      "Overtaking is compulsory on the right side.",
+      "The road ahead is closed for car racing.",
+      "There are multiple dangerous curves ahead, first to the right."
+    ],
+    "ans": "D",
+    "trap": "Double bend first to the right = Ngoặt liên tiếp, khúc đầu vòng sang phải.",
+    "confuse": [
+      "W.202a"
+    ]
+  },
+  {
+    "code": "W.203a",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường bị thu hẹp cả hai bên",
+    "en": "Road narrows on both sides",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_narrow_both",
+    "param": "",
+    "stem": "What does this sign warn drivers?",
+    "opts": [
+      "The road ahead becomes narrower on both sides.",
+      "The road ahead widens into a four-lane expressway.",
+      "Only two cars are allowed to park along this road.",
+      "Drivers must stop because the road is completely blocked."
+    ],
+    "ans": "A",
+    "trap": "Road narrows on both sides = Đường bị hẹp cả 2 bên.",
+    "confuse": [
+      "W.203b",
+      "W.203c",
+      "W.212"
+    ]
+  },
+  {
+    "code": "W.203b",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường bị thu hẹp về phía trái",
+    "en": "Road narrows on the left",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_narrow_left",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "The right lane is closed for maintenance.",
+      "The road gets narrower on the left side ahead.",
+      "Drivers must turn left to enter a wider street.",
+      "Bicycles must ride on the left shoulder."
+    ],
+    "ans": "B",
+    "trap": "Narrows on the left = Đường thu hẹp phía bên trái.",
+    "confuse": [
+      "W.203a",
+      "W.203c"
+    ]
+  },
+  {
+    "code": "W.203c",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường bị thu hẹp về phía phải",
+    "en": "Road narrows on the right",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_narrow_right",
+    "param": "",
+    "stem": "What does this traffic sign tell drivers?",
+    "opts": [
+      "A new lane opens on the right side ahead.",
+      "Trucks must move to the right edge of the road.",
+      "The road becomes narrower on the right side ahead.",
+      "Turning right is prohibited at the next corner."
+    ],
+    "ans": "C",
+    "trap": "Narrows on the right = Đường thu hẹp phía bên phải.",
+    "confuse": [
+      "W.203a",
+      "W.203b"
+    ]
+  },
+  {
+    "code": "W.204",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường hai chiều",
+    "en": "Two-way traffic ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_two_way",
+    "param": "",
+    "stem": "What does this sign warn road users?",
+    "opts": [
+      "All vehicles must travel in one direction only.",
+      "Drivers are allowed to overtake on both sides.",
+      "Parking is permitted on both sides of the street.",
+      "Traffic moves in both directions on the road ahead."
+    ],
+    "ans": "D",
+    "trap": "Two-way traffic = Đường hai chiều (cẩn thận xe đi ngược chiều).",
+    "confuse": [
+      "W.234",
+      "P.102"
+    ]
+  },
+  {
+    "code": "W.219",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Dốc xuống nguy hiểm (VD: 10%)",
+    "en": "Steep hill downwards (e.g., 10%)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_slope_down",
+    "param": "10%",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "A steep downward slope ahead; use low gear and brake carefully.",
+      "A steep uphill climb ahead; accelerate quickly.",
+      "The speed limit drops by 10% on this highway.",
+      "Drivers get a 10% discount at the gas station ahead."
+    ],
+    "ans": "A",
+    "trap": "Dốc nghiêng xuống về bên phải = Steep hill downwards (Dốc xuống nguy hiểm).",
+    "confuse": [
+      "W.220"
+    ]
+  },
+  {
+    "code": "W.220",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Dốc lên nguy hiểm (VD: 10%)",
+    "en": "Steep hill upwards (e.g., 10%)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_slope_up",
+    "param": "10%",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "There is a steep downhill road 10 km ahead.",
+      "There is a steep upward slope ahead; prepare for climbing.",
+      "Only 10% of trucks are allowed on this bridge.",
+      "The road ahead is flooded with 10 cm of water."
+    ],
+    "ans": "B",
+    "trap": "Dốc nghiêng lên về bên phải = Steep hill upwards (Dốc lên nguy hiểm).",
+    "confuse": [
+      "W.219"
+    ]
+  },
+  {
+    "code": "W.221a",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường lồi lõm (mấp mô)",
+    "en": "Uneven road / Bumpy surface",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_bumpy",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "Two mountains are located near this tourist route.",
+      "There is a smooth newly paved highway ahead.",
+      "The road surface ahead is rough and uneven; reduce speed.",
+      "Drivers must stop at two consecutive speed bumps."
+    ],
+    "ans": "C",
+    "trap": "2 u sóng liên tiếp = Uneven / Bumpy road (Đường lồi lõm).",
+    "confuse": [
+      "W.221b"
+    ]
+  },
+  {
+    "code": "W.221b",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường có gờ giảm tốc",
+    "en": "Speed bump / Hump ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_hump",
+    "param": "",
+    "stem": "What does this road sign mean?",
+    "opts": [
+      "There is an arched bridge for pedestrians only.",
+      "Drivers should speed up to pass quickly.",
+      "The road ahead is closed because of a landslide.",
+      "There is a speed bump ahead; slow down."
+    ],
+    "ans": "D",
+    "trap": "1 u lồi đơn = Speed bump / Road hump (Gờ giảm tốc).",
+    "confuse": [
+      "W.221a"
+    ]
+  },
+  {
+    "code": "W.222a",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường trơn trượt",
+    "en": "Slippery road",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_slippery",
+    "param": "",
+    "stem": "What does this warning sign tell drivers?",
+    "opts": [
+      "The road ahead may be slippery; drive slowly and avoid sudden braking.",
+      "Car drifting and racing are allowed in this zone.",
+      "Winding mountain curves start immediately ahead.",
+      "Cars must wash their tires before entering the city."
+    ],
+    "ans": "A",
+    "trap": "Slippery road (ô tô có vệt bánh ngoằn ngoèo) = Đường trơn trượt.",
+    "confuse": [
+      "W.202a"
+    ]
+  },
+  {
+    "code": "W.222b",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Lề đường nguy hiểm",
+    "en": "Dangerous road shoulder / Soft verge",
+    "freq": 2,
+    "level": 3,
+    "tpl": "W_TRI",
+    "glyph": "w_shoulder",
+    "param": "",
+    "stem": "What hazard does this sign warn about?",
+    "opts": [
+      "Cars must park with two wheels on the sidewalk.",
+      "The edge of the road is soft or drop-off; keep away from the verge.",
+      "A car repair workshop is located on the right side.",
+      "Bicycles must ride off the paved road."
+    ],
+    "ans": "B",
+    "trap": "Soft verge / Dangerous shoulder = Lề đường nguy hiểm (dễ sụt lún).",
+    "confuse": [
+      "W.222a",
+      "W.215b"
+    ]
+  },
+  {
+    "code": "W.235",
+    "group": "W",
+    "sub": "curve_slope",
+    "vi": "Đường đôi (bắt đầu có dải phân cách)",
+    "en": "Dual carriageway / Divided highway begins",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_dual_start",
+    "param": "",
+    "stem": "What does this sign inform drivers?",
+    "opts": [
+      "The divided highway is ending right ahead.",
+      "Two-way traffic without a divider starts ahead.",
+      "A divided road with a central median begins ahead.",
+      "Drivers must enter a tunnel with two narrow tubes."
+    ],
+    "ans": "C",
+    "trap": "Vật phân cách ở phía TRÊN = Bắt đầu đường đôi (Dual carriageway begins).",
+    "confuse": [
+      "W.236"
+    ]
+  },
+  {
+    "code": "W.205a",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Đường giao nhau (Ngã tư đồng cấp)",
+    "en": "Crossroads ahead (equal priority)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_cross_4",
+    "param": "",
+    "stem": "What does this sign warn drivers?",
+    "opts": [
+      "There is a hospital with a first-aid station ahead.",
+      "Vehicles are prohibited from going straight.",
+      "A railway line crosses the road at a right angle.",
+      "A four-way intersection is ahead; reduce speed and look both ways."
+    ],
+    "ans": "D",
+    "trap": "Crossroads / Four-way intersection = Giao nhau đồng cấp (ngã tư).",
+    "confuse": [
+      "W.207a",
+      "W.209"
+    ]
+  },
+  {
+    "code": "W.205b",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Đường giao nhau (Ngã ba bên phải)",
+    "en": "Side road on the right",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_side_right",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "A side road joins from the right ahead.",
+      "Drivers are banned from turning right ahead.",
+      "A narrow bridge is located on the right.",
+      "The main road ends and turns left only."
+    ],
+    "ans": "A",
+    "trap": "Side road on the right = Ngã ba giao nhau phía bên phải.",
+    "confuse": [
+      "W.205c",
+      "W.205d"
+    ]
+  },
+  {
+    "code": "W.205c",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Đường giao nhau (Ngã ba bên trái)",
+    "en": "Side road on the left",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_side_left",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "You must turn left immediately at this sign.",
+      "A side road meets this road from the left ahead.",
+      "Left-hand traffic starts after this junction.",
+      "No vehicles may enter from the left."
+    ],
+    "ans": "B",
+    "trap": "Side road on the left = Ngã ba giao nhau phía bên trái.",
+    "confuse": [
+      "W.205b",
+      "W.205d"
+    ]
+  },
+  {
+    "code": "W.205d",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Đường giao nhau (Hình chữ T)",
+    "en": "T-junction ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_t_junc",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "A tram line runs across the street ahead.",
+      "Parking is allowed straight ahead.",
+      "The road ahead ends at a T-junction; prepare to turn left or right.",
+      "A toll station is located just ahead."
+    ],
+    "ans": "C",
+    "trap": "T-junction = Giao lộ hình chữ T (phải chuẩn bị rẽ trái hoặc phải).",
+    "confuse": [
+      "R.301h",
+      "W.205e"
+    ]
+  },
+  {
+    "code": "W.205e",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Đường giao nhau (Hình chữ Y)",
+    "en": "Y-junction / Road forks ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_y_junc",
+    "param": "",
+    "stem": "What does this traffic sign warn about?",
+    "opts": [
+      "Two lanes merge into a single narrow path.",
+      "Drivers must stop and yield to trains.",
+      "Pedestrians can cross in two directions.",
+      "The road splits into two branches at a Y-junction ahead."
+    ],
+    "ans": "D",
+    "trap": "Y-junction / Road forks = Đường rẽ nhánh hình chữ Y.",
+    "confuse": [
+      "W.205d"
+    ]
+  },
+  {
+    "code": "W.206",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau chạy theo vòng xuyến",
+    "en": "Roundabout ahead (Warning)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_roundabout",
+    "param": "",
+    "stem": "What does this warning sign tell drivers?",
+    "opts": [
+      "A roundabout is ahead; slow down and yield to traffic inside it.",
+      "U-turns are strictly prohibited on this road.",
+      "Drivers must recycle plastic bottles at the next stop.",
+      "Only buses can enter the traffic circle ahead."
+    ],
+    "ans": "A",
+    "trap": "Tam giác vàng = Cảnh báo sắp tới vòng xuyến (W.206), khác R.303 hiệu lệnh đi vòng.",
+    "confuse": [
+      "R.303"
+    ]
+  },
+  {
+    "code": "W.207a",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau với đường không ưu tiên (W.207a–l)",
+    "en": "Intersection with a minor road (You have priority)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_minor_cross",
+    "param": "",
+    "stem": "What does this sign mean?",
+    "opts": [
+      "You must stop and give way to all cross traffic.",
+      "You are on the priority road intersecting a minor road ahead.",
+      "The road ahead is closed for aircraft landing.",
+      "Cross traffic has the right of way over your lane."
+    ],
+    "ans": "B",
+    "trap": "Nét dọc DÀY + nét ngang MẢNH = Giao nhau với đường KHÔNG ưu tiên (bạn được ưu tiên).",
+    "confuse": [
+      "W.208",
+      "W.205a"
+    ]
+  },
+  {
+    "code": "W.208",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau với đường ưu tiên (Nhường đường)",
+    "en": "Give way / Yield to priority road",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_YIELD",
+    "glyph": "empty",
+    "param": "",
+    "stem": "What must drivers do when approaching this inverted triangle sign?",
+    "opts": [
+      "Speed up to enter the main road before other cars.",
+      "Continue driving because you have full priority.",
+      "Slow down and give way to vehicles on the priority road ahead.",
+      "Park immediately on the shoulder of the road."
+    ],
+    "ans": "C",
+    "trap": "Tam giác LỘN NGƯỢC = Give way / Yield (Nhường đường cho xe trên đường ưu tiên).",
+    "confuse": [
+      "W.207a",
+      "R.122"
+    ]
+  },
+  {
+    "code": "W.209",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau có tín hiệu đèn",
+    "en": "Traffic lights ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_lights",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "Street lamps are broken along this section.",
+      "Drivers must turn on their headlights during the day.",
+      "There is a pedestrian-only tunnel ahead.",
+      "There is an intersection controlled by traffic signals ahead."
+    ],
+    "ans": "D",
+    "trap": "Traffic lights / signals ahead = Giao nhau có đèn tín hiệu giao thông.",
+    "confuse": [
+      "W.205a"
+    ]
+  },
+  {
+    "code": "W.210",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau với đường sắt có rào chắn",
+    "en": "Railway crossing with barrier / gate ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_rail_gate",
+    "param": "",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "A railway level crossing with a barrier is ahead; watch for trains.",
+      "A prison or fenced military zone is located nearby.",
+      "Drivers must not climb over the park fence.",
+      "A wooden bridge is under construction ahead."
+    ],
+    "ans": "A",
+    "trap": "Hình HÀNG RÀO = Đường sắt CÓ rào chắn (with barrier/gate).",
+    "confuse": [
+      "W.211a",
+      "W.242a"
+    ]
+  },
+  {
+    "code": "W.211a",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau với đường sắt không có rào chắn",
+    "en": "Unguarded railway crossing (no barrier)",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_rail_train",
+    "param": "",
+    "stem": "What does this sign warn drivers?",
+    "opts": [
+      "There is a train station offering free parking ahead.",
+      "A railway crossing without barriers is ahead; look carefully both ways.",
+      "Trains are not allowed to run on this track today.",
+      "Only steam trains can use this route."
+    ],
+    "ans": "B",
+    "trap": "Hình ĐẦU TÀU HỎA = Đường sắt KHÔNG có rào chắn (unguarded / without barrier).",
+    "confuse": [
+      "W.210",
+      "W.242a"
+    ]
+  },
+  {
+    "code": "W.211b",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Giao nhau với đường tàu điện",
+    "en": "Tramway crossing ahead",
+    "freq": 1,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_tram",
+    "param": "",
+    "stem": "What does this traffic sign warn about?",
+    "opts": [
+      "Electric cars can recharge their batteries ahead.",
+      "Buses are prohibited from crossing this street.",
+      "A tram line crosses the road ahead; give way to trams.",
+      "Overhead power lines have fallen on the road."
+    ],
+    "ans": "C",
+    "trap": "Tram / Tramway = Tàu điện (có cần tiếp điện trên nóc).",
+    "confuse": [
+      "W.211a"
+    ]
+  },
+  {
+    "code": "W.242a",
+    "group": "W",
+    "sub": "junction_rail",
+    "vi": "Nơi đường sắt giao vuông góc với đường bộ",
+    "en": "Railway level crossing immediately here",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_CROSS",
+    "glyph": "empty",
+    "param": "",
+    "stem": "Where is this X-shaped sign placed and what does it mean?",
+    "opts": [
+      "It marks a hospital emergency entrance.",
+      "It bans all vehicles from crossing a bridge.",
+      "It shows a four-way roundabout for bicycles.",
+      "It is placed right at a railway crossing with no barrier."
+    ],
+    "ans": "D",
+    "trap": "Chữ X lớn trắng viền đỏ (St. Andrew's Cross) = Ngay tại nơi giao đường sắt không rào chắn.",
+    "confuse": [
+      "W.210",
+      "W.211a"
+    ]
+  },
+  {
+    "code": "W.224",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Đường người đi bộ cắt ngang",
+    "en": "Pedestrian crossing ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_zebra",
+    "param": "",
+    "stem": "What must drivers do when they see this sign?",
+    "opts": [
+      "Slow down and be ready to stop for pedestrians crossing the road.",
+      "Drive faster because pedestrians are not allowed here.",
+      "Honk loudly to make people move off the crosswalk.",
+      "Park their cars on the white stripes."
+    ],
+    "ans": "A",
+    "trap": "Tam giác vàng có vạch ngựa vằn = Cảnh báo đường người đi bộ cắt ngang (khác R.305 & P.112).",
+    "confuse": [
+      "R.305",
+      "P.112",
+      "W.225"
+    ]
+  },
+  {
+    "code": "W.225",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Trẻ em (Gần trường học / sân chơi)",
+    "en": "Children crossing / School zone ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_children",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "Children are banned from walking on this sidewalk.",
+      "Watch out for children near a school or playground; drive slowly.",
+      "Only school buses may travel on this street.",
+      "Running races are taking place on this road."
+    ],
+    "ans": "B",
+    "trap": "Children / School zone (2 bạn nhỏ chạy) = Cẩn thận trẻ em gần trường học.",
+    "confuse": [
+      "W.224"
+    ]
+  },
+  {
+    "code": "W.226",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Đường người đi xe đạp cắt ngang",
+    "en": "Cyclists crossing ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_cyclist",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "Bicycles are strictly forbidden on this road.",
+      "This lane is reserved exclusively for bicycles.",
+      "Watch out for cyclists crossing or entering the road ahead.",
+      "A bicycle repair shop is open on the right."
+    ],
+    "ans": "C",
+    "trap": "Tam giác vàng xe đạp = Cảnh báo người đi xe đạp cắt ngang (khác P.110a cấm & R.304 dành riêng).",
+    "confuse": [
+      "P.110a",
+      "R.304"
+    ]
+  },
+  {
+    "code": "W.230",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Gia súc",
+    "en": "Cattle / Domestic animals crossing",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_cattle",
+    "param": "",
+    "stem": "What does this sign tell drivers?",
+    "opts": [
+      "There is a zoo entrance just around the corner.",
+      "Hunting is prohibited in this forest area.",
+      "Vehicles carrying livestock cannot use this road.",
+      "Farm animals such as cows may cross the road; drive carefully."
+    ],
+    "ans": "D",
+    "trap": "Hình CON BÒ = Gia súc (cattle / farm animals) có thể đi qua đường.",
+    "confuse": [
+      "W.231"
+    ]
+  },
+  {
+    "code": "W.231",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Thú rừng vượt qua đường",
+    "en": "Wild animals crossing",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_deer",
+    "param": "",
+    "stem": "What does this sign warn about?",
+    "opts": [
+      "Wild animals like deer may suddenly cross the road ahead.",
+      "Domestic pets are allowed to run off-leash here.",
+      "Drivers must stop to feed animals along the roadside.",
+      "This highway leads directly to a dairy farm."
+    ],
+    "ans": "A",
+    "trap": "Hình CON HƯƠU = Thú rừng (wild animals / deer) vượt qua đường.",
+    "confuse": [
+      "W.230"
+    ]
+  },
+  {
+    "code": "W.234",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Giao nhau với đường hai chiều",
+    "en": "Two-way traffic crosses ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_two_way_cross",
+    "param": "",
+    "stem": "What does this sign indicate?",
+    "opts": [
+      "You are entering a one-way street.",
+      "Ahead, you will cross a road with two-way traffic.",
+      "Drivers must turn left and then immediately turn right.",
+      "Parking is allowed across both lanes."
+    ],
+    "ans": "B",
+    "trap": "2 mũi tên NGANG ngược chiều = Giao nhau với đường hai chiều phía trước.",
+    "confuse": [
+      "W.204"
+    ]
+  },
+  {
+    "code": "W.236",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Hết đường đôi",
+    "en": "End of dual carriageway",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_dual_end",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "A new divided expressway begins right ahead.",
+      "The road ahead splits into two separate tunnels.",
+      "The central divider ends ahead; prepare for two-way traffic.",
+      "Overtaking is compulsory from this point."
+    ],
+    "ans": "C",
+    "trap": "Vật phân cách ở phía DƯỚI = Hết đường đôi (End of dual carriageway).",
+    "confuse": [
+      "W.235"
+    ]
+  },
+  {
+    "code": "W.247",
+    "group": "W",
+    "sub": "people_animal",
+    "vi": "Chú ý xe đỗ",
+    "en": "Beware of parked vehicles ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_parked_car",
+    "param": "",
+    "stem": "What does this warning sign tell drivers?",
+    "opts": [
+      "Parking is completely prohibited on this highway.",
+      "Free car parking is offered inside the triangle.",
+      "Cars must speed up to pass parked vehicles.",
+      "Watch out for vehicles parked on or near the roadway ahead."
+    ],
+    "ans": "D",
+    "trap": "Tam giác vàng có chữ P và hình xe = Chú ý phía trước có xe đỗ (không phải cấm đỗ).",
+    "confuse": [
+      "P.131a"
+    ]
+  },
+  {
+    "code": "W.212",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Cầu hẹp",
+    "en": "Narrow bridge ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_narrow_bridge",
+    "param": "",
+    "stem": "What does this sign warn drivers?",
+    "opts": [
+      "A narrow bridge is ahead; slow down and yield if needed.",
+      "A wide multi-lane highway bridge is coming up.",
+      "The bridge ahead is closed to all pedestrians.",
+      "Only boats may pass under this road."
+    ],
+    "ans": "A",
+    "trap": "Narrow bridge = Cầu hẹp (thường chỉ đủ 1 làn xe cơ giới).",
+    "confuse": [
+      "W.203a",
+      "W.213"
+    ]
+  },
+  {
+    "code": "W.213",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Cầu tạm",
+    "en": "Temporary bridge ahead",
+    "freq": 1,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_temp_bridge",
+    "param": "",
+    "stem": "What does this traffic sign indicate?",
+    "opts": [
+      "A permanent steel expressway bridge is ahead.",
+      "There is a temporary bridge ahead; drive slowly and carefully.",
+      "A railway track crosses over a river ahead.",
+      "Drivers must stop because the bridge has collapsed."
+    ],
+    "ans": "B",
+    "trap": "Temporary bridge = Cầu tạm (lưu ý tải trọng và tốc độ).",
+    "confuse": [
+      "W.212",
+      "W.214"
+    ]
+  },
+  {
+    "code": "W.214",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Cầu quay - cầu cất",
+    "en": "Opening / Swing / Drawbridge ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_drawbridge",
+    "param": "",
+    "stem": "What hazard does this sign warn about?",
+    "opts": [
+      "A steep ski slope is located ahead.",
+      "The road ahead is under permanent demolition.",
+      "An opening drawbridge is ahead; be ready to stop for boats.",
+      "Cars must jump over a gap in the road."
+    ],
+    "ans": "C",
+    "trap": "Opening bridge / Drawbridge = Cầu quay, cầu cất cho tàu thuyền qua.",
+    "confuse": [
+      "W.215a"
+    ]
+  },
+  {
+    "code": "W.215a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Kè, vực sâu phía trước",
+    "en": "Quayside or river bank ahead (Drop-off)",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_river_bank",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "A car ferry service departs every 10 minutes.",
+      "A public swimming pool is open just ahead.",
+      "Drivers can wash their cars in the river ahead.",
+      "The road leads directly to a quay, river bank, or deep drop-off."
+    ],
+    "ans": "D",
+    "trap": "Quayside / River bank = Kè, vực sâu / bờ sông phía trước (cẩn thận lao xuống nước).",
+    "confuse": [
+      "W.215b",
+      "W.217"
+    ]
+  },
+  {
+    "code": "W.215b",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Kè, vực sâu bên đường phía bên phải",
+    "en": "Deep drop-off / Embankment on the right",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_cliff_right",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "There is a steep drop-off or deep river bank on the right side.",
+      "Drivers should park right at the edge of the cliff.",
+      "Rocks are falling from the mountain on the left.",
+      "The road turns sharply uphill to the right."
+    ],
+    "ans": "A",
+    "trap": "Drop-off / Embankment on the right = Kè, vực sâu sát lề bên phải.",
+    "confuse": [
+      "W.215a",
+      "W.222b"
+    ]
+  },
+  {
+    "code": "W.216a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đường ngầm (có nước tràn qua)",
+    "en": "Ford / Flooded road crossing ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_ford",
+    "param": "",
+    "stem": "What does this sign warn drivers?",
+    "opts": [
+      "A free car wash station is located ahead.",
+      "A shallow water crossing (ford) is ahead; check depth before driving.",
+      "Swimming is strictly prohibited in this river.",
+      "The bridge ahead has been recently repainted."
+    ],
+    "ans": "B",
+    "trap": "Ford / Water across road = Đường ngầm có nước chảy tràn qua.",
+    "confuse": [
+      "W.215a"
+    ]
+  },
+  {
+    "code": "W.217",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Bến phà",
+    "en": "Ferry terminal ahead",
+    "freq": 2,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_ferry",
+    "param": "",
+    "stem": "What does this sign inform drivers?",
+    "opts": [
+      "Boats are not allowed to sail on this river.",
+      "A submarine museum is open nearby.",
+      "You are approaching a ferry landing; reduce speed.",
+      "Cars must not drive onto any bridge."
+    ],
+    "ans": "C",
+    "trap": "Ferry / Ferry terminal = Sắp đến bến phà.",
+    "confuse": [
+      "W.215a"
+    ]
+  },
+  {
+    "code": "W.218",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Cửa chui (Hầm chui / Gầm cầu thấp)",
+    "en": "Low underpass / Archway ahead",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_underpass",
+    "param": "",
+    "stem": "What does this warning sign indicate?",
+    "opts": [
+      "A wide open-air stadium is just ahead.",
+      "Only pedestrians may walk through this gate.",
+      "All vehicles must stop and pay a bridge toll.",
+      "A low archway or underpass is ahead; watch vehicle height."
+    ],
+    "ans": "D",
+    "trap": "Underpass / Archway = Cửa chui / vòm gầm cầu (chú ý chiều cao xe).",
+    "confuse": [
+      "W.240",
+      "P.117"
+    ]
+  },
+  {
+    "code": "W.223a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Vách núi nguy hiểm",
+    "en": "Dangerous cliff / Overhanging rock",
+    "freq": 1,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_cliff_wall",
+    "param": "",
+    "stem": "What hazard does this sign warn about?",
+    "opts": [
+      "A steep overhanging cliff wall is close to the road.",
+      "Rock climbing equipment can be rented here.",
+      "A smooth expressway tunnel starts ahead.",
+      "Parking is required next to the mountain wall."
+    ],
+    "ans": "A",
+    "trap": "Overhanging cliff = Vách núi sát đường nguy hiểm.",
+    "confuse": [
+      "W.228a"
+    ]
+  },
+  {
+    "code": "W.227",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Công trường đang thi công",
+    "en": "Roadworks / Men at work ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_roadworks",
+    "param": "",
+    "stem": "What does this traffic sign tell drivers?",
+    "opts": [
+      "Pedestrians must dig a new path here.",
+      "Road construction is in progress ahead; slow down and be alert.",
+      "A gardening market is open along this road.",
+      "Drivers must stop and help clean the street."
+    ],
+    "ans": "B",
+    "trap": "Roadworks / Men at work (người cầm xẻng) = Công trường đang thi công.",
+    "confuse": []
+  },
+  {
+    "code": "W.228a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đá lở",
+    "en": "Falling rocks / Landslide danger",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_rocks",
+    "param": "",
+    "stem": "What does this sign warn road users about?",
+    "opts": [
+      "Drivers should stop to collect stones by the roadside.",
+      "A mountain ski resort is open right ahead.",
+      "Danger of falling rocks or landslides from the slope; do not stop here.",
+      "The road is paved with loose gravel for racing."
+    ],
+    "ans": "C",
+    "trap": "Falling rocks / Landslide = Nguy cơ đá lở từ sườn núi.",
+    "confuse": [
+      "W.228c",
+      "W.223a"
+    ]
+  },
+  {
+    "code": "W.228c",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Sỏi đá bắn lên",
+    "en": "Loose gravel / Chippings",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_gravel",
+    "param": "",
+    "stem": "What should drivers do when seeing this sign?",
+    "opts": [
+      "Drive very close to the car in front to save fuel.",
+      "Accelerate quickly to clear the dusty section.",
+      "Stop and change to winter snow tires.",
+      "Slow down and keep distance because loose stones may fly up."
+    ],
+    "ans": "D",
+    "trap": "Loose gravel / chippings (bánh xe bắn sỏi) = Sỏi đá bắn lên dễ vỡ kính xe sau.",
+    "confuse": [
+      "W.228a"
+    ]
+  },
+  {
+    "code": "W.229",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Dải máy bay lên xuống (Gần sân bay)",
+    "en": "Low-flying aircraft ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_plane",
+    "param": "",
+    "stem": "What does this warning sign mean?",
+    "opts": [
+      "Low-flying airplanes may pass overhead near an airport; do not be startled.",
+      "Airplanes are permitted to land on this public street.",
+      "Only airport shuttle buses may enter this zone.",
+      "Model planes cannot be flown in this park."
+    ],
+    "ans": "A",
+    "trap": "Low-flying aircraft = Gần sân bay, máy bay bay thấp gây tiếng ồn lớn.",
+    "confuse": []
+  },
+  {
+    "code": "W.232",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Gió ngang",
+    "en": "Strong side winds / Crosswind",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_wind",
+    "param": "",
+    "stem": "What hazard does this sign warn about?",
+    "opts": [
+      "A kite festival is taking place near the road.",
+      "Strong crosswinds ahead; hold the steering wheel firmly.",
+      "A car wash with air dryers is right ahead.",
+      "Tornadoes have completely closed the highway."
+    ],
+    "ans": "B",
+    "trap": "Side winds / Crosswind (ống đo gió) = Gió ngang thổi mạnh (đặc biệt trên cầu cao, ven biển).",
+    "confuse": []
+  },
+  {
+    "code": "W.233",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Nguy hiểm khác (!)",
+    "en": "Other danger ahead — Proceed with caution",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_exclaim",
+    "param": "",
+    "stem": "What does this exclamation-mark sign mean?",
+    "opts": [
+      "A tourist information center is right ahead.",
+      "The road ahead is completely safe at high speed.",
+      "General warning of a hazard ahead; slow down and stay alert.",
+      "Drivers must honk their horn once before passing."
+    ],
+    "ans": "C",
+    "trap": "Dấu chấm than (!) trong tam giác = Cảnh báo nguy hiểm khác, đi chậm quan sát.",
+    "confuse": [
+      "W.244"
+    ]
+  },
+  {
+    "code": "W.239a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đường cáp điện ở phía trên",
+    "en": "Overhead electric cables / High voltage",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_volt",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "Free electric vehicle charging is available ahead.",
+      "Thunderstorms are forecast for this evening.",
+      "Drivers must turn off their mobile phones immediately.",
+      "High-voltage overhead power lines cross the road; watch vehicle height."
+    ],
+    "ans": "D",
+    "trap": "Tia sét = Đường dây điện cao thế phía trên (chú ý xe cao, cần cẩu).",
+    "confuse": [
+      "P.117"
+    ]
+  },
+  {
+    "code": "W.240",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đường hầm",
+    "en": "Tunnel ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_tunnel",
+    "param": "",
+    "stem": "What should drivers do when seeing this sign?",
+    "opts": [
+      "Prepare to enter a tunnel; turn on headlights and do not overtake.",
+      "Turn off all lights to save car battery inside.",
+      "Make a U-turn because the road ends in a cave.",
+      "Sound the horn continuously while driving through."
+    ],
+    "ans": "A",
+    "trap": "Tunnel ahead = Phía trước có đường hầm (bật đèn chiếu gần, không vượt).",
+    "confuse": [
+      "W.218"
+    ]
+  },
+  {
+    "code": "W.241",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Ùn tắc giao thông",
+    "en": "Traffic congestion / Queues likely ahead",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_jam",
+    "param": "",
+    "stem": "What does this warning sign inform drivers?",
+    "opts": [
+      "Car races are held on this road every weekend.",
+      "Heavy traffic jams are likely ahead; slow down and be patient.",
+      "Three cars must always travel together in a group.",
+      "Parking is allowed in the middle of the highway."
+    ],
+    "ans": "B",
+    "trap": "3 xe nối đuôi nhau = Traffic jam / congestion (Đoạn đường thường ùn tắc giao thông).",
+    "confuse": []
+  },
+  {
+    "code": "W.244",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đoạn đường hay xảy ra tai nạn",
+    "en": "Accident blackspot — High accident area",
+    "freq": 3,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_accident",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "A used-car market is located along this street.",
+      "Drivers should speed up to leave the area faster.",
+      "This stretch of road has frequent accidents; drive with extra care.",
+      "Cars must crash-test their brakes before continuing."
+    ],
+    "ans": "C",
+    "trap": "Accident blackspot = Đoạn đường thường xảy ra tai nạn giao thông.",
+    "confuse": [
+      "W.233",
+      "W.245a"
+    ]
+  },
+  {
+    "code": "W.245a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Đi chậm",
+    "en": "Slow down",
+    "freq": 3,
+    "level": 1,
+    "tpl": "W_TRI",
+    "glyph": "w_slow",
+    "param": "ĐI CHẬM",
+    "stem": "What does this sign instruct drivers to do?",
+    "opts": [
+      "Come to a complete halt and turn off the engine.",
+      "Maintain a minimum speed of 80 km/h.",
+      "Overtake slower vehicles using the right lane.",
+      "Reduce speed and drive carefully through the section ahead."
+    ],
+    "ans": "D",
+    "trap": "ĐI CHẬM = Slow down / Reduce speed.",
+    "confuse": [
+      "R.122"
+    ]
+  },
+  {
+    "code": "W.246a",
+    "group": "W",
+    "sub": "hazard_env",
+    "vi": "Chú ý chướng ngại vật (Vòng tránh hai bên)",
+    "en": "Obstacle ahead — Pass on either side",
+    "freq": 2,
+    "level": 2,
+    "tpl": "W_TRI",
+    "glyph": "w_obs_both",
+    "param": "",
+    "stem": "What does this sign warn drivers about?",
+    "opts": [
+      "There is an obstacle in the roadway; pass carefully on the left or right.",
+      "The road splits into two separate expressways.",
+      "Drivers must stop and move the barrier away.",
+      "Only motorbikes can drive around the median."
+    ],
+    "ans": "A",
+    "trap": "Obstacle ahead (tam giác vàng 2 mũi tên rẽ né chướng ngại vật) = Cảnh báo vòng tránh.",
+    "confuse": [
+      "R.302c"
+    ]
+  }
+]
